@@ -1,0 +1,11 @@
+{
+  "name": "arma3-sg2-story",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build-manifests.ts",
+    "audit:gates": "node scripts/audit-gates.mjs",
+    "check": "npm run build && npm run audit:gates"
+  }
+}
