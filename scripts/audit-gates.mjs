@@ -1,0 +1,467 @@
+/**
+ * Deterministic Static Guardrails Audit (Gates 1-4) for arma3-sg2-story.
+ * Enforces repository hygiene, agent guide budgets, sibling read-only boundaries,
+ * glossary/ADR/Character Bible sync, Episode Manifest parity, Brute-Force Fallbacks,
+ * zero orphan flags, and Thin Spatial Map entity ID parity.
+ */
+
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { compileEpisodeManifest } from '../src/build-manifests.ts';
+import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
+import { computeTtsCacheKey, validateEpisodeManifest } from '../src/schema/manifest.ts';
+
+const ROOT_DIR = process.cwd();
+const IGNORED_DIRS = new Set(['node_modules', '.git', '.astro', 'build']);
+const EM_DASH = '\u2014';
+const EM_DASH_ENTITY = '&' + 'mdash;';
+
+const violations = [];
+
+function addViolation(gate, rule, file, detail, line) {
+  violations.push({ gate, rule, file, detail, line });
+}
+
+function walkFiles(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (IGNORED_DIRS.has(entry.name)) continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(fullPath, out);
+    } else if (entry.isFile()) {
+      out.push(fullPath);
+    }
+  }
+  return out;
+}
+
+function rel(filePath) {
+  return path.relative(ROOT_DIR, filePath);
+}
+
+const allRepoFiles = walkFiles(ROOT_DIR);
+
+// ============================================================================
+// Gate 1: Hygiene, Symlinks, Agent Budgets, Zero Em-Dashes & Clean Sibling Repos
+// ============================================================================
+for (const linkName of ['CLAUDE.md', 'GEMINI.md']) {
+  const linkPath = path.join(ROOT_DIR, linkName);
+  if (!fs.existsSync(linkPath) || !fs.lstatSync(linkPath).isSymbolicLink()) {
+    addViolation(
+      'Gate 1',
+      'Root Agent Symlinks',
+      linkName,
+      `${linkName} must be a symlink pointing to AGENTS.md`,
+    );
+  } else if (fs.readlinkSync(linkPath) !== 'AGENTS.md') {
+    addViolation(
+      'Gate 1',
+      'Root Agent Symlinks',
+      linkName,
+      `${linkName} points to "${fs.readlinkSync(linkPath)}" instead of "AGENTS.md"`,
+    );
+  }
+}
+
+const REQUIRED_AGENT_GUIDES = [
+  'LORE-RESEARCHER.md',
+  'ARCHITECT-BIBLE.md',
+  'DIALOGUE-WRITER.md',
+  'LORE-VALIDATOR.md',
+];
+const MAX_AGENT_DOC_LINES = 140;
+const MAX_AGENT_DOC_BYTES = 10240;
+
+for (const guideName of REQUIRED_AGENT_GUIDES) {
+  const guidePath = path.join(ROOT_DIR, 'docs/agents', guideName);
+  const r = rel(guidePath);
+  if (!fs.existsSync(guidePath)) {
+    addViolation(
+      'Gate 1',
+      'Required Agent Guides',
+      r,
+      `Missing required agent guide docs/agents/${guideName}`,
+    );
+    continue;
+  }
+  const content = fs.readFileSync(guidePath, 'utf8');
+  const lineCount = content.split('\n').length;
+  const byteSize = Buffer.byteLength(content, 'utf8');
+  if (lineCount > MAX_AGENT_DOC_LINES || byteSize > MAX_AGENT_DOC_BYTES) {
+    addViolation(
+      'Gate 1',
+      'Agent Guide Size Budget',
+      r,
+      `Exceeds ceiling (${lineCount} lines / ${byteSize} bytes; max ${MAX_AGENT_DOC_LINES} lines / ${MAX_AGENT_DOC_BYTES} bytes)`,
+    );
+  }
+}
+
+if (fs.existsSync(path.join(ROOT_DIR, 'TEMP-HANDOFF.md'))) {
+  addViolation(
+    'Gate 1',
+    'Temporary Handoff Cleanup',
+    'TEMP-HANDOFF.md',
+    'Remove TEMP-HANDOFF.md after syncing changes into HANDOFF.md',
+  );
+}
+
+for (const file of allRepoFiles) {
+  const r = rel(file);
+  if (r.endsWith('.yml')) {
+    addViolation(
+      'Gate 1',
+      'Strict .yaml Extension',
+      r,
+      'Found .yml file; rename to .yaml',
+    );
+  }
+
+  const isTextTarget =
+    (r.startsWith('src/') ||
+      r.startsWith('docs/') ||
+      r.startsWith('scripts/') ||
+      r.startsWith('dist/') ||
+      (!r.includes('/') && /\.(md|json|yaml|txt)$/.test(r))) &&
+    /\.(ts|js|mjs|md|yaml|json|txt)$/.test(r);
+
+  if (isTextTarget) {
+    const lines = fs.readFileSync(file, 'utf8').split('\n');
+    lines.forEach((lineText, idx) => {
+      if (lineText.includes(EM_DASH) || lineText.includes(EM_DASH_ENTITY)) {
+        addViolation(
+          'Gate 1',
+          'Zero Em-Dashes',
+          r,
+          'Line contains an em-dash character or HTML em-dash entity',
+          idx + 1,
+        );
+      }
+    });
+  }
+}
+
+for (const siblingName of ['arma3-sg2-mod', 'arma3-sg2-portal']) {
+  const siblingDir = path.resolve(ROOT_DIR, '..', siblingName);
+  if (fs.existsSync(path.join(siblingDir, '.git'))) {
+    try {
+      const status = execFileSync('git', ['-C', siblingDir, 'status', '--porcelain'], {
+        encoding: 'utf8',
+      }).trim();
+      if (status.length > 0) {
+        addViolation(
+          'Gate 1',
+          'Read-Only Sibling Boundaries',
+          `../${siblingName}`,
+          `Sibling repo has dirty working tree:\n${status}`,
+        );
+      }
+    } catch (err) {
+      addViolation(
+        'Gate 1',
+        'Read-Only Sibling Boundaries',
+        `../${siblingName}`,
+        `Failed checking git status: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+}
+
+// ============================================================================
+// Gate 2: Glossary, ADRs & Character Bible Sync
+// ============================================================================
+const contextPath = path.join(ROOT_DIR, 'CONTEXT.md');
+const contextContent = fs.existsSync(contextPath) ? fs.readFileSync(contextPath, 'utf8') : '';
+const contextTermMatches = [...contextContent.matchAll(/^\*\*([^*]+)\*\*:/gm)].map((m) =>
+  m[1].trim(),
+);
+if (contextTermMatches.length < 25) {
+  addViolation(
+    'Gate 2',
+    'Canonical Glossary Completeness',
+    'CONTEXT.md',
+    `Expected at least 25 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
+  );
+}
+
+const adrDir = path.join(ROOT_DIR, 'docs/adr');
+const adrFiles = fs.existsSync(adrDir)
+  ? fs
+      .readdirSync(adrDir)
+      .filter((f) => f.endsWith('.md'))
+      .sort()
+  : [];
+
+for (const prefix of ['0001-', '0002-', '0003-', '0004-', '0005-']) {
+  if (!adrFiles.some((f) => f.startsWith(prefix))) {
+    addViolation(
+      'Gate 2',
+      'Required ADRs',
+      'docs/adr/',
+      `Missing ADR file starting with "${prefix}"`,
+    );
+  }
+}
+
+const readmePath = path.join(ROOT_DIR, 'README.md');
+if (!fs.existsSync(readmePath)) {
+  addViolation('Gate 2', 'README ADR Index', 'README.md', 'Missing README.md at repository root');
+} else {
+  const readmeContent = fs.readFileSync(readmePath, 'utf8');
+  for (const adr of adrFiles) {
+    if (!readmeContent.includes(adr)) {
+      addViolation(
+        'Gate 2',
+        'README ADR Index',
+        'README.md',
+        `ADR file "${adr}" is not listed in README.md`,
+      );
+    }
+  }
+}
+
+const charBiblePath = path.join(ROOT_DIR, 'docs/CHARACTER-BIBLE.md');
+const charBibleContent = fs.existsSync(charBiblePath)
+  ? fs.readFileSync(charBiblePath, 'utf8')
+  : '';
+
+// ============================================================================
+// Gate 3: Dialogue Graph, Manifest Parity, Lanes, Specialists & Fallbacks
+// ============================================================================
+const ep00DistRel = 'dist/episodes/ep00-manifest.json';
+const ep00DistPath = path.join(ROOT_DIR, ep00DistRel);
+let ep00Manifest = null;
+
+if (!fs.existsSync(ep00DistPath)) {
+  addViolation(
+    'Gate 3',
+    'Compiled Episode Manifest Existence',
+    ep00DistRel,
+    'Missing dist/episodes/ep00-manifest.json; run "npm run build"',
+  );
+} else {
+  const diskRaw = fs.readFileSync(ep00DistPath, 'utf8');
+  const freshCompiled = compileEpisodeManifest(ep00PrologueManifest);
+  const expectedRaw = `${JSON.stringify(freshCompiled, null, 2)}\n`;
+
+  if (diskRaw !== expectedRaw) {
+    addViolation(
+      'Gate 3',
+      'Manifest Freshness Parity',
+      ep00DistRel,
+      'dist/episodes/ep00-manifest.json does not match a fresh compile of src/episodes/ep00-prologue.ts; run "npm run build"',
+    );
+  }
+
+  try {
+    ep00Manifest = JSON.parse(diskRaw);
+  } catch (err) {
+    addViolation(
+      'Gate 3',
+      'Manifest JSON Parsing',
+      ep00DistRel,
+      `Invalid JSON: ${err instanceof Error ? err.message : String(err)}`,
+    );
+  }
+}
+
+if (ep00Manifest) {
+  const schemaErrors = validateEpisodeManifest(ep00Manifest);
+  for (const err of schemaErrors) {
+    addViolation('Gate 3', 'Manifest Schema Validation', ep00DistRel, err);
+  }
+
+  // Verify Gate 2 Voice Profile parity against docs/CHARACTER-BIBLE.md
+  for (const vpId of Object.keys(ep00Manifest.voiceProfiles ?? {})) {
+    if (!charBibleContent.includes(`\`${vpId}\``) && !charBibleContent.includes(vpId)) {
+      addViolation(
+        'Gate 2',
+        'Character Bible Voice Profile Parity',
+        'docs/CHARACTER-BIBLE.md',
+        `Voice Profile "${vpId}" from ${ep00DistRel} is not documented in docs/CHARACTER-BIBLE.md`,
+      );
+    }
+  }
+
+  // Verify 3-lane coverage, specialist coverage (sterling, hale, boone), fallbacks, and TTS hashes
+  const nodes = Object.values(ep00Manifest.dialogueGraph?.nodes ?? {});
+  const playerLaneNodes = nodes.filter((n) => n.kind === 'player_lanes');
+  if (playerLaneNodes.length === 0) {
+    addViolation(
+      'Gate 3',
+      'Three-Lane Player Agency',
+      ep00DistRel,
+      'Expected at least one node with kind "player_lanes"',
+    );
+  }
+
+  const bottleneckNodes = nodes.filter((n) => n.kind === 'specialist_bottleneck');
+  if (bottleneckNodes.length === 0) {
+    addViolation(
+      'Gate 3',
+      'Specialist Bottlenecks & Fallbacks',
+      ep00DistRel,
+      'Expected at least one node with kind "specialist_bottleneck"',
+    );
+  }
+
+  const observedSpecialists = new Set();
+  for (const node of nodes) {
+    for (const choice of node.choices ?? []) {
+      if (choice.specialist) {
+        observedSpecialists.add(choice.specialist);
+      }
+    }
+    for (const line of node.lines ?? []) {
+      const expectedKey = computeTtsCacheKey(
+        line.voiceProfile,
+        line.text,
+        line.toneInstruction,
+      );
+      if (line.ttsCacheKey !== expectedKey) {
+        addViolation(
+          'Gate 3',
+          'SHA-256 TTS Cache Key Integrity',
+          ep00DistRel,
+          `Line "${line.id}" has stale ttsCacheKey "${line.ttsCacheKey}"`,
+        );
+      }
+    }
+  }
+
+  for (const requiredSpecialist of ['sterling', 'hale', 'boone']) {
+    if (!observedSpecialists.has(requiredSpecialist)) {
+      addViolation(
+        'Gate 3',
+        'Specialist Interjection Balance',
+        ep00DistRel,
+        `Missing Specialist Interjection choice for "${requiredSpecialist}"`,
+      );
+    }
+  }
+}
+
+// ============================================================================
+// Gate 4: Zero Orphan Flags, Spatial Contract & Storyboard Mermaid Diagram
+// ============================================================================
+const seasonBiblePath = path.join(ROOT_DIR, 'docs/SEASON-1-BIBLE.md');
+const seasonBibleContent = fs.existsSync(seasonBiblePath)
+  ? fs.readFileSync(seasonBiblePath, 'utf8')
+  : '';
+const ep00DocPath = path.join(ROOT_DIR, 'docs/episodes/ep00-prologue.md');
+const ep00DocContent = fs.existsSync(ep00DocPath) ? fs.readFileSync(ep00DocPath, 'utf8') : '';
+
+if (ep00Manifest) {
+  for (const [flagId, flagSpec] of Object.entries(ep00Manifest.worldStateFlags ?? {})) {
+    if (!flagSpec.downstreamPayoff || flagSpec.downstreamPayoff.trim().length === 0) {
+      addViolation(
+        'Gate 4',
+        'Zero Orphan Flags',
+        ep00DistRel,
+        `Flag "${flagId}" is missing a downstreamPayoff`,
+      );
+    }
+    const seasonRowRe = new RegExp(`\\|\\s*\`${flagId}\`\\s*\\|[^\\n]+\\|[^\\n]+\\|[^\\n]+\\|`);
+    if (!seasonRowRe.test(seasonBibleContent)) {
+      addViolation(
+        'Gate 4',
+        'Season Consequence Matrix Parity',
+        'docs/SEASON-1-BIBLE.md',
+        `Flag "${flagId}" is missing from Season 1 Consequence Matrix table in docs/SEASON-1-BIBLE.md`,
+      );
+    }
+    const epDocRowRe = new RegExp(`\\|\\s*\`${flagId}\`\\s*\\|[^\\n]+\\|[^\\n]+\\|[^\\n]+\\|`);
+    if (!epDocRowRe.test(ep00DocContent)) {
+      addViolation(
+        'Gate 4',
+        'Episode Payoff Table Parity',
+        'docs/episodes/ep00-prologue.md',
+        `Flag "${flagId}" is missing from Episode 0 World State Flag Payoff Table in docs/episodes/ep00-prologue.md`,
+      );
+    }
+  }
+
+  const requiredUnits = [
+    'sg2_mercer',
+    'sg2_sterling',
+    'sg2_hale',
+    'sg2_boone',
+    'npc_hammond',
+    'npc_fraiser',
+  ];
+  const requiredZones = [
+    'zone_sgc_briefing',
+    'zone_sgc_infirmary',
+    'zone_sgc_armory',
+    'zone_sgc_gateroom',
+  ];
+  const requiredTriggers = ['trig_gate_transit_abydos'];
+
+  const manifestUnits = new Set(ep00Manifest.spatialEntities?.units ?? []);
+  const manifestZones = new Set(ep00Manifest.spatialEntities?.zones ?? []);
+  const manifestTriggers = new Set(ep00Manifest.spatialEntities?.triggers ?? []);
+
+  for (const id of requiredUnits) {
+    if (!manifestUnits.has(id)) {
+      addViolation('Gate 4', 'Thin Spatial Map Units', ep00DistRel, `Missing unit "${id}"`);
+    }
+    if (!ep00DocContent.includes(`\`${id}\``)) {
+      addViolation(
+        'Gate 4',
+        'Storyboard Spatial ID Parity',
+        'docs/episodes/ep00-prologue.md',
+        `Unit "${id}" missing from docs/episodes/ep00-prologue.md`,
+      );
+    }
+  }
+
+  for (const id of requiredZones) {
+    if (!manifestZones.has(id)) {
+      addViolation('Gate 4', 'Thin Spatial Map Zones', ep00DistRel, `Missing zone "${id}"`);
+    }
+    if (!ep00DocContent.includes(`\`${id}\``)) {
+      addViolation(
+        'Gate 4',
+        'Storyboard Spatial ID Parity',
+        'docs/episodes/ep00-prologue.md',
+        `Zone "${id}" missing from docs/episodes/ep00-prologue.md`,
+      );
+    }
+  }
+
+  for (const id of requiredTriggers) {
+    if (!manifestTriggers.has(id)) {
+      addViolation('Gate 4', 'Thin Spatial Map Triggers', ep00DistRel, `Missing trigger "${id}"`);
+    }
+    if (!ep00DocContent.includes(`\`${id}\``)) {
+      addViolation(
+        'Gate 4',
+        'Storyboard Spatial ID Parity',
+        'docs/episodes/ep00-prologue.md',
+        `Trigger "${id}" missing from docs/episodes/ep00-prologue.md`,
+      );
+    }
+  }
+}
+
+if (!ep00DocContent.includes('```mermaid') || !ep00DocContent.includes('flowchart TD')) {
+  addViolation(
+    'Gate 4',
+    'Storyboard Mermaid Diagram',
+    'docs/episodes/ep00-prologue.md',
+    'docs/episodes/ep00-prologue.md must contain a Mermaid flowchart TD diagram',
+  );
+}
+
+if (violations.length > 0) {
+  console.error(`\n[audit:gates] FAILED with ${violations.length} violation(s):\n`);
+  for (const v of violations) {
+    const loc = v.line ? `${v.file}:${v.line}` : v.file;
+    console.error(`  - [${v.gate} | ${v.rule}] ${loc} -> ${v.detail}`);
+  }
+  process.exit(1);
+}
+
+console.log('[audit:gates] PASS: All Gates (1-4) passed.');
