@@ -1,8 +1,8 @@
 /**
  * Deterministic Static Guardrails Audit (Gates 1-4) for arma3-sg2-story.
- * Enforces repository hygiene, agent guide budgets, sibling read-only boundaries,
- * glossary/ADR/Character Bible sync, Episode Manifest parity, Brute-Force Fallbacks,
- * zero orphan flags, and Thin Spatial Map entity ID parity.
+ * Enforces repository hygiene, 5-specialist guide budgets, sibling read-only boundaries,
+ * glossary/ADR/Character & Voice Bible sync, Episode Manifest parity, zero likeness prompts,
+ * Brute-Force Fallbacks, zero orphan flags, and Thin Spatial Map entity ID parity.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -16,6 +16,7 @@ const ROOT_DIR = process.cwd();
 const IGNORED_DIRS = new Set(['node_modules', '.git', '.astro', 'build']);
 const EM_DASH = '\u2014';
 const EM_DASH_ENTITY = '&' + 'mdash;';
+const STALE_HOME_PREFIX = '/home/' + 'stevej/';
 
 const violations = [];
 
@@ -66,16 +67,33 @@ for (const linkName of ['CLAUDE.md', 'GEMINI.md']) {
 }
 
 const REQUIRED_AGENT_GUIDES = [
-  'LORE-RESEARCHER.md',
-  'ARCHITECT-BIBLE.md',
+  'LORE-MOD-RESEARCHER.md',
+  'SHOWRUNNER-ARCHITECT.md',
   'DIALOGUE-WRITER.md',
+  'VOICE-DIRECTOR.md',
   'LORE-VALIDATOR.md',
 ];
 const MAX_AGENT_DOC_LINES = 140;
 const MAX_AGENT_DOC_BYTES = 10240;
 
+const agentsDir = path.join(ROOT_DIR, 'docs/agents');
+const actualAgentGuides = fs.existsSync(agentsDir)
+  ? fs.readdirSync(agentsDir).filter((f) => f.endsWith('.md')).sort()
+  : [];
+
+for (const unexpected of actualAgentGuides) {
+  if (!REQUIRED_AGENT_GUIDES.includes(unexpected)) {
+    addViolation(
+      'Gate 1',
+      'Canonical Agent Guides Only',
+      `docs/agents/${unexpected}`,
+      `Unexpected or obsolete agent guide "${unexpected}" found in docs/agents/`,
+    );
+  }
+}
+
 for (const guideName of REQUIRED_AGENT_GUIDES) {
-  const guidePath = path.join(ROOT_DIR, 'docs/agents', guideName);
+  const guidePath = path.join(agentsDir, guideName);
   const r = rel(guidePath);
   if (!fs.existsSync(guidePath)) {
     addViolation(
@@ -139,6 +157,15 @@ for (const file of allRepoFiles) {
           idx + 1,
         );
       }
+      if (lineText.includes(STALE_HOME_PREFIX)) {
+        addViolation(
+          'Gate 1',
+          'Zero Stale Home Paths',
+          r,
+          `Line contains stale "${STALE_HOME_PREFIX}" path (expected "/home/sj-adm/")`,
+          idx + 1,
+        );
+      }
     });
   }
 }
@@ -170,19 +197,19 @@ for (const siblingName of ['arma3-sg2-mod', 'arma3-sg2-portal']) {
 }
 
 // ============================================================================
-// Gate 2: Glossary, ADRs & Character Bible Sync
+// Gate 2: Glossary, ADRs, Voice Bible, Backlog & Handoff Sync
 // ============================================================================
 const contextPath = path.join(ROOT_DIR, 'CONTEXT.md');
 const contextContent = fs.existsSync(contextPath) ? fs.readFileSync(contextPath, 'utf8') : '';
 const contextTermMatches = [...contextContent.matchAll(/^\*\*([^*]+)\*\*:/gm)].map((m) =>
   m[1].trim(),
 );
-if (contextTermMatches.length < 25) {
+if (contextTermMatches.length < 30) {
   addViolation(
     'Gate 2',
     'Canonical Glossary Completeness',
     'CONTEXT.md',
-    `Expected at least 25 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
+    `Expected at least 30 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
   );
 }
 
@@ -194,7 +221,7 @@ const adrFiles = fs.existsSync(adrDir)
       .sort()
   : [];
 
-for (const prefix of ['0001-', '0002-', '0003-', '0004-', '0005-']) {
+for (const prefix of ['0001-', '0002-', '0003-', '0004-', '0005-', '0006-', '0007-']) {
   if (!adrFiles.some((f) => f.startsWith(prefix))) {
     addViolation(
       'Gate 2',
@@ -222,9 +249,15 @@ if (!fs.existsSync(readmePath)) {
   }
 }
 
-const charBiblePath = path.join(ROOT_DIR, 'docs/CHARACTER-BIBLE.md');
-const charBibleContent = fs.existsSync(charBiblePath)
-  ? fs.readFileSync(charBiblePath, 'utf8')
+for (const reqDoc of ['docs/VOICE-BIBLE.md', 'docs/BACKLOG.md', 'docs/DOWNSTREAM-HANDOFF.md']) {
+  if (!fs.existsSync(path.join(ROOT_DIR, reqDoc))) {
+    addViolation('Gate 2', 'Required Story Governance Docs', reqDoc, `Missing required file ${reqDoc}`);
+  }
+}
+
+const voiceBiblePath = path.join(ROOT_DIR, 'docs/VOICE-BIBLE.md');
+const voiceBibleContent = fs.existsSync(voiceBiblePath)
+  ? fs.readFileSync(voiceBiblePath, 'utf8')
   : '';
 
 // ============================================================================
@@ -273,14 +306,22 @@ if (ep00Manifest) {
     addViolation('Gate 3', 'Manifest Schema Validation', ep00DistRel, err);
   }
 
-  // Verify Gate 2 Voice Profile parity against docs/CHARACTER-BIBLE.md
-  for (const vpId of Object.keys(ep00Manifest.voiceProfiles ?? {})) {
-    if (!charBibleContent.includes(`\`${vpId}\``) && !charBibleContent.includes(vpId)) {
+  // Verify Gate 2 Voice Profile & Culture Voice Guide parity against docs/VOICE-BIBLE.md
+  for (const [vpId, vp] of Object.entries(ep00Manifest.voiceProfiles ?? {})) {
+    if (!voiceBibleContent.includes(`\`${vpId}\``)) {
       addViolation(
         'Gate 2',
-        'Character Bible Voice Profile Parity',
-        'docs/CHARACTER-BIBLE.md',
-        `Voice Profile "${vpId}" from ${ep00DistRel} is not documented in docs/CHARACTER-BIBLE.md`,
+        'Voice Bible Profile Parity',
+        'docs/VOICE-BIBLE.md',
+        `Voice Profile "${vpId}" from ${ep00DistRel} is not documented in docs/VOICE-BIBLE.md`,
+      );
+    }
+    if (vp.cultureVoiceId && !voiceBibleContent.includes(`\`${vp.cultureVoiceId}\``)) {
+      addViolation(
+        'Gate 2',
+        'Voice Bible Culture Guide Parity',
+        'docs/VOICE-BIBLE.md',
+        `Culture Voice Guide "${vp.cultureVoiceId}" referenced by "${vpId}" is not documented in docs/VOICE-BIBLE.md`,
       );
     }
   }
@@ -319,6 +360,7 @@ if (ep00Manifest) {
         line.voiceProfile,
         line.text,
         line.toneInstruction,
+        line.audioEffect,
       );
       if (line.ttsCacheKey !== expectedKey) {
         addViolation(

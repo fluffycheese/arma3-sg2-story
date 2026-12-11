@@ -4,6 +4,8 @@
   "title": "Prologue: The Second Chance",
   "canonAnchor": "Immediately after Stargate SG-1 Season 1 Episode 3 (The Enemy Within); Kawalsky lost, four-person SG team directive active.",
   "destination": "Abydos",
+  "protagonistUnitId": "sg2_mercer",
+  "modVerificationStatus": "core_only",
   "commitTrigger": "outbound_gate_transit",
   "voiceProfiles": {
     "vp_mercer": {
@@ -11,7 +13,20 @@
       "characterName": "Major Callum \"Cal\" Mercer",
       "unitId": "sg2_mercer",
       "role": "SG-2 Commanding Officer (USAF Special Tactics / CSAR)",
-      "openaiVoice": "onyx",
+      "castingTier": "regular",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "ageRange": "38-44",
+      "gender": "male",
+      "timbre": "measured dry baritone",
+      "accent": "Mid-Atlantic / Western American",
+      "cadence": "unhurried deadpan",
+      "deliveryTraits": [
+        "dry understatement",
+        "calm under heavy gunfire",
+        "anti-bureaucratic irony"
+      ],
+      "actorPrompt": "Late-30s American special-operations officer with a measured, slightly dry baritone, calm unhurried delivery, and understated sardonic inflection even under gunfire.",
+      "openaiVoice": "cedar",
       "persona": "Measured baritone, dry mid-Atlantic/Western American cadence, unhurried deadpan inflection, calm even under heavy gunfire.",
       "defaultTone": "Dry, grounded CSAR commander with deadpan understatement."
     },
@@ -20,6 +35,19 @@
       "characterName": "Major General George S. Hammond",
       "unitId": "npc_hammond",
       "role": "Stargate Command (SGC) Commander",
+      "castingTier": "regular",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "ageRange": "55-62",
+      "gender": "male",
+      "timbre": "resonant command baritone",
+      "accent": "refined East Texas American",
+      "cadence": "steady, measured gravity",
+      "deliveryTraits": [
+        "polite institutional authority",
+        "measured diplomatic poise",
+        "exacting expectations"
+      ],
+      "actorPrompt": "Late-50s Air Force general with a warm yet commanding Texas baritone, unhurried diplomatic gravity, polite firmness, and crisp institutional authority.",
       "openaiVoice": "ash",
       "persona": "Authoritative Texas command baritone, steady diplomatic gravity, crisp operational authority.",
       "defaultTone": "Firm, fatherly yet exacting Air Force general."
@@ -29,6 +57,19 @@
       "characterName": "Dr. Julian \"Jules\" Sterling",
       "unitId": "sg2_sterling",
       "role": "Civilian Near-Eastern Philologist (Original SG-2 Slot 4)",
+      "castingTier": "regular",
+      "cultureVoiceId": "culture_sgc_civilian_academic",
+      "ageRange": "35-42",
+      "gender": "male",
+      "timbre": "cultured light tenor",
+      "accent": "British-inflected New England academic",
+      "cadence": "brisk, articulate, faintly fussy",
+      "deliveryTraits": [
+        "precise scholarly diction",
+        "exasperated sighs at military slang",
+        "quiet resolve under pressure"
+      ],
+      "actorPrompt": "Late-30s civilian philologist with a crisp, cultured British-New England tenor, precise scholarly diction, audible sighs at military slang, and quiet grit under stress.",
       "openaiVoice": "fable",
       "persona": "Cultured, slightly fussy British/New England academic tenor, crisp diction, exasperated sighs at military slang, quiet resolve under pressure.",
       "defaultTone": "Precise, faintly flustered academic earnestness."
@@ -38,6 +79,19 @@
       "characterName": "Captain Simon Hale",
       "unitId": "sg2_hale",
       "role": "Combat Engineer & Applied Naquadah Physicist",
+      "castingTier": "regular",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "ageRange": "27-32",
+      "gender": "male",
+      "timbre": "crisp rapid tenor",
+      "accent": "flat analytical American",
+      "cadence": "clipped, hyper-precise",
+      "deliveryTraits": [
+        "exact numerical enunciation",
+        "literal interpretation of metaphors",
+        "audible irritation at asymmetry"
+      ],
+      "actorPrompt": "Late-20s applied physicist and engineer with a crisp, slightly rapid tenor, flat analytical cadence, exact numerical enunciation, and audible irritation at asymmetry.",
       "openaiVoice": "echo",
       "persona": "Crisp, slightly rapid tenor, flatly analytical cadence, clipped precision on numbers and measurements, audible irritation at asymmetrical layouts.",
       "defaultTone": "Rapid, exact, hyper-analytical lab engineer."
@@ -47,6 +101,19 @@
       "characterName": "Master Chief Marcus \"Mac\" Boone",
       "unitId": "sg2_boone",
       "role": "Heavy Tactical & Recon Specialist (Retired DEVGRU)",
+      "castingTier": "regular",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "ageRange": "46-52",
+      "gender": "male",
+      "timbre": "gravelly low baritone",
+      "accent": "weathered American NCO",
+      "cadence": "deliberate tactical rasp",
+      "deliveryTraits": [
+        "dry gallows humor",
+        "quiet hyper-vigilant intensity",
+        "protective NCO edge"
+      ],
+      "actorPrompt": "Late-40s retired senior Navy NCO with a gravelly, weathered low baritone, unhurried tactical rasp, dry gallows humor, and quiet intensity that tightens around stress triggers.",
       "openaiVoice": "onyx",
       "persona": "Gravelly, weathered low baritone, unhurried tactical rasp, controlled quiet intensity that tightens during PTSD trigger moments.",
       "defaultTone": "Weathered senior NCO rasp with dry gallows humor."
@@ -56,6 +123,19 @@
       "characterName": "Dr. Janet Fraiser",
       "unitId": "npc_fraiser",
       "role": "SGC Chief Medical Officer",
+      "castingTier": "regular",
+      "cultureVoiceId": "culture_sgc_civilian_academic",
+      "ageRange": "32-38",
+      "gender": "female",
+      "timbre": "clear grounded alto",
+      "accent": "neutral North American",
+      "cadence": "direct, warm clinical poise",
+      "deliveryTraits": [
+        "bedside warmth",
+        "decisive medical authority",
+        "unflinching candor"
+      ],
+      "actorPrompt": "Mid-30s military chief medical officer with a clear, grounded alto, calm clinical candor, gentle bedside warmth, and unwavering authority when overriding reckless orders.",
       "openaiVoice": "nova",
       "persona": "Clear, grounded clinical alto with warm authority, direct bedside candor, unshakeable medical resolve.",
       "defaultTone": "Warm, decisive clinical candor."
@@ -93,7 +173,7 @@
       "stagingNamespace": "missionNamespace",
       "commitTarget": "profileNamespace",
       "description": "Jules Sterling translates Kasuf's and Daniel Jackson's base-8 pre-Ra quarry margin rubbings during the SGC Briefing.",
-      "downstreamPayoff": "Expands Jules's Pre-Ra translation insight in Ep 1 Encounter 1 & 3 and aids Ep 2 / Ep 6 Obelisk cipher decoding."
+      "downstreamPayoff": "Expands Jules's Pre-Ra translation insight in Ep 1 Encounter 1 & 3 and aids Ep 2 / Ep 10 Obelisk cipher decoding."
     },
     "flag_ep0_command_stance": {
       "id": "flag_ep0_command_stance",
@@ -108,7 +188,7 @@
       "stagingNamespace": "missionNamespace",
       "commitTarget": "profileNamespace",
       "description": "Defines Major Mercer's initial command posture before General Hammond following his Khafji extraction reprimand.",
-      "downstreamPayoff": "Shapes Hammond's trust and Pentagon scrutiny thresholds during Ep 1 Episode Debrief and Ep 5 Cheyenne Mountain inquiry."
+      "downstreamPayoff": "Shapes Hammond's trust and Pentagon scrutiny thresholds during Ep 1 Episode Debrief and Ep 9 Cheyenne Mountain inquiry."
     },
     "flag_ep0_fraiser_boone_trust": {
       "id": "flag_ep0_fraiser_boone_trust",
@@ -122,7 +202,7 @@
       "stagingNamespace": "missionNamespace",
       "commitTarget": "profileNamespace",
       "description": "Records whether Mercer commits transparently to Dr. Fraiser to watch Master Chief Mac Boone around recall triggers.",
-      "downstreamPayoff": "Governs Fraiser's willingness to keep Boone on active duty and unlocks an empathetic calming check during Mac's Ep 3 PTSD crisis."
+      "downstreamPayoff": "Governs Fraiser's willingness to keep Boone on active duty and unlocks an empathetic calming check during Mac's Ep 5 PTSD crisis."
     },
     "flag_ep0_armory_calibrated": {
       "id": "flag_ep0_armory_calibrated",
