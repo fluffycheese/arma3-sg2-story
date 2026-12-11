@@ -1,0 +1,39 @@
+# Stargate SG-2 Narrative Backlog & Pitch Parking Lot (`docs/BACKLOG.md`)
+
+Deferred episode pitches, crossover seeds, and narrative/tooling enhancements captured during `/grill-with-docs` and Writers' Room sessions so active Episode production stays focused and sustainable.
+
+> [!IMPORTANT]
+> **Purpose & `/grill-with-docs` Workflow**:
+> - At the start and end of every `/grill-with-docs` or `/plan` session, read this file to surface any parked items relevant to the current Episode or slice.
+> - Whenever a strong Episode pitch or enhancement is deferred (including runner-up **Writers' Room Pitch Cards**), record it immediately below with a sequential ID (`B-NNN`), target Season/Episode slot, and concrete notes.
+
+---
+
+## 1. Parked Episode Pitches & Crossover Seeds
+
+### `B-001` · *Enigma* / Rogue NID Shadow Ops Crossover
+- **Status**: Parked (Runner-up from Season 1 Ep 8 Crossover selection)
+- **Target Slot**: Season 2 Early Episode (or Ep 9 SGC political subplot tie-in)
+- **Context & Design**:
+  - Colonel Maybourne's rogue NID operatives hijack an off-world salvage/excavation mission or attempt to seize an **Alien Artifact**, leveraging Mercer's Khafji CSAR reprimand as political blackmail.
+  - Plays directly into Mercer's Washington scrutiny arc from `docs/CHARACTER-BIBLE.md` and requires only grounded military/industrial Arma 3 Workshop assets.
+
+### `B-002` · 1400AD Medieval Goa'uld-Abandoned World ("Planet of the Week")
+- **Status**: Seeded (Pending `Verified` mod status in `../arma3-sg2-mod`)
+- **Target Slot**: Candidate for Season 1 Ep 4 Original Pitch Card #1 (or Season 2 if medieval mod pack fails verification)
+- **Context & Design**:
+  - Inspired by maintained 1400AD medieval Steam Workshop assets: a pre-industrial human world abandoned by a minor Goa'uld centuries ago where feudal lords treat a buried Naquadah relic as divine regalia.
+  - Pairs an *Original Series* / *TNG* Prime Directive interference dilemma with SG-2's **Artifact vs. Alliance** tension (Hale pushing to extract the relic for Earth defense vs. Talia protecting fragile local stability).
+  - Must clear Stage 0 **Approved Mod Catalog** health guardrails and reach `Verified` status in `../arma3-sg2-mod` before storyboarding.
+
+### `B-003` · *The First Commandment* Aftermath (P3X-513 Stabilization)
+- **Status**: Parked
+- **Target Slot**: Season 2 Flashback / Fallout Episode
+- **Context & Design**:
+  - Follow-up deployment to P3X-513 after Captain Hanson's cult collapse (S01E06) to recover stranded SGC hardware and rebuild trust with frightened local villagers using `First Contact` **Engagement Posture** diplomacy.
+
+### `B-004` · Season 2 Alternate-POV **Guest Detachment** Spotlight (Hale or Boone)
+- **Status**: Parked (Respects max 1 Alternate-POV Episode per Season rule)
+- **Target Slot**: Season 2 Mid-Season Episode
+- **Context & Design**:
+  - Following Ep 6's Talia-led *Hathor* pursuit (`protagonistUnitId: sg2_talia`), reserve Season 2's single Alternate-POV slot for either a Simon Hale SGC R&D/Outpost containment mission or a Mac Boone recon rescue, keeping the rest of SG-2 active over `radio_comms`.
