@@ -110,8 +110,8 @@ flowchart TD
 
 | Flag ID | Trigger Source | Staging Behavior | Downstream Payoff (Ep 1 & Season 1) |
 |---|---|---|---|
-| `flag_ep0_cartouche_notes` | Briefing Room (`sg2_sterling` **Specialist Interjection**) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Expands Jules's Pre-Ra translation insight in Ep 1 Encounter 1 & 3 and aids Ep 2 / Ep 6 Obelisk cipher decoding. |
-| `flag_ep0_command_stance` | Briefing Room (Mercer 3-lane choice with `npc_hammond`) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Tunes Hammond's opening dialogue and Pentagon scrutiny threshold at Ep 1 **Episode Debrief** and Ep 5. |
-| `flag_ep0_fraiser_boone_trust` | Infirmary (`npc_fraiser` briefing on `sg2_boone`) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Alters Fraiser's post-mission medical trust and unlocks an empathy bonus calming Boone's PTSD spike in Ep 3. |
+| `flag_ep0_cartouche_notes` | Briefing Room (`sg2_sterling` **Specialist Interjection**) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Expands Jules's Pre-Ra translation insight in Ep 1 Encounter 1 & 3 and aids Ep 2 / Ep 10 Obelisk cipher decoding. |
+| `flag_ep0_command_stance` | Briefing Room (Mercer 3-lane choice with `npc_hammond`) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Tunes Hammond's opening dialogue and Pentagon scrutiny threshold at Ep 1 **Episode Debrief** and Ep 9. |
+| `flag_ep0_fraiser_boone_trust` | Infirmary (`npc_fraiser` briefing on `sg2_boone`) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Alters Fraiser's post-mission medical trust and unlocks an empathy bonus calming Boone's PTSD spike in Ep 5. |
 | `flag_ep0_armory_calibrated` | Gate Room (`sg2_hale` + `sg2_boone` **Specialist Interjection**) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Grants Hale's harmonic bypass bonus on Ep 1's sealed Naquadah lock and prevents early **GDO** telemetry jitter. |
 | `flag_ep0_rushed_dispatch` | Gate Room (**Brute-Force Fallback** when Hale/Boone skipped or rushed) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Triggers Hammond's stricter readiness critique at Ep 1 **Episode Debrief** and denies calibration bonus in Ep 1. |
