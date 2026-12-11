@@ -29,6 +29,7 @@ export function compileEpisodeManifest(source: EpisodeManifest): EpisodeManifest
           line.voiceProfile,
           line.text,
           line.toneInstruction,
+          line.audioEffect,
         ),
       })),
       choices: node.choices.map((choice) => ({ ...choice })),
