@@ -202,7 +202,12 @@ if (!fs.existsSync(exampleEnvPath)) {
       'example.env must define SG2_R2_BUCKET=sg2-media-vault',
     );
   }
-  for (const secretKey of ['CLOUDFLARE_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY']) {
+  for (const secretKey of [
+    'CLOUDFLARE_ACCOUNT_ID',
+    'R2_ACCESS_KEY_ID',
+    'R2_SECRET_ACCESS_KEY',
+    'OPENAI_API_KEY',
+  ]) {
     if (!envEntries.has(secretKey)) {
       addViolation(
         'Gate 1',
@@ -218,6 +223,15 @@ if (!fs.existsSync(exampleEnvPath)) {
         `example.env must leave ${secretKey} empty (zero committed secrets)`,
       );
     }
+  }
+  const openAiImageModel = envEntries.get('OPENAI_IMAGE_MODEL');
+  if (!openAiImageModel) {
+    addViolation(
+      'Gate 1',
+      'OpenAI Image Env Template Guard',
+      'example.env',
+      'example.env must define a non-empty OPENAI_IMAGE_MODEL',
+    );
   }
 }
 

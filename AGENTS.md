@@ -67,6 +67,7 @@ We operate under six non-negotiable rules:
 4. **Stage 2c: Art Director ([`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md))**:
    - Owns [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md) (House Style, **Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, Episode backdrops, Motion Shot-Lists) and optional `assetLock` hash registration in `src/episodes/epXX-*.ts`.
    - Uses `Model: "pro"` for House Style, Culture Visual Guides, Tier 1-2 Visual Profiles, and Motion Shot-Lists (`Model: "flash"` for prompt audits and `assetLock` updates).
+   - Pass 1 Portrait -> Pass 2 Full-Frame reuses the same `ART-DIRECTOR` agent via `send_message` to preserve visual context; live API renders (`npm run art:render -- --live`) require explicit user confirmation.
 5. **Stage 3: Lore Validator ([`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md))**:
    - Runs `npm run check` (`npm run build && npm run audit:gates`) on `Model: "flash"` and audits **Gates 1-4** (Hygiene/Build/Schema, Canon/Voice/Visual/Zero-Likeness Fidelity, Choice Integrity/Fallbacks, Zero Orphan Flags/Spatial Parity/Verified Mod Gate).
 
