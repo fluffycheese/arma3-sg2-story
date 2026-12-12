@@ -1,6 +1,6 @@
 # Stargate SG-2 Writers' Room & Narrative Engine (`arma3-sg2-story`)
 
-Authoritative upstream source of truth for **Stargate SG-2**: canonical domain glossary, Architectural Decision Records (ADRs), **Character Bibles**, `docs/VOICE-BIBLE.md`, **Season 1** story arcs (Ep 0 + Ep 1-10), `docs/BACKLOG.md`, Episode storyboards, TypeScript **Dialogue Graphs**, and schema-validated **Episode Manifests** (`dist/episodes/epXX-manifest.json`). This repository contains zero Arma 3 SQF code or `mission.sqm` files.
+Authoritative upstream source of truth for **Stargate SG-2**: canonical domain glossary, Architectural Decision Records (ADRs), **Character Bibles**, `docs/VOICE-BIBLE.md`, `docs/ART-BIBLE.md`, **Season 1** story arcs (Ep 0 + Ep 1-10), `docs/BACKLOG.md`, Episode storyboards, TypeScript **Dialogue Graphs**, and schema-validated **Episode Manifests** (`dist/episodes/epXX-manifest.json`). This repository contains zero Arma 3 SQF code or `mission.sqm` files.
 
 ---
 
@@ -8,32 +8,34 @@ Authoritative upstream source of truth for **Stargate SG-2**: canonical domain g
 
 | Repository | Local Path | Role |
 |---|---|---|
-| **`arma3-sg2-story`** | `../arma3-sg2-story` | **This repository (Upstream Writers' Room).** Owns `CONTEXT.md`, `docs/adr/`, `docs/CHARACTER-BIBLE.md`, `docs/VOICE-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, `docs/episodes/`, TypeScript **Dialogue Graphs**, and exported `epXX-manifest.json` contracts. |
+| **`arma3-sg2-story`** | `../arma3-sg2-story` | **This repository (Upstream Writers' Room).** Owns `CONTEXT.md`, `docs/adr/`, `docs/CHARACTER-BIBLE.md`, `docs/VOICE-BIBLE.md`, `docs/ART-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, `docs/episodes/`, TypeScript **Dialogue Graphs**, and exported `epXX-manifest.json` contracts. |
 | **`arma3-sg2-mod`** | `../arma3-sg2-mod` | **Downstream Arma 3 Compiler & Runtime (Read-Only Consumer).** Owns the **Approved Mod Catalog** and pulls `CONTEXT.md`, ADRs, and **Episode Manifests** to compile `.sqf`/`.hpp` scripts and SHA-256 cached TTS `.ogg` lines against Eden **Thin Spatial Maps** (`mission.sqm`). |
 | **`arma3-sg2-portal`** | `../arma3-sg2-portal` | **Downstream Showcase Portal (Read-Only Consumer).** Mirrors `CONTEXT.md`, ADRs, Character Bibles, and Episode pitches in dual-mode Astro views (`Story & Player Pitch` vs. `Technical & Mod Architecture`). |
 
 ---
 
-## 5-Specialist Creative Pipeline
+## 6-Specialist Creative Pipeline
 
 0. **Stage 0 (`LORE-MOD-RESEARCHER`)**: Cross-references *Stargate SG-1* Season 1 lore, researches actor-agnostic vocal traits, reads `../arma3-sg2-mod`'s **Approved Mod Catalog** / scouts Steam Workshop candidates, and runs cross-repo drift audits ([`docs/agents/LORE-MOD-RESEARCHER.md`](docs/agents/LORE-MOD-RESEARCHER.md)).
 1. **Stage 1 (`SHOWRUNNER-ARCHITECT`)**: Runs Writers' Room **Pitch Cards**, maintains `CONTEXT.md`, `docs/adr/`, `docs/CHARACTER-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, and locks `docs/episodes/epXX-*.md` storyboards once mods are `Verified` ([`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md)).
 2. **Stage 2a (`DIALOGUE-WRITER`)**: Authors TypeScript **Dialogue Graphs** (`src/episodes/epXX-*.ts`) and compiles schema-validated `dist/episodes/epXX-manifest.json` outputs ([`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md)).
 3. **Stage 2b (`VOICE-DIRECTOR`)**: Maintains `docs/VOICE-BIBLE.md` (**Culture Voice Guides**, 3-tier casting, phonetics) and performs studio direction and `audioEffect` tagging before final manifest build ([`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md)).
-4. **Stage 3 (`LORE-VALIDATOR`)**: Enforces build, schema, voice fidelity, zero-likeness hygiene, 100% **Brute-Force Fallback** coverage, `Verified` mod status, and zero orphan flags across Gates 1-4 ([`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md)).
+4. **Stage 2c (`ART-DIRECTOR`)**: Maintains `docs/ART-BIBLE.md` (**Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, Episode backdrops, and Motion Shot-Lists) and registers approved `assetLock` hashes ([`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md)).
+5. **Stage 3 (`LORE-VALIDATOR`)**: Enforces build, schema, voice and visual fidelity, zero-likeness hygiene, 100% **Brute-Force Fallback** coverage, `Verified` mod status, and zero orphan flags across Gates 1-4 ([`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md)).
 
 ---
 
 ## Key Documents
 
-- [`CONTEXT.md`](CONTEXT.md): Canonical 31-term ubiquitous language glossary and `_Avoid_` synonyms.
-- [`AGENTS.md`](AGENTS.md): Showrunner persona, core rules, 5-specialist pipeline, coordinator hygiene, and git workflow (`CLAUDE.md` and `GEMINI.md` symlink here).
+- [`CONTEXT.md`](CONTEXT.md): Canonical 33-term ubiquitous language glossary and `_Avoid_` synonyms.
+- [`AGENTS.md`](AGENTS.md): Showrunner persona, core rules, 6-specialist pipeline, coordinator hygiene, and git workflow (`CLAUDE.md` and `GEMINI.md` symlink here).
 - [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md): SG-2 and SGC Hub personalities, speech idioms, and Season 1 arcs.
 - [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md): **Culture Voice Guides**, 3-tier casting, likeness-safe acoustic prompts, phonetic glossary, and `audioEffect` rules.
+- [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md): House Style, **Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, Episode backdrops, and Motion Shot-Lists.
 - [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md): Season 1 timeline anchor, Lord Khnum 4-to-2 Ha'tak Finale arc, Ep 0 + Ep 1-10 roadmap, and Consequence Matrix.
 - [`docs/BACKLOG.md`](docs/BACKLOG.md): Deferred Episode pitches, crossover seeds, and brainstorm parking lot.
 - [`docs/episodes/ep00-prologue.md`](docs/episodes/ep00-prologue.md): Episode 0 ("Prologue: The Second Chance") storyboard, `mission.sqm` entity IDs, Mermaid decision graph, and flag payoff table.
-- Agent Guides: [`docs/agents/LORE-MOD-RESEARCHER.md`](docs/agents/LORE-MOD-RESEARCHER.md), [`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md), [`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md), [`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md), [`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md).
+- Agent Guides: [`docs/agents/LORE-MOD-RESEARCHER.md`](docs/agents/LORE-MOD-RESEARCHER.md), [`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md), [`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md), [`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md), [`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md), [`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md).
 - Architectural Decision Records ([`docs/adr/`](docs/adr/)):
   - [`0001-arma-3-engine-with-2d-portrait-dialogue.md`](docs/adr/0001-arma-3-engine-with-2d-portrait-dialogue.md)
   - [`0002-embedded-3d-sgc-via-workshop-dependency.md`](docs/adr/0002-embedded-3d-sgc-via-workshop-dependency.md)
@@ -43,6 +45,7 @@ Authoritative upstream source of truth for **Stargate SG-2**: canonical domain g
   - [`0006-approved-mod-catalog-and-episode-addon-modpacks.md`](docs/adr/0006-approved-mod-catalog-and-episode-addon-modpacks.md)
   - [`0007-provider-agnostic-voice-design-and-alternate-pov-manifest.md`](docs/adr/0007-provider-agnostic-voice-design-and-alternate-pov-manifest.md)
   - [`0008-external-media-asset-vault-and-hybrid-voice-overrides.md`](docs/adr/0008-external-media-asset-vault-and-hybrid-voice-overrides.md)
+  - [`0009-provider-agnostic-visual-direction-and-art-bible.md`](docs/adr/0009-provider-agnostic-visual-direction-and-art-bible.md)
 
 ---
 

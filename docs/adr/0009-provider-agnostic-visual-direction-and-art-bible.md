@@ -1,0 +1,9 @@
+# Provider-Agnostic Visual Direction and Art Bible
+
+Extending [`ADR-0005`](0005-three-repo-architecture-story-mod-and-portal.md), [`ADR-0007`](0007-provider-agnostic-voice-design-and-alternate-pov-manifest.md), and [`ADR-0008`](0008-external-media-asset-vault-and-hybrid-voice-overrides.md), visual direction separates upstream text prompts from downstream binary rendering while preserving Portrait-to-3D continuity:
+
+1. **Stage 2c (`ART-DIRECTOR`) & Selective Matrix Invocation:** Narrative production expands from 5 to 6 specialists by adding Stage 2c (`docs/agents/ART-DIRECTOR.md`), selectively invoked via [`AGENTS.md`](../../AGENTS.md)'s Dynamic Stage Selection Matrix only when visual specs or shot-lists are in scope.
+2. **Prompts-Only Contract & External Vault Binaries:** All visual prompts live as plain text in `docs/ART-BIBLE.md` across **Still Specs** (`portrait`, `backdrop`, `character_ref`) and **Motion / Title-Sequence Shot-Lists** (start/end keyframes + camera/motion prompts). Approved binaries remain in the Cloudflare R2 **Media Asset Vault** pinned via `assetLock` per `ADR-0008`.
+3. **Lean `EpisodeManifest` JSON:** Because `arma3-sg2-mod` and `arma3-sg2-portal` never synthesize images at runtime, compiled manifests carry only `portraitId` (`portrait_*`) and `assetLock` entries, omitting `visualProfiles` payloads.
+4. **3-Layer Composable Prompts & 7 Armory Kits:** Each **Visual Profile** composes Immutable Identity, one of 7 Armory Kits matching `arma3-sg2-mod` (`On-Base Blue`, `Temperate Dark Flat Green`, `Desert Recon`, `Arctic Cold-Weather`, `Black Ops Stealth`, `Service Dress & Civilian Formal`, `Off-Duty Casual`) plus the SG-1 Weapons Palette, and Scene/Lighting/Framing.
+5. **Zero-Likeness & Zero-Living-Artist Hygiene:** Prompts prohibit real-world actor names, impersonation phrasing, living-artist names, and baked HUD text, enforced by `scripts/audit-gates.mjs`.
