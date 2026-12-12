@@ -13,7 +13,7 @@ import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
 import { computeTtsCacheKey, validateEpisodeManifest } from '../src/schema/manifest.ts';
 
 const ROOT_DIR = process.cwd();
-const IGNORED_DIRS = new Set(['node_modules', '.git', '.astro', 'build']);
+const IGNORED_DIRS = new Set(['node_modules', '.git', '.astro', 'build', '.sg2-vault']);
 const EM_DASH = '\u2014';
 const EM_DASH_ENTITY = '&' + 'mdash;';
 const HARDCODED_HOME_PATH_RE = /(?:\/home\/[a-zA-Z0-9._-]+\/|\/Users\/[a-zA-Z0-9._-]+\/|[A-Za-z]:\\Users\\)/;
@@ -153,6 +153,72 @@ for (const bannedHandoff of ['HANDOFF.md', 'TEMP-HANDOFF.md']) {
   }
 }
 
+const gitignorePath = path.join(ROOT_DIR, '.gitignore');
+if (!fs.existsSync(gitignorePath)) {
+  addViolation('Gate 1', 'Vault Gitignore Guard', '.gitignore', 'Missing .gitignore at repository root');
+} else {
+  const gitignoreLines = fs
+    .readFileSync(gitignorePath, 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.trim());
+  if (!gitignoreLines.some((line) => line === '.sg2-vault' || line === '.sg2-vault/')) {
+    addViolation(
+      'Gate 1',
+      'Vault Gitignore Guard',
+      '.gitignore',
+      '.gitignore must ignore ".sg2-vault/" so binary media assets are never committed',
+    );
+  }
+  if (!gitignoreLines.includes('.env')) {
+    addViolation(
+      'Gate 1',
+      'Vault Gitignore Guard',
+      '.gitignore',
+      '.gitignore must ignore ".env" so local R2 credentials are never committed',
+    );
+  }
+}
+
+const exampleEnvPath = path.join(ROOT_DIR, 'example.env');
+if (!fs.existsSync(exampleEnvPath)) {
+  addViolation('Gate 1', 'R2 Env Template Guard', 'example.env', 'Missing example.env at repository root');
+} else {
+  const envEntries = new Map();
+  for (const rawLine of fs.readFileSync(exampleEnvPath, 'utf8').split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx > 0) {
+      envEntries.set(trimmed.slice(0, eqIdx).trim(), trimmed.slice(eqIdx + 1).trim());
+    }
+  }
+  if (envEntries.get('SG2_R2_BUCKET') !== 'sg2-media-vault') {
+    addViolation(
+      'Gate 1',
+      'R2 Env Template Guard',
+      'example.env',
+      'example.env must define SG2_R2_BUCKET=sg2-media-vault',
+    );
+  }
+  for (const secretKey of ['CLOUDFLARE_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY']) {
+    if (!envEntries.has(secretKey)) {
+      addViolation(
+        'Gate 1',
+        'R2 Env Template Guard',
+        'example.env',
+        `example.env must define ${secretKey}=`,
+      );
+    } else if (envEntries.get(secretKey) !== '') {
+      addViolation(
+        'Gate 1',
+        'R2 Env Template Guard',
+        'example.env',
+        `example.env must leave ${secretKey} empty (zero committed secrets)`,
+      );
+    }
+  }
+}
+
 for (const file of allRepoFiles) {
   const r = rel(file);
   if (r.endsWith('.yml')) {
@@ -165,12 +231,14 @@ for (const file of allRepoFiles) {
   }
 
   const isTextTarget =
-    (r.startsWith('src/') ||
+    r === 'example.env' ||
+    ((r.startsWith('src/') ||
       r.startsWith('docs/') ||
       r.startsWith('scripts/') ||
       r.startsWith('dist/') ||
+      r.startsWith('tests/') ||
       (!r.includes('/') && /\.(md|json|yaml|txt)$/.test(r))) &&
-    /\.(ts|js|mjs|md|yaml|json|txt)$/.test(r);
+      /\.(ts|js|mjs|md|yaml|json|txt)$/.test(r));
 
   if (isTextTarget) {
     const checkPermanentDoc = isPermanentMarkdownDoc(r);

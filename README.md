@@ -55,6 +55,17 @@ npm run build
 # Run deterministic narrative, schema, fallback, voice-hygiene, and zero-orphan-flag gates
 npm run audit:gates
 
-# Run full build + static gate verification
+# Run zero-dependency unit tests via node --test tests/*.test.ts
+npm test
+
+# Run full build, static gate verification, and unit tests
 npm run check
+
+# Hydrate SHA-256 pinned Media Asset Vault files from dist/episodes/*-manifest.json into gitignored .sg2-vault/
+# Falls back cleanly offline when no .env is configured (supports -- --episode ep00, -- --offline, -- --strict)
+npm run assets:sync
+
+# Upload approved local media to sg2-media-vault, mirror to .sg2-vault/, and print AssetLockEntry JSON
+# Copy example.env to .env for R2 credentials (never use global Wrangler OAuth)
+npm run assets:push -- --file <path> --key <r2Key> --kind <portrait|backdrop|character_ref|voice_audio>
 ```

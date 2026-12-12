@@ -1,6 +1,7 @@
 node_modules
 build/
 .astro/
+.sg2-vault/
 .env
 .env.*
 *.log

@@ -280,6 +280,35 @@ function validateCatalogModIds(
 }
 
 /**
+ * Validates that an r2Key is a safe relative object path without traversal or leading slashes.
+ */
+export function validateSafeRelativeR2Key(r2Key: unknown): string | null {
+  if (typeof r2Key !== 'string' || r2Key.trim().length === 0) {
+    return 'r2Key must be a non-empty safe relative path';
+  }
+  if (r2Key !== r2Key.trim()) {
+    return `r2Key "${r2Key}" must not have leading or trailing whitespace`;
+  }
+  if (r2Key.startsWith('/')) {
+    return `r2Key "${r2Key}" must be a relative path without a leading "/"`;
+  }
+  if (r2Key.includes('\\')) {
+    return `r2Key "${r2Key}" must use "/" separators and never "\\"`;
+  }
+  if (r2Key.includes('\0')) {
+    return `r2Key "${r2Key}" must not contain null bytes`;
+  }
+  const segments = r2Key.split('/');
+  if (segments.some((seg) => seg.length === 0)) {
+    return `r2Key "${r2Key}" must not contain empty path segments ("//" or trailing "/")`;
+  }
+  if (segments.some((seg) => seg === '.' || seg === '..')) {
+    return `r2Key "${r2Key}" must not contain "." or ".." path traversal segments`;
+  }
+  return null;
+}
+
+/**
  * Deterministically validates an EpisodeManifest contract, returning an array of error strings.
  */
 export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
@@ -346,8 +375,9 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
             `${assetCtx}: invalid kind "${String(entry.kind)}" (expected one of ${VALID_MEDIA_ASSET_KINDS.join(', ')})`,
           );
         }
-        if (typeof entry.r2Key !== 'string' || entry.r2Key.trim().length === 0) {
-          errors.push(`${assetCtx}: r2Key must be a non-empty string`);
+        const r2KeyError = validateSafeRelativeR2Key(entry.r2Key);
+        if (r2KeyError) {
+          errors.push(`${assetCtx}: ${r2KeyError}`);
         }
         if (typeof entry.mimeType !== 'string' || entry.mimeType.trim().length === 0) {
           errors.push(`${assetCtx}: mimeType must be a non-empty string`);

@@ -43,7 +43,7 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 ## 2. Tooling & Visual Bible Enhancements
 
 ### `B-005` · Visual Art Bible (`docs/ART-BIBLE.md`) & Prompt Consistency Specs
-- **Status**: Parked (Deferred until visual asset / portrait production begins)
+- **Status**: Ready (7 Season 1 core cast portraits pinned in `ep00.assetLock`; ready for visual prompt standardization)
 - **Target Slot**: Pre-Production Art Pass (Season 1 Asset Vault Hydration)
 - **Context & Design**:
   - Author `docs/ART-BIBLE.md` in `arma3-sg2-story` containing structured character-design prompts, 2D **Portrait Dialogue** style guidelines, and Episode backdrop consistency prompts per [`ADR-0008`](adr/0008-external-media-asset-vault-and-hybrid-voice-overrides.md), keeping all visual prompts in Git while storing rendered binary images in the Cloudflare R2 **Media Asset Vault** pinned via `assetLock`.
