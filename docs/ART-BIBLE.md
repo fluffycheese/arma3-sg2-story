@@ -163,7 +163,7 @@ All 7 Tier 1 regulars (`regular`) correspond 1:1 to `portrait_*` IDs in `src/epi
 
 ### 4.3 Talia of Abydos (`vis_talia` / `portrait_talia`)
 
-- **Vault Status:** `Pinned Graphic-Novel Style` (`r2Key: portraits/portrait_talia.jpg`)
+- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_talia.png`, `character_refs/fullbody_talia_temperate.png`)
 - **Culture Visual Guide:** `visual_abydonian` (`sg2_talia` / `vp_talia`)
 - **Immutable Identity Block (Layer 1):** Middle Eastern / North African female, early 20s (`21-26`), graceful resilient posture, warm golden-olive complexion, expressive dark almond-shaped brown eyes, sculpted dark arched eyebrows, calm resolute mouth; **dark brunette hair** center-parted and **pulled back into a low nape bun** with soft loose curling strands framing her temples.
 - **Wardrobe & Signature Loadout Overrides (Layer 2):** **Faded, weathered, slightly oversized olive-drab 1994 field jacket gifted by Daniel Jackson**, sleeves cuffed back, scuffed pocket flaps and faded chest name-tape strips, **visible stitched rectangular repair patch on upper left shoulder** and worn shoulder patch; layered over a **soft earth-brown woven textured Abydonian scarf** wrapped warmly around her neck over a pale undershirt, beneath a light black SGC tactical harness off-world; often cradling a **carved Abydonian sandstone hieroglyph tablet**.

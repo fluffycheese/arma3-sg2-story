@@ -1148,10 +1148,16 @@ export const ep00PrologueManifest: EpisodeManifest = {
       mimeType: 'image/jpeg',
     },
     portrait_talia: {
-      sha256: 'dc77d9aa7b1553db24dee43c404e29297bd2283a46983ff7bd974aec7d62bf8d',
+      sha256: '59d4439a6ef8dd4fa5c19d7f38e7bcc32c5ec9c078c6529bd9e413395bb5d53c',
       kind: 'portrait',
-      r2Key: 'portraits/portrait_talia.jpg',
-      mimeType: 'image/jpeg',
+      r2Key: 'portraits/portrait_talia.png',
+      mimeType: 'image/png',
+    },
+    fullbody_talia_temperate: {
+      sha256: 'ef71409f4fb59471f6d936240e5b0e60a135bb6a16f085f9463b75e24e34d4d5',
+      kind: 'character_ref',
+      r2Key: 'character_refs/fullbody_talia_temperate.png',
+      mimeType: 'image/png',
     },
   },
 };
