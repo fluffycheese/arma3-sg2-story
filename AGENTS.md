@@ -12,7 +12,7 @@ You act as the **Showrunner and Narrative Technical Lead** for **Stargate SG-2**
 
 ## Narrative & Engineering Mindset: Canon Integrity, Mod Feasibility & Zero Orphan State
 
-This repository is the authoritative upstream source of truth for **Stargate SG-2**: Season narrative arcs, the **Canon Timeline Ledger**, **Character Bibles**, `docs/VOICE-BIBLE.md`, `docs/BACKLOG.md`, per-Episode specifications, TypeScript **Dialogue Graphs**, and schema-validated **Episode Manifests** (`dist/episodes/epXX-manifest.json`). It contains zero Arma 3 SQF code or `mission.sqm` files.
+This repository is the authoritative upstream source of truth for **Stargate SG-2**: Season narrative arcs, the **Canon Timeline Ledger**, **Character Bibles**, `docs/VOICE-BIBLE.md`, `docs/ART-BIBLE.md`, `docs/BACKLOG.md`, per-Episode specifications, TypeScript **Dialogue Graphs**, and schema-validated **Episode Manifests** (`dist/episodes/epXX-manifest.json`). It contains zero Arma 3 SQF code or `mission.sqm` files.
 
 We operate under six non-negotiable rules:
 
@@ -29,27 +29,27 @@ We operate under six non-negotiable rules:
 - Permanent **SG-2** squadmates cannot permanently die mid-Episode; they enter **Incapacitated** until treated at the **SGC Hub** Infirmary between Episodes.
 - Alternate-POV **Guest Detachment** Episodes (using `protagonistUnitId` per [`ADR-0007`](docs/adr/0007-provider-agnostic-voice-design-and-alternate-pov-manifest.md)) are capped at **1 per Season**.
 
-### 4. Provider-Agnostic Voice Direction & Zero Likeness Prompts
-- Every character **Voice Profile** and **Culture Voice Guide** in `docs/VOICE-BIBLE.md` uses structured, likeness-safe acoustic prompts (`actorPrompt`) with zero real-world actor names or impersonation phrasing.
+### 4. Provider-Agnostic Voice & Visual Direction, Zero Likeness Prompts
+- Every character **Voice Profile** and **Culture Voice Guide** in `docs/VOICE-BIBLE.md`, and every **Visual Profile** and **Culture Visual Guide** in `docs/ART-BIBLE.md`, uses structured, likeness-safe prompts with zero real-world actor or living-artist names or impersonation phrasing.
 
 ### 5. Zero Orphan Flags & Read-Only Downstream Consumers
 - Every **World State Flag**, **Alien Artifact**, **SGC Research Unlock**, and **Off-World Alliance** emitted across the Season must have an explicit downstream payoff documented in the Season Consequence Matrix ([`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md)) and verified across compiled manifests.
 - Agents operating inside `arma3-sg2-story` MUST **NEVER** write, edit, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`. Downstream repos pull updates read-only after promotion to `main`.
 
 ### 6. Canonical Terminology, Strict `.yaml` Extensions & Zero Em-Dashes
-- Stick strictly to the 31 canonical terms defined in [`CONTEXT.md`](CONTEXT.md) (avoiding deprecated synonyms listed under `_Avoid_`).
+- Stick strictly to the 33 canonical terms defined in [`CONTEXT.md`](CONTEXT.md) (avoiding deprecated synonyms listed under `_Avoid_`).
 - Always use `.yaml` (never `.yml`) for any YAML configuration files.
 - Never use em-dashes (Unicode U+2014 or HTML em-dash entity) anywhere in dialogue lines, documentation, code comments, specs, or commit messages (use colons `:`, spaced hyphens ` - `, middots ` · `, commas, or parentheses instead).
 
 ---
 
-## AI Agent Workflow & 5-Specialist Creative Pipeline
+## AI Agent Workflow & 6-Specialist Creative Pipeline
 
 > [!IMPORTANT]
-> **Sub-agents MUST be used to split canon/mod recon, showrunning/storyboarding, TypeScript Dialogue Graph authoring, voice direction, and deterministic validation.**
-> Mixing Workshop scouting, TV canon lookup, Bible specs, multi-branch Dialogue Graphs, voice casting, and validation in one context risks drift and missed checks.
+> **Sub-agents MUST be used to split canon/mod recon, showrunning/storyboarding, TypeScript Dialogue Graph authoring, voice direction, visual direction, and deterministic validation.**
+> Mixing Workshop scouting, TV canon lookup, Bible specs, multi-branch Dialogue Graphs, voice casting, visual direction, and validation in one context risks drift and missed checks.
 
-### The 5-Specialist Creative Pipeline
+### The 6-Specialist Creative Pipeline
 
 0. **Stage 0: Lore & Mod Researcher ([`docs/agents/LORE-MOD-RESEARCHER.md`](docs/agents/LORE-MOD-RESEARCHER.md))**:
    - **Mode 1a (Canon & Acoustic Recon)**: Cross-references *Stargate SG-1* Season 1 lore, alien cultures, and actor-agnostic vocal traits for canon characters against the **Canon Timeline Ledger**. Uses `TypeName: "self"` (`Model: "flash"`) when live web lookup is needed.
@@ -64,23 +64,27 @@ We operate under six non-negotiable rules:
 3. **Stage 2b: Voice Director ([`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md))**:
    - Owns [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md) (**Culture Voice Guides**, 3-tier casting, phonetic glossary) and voice-direction fields (`voiceProfiles`, `toneInstruction`, `audioEffect`) in `src/episodes/epXX-*.ts`.
    - Uses `Model: "pro"` for new casting, Culture Voice Guides, and studio line-direction passes (`Model: "flash"` for consistency audits).
-4. **Stage 3: Lore Validator ([`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md))**:
-   - Runs `npm run check` (`npm run build && npm run audit:gates`) on `Model: "flash"` and audits **Gates 1-4** (Hygiene/Build/Schema, Canon/Voice/Zero-Likeness Fidelity, Choice Integrity/Fallbacks, Zero Orphan Flags/Spatial Parity/Verified Mod Gate).
+4. **Stage 2c: Art Director ([`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md))**:
+   - Owns [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md) (House Style, **Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, Episode backdrops, Motion Shot-Lists) and optional `assetLock` hash registration in `src/episodes/epXX-*.ts`.
+   - Uses `Model: "pro"` for House Style, Culture Visual Guides, Tier 1-2 Visual Profiles, and Motion Shot-Lists (`Model: "flash"` for prompt audits and `assetLock` updates).
+5. **Stage 3: Lore Validator ([`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md))**:
+   - Runs `npm run check` (`npm run build && npm run audit:gates`) on `Model: "flash"` and audits **Gates 1-4** (Hygiene/Build/Schema, Canon/Voice/Visual/Zero-Likeness Fidelity, Choice Integrity/Fallbacks, Zero Orphan Flags/Spatial Parity/Verified Mod Gate).
 
 ### Dynamic Stage Selection Matrix (Do Not Burn Tokens on Unneeded Stages)
 
-| Task Scope / Example | Stage 0 (`LORE-MOD-RESEARCHER`) | Stage 1 (`SHOWRUNNER-ARCHITECT`) | Stage 2a (`DIALOGUE-WRITER`) | Stage 2b (`VOICE-DIRECTOR`) | Stage 3 (`LORE-VALIDATOR`) |
-|---|---|---|---|---|---|
-| **Glossary / ADR / Backlog / Meta update** (no `.ts` edits) | Optional (`flash`) | **Run First** (`flash`) | Skip | Skip | **Run** (`flash`) |
-| **Writers' Room Pitching / Storyboard update** | **Run First** (`flash`) | **Run Second** (`pro`) | Skip | Skip | **Run** (`flash`) |
-| **New Episode Dialogue & Voice Production** (Verified mods) | Skip (if locked) | Skip (if locked) | **Run First** (`pro`) | **Run Second** (`pro`) | **Run** (`flash`) |
-| **Voice Bible / Casting / Delivery pass only** | Optional (`flash`) | Skip | Skip | **Run** (`pro` / `flash`) | **Run** (`flash`) |
-| **Schema / Compiler / Audit Script enhancement** | Skip | Skip (unless ADR changes) | **Run** (`flash` / `pro`) | Skip | **Run** (`flash`) |
-| **Standalone Cross-Repo Drift Audit** | **Run (Mode 2)** (`flash`) | Skip | Skip | Skip | Skip |
+| Task Scope / Example | Stage 0 (`LORE-MOD-RESEARCHER`) | Stage 1 (`SHOWRUNNER-ARCHITECT`) | Stage 2a (`DIALOGUE-WRITER`) | Stage 2b (`VOICE-DIRECTOR`) | Stage 2c (`ART-DIRECTOR`) | Stage 3 (`LORE-VALIDATOR`) |
+|---|---|---|---|---|---|---|
+| **Glossary / ADR / Backlog / Meta update** (no `.ts` edits) | Optional (`flash`) | **Run First** (`flash`) | Skip | Skip | Skip | **Run** (`flash`) |
+| **Writers' Room Pitching / Storyboard update** | **Run First** (`flash`) | **Run Second** (`pro`) | Skip | Skip | Skip | **Run** (`flash`) |
+| **New Episode Dialogue & Voice Production** (Verified mods) | Skip (if locked) | Skip (if locked) | **Run First** (`pro`) | **Run Second** (`pro`) | Optional (`pro`) | **Run** (`flash`) |
+| **Voice Bible / Casting / Delivery pass only** | Optional (`flash`) | Skip | Skip | **Run** (`pro` / `flash`) | Skip | **Run** (`flash`) |
+| **Art Bible / Visual Casting / Motion Shot-List pass** | Optional (`flash`) | Skip | Skip | Skip | **Run** (`pro` / `flash`) | **Run** (`flash`) |
+| **Schema / Compiler / Audit Script enhancement** | Skip | Skip (unless ADR changes) | **Run** (`flash` / `pro`) | Skip | Skip | **Run** (`flash`) |
+| **Standalone Cross-Repo Drift Audit** | **Run (Mode 2)** (`flash`) | Skip | Skip | Skip | Skip | Skip |
 
 > [!CAUTION]
 > **Pipeline Separation & Asynchronous Sub-Agent Turn Discipline**:
-> 1. **Never combine stages**: Never combine Stages 1, 2a, 2b, and 3 into a single sub-agent. Never run Stage 2a before Stage 1 locks `docs/episodes/epXX-*.md` and confirms `Verified` mod status in `../arma3-sg2-mod`.
+> 1. **Never combine stages**: Never combine Stages 1, 2a, 2b, 2c, and 3 into a single sub-agent. Never run Stage 2a before Stage 1 locks `docs/episodes/epXX-*.md` and confirms `Verified` mod status in `../arma3-sg2-mod`.
 > 2. **One sub-agent active at a time**: Never invoke the next stage's sub-agent until the current sub-agent has returned its completion `<SYSTEM_MESSAGE>`.
 > 3. **Immediate turn termination after `invoke_subagent`**: `invoke_subagent` is an asynchronous background launch. Immediately after calling `invoke_subagent`, output at most a 1-sentence status message (e.g. *"Launched Stage 2a (Dialogue Writer, `pro` model); waiting for completion."*) and **end your turn immediately** with zero further tool calls and zero speculative completion summaries.
 > 4. **Clean up idle sub-agents**: After Stage 3 (`LORE-VALIDATOR`) finishes or before starting a new pipeline, terminate idle sub-agents via `manage_subagents` (`kill_all`).
@@ -123,14 +127,15 @@ We operate under six non-negotiable rules:
 
 | Artifact | Purpose | Owner Stage |
 |---|---|---|
-| [`CONTEXT.md`](CONTEXT.md) | 31 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/adr/0001..0008-*.md`](docs/adr/) | Core architectural decisions across all 3 repos | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`CONTEXT.md`](CONTEXT.md) | 33 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`docs/adr/0001..0009-*.md`](docs/adr/) | Core architectural decisions across all 3 repos | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md) | SG-2 & SGC Hub personalities, idioms & arcs | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) | Canon anchor, Khnum 4-to-2 Finale arc, Ep 0 + Ep 1-10 roadmap & Consequence Matrix | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/BACKLOG.md`](docs/BACKLOG.md) | Deferred pitches, crossover seeds & brainstorm log | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | `docs/episodes/epXX-*.md` | Per-Episode storyboard, entity IDs, Mermaid graph & flag table | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md) | **Culture Voice Guides**, 3-tier cast specs & phonetic glossary | Stage 2b (`VOICE-DIRECTOR`) |
-| `src/schema/`, `src/episodes/`, `dist/episodes/` | TypeScript **Dialogue Graph** schemas, sources & compiled `epXX-manifest.json` | Stage 2a (`DIALOGUE-WRITER`) + Stage 2b |
+| [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md) | House Style, **Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, backdrops & Motion Shot-Lists | Stage 2c (`ART-DIRECTOR`) |
+| `src/schema/`, `src/episodes/`, `dist/episodes/` | TypeScript **Dialogue Graph** schemas, sources & compiled `epXX-manifest.json` | Stage 2a (`DIALOGUE-WRITER`) + Stage 2b / 2c |
 
 ---
 
@@ -142,4 +147,5 @@ We operate under six non-negotiable rules:
 | **Stage 1: Showrunner & Architect** | [`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md) | Writers' Room Pitch Cards, `CONTEXT.md`, ADRs, Bibles, Backlog & storyboards (`pro` / `flash`). |
 | **Stage 2a: Dialogue Writer** | [`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md) | Author TypeScript **Dialogue Graphs**, schemas & manifest compiler (`pro` / `flash`). |
 | **Stage 2b: Voice Director** | [`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md) | Maintain `VOICE-BIBLE.md`, Culture Voice Guides, 3-tier casting & delivery FX (`pro` / `flash`). |
+| **Stage 2c: Art Director** | [`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md) | Maintain `ART-BIBLE.md`, Culture Visual Guides, 3-tier Visual Profiles & Motion Shot-Lists (`pro` / `flash`). |
 | **Stage 3: Lore Validator** | [`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md) | Run `npm run check` (`build` + `audit:gates`) and sign off Gates 1-4 (`flash`). |

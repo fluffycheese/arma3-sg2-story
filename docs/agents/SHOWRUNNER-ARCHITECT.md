@@ -10,14 +10,14 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
 ## File Ownership Boundary
 
 1. **Files You Own (Stage 1 Scope)**:
-   - [`CONTEXT.md`](../../CONTEXT.md) (31 canonical domain terms and `_Avoid_` synonyms)
-   - [`docs/adr/*.md`](../adr/) (`0001..0008-*.md` and future Architectural Decision Records)
+   - [`CONTEXT.md`](../../CONTEXT.md) (33 canonical domain terms and `_Avoid_` synonyms)
+   - [`docs/adr/*.md`](../adr/) (`0001..0009-*.md` and future Architectural Decision Records)
    - [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md), and [`docs/BACKLOG.md`](../BACKLOG.md)
    - `docs/episodes/epXX-*.md` (Per-Episode Storyboard, **Thin Spatial Map** entity IDs, Mermaid graph, and flag payoff table)
    - [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md), and `docs/agents/*.md`
 2. **Files You Must NOT Touch**:
    - Never modify, write to, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`.
-   - Leave `docs/VOICE-BIBLE.md` to Stage 2b (`VOICE-DIRECTOR`) and `src/` / `dist/` / `scripts/` to Stage 2a (`DIALOGUE-WRITER`) + Stage 2b.
+   - Leave `docs/VOICE-BIBLE.md` to Stage 2b (`VOICE-DIRECTOR`), `docs/ART-BIBLE.md` to Stage 2c (`ART-DIRECTOR`), and `src/` / `dist/` / `scripts/` to Stage 2a (`DIALOGUE-WRITER`) + Stage 2b.
 
 ---
 
@@ -37,4 +37,4 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
 4. **Storyboard Locking Checklist**:
    - Every `docs/episodes/epXX-*.md` MUST lock: Canon Timeline Anchor, `Verified` modlist status (**Season Core Modpack** + **Episode Add-On Modpack**), `protagonistUnitId` + **Thin Spatial Map** IDs (`Units`, `Zones`, `Triggers`), 3-lane beats + **Specialist Interjections** + **Brute-Force Fallbacks**, Mermaid `flowchart TD` diagram (quoted labels, zero HTML tags), and **World State Flag** Payoff Table matching [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md).
 5. **Glossary, ADR & Hygiene**:
-   - Keep all 31 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` strictly `<= 140` lines and `<= 10,240` bytes; use `.yaml` only; insert zero em-dashes anywhere.
+   - Keep all 33 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` strictly `<= 140` lines and `<= 10,240` bytes; use `.yaml` only; insert zero em-dashes anywhere.

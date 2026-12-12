@@ -43,7 +43,14 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 ## 2. Tooling & Visual Bible Enhancements
 
 ### `B-005` · Visual Art Bible (`docs/ART-BIBLE.md`) & Prompt Consistency Specs
-- **Status**: Ready (7 Season 1 core cast portraits pinned in `ep00.assetLock`; ready for visual prompt standardization)
+- **Status**: Done (Specified via [`ADR-0009`](adr/0009-provider-agnostic-visual-direction-and-art-bible.md), [`docs/agents/ART-DIRECTOR.md`](agents/ART-DIRECTOR.md), and [`docs/ART-BIBLE.md`](ART-BIBLE.md))
 - **Target Slot**: Pre-Production Art Pass (Season 1 Asset Vault Hydration)
 - **Context & Design**:
-  - Author `docs/ART-BIBLE.md` in `arma3-sg2-story` containing structured character-design prompts, 2D **Portrait Dialogue** style guidelines, and Episode backdrop consistency prompts per [`ADR-0008`](adr/0008-external-media-asset-vault-and-hybrid-voice-overrides.md), keeping all visual prompts in Git while storing rendered binary images in the Cloudflare R2 **Media Asset Vault** pinned via `assetLock`.
+  - Author `docs/ART-BIBLE.md` in `arma3-sg2-story` containing structured character-design prompts, 2D **Portrait Dialogue** style guidelines, and Episode backdrop consistency prompts per [`ADR-0008`](adr/0008-external-media-asset-vault-and-hybrid-voice-overrides.md) and [`ADR-0009`](adr/0009-provider-agnostic-visual-direction-and-art-bible.md), keeping all visual prompts in Git while storing rendered binary images in the Cloudflare R2 **Media Asset Vault** pinned via `assetLock`.
+
+### `B-006` · Season 1 Animated Intro Sequence Shot-List & Keyframes
+- **Status**: Ready
+- **Target Slot**: Pre-Production Promotional & Title Sequence
+- **Context & Design**:
+  - Author a Season 1 *Stargate SG-1*-style opening credits animation shot-list in our inked graphic-novel house style using `ART-DIRECTOR`'s Motion Shot-List mode (paired start/end keyframe prompts plus camera/motion direction).
+  - Culminates in the hero title-card reveal with SG-2 standing at the foot of the SGC Gate Room ramp **facing the camera (facing away from the Gate)** while the blazing blue Stargate event horizon backlights them from behind.

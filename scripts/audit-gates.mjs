@@ -1,7 +1,7 @@
 /**
  * Deterministic Static Guardrails Audit (Gates 1-4) for arma3-sg2-story.
- * Enforces repository hygiene, 5-specialist guide budgets, sibling read-only boundaries,
- * glossary/ADR/Character & Voice Bible sync, Episode Manifest parity, zero likeness prompts,
+ * Enforces repository hygiene, 6-specialist guide budgets, sibling read-only boundaries,
+ * glossary/ADR/Character, Voice & Art Bible sync, Episode Manifest parity, zero likeness prompts,
  * Brute-Force Fallbacks, zero orphan flags, and Thin Spatial Map entity ID parity.
  */
 
@@ -25,6 +25,7 @@ const PERMANENT_DOC_EXACT = new Set([
   'CONTEXT.md',
   'docs/CHARACTER-BIBLE.md',
   'docs/VOICE-BIBLE.md',
+  'docs/ART-BIBLE.md',
   'docs/SEASON-1-BIBLE.md',
   'docs/BACKLOG.md',
 ]);
@@ -96,6 +97,7 @@ const REQUIRED_AGENT_GUIDES = [
   'SHOWRUNNER-ARCHITECT.md',
   'DIALOGUE-WRITER.md',
   'VOICE-DIRECTOR.md',
+  'ART-DIRECTOR.md',
   'LORE-VALIDATOR.md',
 ];
 const MAX_AGENT_DOC_LINES = 140;
@@ -302,19 +304,19 @@ for (const siblingName of ['arma3-sg2-mod', 'arma3-sg2-portal']) {
 }
 
 // ============================================================================
-// Gate 2: Glossary, ADRs, Voice Bible, Backlog & Handoff Sync
+// Gate 2: Glossary, ADRs, Voice & Art Bibles, Backlog & Handoff Sync
 // ============================================================================
 const contextPath = path.join(ROOT_DIR, 'CONTEXT.md');
 const contextContent = fs.existsSync(contextPath) ? fs.readFileSync(contextPath, 'utf8') : '';
 const contextTermMatches = [...contextContent.matchAll(/^\*\*([^*]+)\*\*:/gm)].map((m) =>
   m[1].trim(),
 );
-if (contextTermMatches.length < 31) {
+if (contextTermMatches.length < 33) {
   addViolation(
     'Gate 2',
     'Canonical Glossary Completeness',
     'CONTEXT.md',
-    `Expected at least 31 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
+    `Expected at least 33 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
   );
 }
 
@@ -326,7 +328,17 @@ const adrFiles = fs.existsSync(adrDir)
       .sort()
   : [];
 
-for (const prefix of ['0001-', '0002-', '0003-', '0004-', '0005-', '0006-', '0007-', '0008-']) {
+for (const prefix of [
+  '0001-',
+  '0002-',
+  '0003-',
+  '0004-',
+  '0005-',
+  '0006-',
+  '0007-',
+  '0008-',
+  '0009-',
+]) {
   if (!adrFiles.some((f) => f.startsWith(prefix))) {
     addViolation(
       'Gate 2',
@@ -354,7 +366,7 @@ if (!fs.existsSync(readmePath)) {
   }
 }
 
-for (const reqDoc of ['docs/VOICE-BIBLE.md', 'docs/BACKLOG.md']) {
+for (const reqDoc of ['docs/VOICE-BIBLE.md', 'docs/ART-BIBLE.md', 'docs/BACKLOG.md']) {
   if (!fs.existsSync(path.join(ROOT_DIR, reqDoc))) {
     addViolation('Gate 2', 'Required Story Governance Docs', reqDoc, `Missing required file ${reqDoc}`);
   }
@@ -364,6 +376,44 @@ const voiceBiblePath = path.join(ROOT_DIR, 'docs/VOICE-BIBLE.md');
 const voiceBibleContent = fs.existsSync(voiceBiblePath)
   ? fs.readFileSync(voiceBiblePath, 'utf8')
   : '';
+
+const artBiblePath = path.join(ROOT_DIR, 'docs/ART-BIBLE.md');
+const artBibleContent = fs.existsSync(artBiblePath)
+  ? fs.readFileSync(artBiblePath, 'utf8')
+  : '';
+
+const FORBIDDEN_ART_LIKENESS_PATTERNS = [
+  /\bdon\s+s\.?\s+davis\b/i,
+  /\brichard\s+dean\s+anderson\b/i,
+  /\bamanda\s+tapping\b/i,
+  /\bmichael\s+shanks\b/i,
+  /\bteryl\s+rothery\b/i,
+  /\bchristopher\s+judge\b/i,
+  /\bsuanne\s+braun\b/i,
+  /\bpeter\s+williams\b/i,
+  /\btom\s+mcbeath\b/i,
+  /\bkurt\s+russell\b/i,
+  /\bjames\s+spader\b/i,
+  /\bsounds\s+like\b/i,
+  /\bimpersonate\b/i,
+];
+
+if (artBibleContent) {
+  artBibleContent.split('\n').forEach((lineText, idx) => {
+    for (const pattern of FORBIDDEN_ART_LIKENESS_PATTERNS) {
+      const match = lineText.match(pattern);
+      if (match) {
+        addViolation(
+          'Gate 2',
+          'Art Bible Zero-Likeness',
+          'docs/ART-BIBLE.md',
+          `Forbidden likeness or impersonation phrase "${match[0]}" found in docs/ART-BIBLE.md`,
+          idx + 1,
+        );
+      }
+    }
+  });
+}
 
 // ============================================================================
 // Gate 3: Dialogue Graph, Manifest Parity, Lanes, Specialists & Fallbacks
@@ -431,8 +481,30 @@ if (ep00Manifest) {
     }
   }
 
-  // Verify 3-lane coverage, specialist coverage (sterling, hale, boone), fallbacks, and TTS hashes
+  // Verify 3-lane coverage, specialist coverage (sterling, hale, boone), fallbacks, portrait parity, and TTS hashes
   const nodes = Object.values(ep00Manifest.dialogueGraph?.nodes ?? {});
+  const referencedPortraits = new Set();
+  for (const node of nodes) {
+    if (node.portraitId) {
+      referencedPortraits.add(node.portraitId);
+    }
+  }
+  for (const [assetKey, entry] of Object.entries(ep00Manifest.assetLock ?? {})) {
+    if (entry?.kind === 'portrait') {
+      referencedPortraits.add(assetKey);
+    }
+  }
+  for (const portraitId of [...referencedPortraits].sort()) {
+    if (!artBibleContent.includes(`\`${portraitId}\``)) {
+      addViolation(
+        'Gate 2',
+        'Art Bible Portrait Parity',
+        'docs/ART-BIBLE.md',
+        `Portrait "${portraitId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+      );
+    }
+  }
+
   const playerLaneNodes = nodes.filter((n) => n.kind === 'player_lanes');
   if (playerLaneNodes.length === 0) {
     addViolation(
