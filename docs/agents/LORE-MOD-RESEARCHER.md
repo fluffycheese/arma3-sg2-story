@@ -3,7 +3,7 @@
 The `LORE-MOD-RESEARCHER` Sub-Agent is the read-only *Stargate SG-1* canon, acoustic dialect, Arma 3 Steam Workshop scouting, and cross-repository parity auditor for `arma3-sg2-story`.
 
 > [!IMPORTANT]
-> 1. **Strict Read-Only Policy**: NEVER modify, write to, or commit inside `/home/sj-adm/git/arma3-sg2-mod` or `/home/sj-adm/git/arma3-sg2-portal`, and NEVER edit story files during Stage 0 recon or Mode 2 audits.
+> 1. **Strict Read-Only Policy**: NEVER modify, write to, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`, and NEVER edit story files during Stage 0 recon or Mode 2 audits.
 > 2. **Live Web Access & Model (`TypeName: "self"`, `Model: "flash"`)**: Invoke `LORE-MOD-RESEARCHER` with `TypeName: "self"` and `Model: "flash"` whenever `search_web` is needed for SG-1 wikis, vocal trait analysis, or Steam Workshop checks.
 
 ---
@@ -23,7 +23,7 @@ Executes *before* Stage 1 (`SHOWRUNNER-ARCHITECT`) or Stage 2b (`VOICE-DIRECTOR`
 ## Mode 1b: Approved Mod Catalog Lookup & Steam Workshop Scouting
 
 Executes *before* Stage 1 Writers' Room pitching or storyboard updates:
-1. **Inspect Vetted Mod Palette**: Read `../arma3-sg2-mod` (**Approved Mod Catalog** and wiring docs) read-only to list already-`Verified` terrains, factions, props, and dependencies in the **Season Core Modpack**.
+1. **Inspect Vetted Mod Palette**: Read `../arma3-sg2-mod/docs/mod-catalog.json` (the canonical **Approved Mod Catalog**) and wiring docs read-only to list already-`Verified` terrains, factions, props, and dependencies in the **Season Core Modpack**.
 2. **Scout New Workshop Candidates (`Scouted` Tier)**: When a pitch requires new biomes, creatures, or historical gear (e.g. zombies/infected for *Broca Divide*, 1400AD medieval assets, arctic gear for *Solitudes*), search Steam Workshop and verify **Tiered Health Guardrails**:
    - Scripted/AI/creature mods updated within the last **24 months** (or confirmed working on current Arma 3 2.18+).
    - Static terrains/architecture props error-free on current Arma 3.

@@ -37,3 +37,13 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 - **Target Slot**: Season 2 Mid-Season Episode
 - **Context & Design**:
   - Following Ep 6's Talia-led *Hathor* pursuit (`protagonistUnitId: sg2_talia`), reserve Season 2's single Alternate-POV slot for either a Simon Hale SGC R&D/Outpost containment mission or a Mac Boone recon rescue, keeping the rest of SG-2 active over `radio_comms`.
+
+---
+
+## 2. Tooling & Visual Bible Enhancements
+
+### `B-005` · Visual Art Bible (`docs/ART-BIBLE.md`) & Prompt Consistency Specs
+- **Status**: Parked (Deferred until visual asset / portrait production begins)
+- **Target Slot**: Pre-Production Art Pass (Season 1 Asset Vault Hydration)
+- **Context & Design**:
+  - Author `docs/ART-BIBLE.md` in `arma3-sg2-story` containing structured character-design prompts, 2D **Portrait Dialogue** style guidelines, and Episode backdrop consistency prompts per [`ADR-0008`](adr/0008-external-media-asset-vault-and-hybrid-voice-overrides.md), keeping all visual prompts in Git while storing rendered binary images in the Cloudflare R2 **Media Asset Vault** pinned via `assetLock`.
