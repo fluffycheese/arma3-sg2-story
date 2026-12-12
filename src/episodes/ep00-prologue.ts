@@ -35,6 +35,10 @@ export const ep00PrologueManifest: EpisodeManifest = {
   destination: 'Abydos',
   protagonistUnitId: 'sg2_mercer',
   modVerificationStatus: 'core_only',
+  workshopDependencies: {
+    seasonCore: ['cba_a3', 'stargate_workshop_core'],
+    episodeAddon: [],
+  },
   commitTrigger: 'outbound_gate_transit',
 
   voiceProfiles: {

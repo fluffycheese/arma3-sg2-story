@@ -34,10 +34,10 @@ We operate under six non-negotiable rules:
 
 ### 5. Zero Orphan Flags & Read-Only Downstream Consumers
 - Every **World State Flag**, **Alien Artifact**, **SGC Research Unlock**, and **Off-World Alliance** emitted across the Season must have an explicit downstream payoff documented in the Season Consequence Matrix ([`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md)) and verified across compiled manifests.
-- Agents operating inside `arma3-sg2-story` MUST **NEVER** write, edit, or commit inside `/home/sj-adm/git/arma3-sg2-mod` or `/home/sj-adm/git/arma3-sg2-portal`. Downstream repos pull updates read-only after promotion to `main`.
+- Agents operating inside `arma3-sg2-story` MUST **NEVER** write, edit, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`. Downstream repos pull updates read-only after promotion to `main`.
 
 ### 6. Canonical Terminology, Strict `.yaml` Extensions & Zero Em-Dashes
-- Stick strictly to the 30 canonical terms defined in [`CONTEXT.md`](CONTEXT.md) (avoiding deprecated synonyms listed under `_Avoid_`).
+- Stick strictly to the 31 canonical terms defined in [`CONTEXT.md`](CONTEXT.md) (avoiding deprecated synonyms listed under `_Avoid_`).
 - Always use `.yaml` (never `.yml`) for any YAML configuration files.
 - Never use em-dashes (Unicode U+2014 or HTML em-dash entity) anywhere in dialogue lines, documentation, code comments, specs, or commit messages (use colons `:`, spaced hyphens ` - `, middots ` · `, commas, or parentheses instead).
 
@@ -56,7 +56,7 @@ We operate under six non-negotiable rules:
    - **Mode 1b (Mod Scouting & Catalog Lookup)**: Reads `../arma3-sg2-mod`'s **Approved Mod Catalog** read-only and scouts Steam Workshop candidates against tiered health guardrails (`GO / ADAPT / REJECT` + `Scouted` verdict).
    - **Mode 2 (Cross-Repo Drift Audit)**: Runs standalone read-only parity checks comparing `CONTEXT.md`, `docs/adr/`, and manifest contracts against `../arma3-sg2-mod` and `../arma3-sg2-portal`.
 1. **Stage 1: Showrunner & Architect ([`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md))**:
-   - Owns **Writers' Room Pitching & Markdown Sources of Truth**: [`CONTEXT.md`](CONTEXT.md), [`docs/adr/*.md`](docs/adr/), [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md), [`docs/BACKLOG.md`](docs/BACKLOG.md), `docs/episodes/epXX-*.md`, [`README.md`](README.md), [`HANDOFF.md`](HANDOFF.md), [`AGENTS.md`](AGENTS.md), and `docs/agents/*.md`.
+   - Owns **Writers' Room Pitching & Markdown Sources of Truth**: [`CONTEXT.md`](CONTEXT.md), [`docs/adr/*.md`](docs/adr/), [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md), [`docs/BACKLOG.md`](docs/BACKLOG.md), `docs/episodes/epXX-*.md`, [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), and `docs/agents/*.md`.
    - Uses `Model: "pro"` for Writers' Room Pitch Cards and Episode storyboards; `Model: "flash"` for glossary/ADR/meta upkeep. Executes **FIRST** whenever arcs, specs, or terms change.
 2. **Stage 2a: Dialogue Writer ([`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md))**:
    - Owns **TypeScript Schema, Dialogue Graphs, Compiler & Audit Scripts**: `src/schema/manifest.ts`, `src/episodes/epXX-*.ts`, `src/build-manifests.ts`, `dist/episodes/epXX-manifest.json`, and `scripts/audit-gates.mjs`.
@@ -115,6 +115,7 @@ We operate under six non-negotiable rules:
 3. **Never Omit a Brute-Force Fallback**: Every specialist bottleneck in a Dialogue Graph must stay solvable when the specialist is **Incapacitated** or not nearby.
 4. **Never Leave Orphan Flags**: Never emit a `flag_*`, `unlock_*`, or `alliance_*` without registering its downstream payoff in [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md).
 5. **Never Use Real Actor Names or Em-Dashes**: Never put real-world actor names or impersonation phrasing in voice prompts, never use `.yml` extensions, and never insert em-dashes anywhere.
+6. **Never Reference Throwaway Handoff Files in Permanent Docs**: Throwaway handoff files MUST NEVER be referenced in permanent docs (`README.md`, `AGENTS.md`, `CONTEXT.md`, ADRs, agent guides, Bibles, storyboards) and must be deleted once actioned.
 
 ---
 
@@ -122,12 +123,11 @@ We operate under six non-negotiable rules:
 
 | Artifact | Purpose | Owner Stage |
 |---|---|---|
-| [`CONTEXT.md`](CONTEXT.md) | 30 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/adr/0001..0007-*.md`](docs/adr/) | Core architectural decisions across all 3 repos | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`CONTEXT.md`](CONTEXT.md) | 31 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`docs/adr/0001..0008-*.md`](docs/adr/) | Core architectural decisions across all 3 repos | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md) | SG-2 & SGC Hub personalities, idioms & arcs | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) | Canon anchor, Khnum 4-to-2 Finale arc, Ep 0 + Ep 1-10 roadmap & Consequence Matrix | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/BACKLOG.md`](docs/BACKLOG.md) | Deferred pitches, crossover seeds & brainstorm log | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/DOWNSTREAM-HANDOFF.md`](docs/DOWNSTREAM-HANDOFF.md) | Read-only integration contract specs for `arma3-sg2-mod` & `arma3-sg2-portal` | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | `docs/episodes/epXX-*.md` | Per-Episode storyboard, entity IDs, Mermaid graph & flag table | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md) | **Culture Voice Guides**, 3-tier cast specs & phonetic glossary | Stage 2b (`VOICE-DIRECTOR`) |
 | `src/schema/`, `src/episodes/`, `dist/episodes/` | TypeScript **Dialogue Graph** schemas, sources & compiled `epXX-manifest.json` | Stage 2a (`DIALOGUE-WRITER`) + Stage 2b |

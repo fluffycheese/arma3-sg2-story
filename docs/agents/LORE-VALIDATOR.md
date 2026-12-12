@@ -12,7 +12,7 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
    ```
    (`npm run build && npm run audit:gates`)
 2. Verify `docs/agents/*.md` size budgets (`wc -l -c docs/agents/*.md`), root symlinks (`CLAUDE.md`, `GEMINI.md`), zero stale legacy home paths, and zero em-dashes across all text files.
-3. Inspect `git status -s` and `git diff --stat` to confirm no unintended files, `.yml` configs, temporary handoffs (`TEMP-HANDOFF.md`), or sibling repo mutations occurred.
+3. Inspect `git status -s` and `git diff --stat` to confirm no unintended files, `.yml` configs, leftover throwaway handoff files, or sibling repo mutations occurred.
 
 ---
 
@@ -21,13 +21,13 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 - [ ] `npm run check` (`npm run build && npm run audit:gates`) exits `0` (`PASS`), and every `dist/episodes/epXX-manifest.json` validates against `src/schema/manifest.ts`.
 - [ ] `CLAUDE.md` and `GEMINI.md` exist at the repository root and symlink directly to `AGENTS.md`.
 - [ ] Exactly the 5 canonical agent guides exist in `docs/agents/` (`LORE-MOD-RESEARCHER.md`, `SHOWRUNNER-ARCHITECT.md`, `DIALOGUE-WRITER.md`, `VOICE-DIRECTOR.md`, `LORE-VALIDATOR.md`), each `<= 140` lines and `<= 10,240` bytes.
-- [ ] Zero `.yml` files, zero stale legacy home path references, zero `TEMP-HANDOFF.md` files, and zero em-dashes (U+2014 or HTML em-dash entity) exist anywhere.
+- [ ] Zero `.yml` files, zero stale home or absolute path references, zero references to throwaway handoff files in permanent docs (`README.md`, `AGENTS.md`, `CONTEXT.md`, ADRs, agent guides, Bibles, storyboards; delete throwaway handoff files once actioned), and zero em-dashes (U+2014 or HTML em-dash entity) exist anywhere.
 
 ---
 
 ## Gate 2: Canon, Glossary, Mod Gate & Voice Fidelity
 
-- [ ] All 30 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0007+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` and `docs/DOWNSTREAM-HANDOFF.md` exist.
+- [ ] All 31 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0008+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
 - [ ] Storyboards and manifests conform to [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) without contradicting *Stargate SG-1* Season 1 canon, and any locked Episode (`ep01+`) confirms `Verified` mod status in `../arma3-sg2-mod`.
 - [ ] All `vp_*` profiles and `cultureVoiceId` references align with [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md) and [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), Tier 1 regulars have unique optional `openaiVoice` hints, and zero real-world actor names or impersonation cues appear in prompts.
 
@@ -56,6 +56,6 @@ If any gate fails: return a structured failure report naming the failing gate, r
 | Audit Gate | Status | Notes |
 |---|---|---|
 | Gate 1: Build, Manifests, Symlinks & Hygiene | PASS / FAIL | `npm run check`, symlinks, 5 agent guide budgets, zero em-dashes |
-| Gate 2: Canon, Mod Gate & Voice Fidelity | PASS / FAIL | `CONTEXT.md` 30 terms, ADRs, `VOICE-BIBLE.md`, zero-likeness, `Verified` mods |
+| Gate 2: Canon, Mod Gate & Voice Fidelity | PASS / FAIL | `CONTEXT.md` 31 terms, ADRs, `VOICE-BIBLE.md`, zero-likeness, `Verified` mods |
 | Gate 3: Choice Integrity & Fallbacks | PASS / FAIL | 3 lanes, `protagonistUnitId`, Specialist Interjections, 100% Brute-Force Fallbacks |
 | Gate 4: Zero Orphan Flags & Spatial Parity | PASS / FAIL | Season Consequence Matrix coverage, `mission.sqm` entity ID parity, clean sibling repos |

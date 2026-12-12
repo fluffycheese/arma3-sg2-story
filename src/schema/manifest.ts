@@ -15,6 +15,19 @@ export type FlagValue = boolean | string;
 export type CastingTier = 'regular' | 'recurring_guest' | 'one_off_guest';
 export type AudioEffect = 'none' | 'goauld_symbiote' | 'radio_comms' | 'sgc_intercom';
 export type ModVerificationStatus = 'verified' | 'core_only';
+export type MediaAssetKind = 'portrait' | 'backdrop' | 'character_ref' | 'voice_audio';
+
+export interface WorkshopDependenciesSpec {
+  seasonCore: string[];
+  episodeAddon: string[];
+}
+
+export interface AssetLockEntry {
+  sha256: string;
+  kind: MediaAssetKind;
+  r2Key: string;
+  mimeType: string;
+}
 
 export interface VoiceProfileSpec {
   id: string;
@@ -83,6 +96,7 @@ export interface DialogueLineSpec {
   toneInstruction: string;
   audioEffect?: AudioEffect;
   ttsCacheKey: string;
+  curatedAudioSha256?: string;
 }
 
 export interface DialogueChoiceSpec {
@@ -126,12 +140,14 @@ export interface EpisodeManifest {
   destination: string;
   protagonistUnitId: string;
   modVerificationStatus?: ModVerificationStatus;
+  workshopDependencies?: WorkshopDependenciesSpec;
   commitTrigger: CommitTrigger;
   voiceProfiles: Record<string, VoiceProfileSpec>;
   spatialEntities: SpatialEntitiesSpec;
   worldStateFlags: Record<string, WorldStateFlagSpec>;
   recapSelector: RecapSelectorSpec;
   dialogueGraph: DialogueGraphSpec;
+  assetLock?: Record<string, AssetLockEntry>;
 }
 
 const CANONICAL_LANES: readonly DialogueLane[] = ['sardonic', 'diplomatic', 'pragmatic'];
@@ -142,6 +158,13 @@ const VALID_AUDIO_EFFECTS: readonly AudioEffect[] = [
   'radio_comms',
   'sgc_intercom',
 ];
+const VALID_MEDIA_ASSET_KINDS: readonly MediaAssetKind[] = [
+  'portrait',
+  'backdrop',
+  'character_ref',
+  'voice_audio',
+];
+const CATALOG_MOD_ID_RE = /^[a-z0-9][a-z0-9_]*$/;
 const FORBIDDEN_LIKENESS_PATTERNS: readonly RegExp[] = [
   /\bdon\s+s\.?\s+davis\b/i,
   /\brichard\s+dean\s+anderson\b/i,
@@ -218,6 +241,44 @@ function validateFlagAssignment(
   }
 }
 
+function validateCatalogModIds(
+  ids: unknown,
+  fieldName: string,
+  errors: string[],
+): void {
+  const ctx = `workshopDependencies.${fieldName}`;
+  if (!Array.isArray(ids)) {
+    errors.push(`${ctx}: must be an array of mod-catalog.json 1:1 IDs per ADR-0006`);
+    return;
+  }
+  const seen = new Set<string>();
+  for (const rawId of ids) {
+    if (typeof rawId !== 'string' || rawId.trim().length === 0) {
+      errors.push(
+        `${ctx}: entries must be non-empty strings matching mod-catalog.json 1:1 IDs per ADR-0006`,
+      );
+      continue;
+    }
+    if (rawId.startsWith('@')) {
+      errors.push(
+        `${ctx}: "${rawId}" uses an "@"-prefixed addon name; use canonical mod-catalog.json 1:1 IDs per ADR-0006`,
+      );
+      continue;
+    }
+    if (!CATALOG_MOD_ID_RE.test(rawId)) {
+      errors.push(
+        `${ctx}: "${rawId}" is not a valid mod-catalog.json 1:1 ID per ADR-0006 (must match ${CATALOG_MOD_ID_RE.source}, never "@"-prefixed addon names)`,
+      );
+      continue;
+    }
+    if (seen.has(rawId)) {
+      errors.push(`${ctx}: duplicate mod ID "${rawId}"`);
+    } else {
+      seen.add(rawId);
+    }
+  }
+}
+
 /**
  * Deterministically validates an EpisodeManifest contract, returning an array of error strings.
  */
@@ -246,6 +307,56 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
     errors.push(
       `Metadata: invalid commitTrigger "${String(manifest.commitTrigger)}" (expected "outbound_gate_transit" or "episode_debrief")`,
     );
+  }
+
+  if (manifest.workshopDependencies !== undefined) {
+    if (
+      typeof manifest.workshopDependencies !== 'object' ||
+      manifest.workshopDependencies === null ||
+      Array.isArray(manifest.workshopDependencies)
+    ) {
+      errors.push('workshopDependencies: must be an object with seasonCore and episodeAddon arrays');
+    } else {
+      validateCatalogModIds(manifest.workshopDependencies.seasonCore, 'seasonCore', errors);
+      validateCatalogModIds(manifest.workshopDependencies.episodeAddon, 'episodeAddon', errors);
+    }
+  }
+
+  const voiceAudioAssetHashes = new Set<string>();
+  if (manifest.assetLock !== undefined) {
+    if (
+      typeof manifest.assetLock !== 'object' ||
+      manifest.assetLock === null ||
+      Array.isArray(manifest.assetLock)
+    ) {
+      errors.push('assetLock: must be a record mapping asset keys to AssetLockEntry objects');
+    } else {
+      for (const [assetKey, entry] of Object.entries(manifest.assetLock)) {
+        const assetCtx = `assetLock["${assetKey}"]`;
+        if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
+          errors.push(`${assetCtx}: must be an AssetLockEntry object`);
+          continue;
+        }
+        const validSha = typeof entry.sha256 === 'string' && SHA256_HEX_RE.test(entry.sha256);
+        if (!validSha) {
+          errors.push(`${assetCtx}: sha256 must be a 64-character lowercase hex string`);
+        }
+        if (!VALID_MEDIA_ASSET_KINDS.includes(entry.kind)) {
+          errors.push(
+            `${assetCtx}: invalid kind "${String(entry.kind)}" (expected one of ${VALID_MEDIA_ASSET_KINDS.join(', ')})`,
+          );
+        }
+        if (typeof entry.r2Key !== 'string' || entry.r2Key.trim().length === 0) {
+          errors.push(`${assetCtx}: r2Key must be a non-empty string`);
+        }
+        if (typeof entry.mimeType !== 'string' || entry.mimeType.trim().length === 0) {
+          errors.push(`${assetCtx}: mimeType must be a non-empty string`);
+        }
+        if (entry.kind === 'voice_audio' && validSha) {
+          voiceAudioAssetHashes.add(entry.sha256);
+        }
+      }
+    }
   }
 
   // 2. Spatial Entities (checked before protagonistUnitId and VoiceProfile verification)
@@ -419,6 +530,20 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
           errors.push(
             `${lineCtx}: invalid ttsCacheKey "${line.ttsCacheKey}" (expected "${expectedHash}")`,
           );
+        }
+        if (line.curatedAudioSha256 !== undefined) {
+          if (
+            typeof line.curatedAudioSha256 !== 'string' ||
+            !SHA256_HEX_RE.test(line.curatedAudioSha256)
+          ) {
+            errors.push(
+              `${lineCtx}: curatedAudioSha256 "${String(line.curatedAudioSha256)}" must be a 64-character lowercase hex string`,
+            );
+          } else if (!voiceAudioAssetHashes.has(line.curatedAudioSha256)) {
+            errors.push(
+              `${lineCtx}: curatedAudioSha256 "${line.curatedAudioSha256}" has no matching voice_audio entry in manifest.assetLock`,
+            );
+          }
         }
       }
     }

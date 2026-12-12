@@ -16,7 +16,32 @@ const ROOT_DIR = process.cwd();
 const IGNORED_DIRS = new Set(['node_modules', '.git', '.astro', 'build']);
 const EM_DASH = '\u2014';
 const EM_DASH_ENTITY = '&' + 'mdash;';
-const STALE_HOME_PREFIX = '/home/' + 'stevej/';
+const HARDCODED_HOME_PATH_RE = /(?:\/home\/[a-zA-Z0-9._-]+\/|\/Users\/[a-zA-Z0-9._-]+\/|[A-Za-z]:\\Users\\)/;
+const PERMANENT_DOC_HANDOFF_REF_RE =
+  /(?:TEMP-HANDOFF\.md|DOWNSTREAM-HANDOFF\.md|\bHANDOFF\.md\b|docs\/handoffs\/)/i;
+const PERMANENT_DOC_EXACT = new Set([
+  'README.md',
+  'AGENTS.md',
+  'CONTEXT.md',
+  'docs/CHARACTER-BIBLE.md',
+  'docs/VOICE-BIBLE.md',
+  'docs/SEASON-1-BIBLE.md',
+  'docs/BACKLOG.md',
+]);
+
+function isPermanentMarkdownDoc(relPath) {
+  const normalized = relPath.split(path.sep).join('/');
+  if (normalized === 'docs/DOWNSTREAM-HANDOFF.md' || normalized.startsWith('docs/handoffs/')) {
+    return false;
+  }
+  if (PERMANENT_DOC_EXACT.has(normalized)) return true;
+  if (!normalized.endsWith('.md')) return false;
+  return (
+    normalized.startsWith('docs/adr/') ||
+    normalized.startsWith('docs/agents/') ||
+    normalized.startsWith('docs/episodes/')
+  );
+}
 
 const violations = [];
 
@@ -117,13 +142,15 @@ for (const guideName of REQUIRED_AGENT_GUIDES) {
   }
 }
 
-if (fs.existsSync(path.join(ROOT_DIR, 'TEMP-HANDOFF.md'))) {
-  addViolation(
-    'Gate 1',
-    'Temporary Handoff Cleanup',
-    'TEMP-HANDOFF.md',
-    'Remove TEMP-HANDOFF.md after syncing changes into HANDOFF.md',
-  );
+for (const bannedHandoff of ['HANDOFF.md', 'TEMP-HANDOFF.md']) {
+  if (fs.existsSync(path.join(ROOT_DIR, bannedHandoff))) {
+    addViolation(
+      'Gate 1',
+      'Banned Root Handoff Files',
+      bannedHandoff,
+      `Remove root throwaway handoff file "${bannedHandoff}"`,
+    );
+  }
 }
 
 for (const file of allRepoFiles) {
@@ -146,6 +173,7 @@ for (const file of allRepoFiles) {
     /\.(ts|js|mjs|md|yaml|json|txt)$/.test(r);
 
   if (isTextTarget) {
+    const checkPermanentDoc = isPermanentMarkdownDoc(r);
     const lines = fs.readFileSync(file, 'utf8').split('\n');
     lines.forEach((lineText, idx) => {
       if (lineText.includes(EM_DASH) || lineText.includes(EM_DASH_ENTITY)) {
@@ -157,12 +185,21 @@ for (const file of allRepoFiles) {
           idx + 1,
         );
       }
-      if (lineText.includes(STALE_HOME_PREFIX)) {
+      if (HARDCODED_HOME_PATH_RE.test(lineText)) {
         addViolation(
           'Gate 1',
-          'Zero Stale Home Paths',
+          'Zero Hardcoded Home Paths',
           r,
-          `Line contains stale "${STALE_HOME_PREFIX}" path (expected "/home/sj-adm/")`,
+          'Line contains a hardcoded user home directory path',
+          idx + 1,
+        );
+      }
+      if (checkPermanentDoc && PERMANENT_DOC_HANDOFF_REF_RE.test(lineText)) {
+        addViolation(
+          'Gate 1',
+          'No Throwaway Handoff References in Permanent Docs',
+          r,
+          'Permanent doc references a throwaway handoff file or docs/handoffs/ path',
           idx + 1,
         );
       }
@@ -204,12 +241,12 @@ const contextContent = fs.existsSync(contextPath) ? fs.readFileSync(contextPath,
 const contextTermMatches = [...contextContent.matchAll(/^\*\*([^*]+)\*\*:/gm)].map((m) =>
   m[1].trim(),
 );
-if (contextTermMatches.length < 30) {
+if (contextTermMatches.length < 31) {
   addViolation(
     'Gate 2',
     'Canonical Glossary Completeness',
     'CONTEXT.md',
-    `Expected at least 30 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
+    `Expected at least 31 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
   );
 }
 
@@ -221,7 +258,7 @@ const adrFiles = fs.existsSync(adrDir)
       .sort()
   : [];
 
-for (const prefix of ['0001-', '0002-', '0003-', '0004-', '0005-', '0006-', '0007-']) {
+for (const prefix of ['0001-', '0002-', '0003-', '0004-', '0005-', '0006-', '0007-', '0008-']) {
   if (!adrFiles.some((f) => f.startsWith(prefix))) {
     addViolation(
       'Gate 2',
@@ -249,7 +286,7 @@ if (!fs.existsSync(readmePath)) {
   }
 }
 
-for (const reqDoc of ['docs/VOICE-BIBLE.md', 'docs/BACKLOG.md', 'docs/DOWNSTREAM-HANDOFF.md']) {
+for (const reqDoc of ['docs/VOICE-BIBLE.md', 'docs/BACKLOG.md']) {
   if (!fs.existsSync(path.join(ROOT_DIR, reqDoc))) {
     addViolation('Gate 2', 'Required Story Governance Docs', reqDoc, `Missing required file ${reqDoc}`);
   }
