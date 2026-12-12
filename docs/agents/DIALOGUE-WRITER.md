@@ -13,8 +13,11 @@
    - `src/schema/manifest.ts` (TypeScript contracts for Episode Manifests, Dialogue Graphs, Voice Profiles, and Recap Selectors)
    - `src/episodes/epXX-*.ts` (Per-Episode **Dialogue Graph** source modules)
    - `src/build-manifests.ts` (Manifest compiler)
+   - `src/assets/vault.ts` (Zero-dependency **Media Asset Vault** CLI for `assets:sync` and `assets:push`)
    - `dist/episodes/epXX-manifest.json` (Validated read-only Episode Manifest outputs consumed by `../arma3-sg2-mod`)
    - `scripts/audit-gates.mjs` (Deterministic validation script for Gates 1-4)
+   - `tests/*.test.ts` (Zero-dependency unit tests executed by `npm test`)
+   - `example.env` and `.gitignore` **Media Asset Vault** entries (`.sg2-vault/`, `.env`)
 2. **Files You Must NOT Touch**:
    - Never modify `../arma3-sg2-mod` or `../arma3-sg2-portal`.
    - Never alter `CONTEXT.md`, `docs/adr/*.md`, `docs/CHARACTER-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, `docs/VOICE-BIBLE.md`, or `docs/episodes/epXX-*.md`. If a storyboard gap or flag discrepancy surfaces, stop and report it so Stage 1 updates the spec first.
@@ -39,4 +42,4 @@
    - Every bottleneck gated by a specialist MUST provide a reachable **Brute-Force Fallback** when that specialist is **Incapacitated** or absent, emitting its own distinct **World State Flag**.
 5. **Voice Hand-Off & Hygiene**:
    - Populate provisional `VoiceProfileSpec` entries from [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md) and hand off to Stage 2b (`VOICE-DIRECTOR`) for final casting, `audioEffect` tags, and delivery polish.
-   - Match unit/zone/trigger IDs and `flag_*`/`unlock_*`/`alliance_*` names 1:1 with `docs/episodes/epXX-*.md`, insert zero em-dashes anywhere, and run `npm run check` (`npm run build && npm run audit:gates`) before reporting completion.
+   - Match unit/zone/trigger IDs and `flag_*`/`unlock_*`/`alliance_*` names 1:1 with `docs/episodes/epXX-*.md`, insert zero em-dashes anywhere, and run `npm run check` (`npm run build && npm run audit:gates && npm test`) before reporting completion.

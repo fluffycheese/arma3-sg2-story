@@ -6,6 +6,9 @@
   "scripts": {
     "build": "node src/build-manifests.ts",
     "audit:gates": "node scripts/audit-gates.mjs",
-    "check": "npm run build && npm run audit:gates"
+    "assets:sync": "node src/assets/vault.ts sync",
+    "assets:push": "node src/assets/vault.ts push",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm run build && npm run audit:gates && npm test"
   }
 }
