@@ -21,8 +21,8 @@
 ## 2. Output Modes, Culture Visual Guides & Three-Tier Visual Casting
 
 1. **Two Output Modes (Prompts-Only Contract per [`ADR-0009`](../adr/0009-provider-agnostic-visual-direction-and-art-bible.md))**:
-   - **Still Specs (`portrait`, `backdrop`, `character_ref`)**: Provider-agnostic prompts for 2D **Portrait Dialogue** bust/headshot art, Episode setting backdrops, and turnaround/model-sheet references.
-   - **Motion / Title-Sequence Shot-Lists**: Paired start/end keyframe prompts plus concise camera-movement, pacing, and lighting-transition cues for animated sequences.
+   - **Still Specs (`portrait`, `backdrop`, `character_ref`)**: Default 2D **Portrait Dialogue** production uses **Neutral-Lit Transparent Cutouts** (alpha PNG -> Arma 3 `.paa` / web PNG, zero baked environmental color casts) paired with blank **Swappable Zone Backdrops** driven by `zoneId`. Full-frame `character_ref` sheets (`2:3`) use the same neutral-lit cutout discipline.
+   - **Motion / Title-Sequence Shot-Lists & Wide `16:9` Scenes**: Paired start/end keyframe prompts plus camera-movement, pacing, and lighting-transition cues using **Reference-Anchored Relighting** (consuming approved cutouts via `--ref` multi-image references for true environmental relighting).
 2. **Culture Visual Guides & 3-Tier Visual Casting**:
    - Lock reusable **Culture Visual Guides** (uniform cuts, faction armor, textiles, weapons, insignia, lighting palettes) before casting Episode NPCs.
    - **Tier 1 (`regular`)**: Core SG-2 + SGC Hub regulars (`portrait_mercer`, `portrait_sterling`, `portrait_talia`, `portrait_hale`, `portrait_boone`, `portrait_hammond`, `portrait_fraiser`). Locked permanently; only Layer 2 kit and Layer 3 lighting vary per scene.
@@ -40,3 +40,16 @@
 2. **Zero-Likeness, Zero-Living-Artist & Hygiene Discipline (Mandatory)**:
    - **NEVER** include real-world actor names, `"sounds like"` / `"looks like"` / `"in the style of"` phrasing, living-artist names, baked HUD/UI text overlays, or em-dashes (U+2014 or HTML entity).
    - Keep `portrait_*` IDs aligned 1:1 with Episode files and run `npm run check` before reporting completion.
+
+---
+
+## 4. Same-Agent 2-Pass Workflow & Local Render CLI
+
+1. **Same-Agent 2-Pass Workflow (`1:1 Portrait -> 2:3 Full-Frame`)**:
+   - **Pass 1 (`1:1` Portrait Cutout)**: Author and render/lock the neutral-lit `1:1` portrait cutout first, then pause for user approval.
+   - **Pass 2 (`2:3` Full-Frame Standing Cutout)**: Continue the **same** active `ART-DIRECTOR` agent via `send_message` (preserving visual context) to produce the `2:3` full-frame standing cutout anchored via `--ref` to the approved Pass 1 portrait (stored under R2 `character_ref` kind).
+2. **`npm run art:render` Discipline**:
+   - Keep full lore context inside `ART-DIRECTOR`; send only a distilled prompt plus optional `--ref` image paths.
+   - Always run `--dry-run` first; **NEVER** invoke `--live` without explicit user confirmation.
+   - Use `--quality medium` (or `low`) for drafts and `--quality high` for finals; inspect rendered drafts in `.sg2-vault/drafts/` via `read_file`.
+   - Use repo-local `.env` (`OPENAI_API_KEY`, `OPENAI_IMAGE_MODEL`) only; never read or touch sibling `.env` files.
