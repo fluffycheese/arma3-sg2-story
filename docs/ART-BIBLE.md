@@ -37,16 +37,16 @@ Default 2D **Portrait Dialogue** production decouples characters from environmen
 
 ```bash
 # Pass 1: 1:1 Neutral-Lit Transparent Portrait Cutout (--dry-run preview first, then --live)
-npm run art:render -- --prompt "<distilled 1:1 cutout prompt>" --size 1024x1024 --background transparent --out .sg2-vault/drafts/portrait_hammond.png --quality medium --dry-run
-npm run art:render -- --prompt "<distilled 1:1 cutout prompt>" --size 1024x1024 --background transparent --out .sg2-vault/drafts/portrait_hammond.png --quality high --live
+npm run art:render -- --prompt "<distilled 1:1 cutout prompt>" --size 1024x1024 --background transparent --out portrait_hammond.png --quality medium --dry-run
+npm run art:render -- --prompt "<distilled 1:1 cutout prompt>" --size 1024x1024 --background transparent --out portrait_hammond.png --quality high --live
 
 # Pass 2: 2:3 Full-Frame Standing Cutout anchored via --ref to approved Pass 1 portrait (character_ref)
-npm run art:render -- --prompt "<distilled 2:3 full-frame prompt>" --ref .sg2-vault/drafts/portrait_hammond.png --size 1024x1536 --background transparent --out .sg2-vault/drafts/fullbody_hammond_onbase.png --quality medium --dry-run
-npm run art:render -- --prompt "<distilled 2:3 full-frame prompt>" --ref .sg2-vault/drafts/portrait_hammond.png --size 1024x1536 --background transparent --out .sg2-vault/drafts/fullbody_hammond_onbase.png --quality high --live
+npm run art:render -- --prompt "<distilled 2:3 full-frame prompt>" --ref .sg2-vault/drafts/portrait_hammond.png --size 1024x1536 --background transparent --out fullbody_hammond_onbase.png --quality medium --dry-run
+npm run art:render -- --prompt "<distilled 2:3 full-frame prompt>" --ref .sg2-vault/drafts/portrait_hammond.png --size 1024x1536 --background transparent --out fullbody_hammond_onbase.png --quality high --live
 
 # Swappable Zone Backdrop: character-free opaque location plate (1:1 1024x1024 or wide 1536x1024)
-npm run art:render -- --prompt "<distilled blank zone backdrop prompt>" --size 1024x1024 --background opaque --out .sg2-vault/drafts/backdrop_zone_sgc_briefing.png --quality medium --dry-run
-npm run art:render -- --prompt "<distilled blank zone backdrop prompt>" --size 1024x1024 --background opaque --out .sg2-vault/drafts/backdrop_zone_sgc_briefing.png --quality high --live
+npm run art:render -- --prompt "<distilled blank zone backdrop prompt>" --size 1024x1024 --background opaque --out backdrop_zone_sgc_briefing.png --quality medium --dry-run
+npm run art:render -- --prompt "<distilled blank zone backdrop prompt>" --size 1024x1024 --background opaque --out backdrop_zone_sgc_briefing.png --quality high --live
 ```
 
 ### 1.3 Aspect Ratios & Framing Standards

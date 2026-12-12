@@ -379,6 +379,7 @@ describe('parseRenderCliArgs', () => {
       'prompts/mercer.txt',
       '--out',
       'mercer.png',
+      '--dry-run',
     ]);
     assert.equal(fileParsed.prompt, undefined);
     assert.equal(fileParsed.promptFile, 'prompts/mercer.txt');
@@ -388,6 +389,11 @@ describe('parseRenderCliArgs', () => {
 
     const helpParsed = parseRenderCliArgs(['--help']);
     assert.equal(helpParsed.help, true);
+
+    assert.throws(
+      () => parseRenderCliArgs(['--prompt', 'a', '--out', 'c.png', '--live', '--dry-run']),
+      /not both/,
+    );
 
     assert.throws(
       () => parseRenderCliArgs(['--prompt', 'a', '--prompt-file', 'b.txt', '--out', 'c.png']),

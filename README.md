@@ -75,9 +75,9 @@ npm run assets:push -- --file <path> --key <r2Key> --kind <portrait|backdrop|cha
 # Optional stateless local visual drafting into gitignored .sg2-vault/drafts/
 # Requires optional OPENAI_API_KEY and OPENAI_IMAGE_MODEL in repo-local .env (copied from example.env)
 # Always preview with --dry-run (default) first; --live requires explicit user confirmation
-npm run art:render -- --prompt "<distilled prompt>" --out .sg2-vault/drafts/portrait.png --quality medium --dry-run
-npm run art:render -- --prompt "<distilled prompt>" --out .sg2-vault/drafts/portrait.png --quality high --live
+npm run art:render -- --prompt "<distilled prompt>" --out portrait.png --quality medium --dry-run
+npm run art:render -- --prompt "<distilled prompt>" --out portrait.png --quality high --live
 
 # Pass 2 full-frame standing cutout anchored via --ref to an approved Pass 1 portrait
-npm run art:render -- --prompt "<distilled 2:3 prompt>" --ref .sg2-vault/drafts/portrait.png --out .sg2-vault/drafts/ref_full.png --quality high --live
+npm run art:render -- --prompt "<distilled 2:3 prompt>" --ref .sg2-vault/drafts/portrait.png --out ref_full.png --quality high --live
 ```

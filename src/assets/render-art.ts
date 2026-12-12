@@ -480,6 +480,7 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
   let background = 'transparent';
   let outputFormat = 'png';
   let live = false;
+  let sawDryRun = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -515,9 +516,15 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
       i += 1;
     } else if (arg === '--live') {
       live = true;
+    } else if (arg === '--dry-run') {
+      sawDryRun = true;
     } else {
       throw new Error(`Unknown art:render argument "${arg}"`);
     }
+  }
+
+  if (live && sawDryRun) {
+    throw new Error('Specify either --live or --dry-run, not both');
   }
 
   if (!help) {
@@ -563,7 +570,8 @@ function printRenderHelp(): void {
       `  --quality <level>       ${VALID_IMAGE_QUALITIES.join(' | ')} (default: medium)`,
       `  --background <mode>     ${VALID_IMAGE_BACKGROUNDS.join(' | ')} (default: transparent)`,
       `  --format <ext>          ${VALID_IMAGE_FORMATS.join(' | ')} (default: png)`,
-      '  --live                  Call OpenAI Images API and write file (default: dry-run)',
+      '  --dry-run               Preview request without API call or file write (default)',
+      '  --live                  Call OpenAI Images API and write file (requires confirmation)',
       '  --help, -h              Show this help message',
     ].join('\n'),
   );
