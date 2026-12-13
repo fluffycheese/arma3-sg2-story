@@ -10,7 +10,7 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
    ```bash
    npm run check
    ```
-   (`npm run build && npm run audit:gates && npm test`)
+   (`npm run build && npm run audit:gates && npm test`). Whenever `assetLock` entries change, also run `npm run assets:sync -- --offline --strict`.
 2. Verify `docs/agents/*.md` size budgets (`wc -l -c docs/agents/*.md`), root symlinks (`CLAUDE.md`, `GEMINI.md`), zero stale legacy home paths, and zero em-dashes across all text files.
 3. Inspect `git status -s` and `git diff --stat` to confirm no unintended files, `.yml` configs, leftover throwaway handoff files, or sibling repo mutations occurred.
 
@@ -30,7 +30,7 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 - [ ] All 33 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0009+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
 - [ ] Storyboards and manifests conform to [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) without contradicting *Stargate SG-1* Season 1 canon, and any locked Episode (`ep01+`) confirms `Verified` mod status in `../arma3-sg2-mod`.
 - [ ] All `vp_*` profiles and `cultureVoiceId` references align with [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md) and [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), Tier 1 regulars have unique optional `openaiVoice` hints, and zero real-world actor names or impersonation cues appear in prompts.
-- [ ] [`docs/ART-BIBLE.md`](../ART-BIBLE.md) preserves Zero-Likeness, Zero-Living-Artist, and Zero-Baked-HUD-Text hygiene, and all `portrait_*` IDs match 1:1 with compiled manifests and `assetLock` entries.
+- [ ] [`docs/ART-BIBLE.md`](../ART-BIBLE.md) preserves Zero-Likeness, Zero-Living-Artist, and Zero-Baked-HUD-Text hygiene, and all `portrait_*` and `backdrop_*` (`kind: 'backdrop'`) IDs match 1:1 across `docs/ART-BIBLE.md`, compiled manifests, and `assetLock` entries.
 
 ---
 
