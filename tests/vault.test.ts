@@ -475,39 +475,34 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'portrait_sterling',
       'portrait_talia',
     ];
-    const portraitKeySet = new Set(expectedPortraitKeys);
+    const expectedFullbodyKeys = [
+      'fullbody_mercer_temperate',
+      'fullbody_sterling_temperate',
+      'fullbody_talia_temperate',
+      'fullbody_hale_temperate',
+      'fullbody_boone_temperate',
+      'fullbody_hammond_onbase',
+      'fullbody_fraiser_onbase',
+    ];
+
+    assert.equal(Object.keys(assetLock).length, 14);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
       assert.ok(entry, `Expected required portrait key "${key}" in assetLock`);
       assert.equal(entry.kind, 'portrait');
-      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
-      const isValidJpg = entry.r2Key === `portraits/${key}.jpg` && entry.mimeType === 'image/jpeg';
-      const isValidPng = entry.r2Key === `portraits/${key}.png` && entry.mimeType === 'image/png';
-      assert.ok(
-        isValidJpg || isValidPng,
-        `Expected "${key}" to match .jpg (image/jpeg) or .png (image/png), got r2Key="${entry.r2Key}", mimeType="${entry.mimeType}"`,
-      );
-    }
-
-    for (const [key, entry] of Object.entries(assetLock)) {
-      if (portraitKeySet.has(key)) {
-        continue;
-      }
-      assert.equal(entry.kind, 'character_ref');
-      assert.match(entry.r2Key, /^character_refs\/[a-z0-9_]+\.png$/);
+      assert.equal(entry.r2Key, `portraits/${key}.png`);
       assert.equal(entry.mimeType, 'image/png');
       assert.match(entry.sha256, /^[a-f0-9]{64}$/);
     }
 
-    assert.equal(assetLock.portrait_talia.r2Key, 'portraits/portrait_talia.png');
-    assert.equal(assetLock.portrait_talia.mimeType, 'image/png');
-
-    const fullbodyTalia = assetLock.fullbody_talia_temperate;
-    assert.ok(fullbodyTalia, 'Expected fullbody_talia_temperate in assetLock');
-    assert.equal(fullbodyTalia.kind, 'character_ref');
-    assert.equal(fullbodyTalia.r2Key, 'character_refs/fullbody_talia_temperate.png');
-    assert.equal(fullbodyTalia.mimeType, 'image/png');
-    assert.match(fullbodyTalia.sha256, /^[a-f0-9]{64}$/);
+    for (const key of expectedFullbodyKeys) {
+      const entry = assetLock[key];
+      assert.ok(entry, `Expected required character_ref key "${key}" in assetLock`);
+      assert.equal(entry.kind, 'character_ref');
+      assert.equal(entry.r2Key, `character_refs/${key}.png`);
+      assert.equal(entry.mimeType, 'image/png');
+      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    }
   });
 });
