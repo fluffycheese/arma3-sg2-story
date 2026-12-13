@@ -20,17 +20,18 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 
 - [ ] `npm run check` (`npm run build && npm run audit:gates && npm test`) exits `0` (`PASS`), and every `dist/episodes/epXX-manifest.json` validates against `src/schema/manifest.ts`.
 - [ ] `CLAUDE.md` and `GEMINI.md` exist at the repository root and symlink directly to `AGENTS.md`.
-- [ ] Exactly the 6 canonical agent guides exist in `docs/agents/` (`LORE-MOD-RESEARCHER.md`, `SHOWRUNNER-ARCHITECT.md`, `DIALOGUE-WRITER.md`, `VOICE-DIRECTOR.md`, `ART-DIRECTOR.md`, `LORE-VALIDATOR.md`), each `<= 140` lines and `<= 10,240` bytes.
+- [ ] Exactly the 7 canonical agent guides exist in `docs/agents/` (`LORE-MOD-RESEARCHER.md`, `SHOWRUNNER-ARCHITECT.md`, `DIALOGUE-WRITER.md`, `VOICE-DIRECTOR.md`, `ART-DIRECTOR.md`, `MUSIC-DIRECTOR.md`, `LORE-VALIDATOR.md`), each `<= 140` lines and `<= 10,240` bytes.
 - [ ] Zero `.yml` files, zero stale home or absolute path references, zero references to throwaway handoff files in permanent docs (`README.md`, `AGENTS.md`, `CONTEXT.md`, ADRs, agent guides, Bibles, storyboards; delete throwaway handoff files once actioned), zero em-dashes (U+2014 or HTML em-dash entity) exist anywhere, and `.gitignore` (`.sg2-vault/`, `.env`) plus `example.env` maintain zero-secret hygiene.
 
 ---
 
-## Gate 2: Canon, Glossary, Mod Gate, Voice & Visual Fidelity
+## Gate 2: Canon, Glossary, Mod Gate, Voice, Visual & Musical Fidelity
 
-- [ ] All 33 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0009+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
+- [ ] All 35 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0010+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
 - [ ] Storyboards and manifests conform to [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) without contradicting *Stargate SG-1* Season 1 canon, and any locked Episode (`ep01+`) confirms `Verified` mod status in `../arma3-sg2-mod`.
 - [ ] All `vp_*` profiles and `cultureVoiceId` references align with [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md) and [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), Tier 1 regulars have unique optional `openaiVoice` hints, and zero real-world actor names or impersonation cues appear in prompts.
 - [ ] [`docs/ART-BIBLE.md`](../ART-BIBLE.md) preserves Zero-Likeness, Zero-Living-Artist, and Zero-Baked-HUD-Text hygiene, and all `portrait_*` and `backdrop_*` (`kind: 'backdrop'`) IDs match 1:1 across `docs/ART-BIBLE.md`, compiled manifests, and `assetLock` entries.
+- [ ] [`docs/MUSIC-BIBLE.md`](../MUSIC-BIBLE.md) preserves Zero-Composer, Zero-Franchise-Title, Zero-Copyrighted-Audio-Ref, and Zero-Mimicry hygiene, and any `kind: 'music_track'` `assetLock` entries match compiled manifests and `docs/MUSIC-BIBLE.md` cue IDs.
 
 ---
 
@@ -52,11 +53,11 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 
 ## Remediation Protocol & Universal Sign-Off Table
 
-If any gate fails: return a structured failure report naming the failing gate, responsible stage (`LORE-MOD-RESEARCHER`, `SHOWRUNNER-ARCHITECT`, `DIALOGUE-WRITER`, `VOICE-DIRECTOR`, or `ART-DIRECTOR`), exact `file:line`, violation, and required fix. Escalate to the Coordinator/user if the same gate fails twice consecutively.
+If any gate fails: return a structured failure report naming the failing gate, responsible stage (`LORE-MOD-RESEARCHER`, `SHOWRUNNER-ARCHITECT`, `DIALOGUE-WRITER`, `VOICE-DIRECTOR`, `ART-DIRECTOR`, or `MUSIC-DIRECTOR`), exact `file:line`, violation, and required fix. Escalate to the Coordinator/user if the same gate fails twice consecutively.
 
 | Audit Gate | Status | Notes |
 |---|---|---|
-| Gate 1: Build, Manifests, Symlinks & Hygiene | PASS / FAIL | `npm run check`, symlinks, 6 agent guide budgets, zero em-dashes |
-| Gate 2: Canon, Mod Gate, Voice & Visual Fidelity | PASS / FAIL | `CONTEXT.md` 33 terms, ADRs, `VOICE-BIBLE.md`, `ART-BIBLE.md`, zero-likeness, `Verified` mods |
+| Gate 1: Build, Manifests, Symlinks & Hygiene | PASS / FAIL | `npm run check`, symlinks, 7 agent guide budgets, zero em-dashes |
+| Gate 2: Canon, Mod Gate, Voice, Visual & Musical Fidelity | PASS / FAIL | `CONTEXT.md` 35 terms, ADRs, `VOICE-BIBLE.md`, `ART-BIBLE.md`, `MUSIC-BIBLE.md`, zero-likeness/zero-composer, `Verified` mods |
 | Gate 3: Choice Integrity & Fallbacks | PASS / FAIL | 3 lanes, `protagonistUnitId`, Specialist Interjections, 100% Brute-Force Fallbacks |
 | Gate 4: Zero Orphan Flags & Spatial Parity | PASS / FAIL | Season Consequence Matrix coverage, `mission.sqm` entity ID parity, clean sibling repos |

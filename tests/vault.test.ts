@@ -8,6 +8,7 @@ import {
   discoverCompiledManifestPaths,
   loadLocalEpisodeManifest,
   loadRepoEnv,
+  parseCliArgs,
   pushLocalVaultAsset,
   resolveLocalManifestPath,
   resolveR2Config,
@@ -17,9 +18,11 @@ import {
 } from '../src/assets/vault.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
 import {
+  VALID_MEDIA_ASSET_KINDS,
   validateEpisodeManifest,
   validateSafeRelativeR2Key,
   type EpisodeManifest,
+  type MediaAssetKind,
 } from '../src/schema/manifest.ts';
 
 function cloneEp00Manifest(overrides?: Partial<EpisodeManifest>): EpisodeManifest {
@@ -452,7 +455,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, and 11 SGC backdrops', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 11 SGC backdrops, and locked theme_sg2_opening track', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -498,7 +501,7 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_portrait_sgc_controlroom',
     ];
 
-    assert.equal(Object.keys(assetLock).length, 25);
+    assert.equal(Object.keys(assetLock).length, 26);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -526,6 +529,13 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       assert.equal(entry.mimeType, 'image/png');
       assert.match(entry.sha256, /^[a-f0-9]{64}$/);
     }
+
+    const themeTrack = assetLock.theme_sg2_opening;
+    assert.ok(themeTrack, 'Expected locked theme_sg2_opening key in assetLock');
+    assert.equal(themeTrack.kind, 'music_track');
+    assert.equal(themeTrack.r2Key, 'music/theme_sg2_opening.mp3');
+    assert.equal(themeTrack.mimeType, 'audio/mpeg');
+    assert.match(themeTrack.sha256, /^[a-f0-9]{64}$/);
 
     assert.equal(
       manifest.dialogueGraph.nodes.ep00_gateroom_arrival.lines[0].backdropId,
@@ -659,5 +669,177 @@ describe('validateEpisodeManifest optional backdropId and backdropFlip overrides
       ),
       `Expected non-boolean line backdropFlip error, got: ${malformedErrors.join('; ')}`,
     );
+  });
+});
+
+describe('music_track media asset kind, MIME inference, and invalid kind rejections', () => {
+  it('supports music_track in schema validation and rejects invalid asset kinds cleanly', async () => {
+    assert.ok(VALID_MEDIA_ASSET_KINDS.includes('music_track'));
+
+    const validMusicManifest = cloneEp00Manifest({
+      assetLock: {
+        ...(ep00PrologueManifest.assetLock ?? {}),
+        cue_ep00_main_title: {
+          sha256: 'd'.repeat(64),
+          kind: 'music_track',
+          r2Key: 'music/cue_ep00_main_title.ogg',
+          mimeType: 'audio/ogg',
+        },
+      },
+    });
+    assert.deepEqual(validateEpisodeManifest(validMusicManifest), []);
+
+    const badKindManifest = cloneEp00Manifest({
+      assetLock: {
+        bad_entry: {
+          sha256: 'e'.repeat(64),
+          kind: 'bogus_kind' as unknown as MediaAssetKind,
+          r2Key: 'music/bad.ogg',
+          mimeType: 'audio/ogg',
+        },
+      },
+    });
+    const schemaErrors = validateEpisodeManifest(badKindManifest);
+    assert.ok(
+      schemaErrors.some(
+        (e) =>
+          e.includes('assetLock["bad_entry"]: invalid kind "bogus_kind"') &&
+          e.includes('music_track'),
+      ),
+      `Expected invalid kind schema error listing music_track, got: ${schemaErrors.join('; ')}`,
+    );
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-vault-music-kind-'));
+    try {
+      const dummyFile = path.join(tmpDir, 'cue.ogg');
+      fs.writeFileSync(dummyFile, Buffer.from('OggS-dummy', 'utf8'));
+
+      await assert.rejects(
+        pushLocalVaultAsset({
+          localFilePath: dummyFile,
+          r2Key: 'music/cue.ogg',
+          kind: 'bogus_kind' as unknown as MediaAssetKind,
+          rootDir: tmpDir,
+          dryRun: true,
+        }),
+        /expected portrait, backdrop, character_ref, voice_audio, or music_track/,
+      );
+
+      assert.throws(
+        () => parseCliArgs(['push', '--file', dummyFile, '--key', 'music/cue.ogg', '--kind', 'bogus_kind']),
+        /Invalid --kind "bogus_kind": expected portrait, backdrop, character_ref, voice_audio, or music_track/,
+      );
+
+      assert.throws(
+        () => parseCliArgs(['push', '--file', dummyFile, '--key', 'music/cue.ogg']),
+        /--kind <portrait\|backdrop\|character_ref\|voice_audio\|music_track>/,
+      );
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('infers MIME types and supports push/sync for kind: music_track across .wav, .mp3, .ogg, .flac, and fallback', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-vault-music-mime-'));
+    try {
+      const vaultDir = path.join(tmpDir, '.sg2-vault');
+      const cases = [
+        { ext: '.wav', expectedMime: 'audio/wav', payload: Buffer.from('RIFF0000WAVE', 'utf8') },
+        { ext: '.mp3', expectedMime: 'audio/mpeg', payload: Buffer.from('ID3-mp3-payload', 'utf8') },
+        { ext: '.ogg', expectedMime: 'audio/ogg', payload: Buffer.from('OggS-ogg-payload', 'utf8') },
+        { ext: '.flac', expectedMime: 'audio/flac', payload: Buffer.from('fLaC-flac-payload', 'utf8') },
+        { ext: '.bin', expectedMime: 'audio/ogg', payload: Buffer.from('raw-audio-fallback', 'utf8') },
+      ];
+
+      const assetLock: NonNullable<EpisodeManifest['assetLock']> = {};
+      const payloadsByKey = new Map<string, Buffer>();
+
+      for (const [idx, item] of cases.entries()) {
+        const srcPath = path.join(tmpDir, `cue_${idx}${item.ext}`);
+        const r2Key = `music/cue_${idx}${item.ext}`;
+        fs.writeFileSync(srcPath, item.payload);
+
+        const pushRes = await pushLocalVaultAsset({
+          localFilePath: srcPath,
+          r2Key,
+          kind: 'music_track',
+          rootDir: tmpDir,
+          vaultDir,
+          dryRun: true,
+        });
+        assert.equal(pushRes.entry.kind, 'music_track');
+        assert.equal(pushRes.entry.mimeType, item.expectedMime);
+        assert.equal(pushRes.entry.sha256, computeSha256(item.payload));
+
+        assetLock[`cue_ep00_${idx}`] = pushRes.entry;
+        payloadsByKey.set(r2Key, item.payload);
+      }
+
+      const validatedMusicManifest = cloneEp00Manifest({
+        assetLock: {
+          ...(ep00PrologueManifest.assetLock ?? {}),
+          ...assetLock,
+        },
+      });
+      assert.deepEqual(validateEpisodeManifest(validatedMusicManifest), []);
+
+      const musicManifest = cloneEp00Manifest({ assetLock });
+
+      // Verify offline Tier 1 local hits
+      const offlineSync = await syncEpisodeVaultAssets(musicManifest, {
+        rootDir: tmpDir,
+        vaultDir,
+        offline: true,
+        strict: true,
+      });
+      assert.equal(offlineSync.totalAssets, cases.length);
+      assert.equal(offlineSync.localHits, cases.length);
+      assert.deepEqual(offlineSync.missingOffline, []);
+
+      // Remove one local file (.ogg) and verify Tier 2 R2 download + live push content-type
+      const oggKey = 'music/cue_2.ogg';
+      const oggLocalPath = resolveVaultPath(vaultDir, oggKey);
+      fs.rmSync(oggLocalPath);
+
+      const r2Env = {
+        CLOUDFLARE_ACCOUNT_ID: 'acct-music',
+        R2_ACCESS_KEY_ID: 'key-music',
+        R2_SECRET_ACCESS_KEY: 'secret-music',
+      };
+
+      const onlineSync = await syncEpisodeVaultAssets(musicManifest, {
+        rootDir: tmpDir,
+        vaultDir,
+        env: r2Env,
+        fetchImpl: (async (url: string | URL | Request) => {
+          const urlStr = String(url);
+          const matchedKey = [...payloadsByKey.keys()].find((k) => urlStr.endsWith(`/${k}`));
+          if (!matchedKey) return new Response('Not Found', { status: 404 });
+          return new Response(new Uint8Array(payloadsByKey.get(matchedKey)!), { status: 200 });
+        }) as typeof fetch,
+      });
+      assert.equal(onlineSync.localHits, cases.length - 1);
+      assert.equal(onlineSync.r2Downloaded, 1);
+      assert.deepEqual(fs.readFileSync(oggLocalPath), payloadsByKey.get(oggKey));
+
+      let uploadedContentType = '';
+      const wavSrc = path.join(tmpDir, 'cue_0.wav');
+      const livePush = await pushLocalVaultAsset({
+        localFilePath: wavSrc,
+        r2Key: 'music/cue_0.wav',
+        kind: 'music_track',
+        rootDir: tmpDir,
+        vaultDir,
+        env: r2Env,
+        fetchImpl: (async (_url: string | URL | Request, init?: RequestInit) => {
+          uploadedContentType = (init?.headers as Record<string, string>)['content-type'] ?? '';
+          return new Response(null, { status: 200 });
+        }) as typeof fetch,
+      });
+      assert.equal(livePush.uploaded, true);
+      assert.equal(uploadedContentType, 'audio/wav');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

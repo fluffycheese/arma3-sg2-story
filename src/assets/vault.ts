@@ -70,6 +70,7 @@ const VALID_MEDIA_KINDS: ReadonlySet<MediaAssetKind> = new Set([
   'backdrop',
   'character_ref',
   'voice_audio',
+  'music_track',
 ]);
 
 const ACCOUNT_ID_RE = /^[a-z0-9-]+$/i;
@@ -507,7 +508,8 @@ function inferMimeType(localFilePath: string, r2Key: string, kind: MediaAssetKin
   if (ext === '.ogg') return 'audio/ogg';
   if (ext === '.wav') return 'audio/wav';
   if (ext === '.mp3') return 'audio/mpeg';
-  return kind === 'voice_audio' ? 'audio/ogg' : 'image/jpeg';
+  if (ext === '.flac') return 'audio/flac';
+  return kind === 'voice_audio' || kind === 'music_track' ? 'audio/ogg' : 'image/jpeg';
 }
 
 /**
@@ -519,7 +521,7 @@ export async function pushLocalVaultAsset(
 ): Promise<PushVaultAssetResult> {
   if (!VALID_MEDIA_KINDS.has(options.kind)) {
     throw new Error(
-      `Invalid media asset kind "${String(options.kind)}": expected portrait, backdrop, character_ref, or voice_audio`,
+      `Invalid media asset kind "${String(options.kind)}": expected portrait, backdrop, character_ref, voice_audio, or music_track`,
     );
   }
 
@@ -610,7 +612,7 @@ function requireArgValue(args: string[], index: number, flag: string): string {
   return args[index + 1];
 }
 
-function parseCliArgs(argv: string[]): CliAction {
+export function parseCliArgs(argv: string[]): CliAction {
   let command: 'sync' | 'push' = 'sync';
   let rest = argv;
 
@@ -678,12 +680,12 @@ function parseCliArgs(argv: string[]): CliAction {
 
   if (!localFilePath || !r2Key || !kindRaw) {
     throw new Error(
-      'Usage: node src/assets/vault.ts push --file <path> --key <r2Key> --kind <portrait|backdrop|character_ref|voice_audio> [--mime <mimeType>] [--dry-run]',
+      'Usage: node src/assets/vault.ts push --file <path> --key <r2Key> --kind <portrait|backdrop|character_ref|voice_audio|music_track> [--mime <mimeType>] [--dry-run]',
     );
   }
   if (!VALID_MEDIA_KINDS.has(kindRaw as MediaAssetKind)) {
     throw new Error(
-      `Invalid --kind "${kindRaw}": expected portrait, backdrop, character_ref, or voice_audio`,
+      `Invalid --kind "${kindRaw}": expected portrait, backdrop, character_ref, voice_audio, or music_track`,
     );
   }
 

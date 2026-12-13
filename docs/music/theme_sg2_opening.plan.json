@@ -1,0 +1,139 @@
+{
+  "chunks": [
+    {
+      "text": "[Intro]\n{slow ominous dark brass and deep cellos, quiet distant low drum heartbeat}\n{prominent slow haunting solo French horn lead melody, audible breathable ney flute and oud}\n{rising concert timpani roll building directly into main theme}",
+      "duration_ms": 20000,
+      "positive_styles": [
+        "dark military sci-fi film score",
+        "strong memorable thematic lead melody",
+        "recurring leitmotif",
+        "1997 acoustic symphony orchestra",
+        "D minor",
+        "74 BPM",
+        "slow ominous low brass and deep cellos",
+        "prominent slow haunting solo French horn lead melody",
+        "audible breathable North African ney flute and sparse plucked oud echo",
+        "quiet distant low drum heartbeat",
+        "rising concert timpani roll leading into main theme",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "aimless drone",
+        "ambient pad only",
+        "no melody",
+        "cheery",
+        "upbeat",
+        "bright major key",
+        "whimsical",
+        "cartoon",
+        "family animation",
+        "marching band",
+        "busy runs",
+        "ornate flute flourishes",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Main Theme]\n{fast urgent driving spiccato low strings, punchy timpani, deep bass drums, frame drum}\n{broad heavy ominous dark French horns and low brass carry the exact same D minor lead melody}",
+      "duration_ms": 20000,
+      "positive_styles": [
+        "dark military sci-fi film score",
+        "exact same repeating D minor lead melody",
+        "1997 acoustic symphony orchestra",
+        "D minor",
+        "118 BPM",
+        "fast urgent driving rhythmic spiccato low strings",
+        "punchy foreground concert timpani and deep orchestral bass drums",
+        "brisk subtle hand frame drum pulse",
+        "broad heavy ominous dark French horns carrying the main melody",
+        "heavy ominous low brass underneath",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "slow tempo",
+        "sluggish pacing",
+        "ostinato only without melody",
+        "abrupt genre shift",
+        "cheery",
+        "upbeat",
+        "bright major key",
+        "whimsical",
+        "cartoon",
+        "family animation",
+        "marching band",
+        "bouncy brass fanfare",
+        "transition flourishes",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM"
+      ],
+      "context_adherence": "medium"
+    },
+    {
+      "text": "[Climax]\n{fast accelerating urgent climbing violins, relentless pounding heavy war drums}\n{booming concert timpani rolls and thunderous deep orchestral bass drums}\n{towering full dark brass soaring with the exact same heroic D minor lead melody at fortissimo}",
+      "duration_ms": 14000,
+      "positive_styles": [
+        "dark military sci-fi film score",
+        "exact same heroic D minor lead melody soaring at fortissimo",
+        "1997 acoustic symphony orchestra",
+        "D minor",
+        "128 BPM",
+        "fast accelerating urgent climbing violins",
+        "relentless pounding heavy war drums",
+        "booming concert timpani rolls",
+        "thunderous deep orchestral bass drums",
+        "towering full dark brass at fortissimo",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "slow tempo",
+        "early fade-out",
+        "cheery major resolution",
+        "whimsical",
+        "cartoon",
+        "cymbal-only wash",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM"
+      ],
+      "context_adherence": "medium"
+    },
+    {
+      "text": "[Outro]\n{three massive full-volume thunderous staccato bass drum, timpani, and low dark brass slams}\n{fortississimo slam, slam, SLAM ringing out naturally with heavy dark concert-hall resonance}",
+      "duration_ms": 6000,
+      "positive_styles": [
+        "dark military sci-fi film score",
+        "1997 acoustic symphony orchestra",
+        "D minor",
+        "three massive full-volume thunderous punctuated staccato final slams",
+        "concert timpani, deep orchestral bass drums, and low dark brass slams",
+        "fortississimo slam, slam, SLAM finish",
+        "natural heavy dark concert-hall resonance",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "soft ending",
+        "quiet taper",
+        "sustained fading chord",
+        "early fade-out",
+        "gentle resolve",
+        "cheery major chord",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM"
+      ],
+      "context_adherence": "medium"
+    }
+  ]
+}
