@@ -519,6 +519,33 @@ if (ep00Manifest) {
     }
   }
 
+  const referencedBackdrops = new Set();
+  for (const [assetKey, entry] of Object.entries(ep00Manifest.assetLock ?? {})) {
+    if (entry?.kind === 'backdrop') {
+      referencedBackdrops.add(assetKey);
+    }
+  }
+  for (const node of nodes) {
+    if (node.backdropId) {
+      referencedBackdrops.add(node.backdropId);
+    }
+    for (const line of node.lines ?? []) {
+      if (line.backdropId) {
+        referencedBackdrops.add(line.backdropId);
+      }
+    }
+  }
+  for (const backdropId of [...referencedBackdrops].sort()) {
+    if (!artBibleContent.includes(`\`${backdropId}\``)) {
+      addViolation(
+        'Gate 2',
+        'Art Bible Backdrop Parity',
+        'docs/ART-BIBLE.md',
+        `Backdrop "${backdropId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+      );
+    }
+  }
+
   const playerLaneNodes = nodes.filter((n) => n.kind === 'player_lanes');
   if (playerLaneNodes.length === 0) {
     addViolation(

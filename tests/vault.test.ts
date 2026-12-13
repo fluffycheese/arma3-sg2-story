@@ -506,3 +506,127 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     }
   });
 });
+
+describe('validateEpisodeManifest optional backdropId and backdropFlip overrides', () => {
+  it('accepts valid node and line backdropId and backdropFlip when matching backdrop exists in assetLock', () => {
+    const validManifest = cloneEp00Manifest();
+    const firstNodeKey = validManifest.dialogueGraph.entryNodeId;
+    const firstNode = validManifest.dialogueGraph.nodes[firstNodeKey];
+    assert.ok(firstNode && firstNode.lines.length > 0);
+
+    validManifest.assetLock = {
+      ...(validManifest.assetLock ?? {}),
+      backdrop_portrait_sgc_controlroom: {
+        sha256: 'b'.repeat(64),
+        kind: 'backdrop',
+        r2Key: 'backdrops/backdrop_portrait_sgc_controlroom.png',
+        mimeType: 'image/png',
+      },
+      backdrop_portrait_sgc_gateroom: {
+        sha256: 'c'.repeat(64),
+        kind: 'backdrop',
+        r2Key: 'backdrops/backdrop_portrait_sgc_gateroom.png',
+        mimeType: 'image/png',
+      },
+    };
+
+    firstNode.backdropId = 'backdrop_portrait_sgc_controlroom';
+    firstNode.backdropFlip = true;
+    firstNode.lines[0].backdropId = 'backdrop_portrait_sgc_gateroom';
+    firstNode.lines[0].backdropFlip = false;
+
+    assert.deepEqual(validateEpisodeManifest(validManifest), []);
+  });
+
+  it('rejects missing, non-backdrop, empty/whitespace backdropId and non-boolean backdropFlip on nodes and lines', () => {
+    const baseManifest = cloneEp00Manifest();
+    const firstNodeKey = baseManifest.dialogueGraph.entryNodeId;
+
+    // 1. Missing backdropId in assetLock (node + line)
+    const missingAssetManifest = cloneEp00Manifest();
+    const missingNode = missingAssetManifest.dialogueGraph.nodes[firstNodeKey];
+    missingNode.backdropId = 'backdrop_missing_node';
+    missingNode.lines[0].backdropId = 'backdrop_missing_line';
+    const missingErrors = validateEpisodeManifest(missingAssetManifest);
+    assert.ok(
+      missingErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"]`) &&
+          e.includes('backdropId "backdrop_missing_node" has no matching backdrop entry in manifest.assetLock'),
+      ),
+      `Expected missing node backdropId error, got: ${missingErrors.join('; ')}`,
+    );
+    assert.ok(
+      missingErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"].lines["${missingNode.lines[0].id}"]`) &&
+          e.includes('backdropId "backdrop_missing_line" has no matching backdrop entry in manifest.assetLock'),
+      ),
+      `Expected missing line backdropId error, got: ${missingErrors.join('; ')}`,
+    );
+
+    // 2. backdropId pointing to a kind: 'portrait' entry
+    const portraitKindManifest = cloneEp00Manifest();
+    const portraitNode = portraitKindManifest.dialogueGraph.nodes[firstNodeKey];
+    portraitNode.backdropId = 'portrait_mercer';
+    portraitNode.lines[0].backdropId = 'portrait_hammond';
+    const portraitKindErrors = validateEpisodeManifest(portraitKindManifest);
+    assert.ok(
+      portraitKindErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"]`) &&
+          e.includes('backdropId "portrait_mercer" has no matching backdrop entry in manifest.assetLock'),
+      ),
+      `Expected non-backdrop node error, got: ${portraitKindErrors.join('; ')}`,
+    );
+    assert.ok(
+      portraitKindErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"].lines["${portraitNode.lines[0].id}"]`) &&
+          e.includes('backdropId "portrait_hammond" has no matching backdrop entry in manifest.assetLock'),
+      ),
+      `Expected non-backdrop line error, got: ${portraitKindErrors.join('; ')}`,
+    );
+
+    // 3. Empty/whitespace backdropId and non-boolean backdropFlip
+    const malformedManifest = cloneEp00Manifest();
+    const malformedNode = malformedManifest.dialogueGraph.nodes[firstNodeKey];
+    malformedNode.backdropId = '   ';
+    (malformedNode as unknown as { backdropFlip: unknown }).backdropFlip = 'yes';
+    malformedNode.lines[0].backdropId = '';
+    (malformedNode.lines[0] as unknown as { backdropFlip: unknown }).backdropFlip = 1;
+    const malformedErrors = validateEpisodeManifest(malformedManifest);
+    assert.ok(
+      malformedErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"]`) &&
+          e.includes('backdropId must be a non-empty string'),
+      ),
+      `Expected empty node backdropId error, got: ${malformedErrors.join('; ')}`,
+    );
+    assert.ok(
+      malformedErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"]`) &&
+          e.includes('backdropFlip must be a boolean'),
+      ),
+      `Expected non-boolean node backdropFlip error, got: ${malformedErrors.join('; ')}`,
+    );
+    assert.ok(
+      malformedErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"].lines["${malformedNode.lines[0].id}"]`) &&
+          e.includes('backdropId must be a non-empty string'),
+      ),
+      `Expected empty line backdropId error, got: ${malformedErrors.join('; ')}`,
+    );
+    assert.ok(
+      malformedErrors.some(
+        (e) =>
+          e.includes(`dialogueGraph.nodes["${firstNodeKey}"].lines["${malformedNode.lines[0].id}"]`) &&
+          e.includes('backdropFlip must be a boolean'),
+      ),
+      `Expected non-boolean line backdropFlip error, got: ${malformedErrors.join('; ')}`,
+    );
+  });
+});
