@@ -15,6 +15,7 @@ function line(
   speakerName: string,
   text: string,
   toneInstruction: string,
+  overrides?: Pick<DialogueLineSpec, 'backdropId' | 'backdropFlip' | 'audioEffect'>,
 ): DialogueLineSpec {
   return {
     id,
@@ -23,6 +24,7 @@ function line(
     text,
     toneInstruction,
     ttsCacheKey: computeTtsCacheKey(voiceProfile, text, toneInstruction),
+    ...(overrides ?? {}),
   };
 }
 
@@ -908,6 +910,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'Chevron seven is locked. Stand clear of the ramp!',
             'Resonant command voice over the Gate Room PA above the Stargate kawoosh.',
+            { backdropId: 'backdrop_portrait_sgc_controlroom' },
           ),
           line(
             'ep00_l029',
@@ -1056,6 +1059,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'SG-2, you have a go. Godspeed.',
             'Solemn, echoing SGC Control Room send-off.',
+            { backdropId: 'backdrop_portrait_sgc_controlroom' },
           ),
           line(
             'ep00_l036',
@@ -1193,6 +1197,72 @@ export const ep00PrologueManifest: EpisodeManifest = {
       sha256: '05f280a9ea84376aef5e24451caa462d6e7e9ffbf922758aef35032147cd7ba4',
       kind: 'character_ref',
       r2Key: 'character_refs/fullbody_fraiser_onbase.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_briefing_head: {
+      sha256: '4627c95643ba0aa147b17ee1a179e9e3cb7ca90256bf62671541080a7df589aa',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_briefing_head.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_briefing_window: {
+      sha256: 'c1ff1c5f48bdd8102db4beb6ee354f4c2e44f8ea7c398e9725c1512737576f87',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_briefing_window.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_briefing_stairs: {
+      sha256: 'c61850208793baccae6edd92c20f34cd14ec259ee59fec1144364530c420d28a',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_briefing_stairs.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_infirmary_a: {
+      sha256: '4724516027842712041691d0f9bff0f39aba9d456d3e993f89e5ff0536e6c9fc',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_infirmary_a.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_infirmary_b: {
+      sha256: '8af16068fab973d7fc3572325749cfa53c4e9775d9d25d935d25dcaba573d06d',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_infirmary_b.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_infirmary_c: {
+      sha256: '87de66d61b9242a42514a849fab68d7c6a9a81a4642e12f488526b6854c4eda5',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_infirmary_c.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_armory_a: {
+      sha256: 'a6287cd050d4f1226677b507edb3944478b8e6daa190087ea2e6499614d32872',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_armory_a.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_armory_b: {
+      sha256: 'd4176f8cddfcaf1a1ab9c303d1d0d2f80a166d49206eb0aa486e357bd39ccd7a',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_armory_b.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_gateroom_left: {
+      sha256: '39fc1ced8bb3b030207e10d508d4c1ac43119b73e9b879bd2848d22f487381a8',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_gateroom_left.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_gateroom_right: {
+      sha256: 'f34b032b602a9fdb1fc1a0106ef84052ca4aae873cd3515bdc1e7f3224964f07',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_gateroom_right.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_controlroom: {
+      sha256: '621c5e8c00a5c0679a29e5cf578fa2ba559c4f078373dccdcb0abaa92caacfbb',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_controlroom.png',
       mimeType: 'image/png',
     },
   },
