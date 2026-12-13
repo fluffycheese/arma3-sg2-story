@@ -28,6 +28,9 @@
    - **Tier 1 (`regular`)**: Core SG-2 + SGC Hub regulars (`portrait_mercer`, `portrait_sterling`, `portrait_talia`, `portrait_hale`, `portrait_boone`, `portrait_hammond`, `portrait_fraiser`). Locked permanently; only Layer 2 kit and Layer 3 lighting vary per scene.
    - **Tier 2 (`recurring_guest`)**: Named antagonists and returning allies inheriting a **Culture Visual Guide** (Khnum, Kasuf, Hathor, Ep 6 detachment, Rebel Jaffa Warlord).
    - **Tier 3 (`one_off_guest`)**: Episode-only NPCs inheriting a **Culture Visual Guide** plus lightweight age, build, and expression overrides.
+3. **Portrait Eyeline-to-Backdrop Perspective Rule (180-Degree Rule - Mandatory)**:
+   - Every `1:1` `backdrop_portrait_*` plate MUST use eye-level / seated-level `50mm-85mm` portrait framing (no floor, natural human scale, subtle shallow DOF) and zero layout-cloning `--ref` across distinct angles.
+   - Angled portrait backdrops MUST match vanishing-point direction to character gaze (**Right-gazing** portraits pair with camera-left / rightward-receding perspective plates; **Left-gazing** portraits pair with camera-right / leftward-receding perspective plates; `flippable: true` plates flip horizontally via `backdropFlip: true` when paired with an opposite-gazing speaker) so conversational partners always have open look-room and face toward each other across cuts.
 
 ---
 
