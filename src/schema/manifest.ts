@@ -97,6 +97,8 @@ export interface DialogueLineSpec {
   audioEffect?: AudioEffect;
   ttsCacheKey: string;
   curatedAudioSha256?: string;
+  backdropId?: string;
+  backdropFlip?: boolean;
 }
 
 export interface DialogueChoiceSpec {
@@ -120,6 +122,8 @@ export interface DialogueNodeSpec {
   kind: NodeKind;
   speaker: string;
   portraitId: string;
+  backdropId?: string;
+  backdropFlip?: boolean;
   engagementPosture?: EngagementPosture;
   isTerminal?: boolean;
   commitsSeasonDossier?: boolean;
@@ -279,6 +283,28 @@ function validateCatalogModIds(
   }
 }
 
+function validateBackdropOverrides(
+  backdropId: unknown,
+  backdropFlip: unknown,
+  hasAssetLock: boolean,
+  backdropAssetKeys: ReadonlySet<string>,
+  context: string,
+  errors: string[],
+): void {
+  if (backdropId !== undefined) {
+    if (typeof backdropId !== 'string' || backdropId.trim().length === 0) {
+      errors.push(`${context}: backdropId must be a non-empty string`);
+    } else if (hasAssetLock && !backdropAssetKeys.has(backdropId)) {
+      errors.push(
+        `${context}: backdropId "${backdropId}" has no matching backdrop entry in manifest.assetLock`,
+      );
+    }
+  }
+  if (backdropFlip !== undefined && typeof backdropFlip !== 'boolean') {
+    errors.push(`${context}: backdropFlip must be a boolean`);
+  }
+}
+
 /**
  * Validates that an r2Key is a safe relative object path without traversal or leading slashes.
  */
@@ -352,6 +378,7 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
   }
 
   const voiceAudioAssetHashes = new Set<string>();
+  const backdropAssetKeys = new Set<string>();
   if (manifest.assetLock !== undefined) {
     if (
       typeof manifest.assetLock !== 'object' ||
@@ -384,6 +411,9 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
         }
         if (entry.kind === 'voice_audio' && validSha) {
           voiceAudioAssetHashes.add(entry.sha256);
+        }
+        if (entry.kind === 'backdrop') {
+          backdropAssetKeys.add(assetKey);
         }
       }
     }
@@ -522,6 +552,14 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
         `${nodeCtx}: triggerId "${node.triggerId}" does not exist in spatialEntities.triggers`,
       );
     }
+    validateBackdropOverrides(
+      node.backdropId,
+      node.backdropFlip,
+      manifest.assetLock !== undefined,
+      backdropAssetKeys,
+      nodeCtx,
+      errors,
+    );
 
     if (!Array.isArray(node.lines) || node.lines.length === 0) {
       errors.push(`${nodeCtx}: must contain at least one dialogue line`);
@@ -575,6 +613,14 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
             );
           }
         }
+        validateBackdropOverrides(
+          line.backdropId,
+          line.backdropFlip,
+          manifest.assetLock !== undefined,
+          backdropAssetKeys,
+          lineCtx,
+          errors,
+        );
       }
     }
 

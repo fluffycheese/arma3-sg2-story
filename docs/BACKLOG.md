@@ -54,3 +54,11 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 - **Context & Design**:
   - Author a Season 1 *Stargate SG-1*-style opening credits animation shot-list in our inked graphic-novel house style using `ART-DIRECTOR`'s Motion Shot-List mode (paired start/end keyframe prompts plus camera/motion direction).
   - Culminates in the hero title-card reveal with SG-2 standing at the foot of the SGC Gate Room ramp **facing the camera (facing away from the Gate)** while the blazing blue Stargate event horizon backlights them from behind.
+
+### `B-007` · Hands-Free In-Game Dialogue Portraits & Climate Kit Variants (Preserve Current Prop Portraits for Bio/Portal Showcase)
+- **Status**: Parked (Queued behind Multi-Angle Portrait Backdrops & B-006)
+- **Target Slot**: Season 1 Portrait Dialogue Polish
+- **Context & Design**:
+  - Keep the current prop-holding Tier 1 portraits (`portrait_talia.png` with her carved Abydos sandstone tablet, `portrait_hale.png` with his glowing Naquadah diagnostic tablet, etc.) for **Character Bio / Portal Showcase** presentation where signature props communicate character identity at a glance.
+  - Render dedicated **hands-free in-game `Portrait Dialogue` cutouts** (plus per-climate Armory Deployment Kit variants such as `On-Base Blue`, `Desert Recon`, and `Arctic Cold-Weather`) so characters are not holding context-specific items across unrelated planets or rooms.
+  - **Non-Mirroring Uniform & Scar Constraint**: Visual audit confirmed 5 of 7 Tier 1 regulars cannot be naively mirror-flipped horizontally without reversing readable uniform text or shifting signature scars/gear (`"SGC"` patch and left-ear headset on Mercer; `"SG-2"` patches on Hale and Boone; Boone's right-eyebrow vertical scar and diagonal bandolier; `"HAMMOND"` nameplate, `"U.S."` collar insignia, and left-chest ribbons on Hammond). Use subtle near-frontal (`10-15 degree`) framing that reads naturally over any left/right backdrop angle, or render true `--ref` left/right gaze pairs where needed.

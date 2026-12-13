@@ -21,7 +21,7 @@
 ## 2. Output Modes, Culture Visual Guides & Three-Tier Visual Casting
 
 1. **Two Output Modes (Prompts-Only Contract per [`ADR-0009`](../adr/0009-provider-agnostic-visual-direction-and-art-bible.md))**:
-   - **Still Specs (`portrait`, `backdrop`, `character_ref`)**: Default 2D **Portrait Dialogue** production uses **Neutral-Lit Transparent Cutouts** (alpha PNG -> Arma 3 `.paa` / web PNG, zero baked environmental color casts) paired with blank **Swappable Zone Backdrops** driven by `zoneId`. Full-frame `character_ref` sheets (`2:3`) use the same neutral-lit cutout discipline.
+   - **Still Specs (`portrait`, `backdrop`, `character_ref`)**: Default 2D **Portrait Dialogue** pairs **Neutral-Lit Transparent Cutouts** (alpha PNG -> Arma 3 `.paa` / web PNG, zero environmental casts) with swappable `kind: "backdrop"` assets: `backdrop_portrait_<zone>_<angle>` (`1:1` `1024x1024`, over-the-shoulder upper-quadrant landmarks, `flippable` text-free hygiene, `--ref`-anchored opaque POI variants) vs. `backdrop_wide_*` / `backdrop_scene_*` (`16:9`). Full-frame `character_ref` sheets (`2:3`) share the cutout discipline.
    - **Motion / Title-Sequence Shot-Lists & Wide `16:9` Scenes**: Paired start/end keyframe prompts plus camera-movement, pacing, and lighting-transition cues using **Reference-Anchored Relighting** (consuming approved cutouts via `--ref` multi-image references for true environmental relighting).
 2. **Culture Visual Guides & 3-Tier Visual Casting**:
    - Lock reusable **Culture Visual Guides** (uniform cuts, faction armor, textiles, weapons, insignia, lighting palettes) before casting Episode NPCs.
@@ -50,6 +50,7 @@
    - **Pass 2 (`2:3` Full-Frame Standing Cutout)**: Continue the **same** active `ART-DIRECTOR` agent via `send_message` (preserving visual context) to produce the `2:3` full-frame standing cutout anchored via `--ref` to the approved Pass 1 portrait (stored under R2 `character_ref` kind).
 2. **`npm run art:render` Discipline**:
    - Keep full lore context inside `ART-DIRECTOR`; send only a distilled prompt plus optional `--ref` image paths.
+   - For multi-angle zone backdrops, render Angle 1 first, then pass it via `--ref` for Angle 2/3 room continuity and opaque POI variants.
    - Always run `--dry-run` first; **NEVER** invoke `--live` without explicit user confirmation.
    - Use `--quality medium` (or `low`) for drafts and `--quality high` for finals; inspect rendered drafts in `.sg2-vault/drafts/` via `read_file`.
    - Use repo-local `.env` (`OPENAI_API_KEY`, `OPENAI_IMAGE_MODEL`) only; never read or touch sibling `.env` files.
