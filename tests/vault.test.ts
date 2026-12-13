@@ -452,7 +452,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 pinned portraits and character refs', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, and 11 SGC backdrops', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -484,8 +484,21 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'fullbody_hammond_onbase',
       'fullbody_fraiser_onbase',
     ];
+    const expectedSgcBackdropKeys = [
+      'backdrop_portrait_sgc_briefing_head',
+      'backdrop_portrait_sgc_briefing_window',
+      'backdrop_portrait_sgc_briefing_stairs',
+      'backdrop_portrait_sgc_infirmary_a',
+      'backdrop_portrait_sgc_infirmary_b',
+      'backdrop_portrait_sgc_infirmary_c',
+      'backdrop_portrait_sgc_armory_a',
+      'backdrop_portrait_sgc_armory_b',
+      'backdrop_portrait_sgc_gateroom_left',
+      'backdrop_portrait_sgc_gateroom_right',
+      'backdrop_portrait_sgc_controlroom',
+    ];
 
-    assert.equal(Object.keys(assetLock).length, 14);
+    assert.equal(Object.keys(assetLock).length, 25);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -504,6 +517,24 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       assert.equal(entry.mimeType, 'image/png');
       assert.match(entry.sha256, /^[a-f0-9]{64}$/);
     }
+
+    for (const key of expectedSgcBackdropKeys) {
+      const entry = assetLock[key];
+      assert.ok(entry, `Expected required backdrop key "${key}" in assetLock`);
+      assert.equal(entry.kind, 'backdrop');
+      assert.equal(entry.r2Key, `backdrops/portrait/${key.replace('backdrop_portrait_', '')}.png`);
+      assert.equal(entry.mimeType, 'image/png');
+      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    }
+
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_gateroom_arrival.lines[0].backdropId,
+      'backdrop_portrait_sgc_controlroom',
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_gateroom_climax.lines[0].backdropId,
+      'backdrop_portrait_sgc_controlroom',
+    );
   });
 });
 
