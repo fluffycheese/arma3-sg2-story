@@ -31,6 +31,7 @@
 3. **Portrait Eyeline-to-Backdrop Perspective Rule (180-Degree Rule - Mandatory)**:
    - Every `1:1` `backdrop_portrait_*` plate MUST use eye-level / seated-level `50mm-85mm` portrait framing (no floor, natural human scale, subtle shallow DOF) and zero layout-cloning `--ref` across distinct angles.
    - Angled portrait backdrops MUST match vanishing-point direction to character gaze (**Right-gazing** portraits pair with camera-left / rightward-receding perspective plates; **Left-gazing** portraits pair with camera-right / leftward-receding perspective plates; `flippable: true` plates flip horizontally via `backdropFlip: true` when paired with an opposite-gazing speaker) so conversational partners always have open look-room and face toward each other across cuts.
+   - For fixed head-of-table over-the-shoulder plates (like `briefing_window`), anchor the near wall/mullion toward the off-screen listener (e.g., General Hammond out of frame left, window receding rightward) so speakers appear seated adjacent to the listener rather than down at the far foot of the table.
 
 ---
 
@@ -42,6 +43,7 @@
    - **Layer 3 (Scene / Lighting / Framing)**: Camera angle, expression, environment lighting, and aspect ratio.
 2. **Zero-Likeness, Zero-Living-Artist & Hygiene Discipline (Mandatory)**:
    - **NEVER** include real-world actor names, `"sounds like"` / `"looks like"` / `"in the style of"` phrasing, living-artist names, baked HUD/UI text overlays, or em-dashes (U+2014 or HTML entity).
+   - **OpenAI Image Safety-Filter Hygiene**: Avoid real-world firearm model acronyms (`MP5`, `P90`, `M4`) combined with `weapon cages` or `serial codes` in armory background prompts (which triggers HTTP 400 `safety_violations=[illicit]`); describe clean tactical sci-fi prop silhouettes inside diamond-mesh storage cages instead.
    - Keep `portrait_*` IDs aligned 1:1 with Episode files and run `npm run check` before reporting completion.
 
 ---
@@ -53,7 +55,8 @@
    - **Pass 2 (`2:3` Full-Frame Standing Cutout)**: Continue the **same** active `ART-DIRECTOR` agent via `send_message` (preserving visual context) to produce the `2:3` full-frame standing cutout anchored via `--ref` to the approved Pass 1 portrait (stored under R2 `character_ref` kind).
 2. **`npm run art:render` Discipline**:
    - Keep full lore context inside `ART-DIRECTOR`; send only a distilled prompt plus optional `--ref` image paths.
-   - For multi-angle zone backdrops, render Angle 1 first, then pass it via `--ref` for Angle 2/3 room continuity and opaque POI variants.
+   - **`--ref` Allow-List**: **Never** pass `--ref` to clone interchangeable rooms (`_a/_b/_c`), distinct room walls, or opposite interiors (`controlroom` <- `gateroom`); **only** use `--ref` for (a) approved `--quality low` draft -> `--quality high` master re-renders, (b) same-wall reverse angles (`gateroom_right` <- `gateroom_left`), (c) opaque POI overlays (`abydos_dunes_pyramid` <- `abydos_dunes_left`), and (d) Pass 1 Portrait -> Pass 2 Full-Frame / `16:9` environmental relighting.
    - Always run `--dry-run` first; **NEVER** invoke `--live` without explicit user confirmation.
-   - Use `--quality medium` (or `low`) for drafts and `--quality high` for finals; inspect rendered drafts in `.sg2-vault/drafts/` via `read_file`.
+   - **Cost-Control Pilot Workflow**: Always draft at `--quality low` (never `medium`/`high`), **pilot 2-3 anchor plates** first for any new zone set, and verify scale and eyelines locally via `npm run art:composite -- [--flip-bg] <bg.png> <fg.png> <out.png>` (`$0` API cost) and `read_file` in `.sg2-vault/drafts/` before batch-rendering remaining angles or `--quality high` finals; split large `--quality high` batches (10+ plates) into sequential sub-agent runs (terminating idle sub-agents between batches) to preserve visual QA accuracy.
+   - **Review Artifact Embed Hygiene**: Place `![caption](/abs/path)` embeds on standalone block lines (never inside Markdown table cells, which break viewer previews as `"Preview unavailable"`), and mirror user-facing previews into `.sg2-vault/drafts/` with clickable `file://` links.
    - Use repo-local `.env` (`OPENAI_API_KEY`, `OPENAI_IMAGE_MODEL`) only; never read or touch sibling `.env` files.
