@@ -1300,6 +1300,12 @@
       "kind": "backdrop",
       "r2Key": "backdrops/portrait/sgc_controlroom.png",
       "mimeType": "image/png"
+    },
+    "theme_sg2_opening": {
+      "sha256": "553daf33b3817a8f3d62eecd2a04aea0326e1b6deac4c99fc5edf578378866d1",
+      "kind": "music_track",
+      "r2Key": "music/theme_sg2_opening.mp3",
+      "mimeType": "audio/mpeg"
     }
   }
 }

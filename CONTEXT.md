@@ -125,7 +125,7 @@ A temporary mission squad led by an alternate playable protagonist (capped at on
 _Avoid_: B-team, cameo squad, temp party
 
 **Media Asset Vault**:
-The external shared store holding approved character design references, portraits, Episode backdrops, and pre-recorded voice acting addressed by content hash so repositories remain pure text and code.
+The external shared store holding approved character design references, portraits, Episode backdrops, pre-recorded voice acting, and musical score tracks addressed by content hash so repositories remain pure text and code.
 _Avoid_: Repo binaries, asset folder, media dump
 
 **Visual Profile**:
@@ -135,3 +135,11 @@ _Avoid_: Art prompt, character sheet, image preset
 **Culture Visual Guide**:
 A reusable visual specification in `docs/ART-BIBLE.md` defining uniform cuts, faction armor, textiles, weapons, insignia, and lighting palettes for a canon or original off-world culture so worlds and recurring characters remain visually cohesive across Seasons.
 _Avoid_: Mood board, faction style note, camo list
+
+**Score Cue**:
+A provider-agnostic musical specification in `docs/MUSIC-BIBLE.md` defining orchestration, leitmotif mix, tempo, key, pacing timeline, and loopability (`one_shot` or `loopable`) for a Season theme, Episode underscore, or Arma 3 Engagement Posture music track.
+_Avoid_: BGM, song prompt, MP3 loop
+
+**Culture Music Guide**:
+A reusable musical specification in `docs/MUSIC-BIBLE.md` defining acoustic instrumentation, harmonic modes, rhythmic pulse, and mix guardrails for a canon or original faction or world so themes and Episode scores remain sonically cohesive across Seasons.
+_Avoid_: Genre tag, soundtrack note, vibe prompt

@@ -14,6 +14,7 @@
    - Voice-direction fields inside `src/episodes/epXX-*.ts` (`voiceProfiles`, `toneInstruction`, `audioEffect`), plus recompiling `dist/episodes/epXX-manifest.json` via `npm run build`
 2. **Files You Must NOT Touch**:
    - Never modify `../arma3-sg2-mod` or `../arma3-sg2-portal`.
+   - `VOICE-DIRECTOR` owns `docs/VOICE-BIBLE.md` and dialogue `audioEffect` DSP; never modify [`docs/MUSIC-BIBLE.md`](../MUSIC-BIBLE.md), [`docs/ART-BIBLE.md`](../ART-BIBLE.md), or musical **Score Cues** (owned by Stage 2d `MUSIC-DIRECTOR`).
    - Never alter narrative plot choices, branch logic, flags, or entity IDs in `docs/episodes/epXX-*.md` or `src/episodes/epXX-*.ts`; report any narrative voice mismatch to Stage 1 / Stage 2a.
 
 ---
@@ -40,3 +41,16 @@
 3. **Scene Audio Effects (`audioEffect`) & Phonetics**:
    - Tag lines with `none` (default), `goauld_symbiote` (dual-voice reverb), `radio_comms` (tactical field/Gate radio), or `sgc_intercom` (base PA).
    - Enforce phonetic consistency for Stargate vocabulary (`Chappa'ai`, `Naquadah`, `Goa'uld`, `Khnum`, etc.) per `docs/VOICE-BIBLE.md`, insert zero em-dashes, and run `npm run check` before reporting completion.
+
+---
+
+## 4. Studio Master, Pilot & Draft Hygiene (Ported Art Director Guardrails)
+
+1. **Dry Studio Master Rule**:
+   - `actorPrompt` and `toneInstruction` must specify dry, close-miked, room-neutral studio speech with zero baked cavern reverb, radio static, crowd ambience, or background music so downstream `audioEffect` DSP (`goauld_symbiote`, `radio_comms`, `sgc_intercom`) and Arma 3 3D spatial audio apply cleanly without double-reverb.
+2. **Extended Zero-Likeness & Franchise-Mimicry Hygiene**:
+   - **NEVER** include real-world actor names, franchised likeness targets, or mimicry cues (`"sounds like"`, `"impersonate"`, `"in the style of"`) anywhere in voice specs or line directions.
+3. **2-Pass Audition Lock & Cost-Control Pilot Discipline**:
+   - Before batch-voicing an Episode, pilot 1-2 signature audition lines per new Tier 1/2 voice in gitignored `.sg2-vault/drafts/` (always `--dry-run` first; explicit user confirmation required before any live paid render).
+   - Inspect sample rate, loudness, clipping, and Arma `.ogg` readiness before batching, and split large Episode voice batches cleanly across sequential sub-agent turns.
+   - Never commit binary audio files to Git; present listening review drafts with clickable `file://` links.

@@ -1,13 +1,14 @@
 /**
  * Deterministic Static Guardrails Audit (Gates 1-4) for arma3-sg2-story.
- * Enforces repository hygiene, 6-specialist guide budgets, sibling read-only boundaries,
- * glossary/ADR/Character, Voice & Art Bible sync, Episode Manifest parity, zero likeness prompts,
+ * Enforces repository hygiene, 7-specialist guide budgets, sibling read-only boundaries,
+ * glossary/ADR/Character, Voice, Art & Music Bible sync, Episode Manifest parity, zero likeness/composer prompts,
  * Brute-Force Fallbacks, zero orphan flags, and Thin Spatial Map entity ID parity.
  */
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../src/assets/render-music.ts';
 import { compileEpisodeManifest } from '../src/build-manifests.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
 import { computeTtsCacheKey, validateEpisodeManifest } from '../src/schema/manifest.ts';
@@ -26,6 +27,7 @@ const PERMANENT_DOC_EXACT = new Set([
   'docs/CHARACTER-BIBLE.md',
   'docs/VOICE-BIBLE.md',
   'docs/ART-BIBLE.md',
+  'docs/MUSIC-BIBLE.md',
   'docs/SEASON-1-BIBLE.md',
   'docs/BACKLOG.md',
 ]);
@@ -98,6 +100,7 @@ const REQUIRED_AGENT_GUIDES = [
   'DIALOGUE-WRITER.md',
   'VOICE-DIRECTOR.md',
   'ART-DIRECTOR.md',
+  'MUSIC-DIRECTOR.md',
   'LORE-VALIDATOR.md',
 ];
 const MAX_AGENT_DOC_LINES = 140;
@@ -207,6 +210,8 @@ if (!fs.existsSync(exampleEnvPath)) {
     'R2_ACCESS_KEY_ID',
     'R2_SECRET_ACCESS_KEY',
     'OPENAI_API_KEY',
+    'OPENROUTER_API_KEY',
+    'ELEVENLABS_API_KEY',
   ]) {
     if (!envEntries.has(secretKey)) {
       addViolation(
@@ -231,6 +236,24 @@ if (!fs.existsSync(exampleEnvPath)) {
       'OpenAI Image Env Template Guard',
       'example.env',
       'example.env must define a non-empty OPENAI_IMAGE_MODEL',
+    );
+  }
+  for (const musicModelKey of ['OPENROUTER_MUSIC_PILOT_MODEL', 'OPENROUTER_MUSIC_MASTER_MODEL']) {
+    if (!envEntries.get(musicModelKey)) {
+      addViolation(
+        'Gate 1',
+        'OpenRouter Music Env Template Guard',
+        'example.env',
+        `example.env must define a non-empty ${musicModelKey}`,
+      );
+    }
+  }
+  if (!envEntries.get('ELEVENLABS_MUSIC_MODEL')) {
+    addViolation(
+      'Gate 1',
+      'ElevenLabs Music Env Template Guard',
+      'example.env',
+      'example.env must define a non-empty ELEVENLABS_MUSIC_MODEL',
     );
   }
 }
@@ -325,12 +348,12 @@ const contextContent = fs.existsSync(contextPath) ? fs.readFileSync(contextPath,
 const contextTermMatches = [...contextContent.matchAll(/^\*\*([^*]+)\*\*:/gm)].map((m) =>
   m[1].trim(),
 );
-if (contextTermMatches.length < 33) {
+if (contextTermMatches.length < 35) {
   addViolation(
     'Gate 2',
     'Canonical Glossary Completeness',
     'CONTEXT.md',
-    `Expected at least 33 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
+    `Expected at least 35 canonical term headings (**Term**:), found ${contextTermMatches.length}`,
   );
 }
 
@@ -352,6 +375,7 @@ for (const prefix of [
   '0007-',
   '0008-',
   '0009-',
+  '0010-',
 ]) {
   if (!adrFiles.some((f) => f.startsWith(prefix))) {
     addViolation(
@@ -380,7 +404,12 @@ if (!fs.existsSync(readmePath)) {
   }
 }
 
-for (const reqDoc of ['docs/VOICE-BIBLE.md', 'docs/ART-BIBLE.md', 'docs/BACKLOG.md']) {
+for (const reqDoc of [
+  'docs/VOICE-BIBLE.md',
+  'docs/ART-BIBLE.md',
+  'docs/MUSIC-BIBLE.md',
+  'docs/BACKLOG.md',
+]) {
   if (!fs.existsSync(path.join(ROOT_DIR, reqDoc))) {
     addViolation('Gate 2', 'Required Story Governance Docs', reqDoc, `Missing required file ${reqDoc}`);
   }
@@ -394,6 +423,11 @@ const voiceBibleContent = fs.existsSync(voiceBiblePath)
 const artBiblePath = path.join(ROOT_DIR, 'docs/ART-BIBLE.md');
 const artBibleContent = fs.existsSync(artBiblePath)
   ? fs.readFileSync(artBiblePath, 'utf8')
+  : '';
+
+const musicBiblePath = path.join(ROOT_DIR, 'docs/MUSIC-BIBLE.md');
+const musicBibleContent = fs.existsSync(musicBiblePath)
+  ? fs.readFileSync(musicBiblePath, 'utf8')
   : '';
 
 const FORBIDDEN_ART_LIKENESS_PATTERNS = [
@@ -427,6 +461,48 @@ if (artBibleContent) {
       }
     }
   });
+}
+
+if (musicBibleContent) {
+  musicBibleContent.split('\n').forEach((lineText, idx) => {
+    for (const pattern of FORBIDDEN_MUSIC_HYGIENE_PATTERNS) {
+      const match = lineText.match(pattern);
+      if (match) {
+        addViolation(
+          'Gate 2',
+          'Music Bible Zero-Composer & Zero-Mimicry',
+          'docs/MUSIC-BIBLE.md',
+          `Forbidden composer, franchise title, or mimicry phrase "${match[0]}" found in docs/MUSIC-BIBLE.md`,
+          idx + 1,
+        );
+      }
+    }
+  });
+}
+
+const docsMusicDir = path.join(ROOT_DIR, 'docs/music');
+if (fs.existsSync(docsMusicDir) && fs.statSync(docsMusicDir).isDirectory()) {
+  const musicJsonFiles = walkFiles(docsMusicDir)
+    .filter((filePath) => filePath.endsWith('.json'))
+    .sort();
+  for (const jsonPath of musicJsonFiles) {
+    const relJsonPath = rel(jsonPath);
+    const rawJson = fs.readFileSync(jsonPath, 'utf8');
+    rawJson.split('\n').forEach((lineText, idx) => {
+      for (const pattern of FORBIDDEN_MUSIC_HYGIENE_PATTERNS) {
+        const match = lineText.match(pattern);
+        if (match) {
+          addViolation(
+            'Gate 2',
+            'Music Plan Zero-Composer & Zero-Mimicry',
+            relJsonPath,
+            `Forbidden composer, franchise title, or mimicry phrase "${match[0]}" found in ${relJsonPath}`,
+            idx + 1,
+          );
+        }
+      }
+    });
+  }
 }
 
 // ============================================================================
@@ -542,6 +618,23 @@ if (ep00Manifest) {
         'Art Bible Backdrop Parity',
         'docs/ART-BIBLE.md',
         `Backdrop "${backdropId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+      );
+    }
+  }
+
+  const referencedMusicTracks = new Set();
+  for (const [assetKey, entry] of Object.entries(ep00Manifest.assetLock ?? {})) {
+    if (entry?.kind === 'music_track') {
+      referencedMusicTracks.add(assetKey);
+    }
+  }
+  for (const trackId of [...referencedMusicTracks].sort()) {
+    if (!musicBibleContent.includes(`\`${trackId}\``)) {
+      addViolation(
+        'Gate 2',
+        'Music Bible Asset Parity',
+        'docs/MUSIC-BIBLE.md',
+        `Music track "${trackId}" from ${ep00DistRel} is not documented in docs/MUSIC-BIBLE.md`,
       );
     }
   }
