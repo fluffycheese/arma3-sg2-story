@@ -1301,6 +1301,42 @@
       "r2Key": "backdrops/portrait/sgc_controlroom.png",
       "mimeType": "image/png"
     },
+    "backdrop_scene_sgc_gate_hero_sterling": {
+      "sha256": "1d4fbc42a55e49fc4853e563cef01816164654fe379e6108dd64a993af305807",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/sgc_gate_hero_sterling.png",
+      "mimeType": "image/png"
+    },
+    "backdrop_scene_sgc_gate_hero_talia": {
+      "sha256": "c82eb1775454b0ee40563acb15fd98807511f2fec5288cda2c62010967013b08",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/sgc_gate_hero_talia.png",
+      "mimeType": "image/png"
+    },
+    "backdrop_scene_ep01_abydos_pyramid": {
+      "sha256": "40e7244da73ea09c28201f3b58e501dedf27e385d3d844ecb85dd4b82344c355",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/ep01_abydos_pyramid.png",
+      "mimeType": "image/png"
+    },
+    "backdrop_scene_ep02_forest_mine": {
+      "sha256": "370a3878f95ef1ad41333a426e71ee0cd24dfbbf7f964532f0d1f1901a0e70f3",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/ep02_forest_mine.png",
+      "mimeType": "image/png"
+    },
+    "backdrop_scene_ep08_arctic_hatak": {
+      "sha256": "1c24cd8c18e9db9ae50153d763b593e16150a5756477799a9eab61d462b33be9",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/ep08_arctic_hatak.png",
+      "mimeType": "image/png"
+    },
+    "backdrop_scene_ep10_volcanic_shipyard": {
+      "sha256": "3185076ef18246c2348711837de111fcb9b8d59cfb92926be066dba160655412",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/ep10_volcanic_shipyard.png",
+      "mimeType": "image/png"
+    },
     "theme_sg2_opening": {
       "sha256": "553daf33b3817a8f3d62eecd2a04aea0326e1b6deac4c99fc5edf578378866d1",
       "kind": "music_track",
