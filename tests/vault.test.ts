@@ -500,8 +500,16 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_portrait_sgc_gateroom_right',
       'backdrop_portrait_sgc_controlroom',
     ];
+    const expectedSceneBackdropKeys = [
+      'backdrop_scene_sgc_gate_hero_sterling',
+      'backdrop_scene_sgc_gate_hero_talia',
+      'backdrop_scene_ep01_abydos_pyramid',
+      'backdrop_scene_ep02_forest_mine',
+      'backdrop_scene_ep08_arctic_hatak',
+      'backdrop_scene_ep10_volcanic_shipyard',
+    ];
 
-    assert.equal(Object.keys(assetLock).length, 26);
+    assert.equal(Object.keys(assetLock).length, 32);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -526,6 +534,15 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       assert.ok(entry, `Expected required backdrop key "${key}" in assetLock`);
       assert.equal(entry.kind, 'backdrop');
       assert.equal(entry.r2Key, `backdrops/portrait/${key.replace('backdrop_portrait_', '')}.png`);
+      assert.equal(entry.mimeType, 'image/png');
+      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    }
+
+    for (const key of expectedSceneBackdropKeys) {
+      const entry = assetLock[key];
+      assert.ok(entry, `Expected required scene backdrop key "${key}" in assetLock`);
+      assert.equal(entry.kind, 'backdrop');
+      assert.equal(entry.r2Key, `backdrops/scenes/${key.replace('backdrop_scene_', '')}.png`);
       assert.equal(entry.mimeType, 'image/png');
       assert.match(entry.sha256, /^[a-f0-9]{64}$/);
     }
