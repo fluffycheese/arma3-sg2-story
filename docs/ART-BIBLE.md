@@ -134,7 +134,7 @@ All 7 Tier 1 regulars (`regular`) correspond 1:1 to `portrait_*` IDs in `src/epi
 
 ### 4.1 Major Callum "Cal" Mercer (`vis_mercer` / `portrait_mercer`)
 
-- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_mercer.png`, `character_refs/fullbody_mercer_temperate.png`)
+- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_mercer.png`, `character_refs/fullbody_mercer_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_mercer_desert.png`, `character_refs/fullbody_mercer_desert.png`)
 - **Culture Visual Guide:** `visual_sgc_usaf` (`sg2_mercer` / `vp_mercer`)
 - **Immutable Identity Block (Layer 1):** Caucasian male, late 30s to early 40s (`38-44`), lean athletic build, strong weathered jawline, short-cropped slightly tousled dark brown hair with **distinct salt-and-pepper silvering at the temples** and sideburns; creased expressive brow, steady blue-grey eyes with faint crow's feet, rugged short salt-and-pepper stubble beard, composed wry half-smirk conveying dry CSAR calm under fire.
 - **Wardrobe & Signature Loadout Overrides (Layer 2):** Crisp, newly issued solid unpatterned **dark flat olive-green (`#3D4A30`) SGC cotton-ripstop BDU jacket** with neat short fold/stand collar over a dark olive crewneck tee, covered front button placket, twin upper-arm flap pockets, **Left sleeve = subdued circular `SGC` winged-sword patch**, and **Right sleeve = subdued circular `SG-2` unit patch**; unified **matte charcoal-black Cordura tactical vest (`#1C2126`)** with matching charcoal-black dual chest magazine pouches and shoulder buckles; **single-ear black tactical comms headset** worn over left ear with curved boom mic crossing lower cheek and cable tucked down into collar.
@@ -159,7 +159,7 @@ All 7 Tier 1 regulars (`regular`) correspond 1:1 to `portrait_*` IDs in `src/epi
 
 ### 4.2 Dr. Julian "Jules" Sterling (`vis_sterling` / `portrait_sterling`)
 
-- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_sterling.png`, `character_refs/fullbody_sterling_temperate.png`)
+- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_sterling.png`, `character_refs/fullbody_sterling_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_sterling_desert.png`, `character_refs/fullbody_sterling_desert.png`)
 - **Culture Visual Guide:** `visual_sgc_civilian_academic` (`sg2_sterling` / `vp_sterling`)
 - **Immutable Identity Block (Layer 1):** Male, late 30s (`35-42`), slender academic build, refined sharp cheekbones and angular chin, faint five-o'clock jaw stubble; neat side-parted **warm medium-brown hair** with one loose lock curving across his right brow; thin **dark-rimmed rectangular-rounded wire-frame eyeglasses**; faintly fastidious, skeptical brow and pursed lips.
 - **Wardrobe & Signature Loadout Overrides (Layer 2):** **Brown herringbone tweed jacket** layered over a crisp **powder-blue button-down Oxford shirt** and loose **muted tan-grey necktie**, fitted slightly awkwardly beneath a heavy **matte charcoal-black MOLLE tactical plate carrier vest (`#1C2126`)** with waist pouches; **two gold-capped fountain pens** clipped upright side-by-side inside a black vest chest pocket on his left chest (third spare stowed inside his worn leather field satchel with rolled Cartouche rubbings); paired off-world with **crisp newly issued solid dark flat olive-green (`#3D4A30`) SGC cargo trousers** and clean matte black lace-up tactical combat boots.
@@ -179,7 +179,7 @@ All 7 Tier 1 regulars (`regular`) correspond 1:1 to `portrait_*` IDs in `src/epi
 
 ### 4.3 Talia of Abydos (`vis_talia` / `portrait_talia`)
 
-- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_talia.png`, `character_refs/fullbody_talia_temperate.png`)
+- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_talia.png`, `character_refs/fullbody_talia_temperate.png`); Wave 2 `talia_abydos` + Desert Recon pre-staged (`portraits/portrait_talia_abydos.png`, `character_refs/fullbody_talia_abydos.png`, `portraits/portrait_talia_desert.png`, `character_refs/fullbody_talia_desert.png`)
 - **Culture Visual Guide:** `visual_abydonian` (`sg2_talia` / `vp_talia`)
 - **Immutable Identity Block (Layer 1):** Middle Eastern / North African female, early 20s (`21-26`), graceful resilient posture, warm golden-olive complexion, expressive dark almond-shaped brown eyes, sculpted dark arched eyebrows, calm resolute mouth; **dark brunette hair** center-parted and **pulled back into a low nape bun** with soft loose curling strands framing her temples.
 - **Wardrobe & Signature Loadout Overrides (Layer 2):** **Sole deliberate weathered jacket exception:** **faded, weathered, slightly oversized olive-drab 1994 field jacket gifted by Daniel Jackson**, sleeves cuffed back, scuffed pocket flaps and faded chest name-tape strips, **visible stitched rectangular repair patch on upper left shoulder** and worn expedition sleeve patches; layered over a **soft earth-brown woven textured Abydonian scarf** wrapped warmly around her neck over a pale undershirt, beneath a clean light matte charcoal-black SGC tactical chest-and-belt harness (`#1C2126`, zero center-chest circular `"SGC"` harness patch); paired with **crisp newly issued solid unpatterned dark flat olive-green (`#3D4A30`) SGC BDU cargo trousers** bloused into clean matte black lace-up tactical combat boots. **Bio Portrait vs. Off-World Kit Split:** While her locked `1:1` Bio portrait (`portrait_talia.png`) cradles her **carved Abydonian sandstone hieroglyph tablet** (`B-007`), her off-world `kit_temperate_green` standing silhouette carries a **compact worn canvas-and-leather crossbody field translation satchel** resting neatly at her left hip and a **right drop-leg holstered `Beretta M9`**, keeping her hands completely free and empty at her sides with zero dangling rifle/carbine and zero center-chest circular `"SGC"` harness patch.
@@ -209,7 +209,7 @@ All 7 Tier 1 regulars (`regular`) correspond 1:1 to `portrait_*` IDs in `src/epi
 
 ### 4.4 Captain Simon Hale (`vis_hale` / `portrait_hale`)
 
-- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_hale.png`, `character_refs/fullbody_hale_temperate.png`)
+- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_hale.png`, `character_refs/fullbody_hale_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_hale_desert.png`, `character_refs/fullbody_hale_desert.png`)
 - **Culture Visual Guide:** `visual_sgc_usaf` (`sg2_hale` / `vp_hale`)
 - **Immutable Identity Block (Layer 1):** Male, late 20s (`27-32`), lean upright posture, clean-shaven angular face with crisp cleft chin, neatly trimmed **short dark chestnut-brown hair** tapered cleanly at the sides; sharp green-hazel eyes with intently knitted calculating brow and tightly focused straight mouth.
 - **Wardrobe & Signature Loadout Overrides (Layer 2):** Crisp, newly issued solid unpatterned **dark flat olive-green (`#3D4A30`) SGC cotton-ripstop BDU jacket and matching cargo trousers** with neat short fold/stand collar over dark olive crewneck tee, covered front placket, twin upper-arm flap pockets, **Left sleeve = subdued circular `SGC` winged-sword patch**, and **Right sleeve = subdued circular `SG-2` unit patch**, bloused into clean matte black lace-up tactical combat boots; worn beneath a **zip-front matte charcoal-black tactical vest (`#1C2126`)** packed in strict bilateral symmetry with **four identical olive-green rectangular C4 pouches** (two left, two right, 100% unobstructed); **black fingerless tactical gloves**. **Bio Portrait vs. Off-World Kit Split:** While his locked `1:1` Bio portrait (`portrait_hale.png`) showcases his **cyan-glowing Naquadah diagnostic tablet** (`B-007`), his off-world `kit_temperate_green` standing silhouette stows the diagnostic scanner inside a **closed matte-black utility pouch on his black rigger belt** (zero cyan glow anywhere) while his black fingerless-gloved hands hold a **full-scale 1997 carry-handle `M4A1` tactical carbine** across his lower waist at low ready cleanly below his four strictly symmetrical olive-green rectangular C4 chest pouches (two left, two right, 100% unobstructed), paired with a **holstered matte-black `Beretta M9`** on his right thigh drop-leg holster.
@@ -234,7 +234,7 @@ All 7 Tier 1 regulars (`regular`) correspond 1:1 to `portrait_*` IDs in `src/epi
 
 ### 4.5 Master Chief Marcus "Mac" Boone (`vis_boone` / `portrait_boone`)
 
-- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_boone.png`, `character_refs/fullbody_boone_temperate.png`)
+- **Vault Status:** `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_boone.png`, `character_refs/fullbody_boone_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_boone_desert.png`, `character_refs/fullbody_boone_desert.png`)
 - **Culture Visual Guide:** `visual_sgc_usaf` (`sg2_boone` / `vp_boone`)
 - **Immutable Identity Block (Layer 1):** Weathered Caucasian male, late 40s (`46-52`), broad powerful shoulders, rugged furrowed brow, **close-cropped steel-grey salt-and-pepper crewcut**, thick **full salt-and-pepper beard and mustache**; **distinct vertical scar slicing down through his right eyebrow and upper cheek**; weary yet hyper-vigilant pale grey-blue eyes.
 - **Wardrobe & Signature Loadout Overrides (Layer 2):** Crisp, newly issued solid unpatterned **dark flat olive-green (`#3D4A30`) SGC cotton-ripstop BDU jacket and matching cargo trousers** with neat short fold/stand collar over dark olive crewneck tee, covered front placket, twin upper-arm flap pockets, **Left sleeve = subdued circular `SGC` winged-sword patch**, and **Right sleeve = subdued circular `SG-2` unit patch** (zero camouflage print, zero mottled fading, zero mud or soot); worn under a heavy **matte charcoal-black MOLLE plate carrier (`#1C2126`)** loaded with five charcoal-black lower magazine pouches and a matching dual chest pouch; **diagonal brass linked 5.56mm rifle/SAW ammunition belt bandolier** slung from his left shoulder across his chest toward his right hip (paired off-world with `M249 SAW`).
@@ -288,6 +288,25 @@ All 7 Tier 1 regulars (`regular`) correspond 1:1 to `portrait_*` IDs in `src/epi
 - **Composable Formula & `3:2` Turnaround Template:**
   - *Formula:* `[vis_fraiser Layer 1 Identity] + [kit_on_base_blue (White Lab Coat Variant) / kit_service_formal / kit_off_duty] + [Neutral-Lit Cutout / Environmental Scene Lighting]`
   - *`character_ref` Turnaround Prompt:* `3:2 horizontal turnaround sheet on a flat neutral bunker-grey (#172130) background in gritty inked graphic-novel illustration style with bold charcoal ink outlines. Left two-thirds: full-body front, three-quarter, and side-profile views of [vis_fraiser Layer 1 Identity] in crisp white lab coat with stethoscope, caduceus badge, dark olive utility shirt, SGC trousers, and practical low-heeled base shoes. Right third: three expression insets (gentle bedside warmth, focused triage intensity, unwavering command override). Consistent proportions, zero HUD text or watermarks.`
+
+### 4.8 Pre-Staged Off-World Climate Cutouts Vault Registry (Wave 2: Desert Recon & ep01 Abydos - Ready for ep01+ assetLock)
+
+All 12 Wave 2 neutral-lit transparent cutouts (`1024x1024` `portrait` masters and `1024x1536` `character_ref` standing masters) are verified and stored in Cloudflare R2 (`sg2-media-vault`), ready for direct `assetLock` pinning in `ep01`+ manifests without re-rendering.
+
+| Asset ID | `r2Key` | `kind` | `mimeType` | `sha256` |
+|---|---|---|---|---|
+| `portrait_mercer_desert` | `portraits/portrait_mercer_desert.png` | `portrait` | `image/png` | `4bcc33a3bcbc4e1df2c191b655509e288f0c827c55976846e3f4d5e0767288e3` |
+| `fullbody_mercer_desert` | `character_refs/fullbody_mercer_desert.png` | `character_ref` | `image/png` | `96b080112ef213c63b0a110c6143583f7d5c19330ddd9554e6bb3811e46769aa` |
+| `portrait_hale_desert` | `portraits/portrait_hale_desert.png` | `portrait` | `image/png` | `3cfa1a60813588e95f0312d095bbbbbc1046a5c9edef7e164363306c50b23922` |
+| `fullbody_hale_desert` | `character_refs/fullbody_hale_desert.png` | `character_ref` | `image/png` | `7a4a185190873f0883282c8ba24d91b00b8695500411d777e955de05a82dc5dd` |
+| `portrait_boone_desert` | `portraits/portrait_boone_desert.png` | `portrait` | `image/png` | `b933e06466a551bb7c334946d0416f606861d8586d61b27e5e2ee5817b88d596` |
+| `fullbody_boone_desert` | `character_refs/fullbody_boone_desert.png` | `character_ref` | `image/png` | `378dc9ee82b4b1bead906ef50403a4fe0804ab5490da7b6a17d14c103916fbc0` |
+| `portrait_sterling_desert` | `portraits/portrait_sterling_desert.png` | `portrait` | `image/png` | `f804ea85d2060bbc9a049661a0a31ba14a459fec2bf5967bc0d723269de4ae35` |
+| `fullbody_sterling_desert` | `character_refs/fullbody_sterling_desert.png` | `character_ref` | `image/png` | `25435ce17fffc424b834034bac6407a7f4240f3fe1574fdc840b606a4431124e` |
+| `portrait_talia_abydos` | `portraits/portrait_talia_abydos.png` | `portrait` | `image/png` | `0d657102fa19547e1364cf961e827e45d9f3b12bcab1a70df122f56244cf994d` |
+| `fullbody_talia_abydos` | `character_refs/fullbody_talia_abydos.png` | `character_ref` | `image/png` | `8ba31e90b6809f0582d03f47835ea688d0d3373e3c6ff5cdf5f506f209720d24` |
+| `portrait_talia_desert` | `portraits/portrait_talia_desert.png` | `portrait` | `image/png` | `ab3da0b857cd7ba25cbbe1055dcef841f742f6e5c8679cf17eadc52a7183556e` |
+| `fullbody_talia_desert` | `character_refs/fullbody_talia_desert.png` | `character_ref` | `image/png` | `3f28a02448f886779ca1c571ce06118cebaa9b82b2e1d9de1979e78c0c74d42d` |
 
 ---
 
