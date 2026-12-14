@@ -1206,13 +1206,13 @@
       "mimeType": "image/png"
     },
     "fullbody_talia_temperate": {
-      "sha256": "812446da935a1ec5bda7130aacfeb65149a7baf6b3aeb9cb441a72f0cd2bbc6c",
+      "sha256": "191058998c8f0ecc3b35e5a81e718cf4a14a937d14cd8e3dcd038dbee4ba8915",
       "kind": "character_ref",
       "r2Key": "character_refs/fullbody_talia_temperate.png",
       "mimeType": "image/png"
     },
     "fullbody_hale_temperate": {
-      "sha256": "239fb64dbeb2da73ca606741a36a5cbdffa056de196ba07478e949d6b9340bf9",
+      "sha256": "df0b7b23a804959f4da980a5f822ed6fd37cd3c4d52adfc233dc1d06d353079a",
       "kind": "character_ref",
       "r2Key": "character_refs/fullbody_hale_temperate.png",
       "mimeType": "image/png"
