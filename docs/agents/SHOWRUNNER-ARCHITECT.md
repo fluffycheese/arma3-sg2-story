@@ -10,8 +10,8 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
 ## File Ownership Boundary
 
 1. **Files You Own (Stage 1 Scope)**:
-   - [`CONTEXT.md`](../../CONTEXT.md) (33 canonical domain terms and `_Avoid_` synonyms)
-   - [`docs/adr/*.md`](../adr/) (`0001..0009-*.md` and future Architectural Decision Records)
+   - [`CONTEXT.md`](../../CONTEXT.md) (36 canonical domain terms and `_Avoid_` synonyms)
+   - [`docs/adr/*.md`](../adr/) (`0001..0011-*.md` and future Architectural Decision Records)
    - [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md), and [`docs/BACKLOG.md`](../BACKLOG.md)
    - `docs/episodes/epXX-*.md` (Per-Episode Storyboard, **Thin Spatial Map** entity IDs, Mermaid graph, and flag payoff table)
    - [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md), and `docs/agents/*.md`
@@ -34,7 +34,11 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
    - Rough Season pitches may cite `Scouted` mods, but **NEVER lock** `docs/episodes/epXX-*.md` until all required mods are `Verified` in `../arma3-sg2-mod`.
 3. **Alternate-POV / Guest Detachment Cap**:
    - Limit Alternate-POV **Guest Detachment** Episodes (e.g. Ep 6 Talia vs. Hathor) to **at most 1 per Season**, keeping core SG-2 members present via `radio_comms` **Portrait Dialogue** check-ins.
-4. **Storyboard Locking Checklist**:
+4. **Episodic Pacing, Dual Dialogue & Anti-Clone Strategy ([`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md))**:
+   - Structure standard off-world **Episodes** around **~75 to 90 minutes** with **3 Compulsory Major POIs + up to 3 Optional Tactical Side POIs** (every optional POI must modify main-mission intel, routes, lore, or enemy strength); keep tighter compound episodes (`ep06`, `ep09`) at **~45 to 60 minutes** and `ep00` at **~15 to 20 minutes** non-combat **SGC Hub** onboarding.
+   - Enforce **Zero Passive Cutscenes** in **Portrait Dialogue** (including brief waypoint-triggered alternate-speaker vignettes) and use non-blocking **Field Banter** for voiced real-time movement/combat reactivity.
+   - Blend all **5 Tactical Pillars** (RPG Dialogue, Stealth/Recon, Medium-Range Maneuver, Interior/Compound CQB, Planet-Specific Environmental/ROE Modifier), rotate across the **5 Structural Archetypes** (`Expedition Trail`, `Hub-and-Spoke Powderkeg`, `Hot Drop / Inverted Posture`, `Forensic / Strict-ROE Thriller`, `Coordinated Multi-Front Raid`), and enforce the **Adjacent-Episode Anti-Clone Rule** (back-to-back Episodes may never repeat the same Archetype, opening Gate state, or ending beat).
+5. **Storyboard Locking Checklist**:
    - Every `docs/episodes/epXX-*.md` MUST lock: Canon Timeline Anchor, `Verified` modlist status (**Season Core Modpack** + **Episode Add-On Modpack**), `protagonistUnitId` + **Thin Spatial Map** IDs (`Units`, `Zones`, `Triggers`), 3-lane beats + **Specialist Interjections** + **Brute-Force Fallbacks**, Mermaid `flowchart TD` diagram (quoted labels, zero HTML tags), and **World State Flag** Payoff Table matching [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md).
-5. **Glossary, ADR & Hygiene**:
-   - Keep all 33 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` strictly `<= 140` lines and `<= 10,240` bytes; use `.yaml` only; insert zero em-dashes anywhere.
+6. **Glossary, ADR & Hygiene**:
+   - Keep all 36 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` strictly `<= 140` lines and `<= 10,240` bytes; use `.yaml` only; insert zero em-dashes anywhere.
