@@ -91,3 +91,28 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 - **Context & Design**:
   - Build a local `VOICE-DIRECTOR` audition CLI (`npm run voice:render`) mirroring `art:render` and `music:render` with `--dry-run` default, explicit `--live` user confirmation gate, and gitignored `.sg2-vault/drafts/` staging.
   - Enforce `VOICE-DIRECTOR.md` Section 4 guardrails: verify Dry Studio Master purity (zero baked cavern reverb, radio static, or **Score Cue** music), run `$0` `inspect-audio` QA (sample rate, loudness, clipping, Arma `.ogg` readiness), and lock 1-2 signature audition lines per Tier 1/2 voice before batch-voicing full Episodes.
+
+---
+
+## 3. Narrative, Antagonist & Schema Production Queue
+
+### `B-009` · Recurring Tier 2 Antagonist: First Prime Bak'en (`House Khnum` Field Nemesis)
+- **Status**: Queued (Pending Stage 2b & Stage 2c Locks)
+- **Target Slot**: Pre-`ep01` Voice & Visual Casting Pass
+- **Context & Design**:
+  - Lock **First Prime Bak'en**'s Tier 2 `recurring_guest` **Voice Profile** in `docs/VOICE-BIBLE.md` (Stage 2b `VOICE-DIRECTOR`) and **Visual Profile** + `1:1` portrait / `character_ref` turnaround in `docs/ART-BIBLE.md` (Stage 2c `ART-DIRECTOR`, inheriting `visual_jaffa` / `Ram-Guard` motifs without registering placeholder IDs prematurely).
+  - Detail Bak'en's recurring Season 1 tactical rivalry beats with **Major Cal Mercer** and **Master Chief Mac Boone** from the `ep01` Quarry Mines cave-in and `Pel'kesh` loss through `ep10`.
+
+### `B-010` · Episode 0 Prologue Rewrite (`ep00-prologue.md` + `ep00-prologue.ts`)
+- **Status**: Queued (Stage 1 Storyboard Locked in [`docs/SEASON-1-BIBLE.md`](SEASON-1-BIBLE.md) §4)
+- **Target Slot**: Synchronized Stage 1 -> Stage 2a Overhaul
+- **Context & Design**:
+  - Overhaul `docs/episodes/ep00-prologue.md` (Stage 1) and `src/episodes/ep00-prologue.ts` + `dist/episodes/ep00-manifest.json` (Stage 2a) to match the locked non-combat 4-beat structure: Guided SGC Base Tour (Hale MALP telemetry; Boone + Sterling Armory callback) -> Fraiser Infirmary clinical review -> 8-Commander SG Orientation Seminar -> Private Hammond 1-on-1 at the Observation Window cold-opening into `theme_sg2_opening` (`B-006`).
+  - Reconcile Section 7 (`Season 1 Consequence Matrix`) and `scripts/audit-gates.mjs` Gate 4 spatial IDs (`Control Room`, `Gate / MALP Bay`, `Armory`, `Infirmary`, `Briefing Room`, `Observation Window`) atomically during the same Stage 1 -> Stage 2a pass.
+
+### `B-011` · `Field Banter` & Playable Vignette Manifest Schema Extension + Stage 0 `ep01` Mod Verification
+- **Status**: Queued (Required Before Locking `docs/episodes/ep01-*.md`)
+- **Target Slot**: Pre-`ep01` Schema & Stage 0 Mod Gate
+- **Context & Design**:
+  - Extend `src/schema/manifest.ts` and `src/build-manifests.ts` per [`ADR-0011`](adr/0011-field-banter-and-episodic-poi-pacing.md) to support typed `fieldBanter` triggers/exchanges (carrying TTS cache keys and `audioEffect` tags) plus node-level speaker POV overrides (enabling waypoint-triggered playable vignettes such as captive Jules at the Abydos DHD without passive cutscenes).
+  - Run Stage 0 (`LORE-MOD-RESEARCHER`) against `../arma3-sg2-mod` to verify the `Stargate ARMA Beta` Death Glider static/`UnitPlay` asset and remaining `Scouted` `ep01` desert civilian, ruins, and weapons Workshop mods before Stage 1 locks `docs/episodes/ep01-*.md`.

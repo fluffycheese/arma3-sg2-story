@@ -37,7 +37,7 @@ We operate under six non-negotiable rules:
 - Agents operating inside `arma3-sg2-story` MUST **NEVER** write, edit, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`. Downstream repos pull updates read-only after promotion to `main`.
 
 ### 6. Canonical Terminology, Strict `.yaml` Extensions & Zero Em-Dashes
-- Stick strictly to the 35 canonical terms defined in [`CONTEXT.md`](CONTEXT.md) (avoiding deprecated synonyms listed under `_Avoid_`).
+- Stick strictly to the 36 canonical terms defined in [`CONTEXT.md`](CONTEXT.md) (avoiding deprecated synonyms listed under `_Avoid_`).
 - Always use `.yaml` (never `.yml`) for any YAML configuration files.
 - Never use em-dashes (Unicode U+2014 or HTML em-dash entity) anywhere in dialogue lines, documentation, code comments, specs, or commit messages (use colons `:`, spaced hyphens ` - `, middots ` · `, commas, or parentheses instead).
 
@@ -133,8 +133,8 @@ We operate under six non-negotiable rules:
 
 | Artifact | Purpose | Owner Stage |
 |---|---|---|
-| [`CONTEXT.md`](CONTEXT.md) | 35 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/adr/0001..0010-*.md`](docs/adr/) | Core architectural decisions across all 3 repos | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`CONTEXT.md`](CONTEXT.md) | 36 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`docs/adr/0001..0011-*.md`](docs/adr/) | Core architectural decisions across all 3 repos | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md) | SG-2 & SGC Hub personalities, idioms & arcs | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) | Canon anchor, Khnum 4-to-2 Finale arc, Ep 0 + Ep 1-10 roadmap & Consequence Matrix | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/BACKLOG.md`](docs/BACKLOG.md) | Deferred pitches, crossover seeds & brainstorm log | Stage 1 (`SHOWRUNNER-ARCHITECT`) |

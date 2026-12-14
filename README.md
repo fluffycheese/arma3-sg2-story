@@ -28,7 +28,7 @@ Authoritative upstream source of truth for **Stargate SG-2**: canonical domain g
 
 ## Key Documents
 
-- [`CONTEXT.md`](CONTEXT.md): Canonical 35-term ubiquitous language glossary and `_Avoid_` synonyms.
+- [`CONTEXT.md`](CONTEXT.md): Canonical 36-term ubiquitous language glossary and `_Avoid_` synonyms.
 - [`AGENTS.md`](AGENTS.md): Showrunner persona, core rules, 7-specialist pipeline, coordinator hygiene, and git workflow (`CLAUDE.md` and `GEMINI.md` symlink here).
 - [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md): SG-2 and SGC Hub personalities, speech idioms, and Season 1 arcs.
 - [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md): **Culture Voice Guides**, 3-tier casting, likeness-safe acoustic prompts, phonetic glossary, and `audioEffect` rules.
@@ -49,6 +49,7 @@ Authoritative upstream source of truth for **Stargate SG-2**: canonical domain g
   - [`0008-external-media-asset-vault-and-hybrid-voice-overrides.md`](docs/adr/0008-external-media-asset-vault-and-hybrid-voice-overrides.md)
   - [`0009-provider-agnostic-visual-direction-and-art-bible.md`](docs/adr/0009-provider-agnostic-visual-direction-and-art-bible.md)
   - [`0010-provider-agnostic-musical-direction-and-music-bible.md`](docs/adr/0010-provider-agnostic-musical-direction-and-music-bible.md)
+  - [`0011-field-banter-and-episodic-poi-pacing.md`](docs/adr/0011-field-banter-and-episodic-poi-pacing.md)
 
 ---
 

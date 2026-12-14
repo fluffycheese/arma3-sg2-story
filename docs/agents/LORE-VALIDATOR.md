@@ -27,7 +27,7 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 
 ## Gate 2: Canon, Glossary, Mod Gate, Voice, Visual & Musical Fidelity
 
-- [ ] All 35 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0010+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
+- [ ] All 36 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0011+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
 - [ ] Storyboards and manifests conform to [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) without contradicting *Stargate SG-1* Season 1 canon, and any locked Episode (`ep01+`) confirms `Verified` mod status in `../arma3-sg2-mod`.
 - [ ] All `vp_*` profiles and `cultureVoiceId` references align with [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md) and [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), Tier 1 regulars have unique optional `openaiVoice` hints, and zero real-world actor names or impersonation cues appear in prompts.
 - [ ] [`docs/ART-BIBLE.md`](../ART-BIBLE.md) preserves Zero-Likeness, Zero-Living-Artist, and Zero-Baked-HUD-Text hygiene, and all `portrait_*` and `backdrop_*` (`kind: 'backdrop'`) IDs match 1:1 across `docs/ART-BIBLE.md`, compiled manifests, and `assetLock` entries.
@@ -45,7 +45,7 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 
 ## Gate 4: Zero Orphan Flags, Spatial Parity & Repo Boundaries
 
-- [ ] Every emitted `flag_*`, `unlock_*`, and `alliance_*` in `docs/episodes/epXX-*.md` and compiled manifests appears in Section 6 (`Season 1 Consequence Matrix`) of `docs/SEASON-1-BIBLE.md` with an explicit downstream payoff.
+- [ ] Every emitted `flag_*`, `unlock_*`, and `alliance_*` in `docs/episodes/epXX-*.md` and compiled manifests appears in Section 7 (`Season 1 Consequence Matrix`) of `docs/SEASON-1-BIBLE.md` with an explicit downstream payoff.
 - [ ] Required **Thin Spatial Map** (`mission.sqm`) IDs (`sg2_*`, `npc_*`, `zone_*`, `trig_*`) match 1:1 between `docs/episodes/epXX-*.md` and compiled manifests.
 - [ ] Neither `../arma3-sg2-mod` nor `../arma3-sg2-portal` contains any edits (`git status -s` clean).
 
@@ -58,6 +58,6 @@ If any gate fails: return a structured failure report naming the failing gate, r
 | Audit Gate | Status | Notes |
 |---|---|---|
 | Gate 1: Build, Manifests, Symlinks & Hygiene | PASS / FAIL | `npm run check`, symlinks, 7 agent guide budgets, zero em-dashes |
-| Gate 2: Canon, Mod Gate, Voice, Visual & Musical Fidelity | PASS / FAIL | `CONTEXT.md` 35 terms, ADRs, `VOICE-BIBLE.md`, `ART-BIBLE.md`, `MUSIC-BIBLE.md`, zero-likeness/zero-composer, `Verified` mods |
+| Gate 2: Canon, Mod Gate, Voice, Visual & Musical Fidelity | PASS / FAIL | `CONTEXT.md` 36 terms, ADRs, `VOICE-BIBLE.md`, `ART-BIBLE.md`, `MUSIC-BIBLE.md`, zero-likeness/zero-composer, `Verified` mods |
 | Gate 3: Choice Integrity & Fallbacks | PASS / FAIL | 3 lanes, `protagonistUnitId`, Specialist Interjections, 100% Brute-Force Fallbacks |
 | Gate 4: Zero Orphan Flags & Spatial Parity | PASS / FAIL | Season Consequence Matrix coverage, `mission.sqm` entity ID parity, clean sibling repos |

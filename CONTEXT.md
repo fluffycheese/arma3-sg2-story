@@ -48,6 +48,10 @@ _Avoid_: Ragdoll, dead state, prisoner script
 A conversation interaction presenting a static 2D character portrait alongside branching player dialogue options and NPC responses.
 _Avoid_: Cutscene, talking head, radio chat
 
+**Field Banter**:
+A non-blocking, trigger- or condition-driven voiced squad exchange that plays during real-time movement or combat without halting player control or opening a choice menu.
+_Avoid_: Walk-and-talk script, ambient bark, radio cutscene
+
 **Dialogue Graph**:
 The declarative, statically validated tree of Portrait Dialogue nodes, player choices, Specialist Interjections, Brute-Force Fallbacks, and World State Flag mutations authored for an Episode.
 _Avoid_: Raw SQF script, conversation file, stringtable
