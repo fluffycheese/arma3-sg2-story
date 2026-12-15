@@ -84,8 +84,8 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
 
 | `VoiceProfile` | Character | Culture ID | Target Debut | Status |
 |---|---|---|---|---|
-| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `ep01` | Spec locked in §4.1; `tier2-v1` ElevenLabs previews staged (pending Voice Lab slot selection) |
-| `vp_baken` | First Prime Bak'en | `culture_jaffa` | `ep01` | Spec locked in §4.1 (paced); `tier2-v1` ElevenLabs previews staged (pending Voice Lab slot selection) |
+| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `ep01` | Spec updated in §4.1 (non-native Egyptian Arabic ESL, zero British/RP); shootout staged: `Seyfi` (`KmfXvKGCgN7Lk3Xy5xZt`, Slot 9/10 candidate, `kasuf_seyfi_banter.wav`) vs. `kasuf_v3_p1..3` Voice Design previews (pending user choice; Slot 10/10 free) |
+| `vp_baken` | First Prime Bak'en | `culture_jaffa` | `ep01` | Locked (`YVZEUdYBt7m9hsnGPzRv`, Slot 8/10); R2 ref `voice/auditions/vp_baken_ref.wav` (`627faf31f9152bf5bda0985bbdab4fa90e0ea86d18ee312d718ac167f747ad96`) |
 | `vp_khnum` | Lord Khnum | `culture_goauld` | `ep01` / `ep08` | Spec locked in §4.1 (`goauld_symbiote` DSP at runtime); `tier2-v1` ElevenLabs previews staged (pending Voice Lab slot selection) |
 | `vp_hathor` | Hathor | `culture_goauld` | `ep07` | Pending Ep 7 Stage 0 acoustic recon |
 | `vp_rebel_warlord` | Rebel Jaffa Warlord | `culture_jaffa` | `ep09` | Pending Ep 9 Stage 2b lock |
@@ -116,6 +116,8 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
   - `'none'` in face-to-face **Portrait Dialogue** (`ep01`, `ep06`, `ep10`) so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master.
   - `'radio_comms'` on intercepted tactical and overwatch transmissions (`ep05`, `ep08`) where downstream DSP applies field radio bandpass and squelch.
 - **Optional `openaiVoice` Adapter Hint:** `ballad` (non-colliding optional adapter hint; distinct from all Tier 1 regular hints `cedar`, `fable`, `coral`, `echo`, `onyx`, `ash`, `nova`).
+- **Locked ElevenLabs `elevenlabsVoiceId`:** `YVZEUdYBt7m9hsnGPzRv` (`SG2 First Prime Baken`, saved from `baken_v1_p1` preview `YVZEUdYBt7m9hsnGPzRv` -> `YVZEUdYBt7m9hsnGPzRv`, Voice Lab Slot 8/10).
+- **R2 Vault Golden Reference:** `voice/auditions/vp_baken_ref.wav` (`sha256`: `627faf31f9152bf5bda0985bbdab4fa90e0ea86d18ee312d718ac167f747ad96`).
 
 #### Elder Kasuf (`vp_kasuf`)
 
@@ -123,20 +125,20 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
 - **`cultureVoiceId`:** `culture_abydonian`
 - **`role`:** Elder Leader of Nagada (Abydos) - Nagada's elder patriarch, father of Sha're and Skaara, and adoptive family guardian to orphaned Talia (not Talia's biological father)
 - **Acoustic Spec:**
-  - **`ageRange`:** `56-64`
+  - **`ageRange`:** `58-64`
   - **`gender`:** `male`
-  - **`timbre`:** `warm weathered paternal baritone`
-  - **`accent`:** `gentle North African / Egyptian rhythmic English`
-  - **`cadence`:** `alert engaged conversational warmth (~185-200 WPM)`
+  - **`timbre`:** `warm weathered baritone`
+  - **`accent`:** `thick, unmistakable non-native Egyptian Arabic second-language English (rolled/tapped R sounds, heavy throat and dental consonants, non-native vowel coloring; zero British/RP or American accent)`
+  - **`cadence`:** `steady earnest momentum (~160-185 WPM) with word-by-word conviction, avoiding trailing-off`
   - **`deliveryTraits`:**
     - `warm, protective hospitality as Nagada's elder patriarch and adoptive family guardian to Talia`
-    - `alert, engaged conversational momentum (~185-200 WPM) with zero fragility or theatrical weeping`
-    - `learned, uncontracted English syntax with crisp pronunciation of proper names and earnest urgency`
+    - `steady earnest momentum (~160-185 WPM) with word-by-word conviction, avoiding trailing-off or theatrical weeping`
+    - `simple direct uncontracted second-language English spoken with heavy Arabic consonant weight`
     - `quiet steel beneath gentle bearing when pleading for captured scholars and kin`
 - **Dry Studio Master `actorPrompt`:**
-  > `Affect: Alert, animated 58-year-old Abydonian community leader and protective father with a warm, weathered paternal baritone, earnest urgency, and lively human warmth, never delicate or melodramatic. Accent: Natural Egyptian and North African rhythmic English with warm open vowels and nimble inflection, free of caricature. Cadence: Alert, brisk everyday conversational warmth (~195-210 WPM) with quick forward momentum, tight clause transitions, and zero drawn-out pauses. Diction: Fluent uncontracted English syntax spoken swiftly and naturally with clean crisp consonants, never trailing off. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.`
-- **`persona`:** `Warm weathered paternal baritone; Nagada's elder patriarch (father of Sha're and Skaara, adoptive family guardian to Talia) speaking alert uncontracted English (~185-200 WPM) with gentle North African rhythmic warmth.`
-- **`defaultTone`:** `Warm, alert paternal earnestness delivered as dry close-miked studio speech.`
+  > `Affect: 58-64 year old native Egyptian and Middle Eastern desert village patriarch who recently learned English as a second language, carrying a warm weathered baritone, earnest word-by-word conviction, and protective gravity. Accent: Thick, unmistakable non-native Egyptian Arabic accent with rolled and tapped R sounds, heavy throat and dental consonants, and non-native vowel coloring; explicitly zero British accent, zero British RP, zero standard American accent, and zero polished Western theater elocution. Cadence: Steady earnest momentum (~160-185 WPM), moving forward cleanly without dragging or trailing off. Diction: Direct uncontracted second-language English spoken earnestly word by word with solid Arabic consonant weight. Studio: Dry close-mic recording on a pristine studio condenser microphone with full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real elder in the room, never like a polished voice-over announcer.`
+- **`persona`:** `Warm weathered baritone; Nagada's 58-64 year old desert village patriarch (father of Sha're and Skaara, adoptive family guardian to Talia) speaking direct second-language English (~160-185 WPM) with a thick non-native Egyptian Arabic accent, rolled/tapped R sounds, heavy throat and dental consonants, and earnest word-by-word conviction.`
+- **`defaultTone`:** `Earnest word-by-word urgency in a thick non-native Egyptian Arabic accent delivered as dry close-miked studio speech.`
 - **`audioEffect` Usage Rule:**
   - `'none'` across face-to-face **Portrait Dialogue** in Nagada (`ep01`) and return Abydos dispatches so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master.
 - **Optional `openaiVoice` Adapter Hint:** `sage` (non-colliding optional adapter hint; distinct from all Tier 1 regular hints and `vp_baken`'s `ballad`).
@@ -187,13 +189,14 @@ All TTS requests built by `src/assets/render-voice.ts` resolve Stargate vocabula
 | `Bak'en` | `bahk-EN` | `BAH-ken` | Stargate Term |
 | `Pel'kesh` | `pel-KESH` | `PEL-kesh` | Stargate Term |
 | `Ha'tak` | `hah-TAHK` | `HAH-tak` | Stargate Term |
-| `Abydos` | `ah-BYE-dohs` | `uh-BYE-duhs` | Stargate Term |
+| `Abydos` | `ah-BYE-doss` (`ah-buy-doss` in `SPOKEN_INPUT_GLOSSARY` / ElevenLabs dictionaries) | `ah-BYE-doss` (`ah-buy-doss` in `SPOKEN_INPUT_GLOSSARY` / ElevenLabs dictionaries; voiceless `-doss`) | Stargate Term |
 | `Nagada` | `nah-GAH-dah` | `nuh-GAH-duh` | Stargate Term |
 | `Skaara` | `SKAH-rah` | `SKAR-uh` | Stargate Term |
+| `Ma'tok` | `mah-TOHK` | `MAH-tok` | Stargate Term |
 | `DHD` | `D-H-D` | `D-H-D` | SGC Acronym |
 | `GDO` | `G-D-O` | `G-D-O` | SGC Acronym |
 | `MALP` | `malp` | `malp` | SGC Acronym |
 | `CSAR` | `see-sar` | `see-sar` | SGC Acronym |
 | `ROE` | `R-O-E` | `R-O-E` | SGC Acronym |
 
-*Supplemental Season 1 proper noun and military callout note:* `SPOKEN_INPUT_GLOSSARY` and ElevenLabs pronunciation dictionaries also normalize `Teal'c` (`tee-ulk`), `Ma'tok` (`mah-tok`), `Zat'nik'tel` (`zat-nik-tel`), `Chulak` (`choo-lahk`), `Shak'l` (`shack-ul`, stressing the first syllable like *"shackle"*, Chulak's rival First Prime under Apophis in `docs/CHARACTER-BIBLE.md` §7 and `ep06`), `Kasuf` (`kah-soof`), `Tek'ma'te` (`tek-mah-tay`), `Naquadria` (`nah-kwah-dree-uh`), `DEVGRU` (`dev-groo`), and `0800 hours` (`oh eight hundred hours`) alongside `SGC`, `SG-1`, and `SG-2`. The 19 core entries in the table above match `PHONETIC_GLOSSARY` in `src/assets/render-voice.ts` 1:1.
+*Supplemental Season 1 proper noun and military callout note:* `SPOKEN_INPUT_GLOSSARY` and the 53-rule ElevenLabs pronunciation dictionaries normalize `Abydos` / `Abydos's` (`ah-buy-doss` / `ah-buy-doss's` in both registers, replacing `ah-BYE-dohs` / `uh-BYE-duhs` in `PHONETIC_GLOSSARY`), `Abydonian` / `Abydonian's` / `Abydonians` (`ab-ih-doh-nee-uhn` / `ab-ih-doh-nee-uhn's` / `ab-ih-doh-nee-uhnz`), `all-SG-leaders` (`all S G leaders`), `Teal'c` (`tee-ulk`), `Ma'tok` (`mah-tok`), `Zat'nik'tel` (`zat-nik-tel`), `Chulak` (`choo-lahk`), `Shak'l` (`shack-ul`, stressing the first syllable like *"shackle"*, Chulak's rival First Prime under Apophis in `docs/CHARACTER-BIBLE.md` §7 and `ep06`), `Kasuf` (`kah-soof`), `Tek'ma'te` (`tek-mah-tay`), `Naquadria` (`nah-kwah-dree-uh`), `DEVGRU` (`dev-groo`), and `0800 hours` (`oh eight hundred hours`) alongside `SGC`, `SG-1`, and `SG-2`. The 20 core entries in `PHONETIC_GLOSSARY` (`src/assets/render-voice.ts`) carry the instruction-hint spellings, while `SPOKEN_INPUT_GLOSSARY` and the synced ElevenLabs alias dictionaries govern runtime TTS pronunciation across both registers.

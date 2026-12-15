@@ -33,6 +33,7 @@
 2. **Three-Lane Agency, Inquiry Hubs & Alternate-POV Support**:
    - Major **Portrait Dialogue** choice points offer distinct options across `sardonic`, `diplomatic`, and `pragmatic` lanes tuned to the Episode's `protagonistUnitId` (Mercer's dry CSAR cadence by default, or Talia's formal literalist irony and tactical resolve in an Alternate-POV **Guest Detachment** Episode).
    - Conversations may also use looping `inquiry_hub` lore menus and consequence-free 3-lane story beats (without forcing artificial **World State Flags**).
+   - Enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md)'s **Anti-Menu-Bloat, Single-Owner Exposition & `player_lanes` Voiced Reactivity** rules on every **Dialogue Graph**: every `player_lanes` choice MUST trigger distinct voiced NPC reactivity or state divergence (zero silent convergence onto identical `nextNodeId` + state), assign each lore topic to one `inquiry_hub` owner, and avoid solo traversal menus or stacked same-speaker `player_lanes`. Honor sequential `lines[0..n-1]` playback and cross-zone 3D walk boundaries (`nextNode.zoneId !== currentNode.zoneId`).
 3. **Character Voice Fidelity**:
    - **Mercer (`vp_mercer`)**: Dry 1990s O'Neill-style deadpan wit + "No Man Left Behind" CSAR resolve.
    - **Sterling (`vp_sterling`)**: Fussy British/New England academic complaints + quiet courage under fire.

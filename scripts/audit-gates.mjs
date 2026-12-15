@@ -736,6 +736,27 @@ if (ep00Manifest) {
       'Expected at least one node with kind "player_lanes"',
     );
   }
+  for (const laneNode of playerLaneNodes) {
+    const laneChoices = laneNode.choices ?? [];
+    if (laneChoices.length >= 2) {
+      const distinctTargets = new Set(laneChoices.map((c) => c.nextNodeId));
+      const distinctFlagMutations = new Set(
+        laneChoices.map((c) => {
+          const flags = c.setFlags ?? {};
+          const sortedEntries = Object.entries(flags).sort(([a], [b]) => a.localeCompare(b));
+          return JSON.stringify(Object.fromEntries(sortedEntries));
+        }),
+      );
+      if (distinctTargets.size < 2 && distinctFlagMutations.size < 2) {
+        addViolation(
+          'Gate 3',
+          'Player Lanes Voiced Reactivity',
+          ep00DistRel,
+          `Node "${laneNode.id}" (player_lanes) choices silently converge onto identical nextNodeId "${laneChoices[0].nextNodeId}" with identical/empty setFlags (require at least 2 distinct nextNodeId targets or 2 distinct setFlags mutations per ADR-0011)`,
+        );
+      }
+    }
+  }
 
   const observedSpecialists = new Set();
   for (const node of nodes) {

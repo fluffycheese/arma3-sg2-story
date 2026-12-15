@@ -4,7 +4,9 @@
  * Compatible with Node.js v26 native TypeScript type-stripping.
  */
 
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { inspectAudioBuffer } from '../../scripts/inspect-audio.mjs';
@@ -16,6 +18,7 @@ import {
   extractAudioFromOpenRouterSseStream,
   OPENROUTER_CHAT_COMPLETIONS_URL,
 } from './render-music.ts';
+import { discoverFfmpegBinary } from './render-video.ts';
 import {
   computeSha256,
   DEFAULT_VAULT_DIR,
@@ -67,12 +70,21 @@ export const ELEVENLABS_VOICE_DESIGN_URL = 'https://api.elevenlabs.io/v1/text-to
 export const ELEVENLABS_TEXT_TO_SPEECH_BASE_URL = 'https://api.elevenlabs.io/v1/text-to-speech';
 export const ELEVENLABS_SAVE_VOICE_URL = 'https://api.elevenlabs.io/v1/text-to-voice';
 export const ELEVENLABS_VOICES_BASE_URL = 'https://api.elevenlabs.io/v1/voices';
+export const ELEVENLABS_SHARED_VOICES_URL = 'https://api.elevenlabs.io/v1/shared-voices';
+export const ELEVENLABS_ADD_SHARED_VOICE_BASE_URL = 'https://api.elevenlabs.io/v1/voices/add';
 export const ELEVENLABS_DICTIONARIES_URL =
   'https://api.elevenlabs.io/v1/pronunciation-dictionaries';
 export const ELEVENLABS_ADD_DICTIONARY_URL =
   'https://api.elevenlabs.io/v1/pronunciation-dictionaries/add-from-rules';
 export const DEFAULT_ELEVENLABS_DICTIONARIES_PATH = 'elevenlabs-dictionaries.json';
 export const VALID_ELEVENLABS_V3_STABILITIES = [0, 0.5, 1] as const;
+export const MIN_ELEVENLABS_SPEED = 0.7;
+export const MAX_ELEVENLABS_SPEED = 1.2;
+export const MIN_VOICE_TEMPO = 0.8;
+export const MAX_VOICE_TEMPO = 1.5;
+export const MIN_VOICE_MAX_PAUSE_SEC = 0.15;
+export const MAX_VOICE_MAX_PAUSE_SEC = 1.5;
+export const ELEVENLABS_VOICE_TAG_RE = /^\[[^\[\]\r\n]{2,80}\]$/;
 export const DEFAULT_ELEVENLABS_VOICE_DESIGN_MODEL = 'eleven_ttv_v3';
 export const DEFAULT_ELEVENLABS_VOICE_DESIGN_QUALITY = 1.0;
 export const DEFAULT_ELEVENLABS_VOICE_DESIGN_GUIDANCE_SCALE = 4.5;
@@ -205,6 +217,11 @@ export const PHONETIC_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
     colloquial_earth_military: 'SKAR-uh',
   },
   {
+    term: "Ma'tok",
+    scholarly_or_native: 'mah-TOHK',
+    colloquial_earth_military: 'MAH-tok',
+  },
+  {
     term: 'DHD',
     scholarly_or_native: 'D-H-D',
     colloquial_earth_military: 'D-H-D',
@@ -240,13 +257,19 @@ export const SPOKEN_INPUT_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
   { term: 'SGC', scholarly_or_native: 'S G C', colloquial_earth_military: 'S G C' },
   { term: 'SG-2', scholarly_or_native: 'S G two', colloquial_earth_military: 'S G two' },
   { term: 'SG-1', scholarly_or_native: 'S G one', colloquial_earth_military: 'S G one' },
+  {
+    term: 'all-SG-leaders',
+    scholarly_or_native: 'all S G leaders',
+    colloquial_earth_military: 'all S G leaders',
+  },
   { term: "Goa'uld", scholarly_or_native: 'go ah oold', colloquial_earth_military: 'Gould' },
   { term: 'Khnum', scholarly_or_native: 'Kuh-noom', colloquial_earth_military: 'Noom' },
   { term: 'Naquadah', scholarly_or_native: 'nah-kwah-duh', colloquial_earth_military: 'nah-kwah-duh' },
   { term: "Bak'en", scholarly_or_native: 'Bahk-en', colloquial_earth_military: 'Bahken' },
   { term: "Pel'kesh", scholarly_or_native: 'Pel-kesh', colloquial_earth_military: 'Pelkesh' },
   { term: "Ha'tak", scholarly_or_native: 'Hah-tahk', colloquial_earth_military: 'Hahtak' },
-  { term: 'Abydos', scholarly_or_native: 'uh-bye-dose', colloquial_earth_military: 'uh-bye-dose' },
+  { term: 'Abydonian', scholarly_or_native: 'ab-ih-doh-nee-uhn', colloquial_earth_military: 'ab-ih-doh-nee-uhn' },
+  { term: 'Abydos', scholarly_or_native: 'ah-buy-doss', colloquial_earth_military: 'ah-buy-doss' },
   { term: "Chappa'ai", scholarly_or_native: 'Chah-pah-eye', colloquial_earth_military: 'Chappa-eye' },
   { term: "Shol'va", scholarly_or_native: 'Shohl-vah', colloquial_earth_military: 'Sholvuh' },
   { term: "Sha're", scholarly_or_native: 'Shah-ray', colloquial_earth_military: 'Shah-ray' },
@@ -261,7 +284,7 @@ export const SPOKEN_INPUT_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
     colloquial_earth_military: 'oh eight hundred hours',
   },
   { term: "Teal'c", scholarly_or_native: 'tee-ulk', colloquial_earth_military: 'tee-ulk' },
-  { term: "Ma'tok", scholarly_or_native: 'mah-tok', colloquial_earth_military: 'mah-tok' },
+  { term: "Ma'tok", scholarly_or_native: 'Mah-tohk', colloquial_earth_military: 'Mahtok' },
   {
     term: "Zat'nik'tel",
     scholarly_or_native: 'zat-nik-tel',
@@ -472,6 +495,8 @@ export interface BuildElevenLabsVoiceRequestOptions {
   toneInstruction?: string;
   pronunciationDictionaryLocators?: readonly ElevenLabsDictionaryLocator[];
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
 }
 
 export interface BuiltElevenLabsVoiceRequest {
@@ -491,6 +516,8 @@ export interface BuiltElevenLabsVoiceRequest {
   spokenText: string;
   pronunciationDictionaryLocators?: ElevenLabsDictionaryLocator[];
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
 }
 
 export interface VoiceAudioQaSummary {
@@ -511,6 +538,26 @@ export interface ElevenLabsVoicePreviewResult {
   bytes: number;
   detectedFormat: 'wav' | 'mp3';
   qa: VoiceAudioQaSummary;
+}
+
+export type FfmpegVoiceExecImpl = (
+  ffmpegBin: string,
+  args: string[],
+) => { status: number | null; stderr?: string };
+
+export interface PostProcessVoiceAudioOptions {
+  audioBuffer: Buffer;
+  detectedFormat: 'wav' | 'mp3' | 'ogg' | 'flac' | 'unknown';
+  tempo?: number;
+  maxPauseSec?: number;
+  env?: Record<string, string | undefined>;
+  execFfmpegImpl?: FfmpegVoiceExecImpl;
+}
+
+export interface PostProcessVoiceAudioResult {
+  buffer: Buffer;
+  detectedFormat: 'wav' | 'mp3' | 'ogg' | 'flac' | 'unknown';
+  filtersApplied: string[];
 }
 
 export interface RenderVoiceAssetOptions {
@@ -535,11 +582,16 @@ export interface RenderVoiceAssetOptions {
   dictVersion?: string;
   noDictionary?: boolean;
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
+  tempo?: number;
+  maxPauseSec?: number;
   live?: boolean;
   rootDir?: string;
   vaultDir?: string;
   env?: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
+  execFfmpegImpl?: FfmpegVoiceExecImpl;
 }
 
 export interface RenderVoiceDryRunResult {
@@ -556,6 +608,11 @@ export interface RenderVoiceDryRunResult {
   outputFormat?: string;
   pronunciationDictionaryLocators?: ElevenLabsDictionaryLocator[];
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
+  tempo?: number;
+  maxPauseSec?: number;
+  filtersApplied?: string[];
   instructionsChars: number;
   textChars: number;
   outputPath: string;
@@ -575,6 +632,11 @@ export interface RenderVoiceLiveResult {
   outputFormat?: string;
   pronunciationDictionaryLocators?: ElevenLabsDictionaryLocator[];
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
+  tempo?: number;
+  maxPauseSec?: number;
+  filtersApplied?: string[];
   detectedFormat?: 'wav' | 'mp3';
   instructionsChars: number;
   textChars: number;
@@ -650,6 +712,41 @@ export interface DeleteElevenLabsVoiceLiveResult {
 export type DeleteElevenLabsVoiceResult =
   | DeleteElevenLabsVoiceDryRunResult
   | DeleteElevenLabsVoiceLiveResult;
+
+export interface AddElevenLabsSharedVoiceOptions {
+  voiceId: string;
+  voiceName: string;
+  publicOwnerId?: string;
+  live?: boolean;
+  rootDir?: string;
+  env?: Record<string, string | undefined>;
+  fetchImpl?: typeof fetch;
+}
+
+export interface AddElevenLabsSharedVoiceDryRunResult {
+  mode: 'dry-run';
+  added: false;
+  provider: 'elevenlabs';
+  sharedVoiceId: string;
+  publicOwnerId: string | null;
+  name: string;
+  lookupEndpoint: string;
+  addEndpoint: string;
+}
+
+export interface AddElevenLabsSharedVoiceLiveResult {
+  mode: 'live';
+  added: true;
+  provider: 'elevenlabs';
+  sharedVoiceId: string;
+  publicOwnerId: string;
+  voiceId: string;
+  name: string;
+}
+
+export type AddElevenLabsSharedVoiceResult =
+  | AddElevenLabsSharedVoiceDryRunResult
+  | AddElevenLabsSharedVoiceLiveResult;
 
 export interface AuditionPlanLine {
   id: string;
@@ -742,11 +839,16 @@ export interface RenderEpisodeManifestVoicesOptions {
   dictVersion?: string;
   noDictionary?: boolean;
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
+  tempo?: number;
+  maxPauseSec?: number;
   live?: boolean;
   rootDir?: string;
   vaultDir?: string;
   env?: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
+  execFfmpegImpl?: FfmpegVoiceExecImpl;
 }
 
 export interface EpisodeVoiceLineMeta {
@@ -788,7 +890,14 @@ export interface RenderEpisodeManifestVoicesResult {
 }
 
 export interface ParsedVoiceRenderCliArgs {
-  mode: 'single' | 'plan' | 'episode' | 'save-voice' | 'delete-voice' | 'sync-dictionaries';
+  mode:
+    | 'single'
+    | 'plan'
+    | 'episode'
+    | 'save-voice'
+    | 'delete-voice'
+    | 'add-shared-voice'
+    | 'sync-dictionaries';
   provider: VoiceProvider;
   planFile?: string;
   episode?: string;
@@ -817,8 +926,14 @@ export interface ParsedVoiceRenderCliArgs {
   dictVersion?: string;
   noDictionary?: boolean;
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
+  tempo?: number;
+  maxPauseSec?: number;
   saveVoiceId?: string;
   deleteVoiceId?: string;
+  addSharedVoiceId?: string;
+  publicOwnerId?: string;
   voiceName?: string;
   outName: string;
   live: boolean;
@@ -832,7 +947,16 @@ const OPENAI_VOICE_MAP = new Map<string, OpenAiVoice>(
 const GPT_AUDIO_VOICE_MAP = new Map<string, GptAudioVoice>(
   VALID_GPT_AUDIO_VOICES.map((voice) => [voice.toLowerCase(), voice]),
 );
-const SCHOLARLY_OR_NATIVE_PROFILES = new Set(['vp_sterling', 'vp_talia', 'vp_hale']);
+const SCHOLARLY_OR_NATIVE_PROFILES = new Set([
+  'vp_sterling',
+  'vp_talia',
+  'vp_hale',
+  'vp_baken',
+  'vp_kasuf',
+  'vp_khnum',
+  'vp_hathor',
+  'vp_rebel_warlord',
+]);
 const COLLOQUIAL_EARTH_PROFILES = new Set(['vp_mercer', 'vp_boone', 'vp_hammond', 'vp_fraiser']);
 const SCHOLARLY_OR_NATIVE_CULTURES = new Set([
   'culture_abydonian',
@@ -1458,15 +1582,110 @@ function validateElevenLabsDesignGuidanceScale(rawGuidanceScale: number): number
   return rawGuidanceScale;
 }
 
+function validateElevenLabsVoiceTag(rawTag: string): string {
+  if (typeof rawTag !== 'string') {
+    throw new Error('ElevenLabs voiceTag must be a non-empty string matching [tag]');
+  }
+  const trimmed = rawTag.trim();
+  if (!ELEVENLABS_VOICE_TAG_RE.test(trimmed)) {
+    throw new Error(
+      `Invalid ElevenLabs voiceTag "${rawTag}": expected bracketed tag matching ${ELEVENLABS_VOICE_TAG_RE.source}`,
+    );
+  }
+  const violation = checkVoicePromptHygiene(trimmed);
+  if (violation) {
+    throw new Error(`${violation} (in voiceTag)`);
+  }
+  return trimmed;
+}
+
+function validateElevenLabsVoiceSpeedRange(rawSpeed: number): number {
+  if (
+    typeof rawSpeed !== 'number' ||
+    !Number.isFinite(rawSpeed) ||
+    rawSpeed < MIN_ELEVENLABS_SPEED ||
+    rawSpeed > MAX_ELEVENLABS_SPEED
+  ) {
+    throw new Error(
+      `Invalid ElevenLabs speed "${String(rawSpeed)}": expected a finite number between ${MIN_ELEVENLABS_SPEED} and ${MAX_ELEVENLABS_SPEED}`,
+    );
+  }
+  return rawSpeed;
+}
+
+function validateElevenLabsVoiceSpeed(rawSpeed: number, model: string): number {
+  const validated = validateElevenLabsVoiceSpeedRange(rawSpeed);
+  if (model === DEFAULT_ELEVENLABS_TTS_MODEL) {
+    throw new Error(
+      `--speed is not supported for model ${DEFAULT_ELEVENLABS_TTS_MODEL} (use --tempo / --max-pause-sec or a non-v3 model such as eleven_multilingual_v2)`,
+    );
+  }
+  return validated;
+}
+
+function validateVoiceTempo(rawTempo: number): number {
+  if (
+    typeof rawTempo !== 'number' ||
+    !Number.isFinite(rawTempo) ||
+    rawTempo < MIN_VOICE_TEMPO ||
+    rawTempo > MAX_VOICE_TEMPO
+  ) {
+    throw new Error(
+      `Invalid voice tempo "${String(rawTempo)}": expected a finite number between ${MIN_VOICE_TEMPO} and ${MAX_VOICE_TEMPO}`,
+    );
+  }
+  return rawTempo;
+}
+
+function validateVoiceMaxPauseSec(rawMaxPauseSec: number): number {
+  if (
+    typeof rawMaxPauseSec !== 'number' ||
+    !Number.isFinite(rawMaxPauseSec) ||
+    rawMaxPauseSec < MIN_VOICE_MAX_PAUSE_SEC ||
+    rawMaxPauseSec > MAX_VOICE_MAX_PAUSE_SEC
+  ) {
+    throw new Error(
+      `Invalid maxPauseSec "${String(rawMaxPauseSec)}": expected a finite number between ${MIN_VOICE_MAX_PAUSE_SEC} and ${MAX_VOICE_MAX_PAUSE_SEC}`,
+    );
+  }
+  return rawMaxPauseSec;
+}
+
+function buildVoiceAudioPostProcessFilters(options: {
+  tempo?: number;
+  maxPauseSec?: number;
+}): { tempo?: number; maxPauseSec?: number; filtersApplied: string[] } {
+  const tempo = options.tempo !== undefined ? validateVoiceTempo(options.tempo) : undefined;
+  const maxPauseSec =
+    options.maxPauseSec !== undefined ? validateVoiceMaxPauseSec(options.maxPauseSec) : undefined;
+  const filtersApplied: string[] = [];
+  if (maxPauseSec !== undefined) {
+    filtersApplied.push(
+      `silenceremove=stop_periods=-1:stop_duration=${maxPauseSec}:stop_threshold=-42dB:window=0.02`,
+    );
+  }
+  if (tempo !== undefined && Math.abs(tempo - 1) > 1e-6) {
+    filtersApplied.push(`atempo=${tempo}`);
+  }
+  return { tempo, maxPauseSec, filtersApplied };
+}
+
 /**
- * Injects spoken-only eleven_v3 pacing tag into already phoneticized spokenText
- * without mutating source subtitle text or doubling existing bracketed tags.
+ * Injects spoken-only eleven_v3 pacing tag (or optional standard_banter voiceTag) into already
+ * phoneticized spokenText without mutating source subtitle text or doubling bracketed tags.
+ * Non-eleven_v3 models (e.g. eleven_multilingual_v2) never receive square-bracket audio tags.
  */
 export function applyElevenLabsPacingTag(
   spokenText: string,
   pacingMode: PacingMode = 'standard_banter',
+  model: string = DEFAULT_ELEVENLABS_TTS_MODEL,
+  voiceTag?: string,
 ): string {
   const validatedMode = assertValidOption(pacingMode, VALID_PACING_MODES, 'pacingMode');
+  const validatedTag = voiceTag !== undefined ? validateElevenLabsVoiceTag(voiceTag) : undefined;
+  if (model !== DEFAULT_ELEVENLABS_TTS_MODEL) {
+    return spokenText;
+  }
   if (spokenText.trimStart().startsWith('[')) {
     return spokenText;
   }
@@ -1475,6 +1694,9 @@ export function applyElevenLabsPacingTag(
   }
   if (validatedMode === 'reflective') {
     return `[quietly] ${spokenText}`;
+  }
+  if (validatedTag !== undefined) {
+    return `${validatedTag} ${spokenText}`;
   }
   return spokenText;
 }
@@ -1511,14 +1733,109 @@ function normalizeElevenLabsAudioBuffer(
   return { buffer, detectedFormat: detected };
 }
 
-function normalizeAudioRelPathExtension(relPath: string, detectedFormat: 'wav' | 'mp3'): string {
-  const expectedExt = detectedFormat === 'wav' ? '.wav' : '.mp3';
-  const currentExt = path.posix.extname(relPath);
-  if (currentExt.toLowerCase() === expectedExt) {
-    return relPath;
+export function normalizeOutputPathExtension(
+  targetPath: string,
+  detectedFormat: 'wav' | 'mp3' | 'ogg' | 'flac' | 'unknown',
+): string {
+  if (detectedFormat === 'unknown') {
+    return targetPath;
   }
-  const stem = currentExt ? relPath.slice(0, -currentExt.length) : relPath;
+  const expectedExt = `.${detectedFormat}`;
+  const currentExt = path.extname(targetPath);
+  if (currentExt.toLowerCase() === expectedExt) {
+    return targetPath;
+  }
+  const stem = currentExt ? targetPath.slice(0, -currentExt.length) : targetPath;
   return `${stem}${expectedExt}`;
+}
+
+/**
+ * Optionally tightens pauses (silenceremove) and/or speeds up voice delivery (atempo) via FFmpeg,
+ * outputting 24kHz mono PCM16 WAV when any filter is active. Returns input untouched when inactive.
+ */
+export function postProcessVoiceAudioBuffer(
+  options: PostProcessVoiceAudioOptions,
+): PostProcessVoiceAudioResult {
+  if (!Buffer.isBuffer(options.audioBuffer) || options.audioBuffer.byteLength === 0) {
+    throw new Error('postProcessVoiceAudioBuffer requires a non-empty audioBuffer');
+  }
+
+  const { filtersApplied } = buildVoiceAudioPostProcessFilters({
+    tempo: options.tempo,
+    maxPauseSec: options.maxPauseSec,
+  });
+
+  if (filtersApplied.length === 0) {
+    return {
+      buffer: options.audioBuffer,
+      detectedFormat: options.detectedFormat,
+      filtersApplied: [],
+    };
+  }
+
+  const ffmpegBin = discoverFfmpegBinary({ env: options.env });
+  if (!ffmpegBin) {
+    throw new Error(
+      'Unable to locate ffmpeg binary for voice post-processing (checked FFMPEG_BIN, PATH, and /nix/store/*-ffmpeg-*-bin)',
+    );
+  }
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-voice-pp-'));
+  try {
+    const inExt = options.detectedFormat === 'unknown' ? 'bin' : options.detectedFormat;
+    const inPath = path.join(tmpDir, `input.${inExt}`);
+    const outPath = path.join(tmpDir, 'output.wav');
+    fs.writeFileSync(inPath, options.audioBuffer);
+
+    const args = [
+      '-y',
+      '-hide_banner',
+      '-loglevel',
+      'error',
+      '-i',
+      inPath,
+      '-af',
+      filtersApplied.join(','),
+      '-c:a',
+      'pcm_s16le',
+      '-ar',
+      '24000',
+      '-ac',
+      '1',
+      outPath,
+    ];
+
+    const proc = options.execFfmpegImpl
+      ? options.execFfmpegImpl(ffmpegBin, args)
+      : (() => {
+          const res = spawnSync(ffmpegBin, args, { encoding: 'utf8' });
+          if (res.error) {
+            throw new Error(`ffmpeg voice post-processing failed: ${res.error.message}`);
+          }
+          return { status: res.status, stderr: res.stderr };
+        })();
+
+    if (proc.status !== 0) {
+      throw new Error(
+        `ffmpeg voice post-processing exited with code ${proc.status}: ${(proc.stderr ?? '').trim()}`,
+      );
+    }
+    if (!fs.existsSync(outPath)) {
+      throw new Error('ffmpeg voice post-processing did not produce output.wav');
+    }
+    const outBuffer = fs.readFileSync(outPath);
+    if (outBuffer.byteLength === 0) {
+      throw new Error('ffmpeg voice post-processing produced empty output (0 bytes)');
+    }
+
+    return {
+      buffer: outBuffer,
+      detectedFormat: 'wav',
+      filtersApplied,
+    };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -1639,6 +1956,7 @@ const ELEVENLABS_SHARED_DICTIONARY_RULES: readonly ElevenLabsDictionaryAliasRule
   { string_to_replace: 'SG-2', type: 'alias', alias: 'S G two' },
   { string_to_replace: "SG-1's", type: 'alias', alias: "S G one's" },
   { string_to_replace: 'SG-1', type: 'alias', alias: 'S G one' },
+  { string_to_replace: 'all-SG-leaders', type: 'alias', alias: 'all S G leaders' },
   { string_to_replace: 'DEVGRU', type: 'alias', alias: 'dev-groo' },
   { string_to_replace: '0800 hours', type: 'alias', alias: 'oh eight hundred hours' },
 ];
@@ -1699,9 +2017,29 @@ const ELEVENLABS_REGISTER_ALIAS_ENTRIES: readonly Array<{
     scholarly_or_native: 'hah-tahk',
   },
   {
+    string_to_replace: 'Abydonians',
+    colloquial_earth_military: 'ab-ih-doh-nee-uhnz',
+    scholarly_or_native: 'ab-ih-doh-nee-uhnz',
+  },
+  {
+    string_to_replace: "Abydonian's",
+    colloquial_earth_military: "ab-ih-doh-nee-uhn's",
+    scholarly_or_native: "ab-ih-doh-nee-uhn's",
+  },
+  {
+    string_to_replace: 'Abydonian',
+    colloquial_earth_military: 'ab-ih-doh-nee-uhn',
+    scholarly_or_native: 'ab-ih-doh-nee-uhn',
+  },
+  {
+    string_to_replace: "Abydos's",
+    colloquial_earth_military: "ah-buy-doss's",
+    scholarly_or_native: "ah-buy-doss's",
+  },
+  {
     string_to_replace: 'Abydos',
-    colloquial_earth_military: 'uh-bye-dose',
-    scholarly_or_native: 'uh-bye-dose',
+    colloquial_earth_military: 'ah-buy-doss',
+    scholarly_or_native: 'ah-buy-doss',
   },
   {
     string_to_replace: "Chappa'ai",
@@ -1750,13 +2088,18 @@ const ELEVENLABS_REGISTER_ALIAS_ENTRIES: readonly Array<{
   },
   {
     string_to_replace: "Ma'toks",
-    colloquial_earth_military: 'mah-toks',
-    scholarly_or_native: 'mah-toks',
+    colloquial_earth_military: 'mah-tohks',
+    scholarly_or_native: 'mah-tohks',
+  },
+  {
+    string_to_replace: "Ma'tok's",
+    colloquial_earth_military: "mah-tohk's",
+    scholarly_or_native: "mah-tohk's",
   },
   {
     string_to_replace: "Ma'tok",
-    colloquial_earth_military: 'mah-tok',
-    scholarly_or_native: 'mah-tok',
+    colloquial_earth_military: 'mah-tohk',
+    scholarly_or_native: 'mah-tohk',
   },
   {
     string_to_replace: "Zat'nik'tels",
@@ -1914,6 +2257,12 @@ export function buildElevenLabsVoiceRequest(
       : model === DEFAULT_ELEVENLABS_TTS_MODEL && pacingMode === 'high_octane'
         ? 0
         : undefined;
+  const speed =
+    options.speed !== undefined
+      ? validateElevenLabsVoiceSpeed(options.speed, model)
+      : undefined;
+  const voiceTag =
+    options.voiceTag !== undefined ? validateElevenLabsVoiceTag(options.voiceTag) : undefined;
   const pronunciationDictionaryLocators = validateElevenLabsDictionaryLocators(
     options.pronunciationDictionaryLocators,
   );
@@ -1937,7 +2286,13 @@ export function buildElevenLabsVoiceRequest(
     pronunciationDictionaryLocators && pronunciationDictionaryLocators.length > 0
       ? text
       : renderSpokenInputText(text, phoneticRegister);
-  const spokenText = applyElevenLabsPacingTag(baseSpokenText, pacingMode);
+  const spokenText = applyElevenLabsPacingTag(baseSpokenText, pacingMode, model, voiceTag);
+
+  const voiceSettings: { stability?: number; speed?: number } = {
+    ...(stability !== undefined ? { stability } : {}),
+    ...(speed !== undefined ? { speed } : {}),
+  };
+  const hasVoiceSettings = Object.keys(voiceSettings).length > 0;
 
   const baseUrl = `${ELEVENLABS_TEXT_TO_SPEECH_BASE_URL}/${encodeURIComponent(voice)}`;
   const payload = {
@@ -1946,7 +2301,7 @@ export function buildElevenLabsVoiceRequest(
     ...(pronunciationDictionaryLocators
       ? { pronunciation_dictionary_locators: pronunciationDictionaryLocators }
       : {}),
-    ...(stability !== undefined ? { voice_settings: { stability } } : {}),
+    ...(hasVoiceSettings ? { voice_settings: voiceSettings } : {}),
   };
 
   return {
@@ -1966,6 +2321,8 @@ export function buildElevenLabsVoiceRequest(
     spokenText,
     ...(pronunciationDictionaryLocators ? { pronunciationDictionaryLocators } : {}),
     ...(stability !== undefined ? { stability } : {}),
+    ...(speed !== undefined ? { speed } : {}),
+    ...(voiceTag !== undefined ? { voiceTag } : {}),
   };
 }
 
@@ -2360,11 +2717,36 @@ async function postJsonChecked(
   return requestJsonChecked('POST', url, headers, body, apiKey, providerLabel, fetchImpl);
 }
 
+interface VoicePostProcessPassOptions {
+  tempo?: number;
+  maxPauseSec?: number;
+  env?: Record<string, string | undefined>;
+  execFfmpegImpl?: FfmpegVoiceExecImpl;
+}
+
+function formatPostProcessMetaFields(
+  tempo: number | undefined,
+  maxPauseSec: number | undefined,
+  filtersApplied: string[],
+): {
+  tempo?: number;
+  maxPauseSec?: number;
+  filtersApplied?: string[];
+} {
+  const hasPostProcessOpt = tempo !== undefined || maxPauseSec !== undefined;
+  return {
+    ...(tempo !== undefined ? { tempo } : {}),
+    ...(maxPauseSec !== undefined ? { maxPauseSec } : {}),
+    ...(hasPostProcessOpt ? { filtersApplied } : {}),
+  };
+}
+
 async function executeOpenAiVoiceLive(
   req: BuiltOpenAiVoiceRequest,
   outputPath: string,
   apiKey: string,
   fetchImpl: typeof fetch,
+  postProcess?: VoicePostProcessPassOptions,
 ): Promise<RenderVoiceLiveResult> {
   const response = await postJsonChecked(
     req.url,
@@ -2383,7 +2765,20 @@ async function executeOpenAiVoiceLive(
     throw new Error('OpenAI voice API returned empty audio payload (0 bytes)');
   }
 
-  const { sha256, bytes, qa } = writeDraftAudioAndQa(outputPath, wavBuffer);
+  const detectedRaw = detectAudioFormat(wavBuffer);
+  const processed = postProcessVoiceAudioBuffer({
+    audioBuffer: wavBuffer,
+    detectedFormat: detectedRaw === 'unknown' ? 'wav' : detectedRaw,
+    tempo: postProcess?.tempo,
+    maxPauseSec: postProcess?.maxPauseSec,
+    env: postProcess?.env,
+    execFfmpegImpl: postProcess?.execFfmpegImpl,
+  });
+  const finalOutputPath =
+    processed.filtersApplied.length > 0
+      ? normalizeOutputPathExtension(outputPath, 'wav')
+      : outputPath;
+  const { sha256, bytes, qa } = writeDraftAudioAndQa(finalOutputPath, processed.buffer);
 
   return {
     mode: 'live',
@@ -2395,9 +2790,14 @@ async function executeOpenAiVoiceLive(
     phoneticRegister: req.phoneticRegister,
     phoneticHint: req.phoneticHint,
     spokenText: req.spokenText,
+    ...formatPostProcessMetaFields(
+      postProcess?.tempo,
+      postProcess?.maxPauseSec,
+      processed.filtersApplied,
+    ),
     instructionsChars: req.instructions.length,
     textChars: req.spokenText.length,
-    outputPath,
+    outputPath: finalOutputPath,
     sha256,
     bytes,
     qa,
@@ -2409,6 +2809,7 @@ async function executeOpenRouterVoiceLive(
   outputPath: string,
   apiKey: string,
   fetchImpl: typeof fetch,
+  postProcess?: VoicePostProcessPassOptions,
 ): Promise<RenderVoiceLiveResult> {
   const response = await postJsonChecked(
     req.url,
@@ -2457,9 +2858,21 @@ async function executeOpenRouterVoiceLive(
     throw new Error('OpenRouter voice API returned empty audio payload (0 bytes)');
   }
 
-  const wavBuffer =
-    detectAudioFormat(rawAudio) === 'unknown' ? wrapPcm16LeToWav(rawAudio, 24000, 1) : rawAudio;
-  const { sha256, bytes, qa } = writeDraftAudioAndQa(outputPath, wavBuffer);
+  const detectedRaw = detectAudioFormat(rawAudio);
+  const wavBuffer = detectedRaw === 'unknown' ? wrapPcm16LeToWav(rawAudio, 24000, 1) : rawAudio;
+  const processed = postProcessVoiceAudioBuffer({
+    audioBuffer: wavBuffer,
+    detectedFormat: detectedRaw === 'unknown' ? 'wav' : detectedRaw,
+    tempo: postProcess?.tempo,
+    maxPauseSec: postProcess?.maxPauseSec,
+    env: postProcess?.env,
+    execFfmpegImpl: postProcess?.execFfmpegImpl,
+  });
+  const finalOutputPath =
+    processed.filtersApplied.length > 0
+      ? normalizeOutputPathExtension(outputPath, 'wav')
+      : outputPath;
+  const { sha256, bytes, qa } = writeDraftAudioAndQa(finalOutputPath, processed.buffer);
 
   return {
     mode: 'live',
@@ -2471,9 +2884,14 @@ async function executeOpenRouterVoiceLive(
     phoneticRegister: req.phoneticRegister,
     phoneticHint: req.phoneticHint,
     spokenText: req.spokenText,
+    ...formatPostProcessMetaFields(
+      postProcess?.tempo,
+      postProcess?.maxPauseSec,
+      processed.filtersApplied,
+    ),
     instructionsChars: req.instructions.length,
     textChars: req.spokenText.length,
-    outputPath,
+    outputPath: finalOutputPath,
     sha256,
     bytes,
     qa,
@@ -2550,6 +2968,7 @@ async function executeElevenLabsVoiceDesignLive(
   pacingMode: PacingMode | undefined,
   apiKey: string,
   fetchImpl: typeof fetch,
+  postProcess?: VoicePostProcessPassOptions,
 ): Promise<RenderVoiceLiveResult> {
   const candidateFormats = req.explicitOutputFormat
     ? [req.outputFormat]
@@ -2589,6 +3008,7 @@ async function executeElevenLabsVoiceDesignLive(
 
   const wordCount = countSpokenWords(req.spokenText);
   const previews: ElevenLabsVoicePreviewResult[] = [];
+  let appliedFilters: string[] = [];
   for (let i = 0; i < payload.previews.length; i += 1) {
     const item = payload.previews[i];
     const previewIndex = i + 1;
@@ -2617,10 +3037,20 @@ async function executeElevenLabsVoiceDesignLive(
       throw new Error(`ElevenLabs Voice Design preview ${previewIndex} decoded to 0 bytes`);
     }
 
-    const { buffer, detectedFormat } = normalizeElevenLabsAudioBuffer(rawBuf, negotiatedFormat);
-    const previewRelOut = buildElevenLabsPreviewOutName(outName, previewIndex, detectedFormat);
+    const normalized = normalizeElevenLabsAudioBuffer(rawBuf, negotiatedFormat);
+    const processed = postProcessVoiceAudioBuffer({
+      audioBuffer: normalized.buffer,
+      detectedFormat: normalized.detectedFormat,
+      tempo: postProcess?.tempo,
+      maxPauseSec: postProcess?.maxPauseSec,
+      env: postProcess?.env,
+      execFfmpegImpl: postProcess?.execFfmpegImpl,
+    });
+    appliedFilters = processed.filtersApplied;
+    const finalFormat = processed.detectedFormat as 'wav' | 'mp3';
+    const previewRelOut = buildElevenLabsPreviewOutName(outName, previewIndex, finalFormat);
     const previewOutputPath = resolveDraftOutputPath(vaultDir, previewRelOut);
-    const { sha256, bytes, qa } = writeDraftAudioAndQa(previewOutputPath, buffer, {
+    const { sha256, bytes, qa } = writeDraftAudioAndQa(previewOutputPath, processed.buffer, {
       allowLongPreview: true,
       wordCount,
       ...(pacingMode !== undefined ? { pacingMode } : {}),
@@ -2632,7 +3062,7 @@ async function executeElevenLabsVoiceDesignLive(
       outputPath: previewOutputPath,
       sha256,
       bytes,
-      detectedFormat,
+      detectedFormat: finalFormat,
       qa,
     });
   }
@@ -2650,6 +3080,7 @@ async function executeElevenLabsVoiceDesignLive(
     spokenText: req.spokenText,
     ...(pacingMode !== undefined ? { pacingMode } : {}),
     outputFormat: negotiatedFormat,
+    ...formatPostProcessMetaFields(postProcess?.tempo, postProcess?.maxPauseSec, appliedFilters),
     detectedFormat: primary.detectedFormat,
     instructionsChars: req.voiceDescription.length,
     textChars: req.spokenText.length,
@@ -2667,6 +3098,7 @@ async function executeElevenLabsVoiceLive(
   outName: string,
   apiKey: string,
   fetchImpl: typeof fetch,
+  postProcess?: VoicePostProcessPassOptions,
 ): Promise<RenderVoiceLiveResult> {
   const candidateFormats = req.explicitOutputFormat
     ? [req.outputFormat]
@@ -2690,10 +3122,19 @@ async function executeElevenLabsVoiceLive(
     throw new Error('ElevenLabs voice API returned empty audio payload (0 bytes)');
   }
 
-  const { buffer, detectedFormat } = normalizeElevenLabsAudioBuffer(rawAudio, negotiatedFormat);
-  const normalizedRelOut = normalizeAudioRelPathExtension(outName, detectedFormat);
+  const normalized = normalizeElevenLabsAudioBuffer(rawAudio, negotiatedFormat);
+  const processed = postProcessVoiceAudioBuffer({
+    audioBuffer: normalized.buffer,
+    detectedFormat: normalized.detectedFormat,
+    tempo: postProcess?.tempo,
+    maxPauseSec: postProcess?.maxPauseSec,
+    env: postProcess?.env,
+    execFfmpegImpl: postProcess?.execFfmpegImpl,
+  });
+  const finalFormat = processed.detectedFormat as 'wav' | 'mp3';
+  const normalizedRelOut = normalizeOutputPathExtension(outName, finalFormat);
   const finalOutputPath = resolveDraftOutputPath(vaultDir, normalizedRelOut);
-  const { sha256, bytes, qa } = writeDraftAudioAndQa(finalOutputPath, buffer, {
+  const { sha256, bytes, qa } = writeDraftAudioAndQa(finalOutputPath, processed.buffer, {
     wordCount: countSpokenWords(req.baseSpokenText),
     pacingMode: req.pacingMode,
   });
@@ -2714,7 +3155,14 @@ async function executeElevenLabsVoiceLive(
       ? { pronunciationDictionaryLocators: req.pronunciationDictionaryLocators }
       : {}),
     ...(req.stability !== undefined ? { stability: req.stability } : {}),
-    detectedFormat,
+    ...(req.speed !== undefined ? { speed: req.speed } : {}),
+    ...(req.voiceTag !== undefined ? { voiceTag: req.voiceTag } : {}),
+    ...formatPostProcessMetaFields(
+      postProcess?.tempo,
+      postProcess?.maxPauseSec,
+      processed.filtersApplied,
+    ),
+    detectedFormat: finalFormat,
     instructionsChars: 0,
     textChars: req.spokenText.length,
     outputPath: finalOutputPath,
@@ -3204,6 +3652,147 @@ export async function deleteElevenLabsVoice(
 }
 
 /**
+ * Imports a public voice from the ElevenLabs Shared Voice Library into the user's account via
+ * optional GET /v1/shared-voices?search=<voiceId> lookup + POST /v1/voices/add/{owner}/{voiceId}.
+ * Defaults to live=false (credential-free dry-run with zero network calls).
+ */
+export async function addElevenLabsSharedVoice(
+  options: AddElevenLabsSharedVoiceOptions,
+): Promise<AddElevenLabsSharedVoiceResult> {
+  const voiceId = typeof options.voiceId === 'string' ? options.voiceId.trim() : '';
+  assertSafeSlug(voiceId, 'voiceId');
+
+  const voiceName = assertCleanVoiceText(options.voiceName, 'voiceName').trim();
+  const publicOwnerId =
+    options.publicOwnerId !== undefined
+      ? assertSafeSlug(
+          typeof options.publicOwnerId === 'string'
+            ? options.publicOwnerId.trim()
+            : options.publicOwnerId,
+          'publicOwnerId',
+        )
+      : undefined;
+
+  const lookupEndpoint = `${ELEVENLABS_SHARED_VOICES_URL}?search=${encodeURIComponent(voiceId)}`;
+  const addEndpoint = publicOwnerId
+    ? `${ELEVENLABS_ADD_SHARED_VOICE_BASE_URL}/${encodeURIComponent(publicOwnerId)}/${encodeURIComponent(voiceId)}`
+    : `${ELEVENLABS_ADD_SHARED_VOICE_BASE_URL}/{publicOwnerId}/${encodeURIComponent(voiceId)}`;
+
+  const rootDir = options.rootDir ?? process.cwd();
+  const live = Boolean(options.live);
+  const config = resolveElevenLabsVoiceConfig({
+    rootDir,
+    env: options.env,
+    live,
+  });
+
+  if (!live) {
+    return {
+      mode: 'dry-run',
+      added: false,
+      provider: 'elevenlabs',
+      sharedVoiceId: voiceId,
+      publicOwnerId: publicOwnerId ?? null,
+      name: voiceName,
+      lookupEndpoint,
+      addEndpoint,
+    };
+  }
+
+  const apiKey = config.apiKey;
+  if (!apiKey) {
+    throw new Error('Missing ELEVENLABS_API_KEY in .env or environment for --live rendering');
+  }
+  const fetchImpl = options.fetchImpl ?? fetch;
+
+  let resolvedOwnerId = publicOwnerId;
+  if (!resolvedOwnerId) {
+    const searchRes = await requestJsonChecked(
+      'GET',
+      lookupEndpoint,
+      {
+        'xi-api-key': apiKey,
+        Accept: 'application/json',
+      },
+      undefined,
+      apiKey,
+      'ElevenLabs Shared Voices',
+      fetchImpl,
+    );
+
+    let searchData: { voices?: unknown };
+    try {
+      searchData = (await searchRes.json()) as { voices?: unknown };
+    } catch (err) {
+      const rawMsg = err instanceof Error ? err.message : String(err);
+      throw new Error(
+        `ElevenLabs Shared Voices API returned invalid JSON: ${sanitizeErrorSnippet(rawMsg, apiKey)}`,
+      );
+    }
+
+    if (!searchData || typeof searchData !== 'object' || !Array.isArray(searchData.voices)) {
+      throw new Error('ElevenLabs Shared Voices API response missing "voices" array');
+    }
+
+    const matched = searchData.voices.find(
+      (entry) =>
+        entry &&
+        typeof entry === 'object' &&
+        (entry as Record<string, unknown>).voice_id === voiceId,
+    ) as Record<string, unknown> | undefined;
+
+    if (
+      !matched ||
+      typeof matched.public_owner_id !== 'string' ||
+      matched.public_owner_id.trim().length === 0
+    ) {
+      throw new Error(
+        `ElevenLabs shared voice "${voiceId}" not found or missing public_owner_id`,
+      );
+    }
+    resolvedOwnerId = matched.public_owner_id.trim();
+  }
+
+  const resolvedAddEndpoint = `${ELEVENLABS_ADD_SHARED_VOICE_BASE_URL}/${encodeURIComponent(resolvedOwnerId)}/${encodeURIComponent(voiceId)}`;
+  const addRes = await postJsonChecked(
+    resolvedAddEndpoint,
+    {
+      'xi-api-key': apiKey,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    JSON.stringify({ new_name: voiceName }),
+    apiKey,
+    'ElevenLabs Add Shared Voice',
+    fetchImpl,
+  );
+
+  let respJson: { voice_id?: unknown };
+  try {
+    respJson = (await addRes.json()) as { voice_id?: unknown };
+  } catch (err) {
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    throw new Error(
+      `ElevenLabs Add Shared Voice API returned invalid JSON: ${sanitizeErrorSnippet(rawMsg, apiKey)}`,
+    );
+  }
+
+  if (!respJson || typeof respJson.voice_id !== 'string' || respJson.voice_id.trim().length === 0) {
+    throw new Error('ElevenLabs Add Shared Voice API response missing non-empty "voice_id"');
+  }
+
+  return {
+    mode: 'live',
+    added: true,
+    provider: 'elevenlabs',
+    sharedVoiceId: voiceId,
+    publicOwnerId: resolvedOwnerId,
+    voiceId: respJson.voice_id.trim(),
+    name: voiceName,
+  };
+}
+
+/**
  * Validates and optionally renders a single voice line to .sg2-vault/drafts/<outName>.
  * Defaults to live=false (credential-free dry-run with zero network calls or file writes).
  */
@@ -3274,6 +3863,28 @@ export async function renderVoiceAsset(
   if (provider !== 'elevenlabs' && options.stability !== undefined) {
     throw new Error('stability is supported only for --provider elevenlabs');
   }
+  if (provider !== 'elevenlabs' && options.speed !== undefined) {
+    throw new Error('speed is supported only for --provider elevenlabs');
+  }
+  if (provider !== 'elevenlabs' && options.voiceTag !== undefined) {
+    throw new Error('voiceTag is supported only for --provider elevenlabs');
+  }
+
+  const { tempo, maxPauseSec, filtersApplied } = buildVoiceAudioPostProcessFilters({
+    tempo: options.tempo,
+    maxPauseSec: options.maxPauseSec,
+  });
+  const postProcessEnv = options.env
+    ? { ...process.env, ...resolveMergedEnv(rootDir, options.env) }
+    : resolveMergedEnv(rootDir, undefined);
+  const postProcessPass: VoicePostProcessPassOptions = {
+    tempo,
+    maxPauseSec,
+    env: postProcessEnv,
+    execFfmpegImpl: options.execFfmpegImpl,
+  };
+  const dryOutputPath =
+    filtersApplied.length > 0 ? normalizeOutputPathExtension(outputPath, 'wav') : outputPath;
 
   if (provider === 'elevenlabs-design') {
     let resolvedVoiceDescription = options.voiceDescription;
@@ -3317,7 +3928,11 @@ export async function renderVoiceAsset(
     const trimmedVoice = options.voice?.trim() || undefined;
     const previewOneOutputPath = resolveDraftOutputPath(
       vaultDir,
-      buildElevenLabsPreviewOutName(options.outName, 1),
+      buildElevenLabsPreviewOutName(
+        options.outName,
+        1,
+        filtersApplied.length > 0 ? 'wav' : undefined,
+      ),
     );
 
     if (!live) {
@@ -3333,6 +3948,7 @@ export async function renderVoiceAsset(
         spokenText: req.spokenText,
         ...(pacingMode !== undefined ? { pacingMode } : {}),
         outputFormat: req.outputFormat,
+        ...formatPostProcessMetaFields(tempo, maxPauseSec, filtersApplied),
         instructionsChars: req.voiceDescription.length,
         textChars: req.spokenText.length,
         outputPath: previewOneOutputPath,
@@ -3351,6 +3967,7 @@ export async function renderVoiceAsset(
       pacingMode,
       apiKey,
       options.fetchImpl ?? fetch,
+      postProcessPass,
     );
   }
 
@@ -3422,6 +4039,8 @@ export async function renderVoiceAsset(
       toneInstruction: options.toneInstruction,
       pronunciationDictionaryLocators: resolvedLocators,
       stability: options.stability,
+      speed: options.speed,
+      voiceTag: options.voiceTag,
     });
 
     if (!live) {
@@ -3441,9 +4060,12 @@ export async function renderVoiceAsset(
           ? { pronunciationDictionaryLocators: req.pronunciationDictionaryLocators }
           : {}),
         ...(req.stability !== undefined ? { stability: req.stability } : {}),
+        ...(req.speed !== undefined ? { speed: req.speed } : {}),
+        ...(req.voiceTag !== undefined ? { voiceTag: req.voiceTag } : {}),
+        ...formatPostProcessMetaFields(tempo, maxPauseSec, filtersApplied),
         instructionsChars: 0,
         textChars: req.spokenText.length,
-        outputPath,
+        outputPath: dryOutputPath,
       };
     }
 
@@ -3457,6 +4079,7 @@ export async function renderVoiceAsset(
       options.outName,
       apiKey,
       options.fetchImpl ?? fetch,
+      postProcessPass,
     );
   }
 
@@ -3489,9 +4112,10 @@ export async function renderVoiceAsset(
         phoneticRegister: req.phoneticRegister,
         phoneticHint: req.phoneticHint,
         spokenText: req.spokenText,
+        ...formatPostProcessMetaFields(tempo, maxPauseSec, filtersApplied),
         instructionsChars: req.instructions.length,
         textChars: req.spokenText.length,
-        outputPath,
+        outputPath: dryOutputPath,
       };
     }
 
@@ -3499,7 +4123,13 @@ export async function renderVoiceAsset(
     if (!apiKey) {
       throw new Error('Missing OPENROUTER_API_KEY in .env or environment for --live rendering');
     }
-    return executeOpenRouterVoiceLive(req, outputPath, apiKey, options.fetchImpl ?? fetch);
+    return executeOpenRouterVoiceLive(
+      req,
+      outputPath,
+      apiKey,
+      options.fetchImpl ?? fetch,
+      postProcessPass,
+    );
   }
 
   const config = resolveOpenAiVoiceConfig({
@@ -3530,9 +4160,10 @@ export async function renderVoiceAsset(
       phoneticRegister: req.phoneticRegister,
       phoneticHint: req.phoneticHint,
       spokenText: req.spokenText,
+      ...formatPostProcessMetaFields(tempo, maxPauseSec, filtersApplied),
       instructionsChars: req.instructions.length,
       textChars: req.spokenText.length,
-      outputPath,
+      outputPath: dryOutputPath,
     };
   }
 
@@ -3540,7 +4171,13 @@ export async function renderVoiceAsset(
   if (!apiKey) {
     throw new Error('Missing OPENAI_API_KEY in .env or environment for --live rendering');
   }
-  return executeOpenAiVoiceLive(req, outputPath, apiKey, options.fetchImpl ?? fetch);
+  return executeOpenAiVoiceLive(
+    req,
+    outputPath,
+    apiKey,
+    options.fetchImpl ?? fetch,
+    postProcessPass,
+  );
 }
 
 /**
@@ -3814,14 +4451,16 @@ function resolveExistingEpisodeLineAudioPath(
   relOutWav: string,
   provider: VoiceProvider,
   outputFormat?: string,
+  hasAudioPostProcessing = false,
 ): string | undefined {
   const wavPath = resolveDraftOutputPath(vaultDir, relOutWav);
   const mp3Path = resolveDraftOutputPath(
     vaultDir,
-    normalizeAudioRelPathExtension(relOutWav, 'mp3'),
+    normalizeOutputPathExtension(relOutWav, 'mp3'),
   );
-  const candidates: string[] =
-    provider === 'elevenlabs'
+  const candidates: string[] = hasAudioPostProcessing
+    ? [wavPath]
+    : provider === 'elevenlabs'
       ? outputFormat && /^mp3_/i.test(outputFormat)
         ? [mp3Path]
         : outputFormat && /^pcm_/i.test(outputFormat)
@@ -3845,8 +4484,20 @@ function validateElevenLabsCliOptions(options: {
   dictVersion?: string;
   noDictionary?: boolean;
   stability?: number;
+  speed?: number;
+  voiceTag?: string;
 }): void {
-  const { provider, model, outputFormat, dictId, dictVersion, noDictionary, stability } = options;
+  const {
+    provider,
+    model,
+    outputFormat,
+    dictId,
+    dictVersion,
+    noDictionary,
+    stability,
+    speed,
+    voiceTag,
+  } = options;
   if (provider !== 'elevenlabs' && provider !== 'elevenlabs-design' && outputFormat !== undefined) {
     throw new Error(
       '--output-format is supported only for --provider elevenlabs or elevenlabs-design',
@@ -3863,6 +4514,12 @@ function validateElevenLabsCliOptions(options: {
   if (provider !== 'elevenlabs' && stability !== undefined) {
     throw new Error('--stability is supported only for --provider elevenlabs');
   }
+  if (provider !== 'elevenlabs' && speed !== undefined) {
+    throw new Error('--speed is supported only for --provider elevenlabs');
+  }
+  if (provider !== 'elevenlabs' && voiceTag !== undefined) {
+    throw new Error('--voice-tag is supported only for --provider elevenlabs');
+  }
   if ((dictId !== undefined) !== (dictVersion !== undefined)) {
     throw new Error('Specify both --dict-id and --dict-version together');
   }
@@ -3877,6 +4534,12 @@ function validateElevenLabsCliOptions(options: {
   }
   if (stability !== undefined) {
     validateElevenLabsVoiceStability(stability, model ?? DEFAULT_ELEVENLABS_TTS_MODEL);
+  }
+  if (speed !== undefined) {
+    validateElevenLabsVoiceSpeed(speed, model ?? DEFAULT_ELEVENLABS_TTS_MODEL);
+  }
+  if (voiceTag !== undefined) {
+    validateElevenLabsVoiceTag(voiceTag);
   }
 }
 
@@ -3908,14 +4571,29 @@ export async function renderEpisodeManifestVoices(
       '--episode manifest batch mode supports --provider elevenlabs, openai, or openrouter only',
     );
   }
+  const { tempo, maxPauseSec, filtersApplied } = buildVoiceAudioPostProcessFilters({
+    tempo: options.tempo,
+    maxPauseSec: options.maxPauseSec,
+  });
+  const effectiveModel =
+    provider === 'elevenlabs'
+      ? resolveElevenLabsVoiceConfig({
+          rootDir,
+          env: options.env,
+          model: options.model,
+          live: false,
+        }).model
+      : options.model;
   validateElevenLabsCliOptions({
     provider,
-    model: options.model,
+    model: effectiveModel,
     outputFormat: options.outputFormat,
     dictId: options.dictId,
     dictVersion: options.dictVersion,
     noDictionary: options.noDictionary,
     stability: options.stability,
+    speed: options.speed,
+    voiceTag: options.voiceTag,
   });
 
   const manifest = loadLocalEpisodeManifest(options.episode.trim(), rootDir);
@@ -4025,10 +4703,19 @@ export async function renderEpisodeManifestVoices(
       ...(provider === 'elevenlabs' && options.stability !== undefined
         ? { stability: options.stability }
         : {}),
+      ...(provider === 'elevenlabs' && options.speed !== undefined
+        ? { speed: options.speed }
+        : {}),
+      ...(provider === 'elevenlabs' && options.voiceTag !== undefined
+        ? { voiceTag: options.voiceTag }
+        : {}),
+      ...(tempo !== undefined ? { tempo } : {}),
+      ...(maxPauseSec !== undefined ? { maxPauseSec } : {}),
       rootDir,
       vaultDir,
       env: options.env,
       fetchImpl: options.fetchImpl,
+      ...(options.execFfmpegImpl !== undefined ? { execFfmpegImpl: options.execFfmpegImpl } : {}),
     };
 
     const lineMetaBase = {
@@ -4045,7 +4732,13 @@ export async function renderEpisodeManifestVoices(
 
     const existingPath =
       live && skipExisting
-        ? resolveExistingEpisodeLineAudioPath(vaultDir, relOut, provider, options.outputFormat)
+        ? resolveExistingEpisodeLineAudioPath(
+            vaultDir,
+            relOut,
+            provider,
+            options.outputFormat,
+            filtersApplied.length > 0,
+          )
         : undefined;
 
     if (existingPath) {
@@ -4146,7 +4839,7 @@ function parseFiniteCliNumber(rawValue: string, flag: string): number {
 }
 
 /**
- * Parses CLI arguments for src/assets/render-voice.ts across single-line, --plan, --episode, --save-voice, --delete-voice, and --sync-dictionaries modes.
+ * Parses CLI arguments for src/assets/render-voice.ts across single-line, --plan, --episode, --save-voice, --delete-voice, --add-shared-voice, and --sync-dictionaries modes.
  */
 export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArgs {
   let planFile: string | undefined;
@@ -4177,8 +4870,14 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
   let dictVersion: string | undefined;
   let noDictionary = false;
   let stability: number | undefined;
+  let speed: number | undefined;
+  let voiceTag: string | undefined;
+  let tempo: number | undefined;
+  let maxPauseSec: number | undefined;
   let saveVoiceId: string | undefined;
   let deleteVoiceId: string | undefined;
+  let addSharedVoiceId: string | undefined;
+  let publicOwnerId: string | undefined;
   let voiceName: string | undefined;
   let syncDictionaries = false;
   let outName = '';
@@ -4277,11 +4976,33 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         );
       }
       i += 1;
+    } else if (arg === '--speed') {
+      speed = validateElevenLabsVoiceSpeedRange(
+        parseFiniteCliNumber(requireArgValue(argv, i, arg), arg),
+      );
+      i += 1;
+    } else if (arg === '--voice-tag') {
+      voiceTag = validateElevenLabsVoiceTag(requireArgValue(argv, i, arg));
+      i += 1;
+    } else if (arg === '--tempo') {
+      tempo = validateVoiceTempo(parseFiniteCliNumber(requireArgValue(argv, i, arg), arg));
+      i += 1;
+    } else if (arg === '--max-pause-sec') {
+      maxPauseSec = validateVoiceMaxPauseSec(
+        parseFiniteCliNumber(requireArgValue(argv, i, arg), arg),
+      );
+      i += 1;
     } else if (arg === '--save-voice') {
       saveVoiceId = requireArgValue(argv, i, arg);
       i += 1;
     } else if (arg === '--delete-voice') {
       deleteVoiceId = requireArgValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--add-shared-voice') {
+      addSharedVoiceId = requireArgValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--public-owner-id') {
+      publicOwnerId = requireArgValue(argv, i, arg);
       i += 1;
     } else if (arg === '--voice-name') {
       voiceName = requireArgValue(argv, i, arg);
@@ -4307,6 +5028,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     syncDictionaries ? '--sync-dictionaries' : null,
     saveVoiceId !== undefined ? '--save-voice' : null,
     deleteVoiceId !== undefined ? '--delete-voice' : null,
+    addSharedVoiceId !== undefined ? '--add-shared-voice' : null,
     planFile !== undefined ? '--plan' : null,
     episode !== undefined ? '--episode' : null,
   ].filter((m): m is string => m !== null);
@@ -4314,13 +5036,21 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     throw new Error(`Specify only one of ${activeModes.join(', ')}`);
   }
 
-  const mode: 'single' | 'plan' | 'episode' | 'save-voice' | 'delete-voice' | 'sync-dictionaries' =
-    syncDictionaries
-      ? 'sync-dictionaries'
-      : saveVoiceId !== undefined
-        ? 'save-voice'
-        : deleteVoiceId !== undefined
-          ? 'delete-voice'
+  const mode:
+    | 'single'
+    | 'plan'
+    | 'episode'
+    | 'save-voice'
+    | 'delete-voice'
+    | 'add-shared-voice'
+    | 'sync-dictionaries' = syncDictionaries
+    ? 'sync-dictionaries'
+    : saveVoiceId !== undefined
+      ? 'save-voice'
+      : deleteVoiceId !== undefined
+        ? 'delete-voice'
+        : addSharedVoiceId !== undefined
+          ? 'add-shared-voice'
           : planFile !== undefined
             ? 'plan'
             : episode !== undefined
@@ -4330,6 +5060,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     providerRaw ??
       (mode === 'save-voice' ||
       mode === 'delete-voice' ||
+      mode === 'add-shared-voice' ||
       mode === 'sync-dictionaries' ||
       mode === 'episode'
         ? 'elevenlabs'
@@ -4369,6 +5100,11 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         dictVersion !== undefined ||
         noDictionary ||
         stability !== undefined ||
+        speed !== undefined ||
+        voiceTag !== undefined ||
+        tempo !== undefined ||
+        maxPauseSec !== undefined ||
+        publicOwnerId !== undefined ||
         group !== undefined ||
         voiceProfileTokens.length > 0 ||
         lineTokens.length > 0 ||
@@ -4422,6 +5158,11 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         dictVersion !== undefined ||
         noDictionary ||
         stability !== undefined ||
+        speed !== undefined ||
+        voiceTag !== undefined ||
+        tempo !== undefined ||
+        maxPauseSec !== undefined ||
+        publicOwnerId !== undefined ||
         group !== undefined ||
         voiceProfileTokens.length > 0 ||
         lineTokens.length > 0 ||
@@ -4484,6 +5225,11 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         dictVersion !== undefined ||
         noDictionary ||
         stability !== undefined ||
+        speed !== undefined ||
+        voiceTag !== undefined ||
+        tempo !== undefined ||
+        maxPauseSec !== undefined ||
+        publicOwnerId !== undefined ||
         group !== undefined ||
         voiceProfileTokens.length > 0 ||
         lineTokens.length > 0 ||
@@ -4506,6 +5252,79 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       shootout: false,
       skipExisting: false,
       deleteVoiceId: deleteVoiceId?.trim(),
+      outName: '',
+      live,
+      help,
+    };
+  }
+
+  if (mode === 'add-shared-voice') {
+    const trimmedSharedId = addSharedVoiceId?.trim() ?? '';
+    const trimmedOwnerId = publicOwnerId !== undefined ? publicOwnerId.trim() : undefined;
+    if (!help) {
+      if (providerRaw !== undefined && provider !== 'elevenlabs' && provider !== 'elevenlabs-design') {
+        throw new Error('--add-shared-voice is supported only for ElevenLabs');
+      }
+      if (!trimmedSharedId) {
+        throw new Error('Invalid --add-shared-voice: voiceId must be non-empty');
+      }
+      assertSafeSlug(trimmedSharedId, 'voiceId');
+      if (trimmedOwnerId !== undefined) {
+        if (!trimmedOwnerId) {
+          throw new Error('Invalid --public-owner-id: ownerId must be non-empty');
+        }
+        assertSafeSlug(trimmedOwnerId, 'publicOwnerId');
+      }
+      if (
+        voice !== undefined ||
+        text !== undefined ||
+        outName !== '' ||
+        actorPrompt !== undefined ||
+        voiceDescription !== undefined ||
+        voiceDescriptionFile !== undefined ||
+        toneInstruction !== undefined ||
+        registerRaw !== undefined ||
+        cultureVoiceId !== undefined ||
+        model !== undefined ||
+        outputFormat !== undefined ||
+        quality !== undefined ||
+        guidanceScale !== undefined ||
+        pacingRaw !== undefined ||
+        dictId !== undefined ||
+        dictVersion !== undefined ||
+        noDictionary ||
+        stability !== undefined ||
+        speed !== undefined ||
+        voiceTag !== undefined ||
+        tempo !== undefined ||
+        maxPauseSec !== undefined ||
+        group !== undefined ||
+        voiceProfileTokens.length > 0 ||
+        lineTokens.length > 0 ||
+        primaryOnly ||
+        shootout ||
+        skipExisting ||
+        outDir !== undefined
+      ) {
+        throw new Error(
+          'Single-line, batch, and --save-voice flags cannot be combined with --add-shared-voice (use --voice-name and optional --public-owner-id)',
+        );
+      }
+      if (!voiceName || voiceName.trim().length === 0) {
+        throw new Error('Missing required --voice-name <name> for --add-shared-voice');
+      }
+      assertCleanVoiceText(voiceName, 'voiceName');
+    }
+
+    return {
+      mode: 'add-shared-voice',
+      provider: 'elevenlabs',
+      primaryOnly: false,
+      shootout: false,
+      skipExisting: false,
+      addSharedVoiceId: trimmedSharedId,
+      ...(trimmedOwnerId !== undefined ? { publicOwnerId: trimmedOwnerId } : {}),
+      ...(voiceName !== undefined ? { voiceName: voiceName.trim() } : {}),
       outName: '',
       live,
       help,
@@ -4548,10 +5367,15 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         dictVersion !== undefined ||
         noDictionary ||
         stability !== undefined ||
+        speed !== undefined ||
+        voiceTag !== undefined ||
+        tempo !== undefined ||
+        maxPauseSec !== undefined ||
+        publicOwnerId !== undefined ||
         voiceName !== undefined
       ) {
         throw new Error(
-          'Single-line flags (--voice, --text, --out, --actor-prompt, --voice-description, --voice-description-file, --tone, --register, --culture, --output-format, --quality, --guidance-scale, --pacing, --dict-id, --dict-version, --no-dictionary, --stability, --voice-name) cannot be combined with --plan',
+          'Single-line flags (--voice, --text, --out, --actor-prompt, --voice-description, --voice-description-file, --tone, --register, --culture, --output-format, --quality, --guidance-scale, --pacing, --dict-id, --dict-version, --no-dictionary, --stability, --speed, --voice-tag, --tempo, --max-pause-sec, --public-owner-id, --voice-name) cannot be combined with --plan',
         );
       }
     }
@@ -4595,6 +5419,9 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
           'Plan batch flags (--group, --primary-only, --shootout) cannot be combined with --episode',
         );
       }
+      if (publicOwnerId !== undefined) {
+        throw new Error('--public-owner-id is supported only with --add-shared-voice');
+      }
       if (
         voice !== undefined ||
         text !== undefined ||
@@ -4622,6 +5449,8 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         dictVersion,
         noDictionary,
         stability,
+        speed,
+        voiceTag,
       });
     }
 
@@ -4641,6 +5470,10 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       ...(dictVersion !== undefined ? { dictVersion } : {}),
       ...(noDictionary ? { noDictionary: true } : {}),
       ...(stability !== undefined ? { stability } : {}),
+      ...(speed !== undefined ? { speed } : {}),
+      ...(voiceTag !== undefined ? { voiceTag } : {}),
+      ...(tempo !== undefined ? { tempo } : {}),
+      ...(maxPauseSec !== undefined ? { maxPauseSec } : {}),
       outName: '',
       live,
       help,
@@ -4659,8 +5492,11 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     if (lineTokens.length > 0 || outDir !== undefined) {
       throw new Error('Batch flags (--line, --out-dir) require --plan <path> or --episode <idOrPath>');
     }
+    if (publicOwnerId !== undefined) {
+      throw new Error('--public-owner-id is supported only with --add-shared-voice');
+    }
     if (voiceName !== undefined) {
-      throw new Error('--voice-name is supported only with --save-voice');
+      throw new Error('--voice-name is supported only with --save-voice or --add-shared-voice');
     }
     if (voiceProfileTokens.length > 1) {
       throw new Error('--voice-profile accepts a single ID in single-line mode');
@@ -4695,6 +5531,8 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       dictVersion,
       noDictionary,
       stability,
+      speed,
+      voiceTag,
     });
 
     if (provider === 'elevenlabs-design') {
@@ -4743,6 +5581,10 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     ...(dictVersion !== undefined ? { dictVersion } : {}),
     ...(noDictionary ? { noDictionary: true } : {}),
     ...(stability !== undefined ? { stability } : {}),
+    ...(speed !== undefined ? { speed } : {}),
+    ...(voiceTag !== undefined ? { voiceTag } : {}),
+    ...(tempo !== undefined ? { tempo } : {}),
+    ...(maxPauseSec !== undefined ? { maxPauseSec } : {}),
     outName,
     live,
     help,
@@ -4757,6 +5599,7 @@ function printVoiceRenderHelp(): void {
       '       npm run voice:render -- --provider elevenlabs --voice <voiceId> --text <line> --out <file.wav> [options]',
       '       npm run voice:render -- --save-voice <generatedVoiceId> --voice-name <name> --voice-description <desc> [--live]',
       '       npm run voice:render -- --delete-voice <voiceId> [--live]',
+      '       npm run voice:render -- --add-shared-voice <voiceId> --voice-name <name> [--public-owner-id <ownerId>] [--live]',
       '       npm run voice:render -- --sync-dictionaries [--live]',
       '       npm run voice:render -- --plan <path> [batch options]',
       '       npm run voice:render -- --episode <idOrPath> [episode batch options]',
@@ -4770,7 +5613,8 @@ function printVoiceRenderHelp(): void {
       '  --voice-description-file <path> Read elevenlabs-design voice description from file',
       '  --tone <str>                    Line delivery toneInstruction',
       `  --register <mode>               ${VALID_PHONETIC_REGISTERS.join(' | ')}`,
-      `  --pacing <mode>                 ${VALID_PACING_MODES.join(' | ')} (default: standard_banter; elevenlabs injects [tense] [rushed]/[quietly] and defaults high_octane to stability=0)`,
+      `  --pacing <mode>                 ${VALID_PACING_MODES.join(' | ')} (default: standard_banter; eleven_v3 injects [tense] [rushed]/[quietly] and defaults high_octane to stability=0)`,
+      '  --voice-tag <tag>               Optional eleven_v3 square-bracket tag for standard_banter (e.g. "[briskly]"; elevenlabs only)',
       '  --voice-profile <vp_id>         Voice Profile ID for speaker-aware phonetic register',
       '  --culture <culture_id>          Culture Voice Guide ID for phonetic register fallback',
       `  --model <id>                    Override model (openai=${DEFAULT_OPENAI_TTS_MODEL}; openrouter=${DEFAULT_OPENROUTER_VOICE_MODEL}; elevenlabs-design=${DEFAULT_ELEVENLABS_VOICE_DESIGN_MODEL}; elevenlabs=${DEFAULT_ELEVENLABS_TTS_MODEL})`,
@@ -4781,6 +5625,9 @@ function printVoiceRenderHelp(): void {
       '  --dict-version <ver>            ElevenLabs pronunciation dictionary version ID (elevenlabs only; requires --dict-id)',
       '  --no-dictionary                 Disable auto-discovery of .sg2-vault/drafts/elevenlabs-dictionaries.json (elevenlabs only)',
       `  --stability <0|0.5|1>           ElevenLabs eleven_v3 discrete stability (${VALID_ELEVENLABS_V3_STABILITIES.join(' | ')}; elevenlabs only)`,
+      `  --speed <0.7..1.2>              ElevenLabs voice_settings.speed for non-eleven_v3 models (elevenlabs only; rejected on eleven_v3)`,
+      `  --tempo <0.8..1.5>              FFmpeg atempo audio multiplier in --live mode (writes 24kHz mono PCM WAV)`,
+      `  --max-pause-sec <0.15..1.5>     FFmpeg silenceremove max internal pause cap in seconds in --live mode (writes 24kHz mono PCM WAV)`,
       '  --out <filename>                Relative output path inside .sg2-vault/drafts/ (supports subdirs; container extension auto-matched on ElevenLabs live)',
       '',
       'Save Voice options (--save-voice):',
@@ -4790,6 +5637,11 @@ function printVoiceRenderHelp(): void {
       '',
       'Delete Voice options (--delete-voice):',
       '  --delete-voice <voiceId>        Delete a saved or cloned ElevenLabs voice by ID',
+      '',
+      'Add Shared Voice options (--add-shared-voice):',
+      '  --add-shared-voice <voiceId>    Import a voice from ElevenLabs Shared Voice Library into your account',
+      '  --voice-name <name>             Display name for imported ElevenLabs voice',
+      '  --public-owner-id <ownerId>     Optional shared-voice public_owner_id (auto-resolved via search if omitted)',
       '',
       'Dictionary Sync options (--sync-dictionaries):',
       '  --sync-dictionaries             Sync sg2_colloquial_military & sg2_scholarly_native IPA dictionaries to ElevenLabs',
@@ -4818,6 +5670,10 @@ function printVoiceRenderHelp(): void {
       '  --dict-version <ver>            ElevenLabs pronunciation dictionary version ID (elevenlabs only; requires --dict-id)',
       '  --no-dictionary                 Disable auto-discovery of elevenlabs-dictionaries.json (elevenlabs only)',
       `  --stability <0|0.5|1>           ElevenLabs eleven_v3 discrete stability (${VALID_ELEVENLABS_V3_STABILITIES.join(' | ')}; elevenlabs only)`,
+      `  --speed <0.7..1.2>              ElevenLabs voice_settings.speed for non-eleven_v3 models (elevenlabs only; rejected on eleven_v3)`,
+      '  --voice-tag <tag>               Optional eleven_v3 square-bracket tag for standard_banter (elevenlabs only)',
+      '  --tempo <0.8..1.5>              FFmpeg atempo audio multiplier in --live mode (writes 24kHz mono PCM WAV)',
+      '  --max-pause-sec <0.15..1.5>     FFmpeg silenceremove max internal pause cap in seconds in --live mode (writes 24kHz mono PCM WAV)',
       '',
       'Execution mode:',
       '  --dry-run                       Preview request(s) without API call or file write (default)',
@@ -4886,6 +5742,23 @@ if (isMainEntry) {
       return;
     }
 
+    if (parsed.mode === 'add-shared-voice') {
+      const result = await addElevenLabsSharedVoice({
+        voiceId: parsed.addSharedVoiceId as string,
+        voiceName: parsed.voiceName as string,
+        ...(parsed.publicOwnerId !== undefined ? { publicOwnerId: parsed.publicOwnerId } : {}),
+        live: parsed.live,
+      });
+
+      if (result.mode === 'dry-run') {
+        console.log('[voice:render] DRY-RUN add-shared-voice (no API call)');
+      } else {
+        console.log(`[voice:render] LIVE add-shared-voice -> ${result.voiceId} (${result.name})`);
+      }
+      console.log(JSON.stringify(result, null, 2));
+      return;
+    }
+
     if (parsed.mode === 'plan') {
       const result = await renderVoiceAuditionPlan({
         planFile: parsed.planFile,
@@ -4926,6 +5799,10 @@ if (isMainEntry) {
         dictVersion: parsed.dictVersion,
         noDictionary: parsed.noDictionary,
         stability: parsed.stability,
+        speed: parsed.speed,
+        voiceTag: parsed.voiceTag,
+        tempo: parsed.tempo,
+        maxPauseSec: parsed.maxPauseSec,
         live: parsed.live,
       });
 
@@ -4963,6 +5840,10 @@ if (isMainEntry) {
       dictVersion: parsed.dictVersion,
       noDictionary: parsed.noDictionary,
       stability: parsed.stability,
+      speed: parsed.speed,
+      voiceTag: parsed.voiceTag,
+      tempo: parsed.tempo,
+      maxPauseSec: parsed.maxPauseSec,
       live: parsed.live,
     });
 

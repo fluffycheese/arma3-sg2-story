@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import {
+  addElevenLabsSharedVoice,
   applyElevenLabsPacingTag,
   buildElevenLabsVoiceDesignRequest,
   buildElevenLabsVoiceRequest,
@@ -24,9 +25,11 @@ import {
   deleteElevenLabsVoice,
   DRY_CLOSE_MIC_RULE,
   ELEVENLABS_ADD_DICTIONARY_URL,
+  ELEVENLABS_ADD_SHARED_VOICE_BASE_URL,
   ELEVENLABS_DICTIONARIES_URL,
   ELEVENLABS_FORMAT_TIERS,
   ELEVENLABS_SAVE_VOICE_URL,
+  ELEVENLABS_SHARED_VOICES_URL,
   ELEVENLABS_TEXT_TO_SPEECH_BASE_URL,
   ELEVENLABS_VOICE_DESIGN_URL,
   ELEVENLABS_VOICES_BASE_URL,
@@ -34,6 +37,7 @@ import {
   normalizeOpenAiVoice,
   parseVoiceRenderCliArgs,
   PHONETIC_GLOSSARY,
+  postProcessVoiceAudioBuffer,
   renderEpisodeManifestVoices,
   renderSpokenInputText,
   renderVoiceAsset,
@@ -51,6 +55,7 @@ import {
   wrapPcm16LeToWav,
 } from '../src/assets/render-voice.ts';
 import { OPENROUTER_CHAT_COMPLETIONS_URL } from '../src/assets/render-music.ts';
+import { discoverFfmpegBinary } from '../src/assets/render-video.ts';
 import { computeSha256 } from '../src/assets/vault.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
 import {
@@ -411,11 +416,16 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     );
   });
 
-  it('resolves speaker-aware two-register phonetics across all 14 Stargate terms + 5 SGC acronyms with apostrophe-safe boundaries', () => {
+  it('resolves speaker-aware two-register phonetics across all 15 Stargate terms + 5 SGC acronyms with apostrophe-safe boundaries', () => {
     for (const sp of [
       'vp_sterling',
       'vp_talia',
       'vp_hale',
+      'vp_baken',
+      'vp_kasuf',
+      'vp_khnum',
+      'vp_hathor',
+      'vp_rebel_warlord',
     ]) {
       assert.equal(resolvePhoneticRegister({ voiceProfileId: sp }), 'scholarly_or_native');
     }
@@ -465,8 +475,8 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       /Invalid phoneticRegister/,
     );
 
-    // Glossary completeness: 14 Stargate terms + 5 SGC acronyms = 19 entries
-    assert.equal(PHONETIC_GLOSSARY.length, 19);
+    // Glossary completeness: 15 Stargate terms + 5 SGC acronyms = 20 entries
+    assert.equal(PHONETIC_GLOSSARY.length, 20);
 
     const earthHint = buildPhoneticInstructionHint(
       "The Goa'uld under Khnum hit our MALP.",
@@ -478,7 +488,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     );
 
     const scholarlyHint = buildPhoneticInstructionHint(
-      "Chappa'ai, Goa'uld, Naquadah, Jaffa, Kree, Shol'va, Khnum, Sha're, Bak'en, Pel'kesh, Ha'tak, Abydos, Nagada, Skaara, DHD, GDO, MALP, CSAR, ROE.",
+      "Chappa'ai, Goa'uld, Naquadah, Jaffa, Kree, Shol'va, Khnum, Sha're, Bak'en, Pel'kesh, Ha'tak, Abydos, Nagada, Skaara, Ma'tok, DHD, GDO, MALP, CSAR, ROE.",
       'scholarly_or_native',
     );
     assert.match(scholarlyHint, /^Pronunciation \(scholarly_or_native\): /);
@@ -490,6 +500,8 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       'Bak\'en = "bahk-EN"',
       'Ha\'tak = "hah-TAHK"',
       'Pel\'kesh = "pel-KESH"',
+      'Abydos = "ah-BYE-dohs"',
+      'Ma\'tok = "mah-TOHK"',
       'DHD = "D-H-D"',
       'GDO = "G-D-O"',
       'MALP = "malp"',
@@ -500,13 +512,15 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     }
 
     const colloquialAll = buildPhoneticInstructionHint(
-      "Bak'en led Ha'tak forces with Pel'kesh seals for Naquadah.",
+      "Bak'en led Ha'tak forces with Ma'tok staffs and Pel'kesh seals for Naquadah on Abydos.",
       'colloquial_earth_military',
     );
     assert.match(colloquialAll, /Bak'en = "BAH-ken"/);
     assert.match(colloquialAll, /Ha'tak = "HAH-tak"/);
     assert.match(colloquialAll, /Pel'kesh = "PEL-kesh"/);
     assert.match(colloquialAll, /Naquadah = "nuh-KWAH-duh"/);
+    assert.match(colloquialAll, /Abydos = "uh-BYE-duhs"/);
+    assert.match(colloquialAll, /Ma'tok = "MAH-tok"/);
 
     // Apostrophe-safe boundary checks & no-match empty string
     assert.equal(buildPhoneticInstructionHint('Move up to the ridge.', 'colloquial_earth_military'), '');
@@ -618,11 +632,19 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       "Goa'uld, Khnum, Naquadah, Bak'en, Pel'kesh, Ha'tak, Abydos, Chappa'ai, Shol'va, Sha're, Nagada, Skaara, Jaffa, Kree.";
     assert.equal(
       renderSpokenInputText(allLoanwords, 'colloquial_earth_military'),
-      'Gould, Noom, nah-kwah-duh, Bahken, Pelkesh, Hahtak, uh-bye-dose, Chappa-eye, Sholvuh, Shah-ray, Nagahduh, Skaruh, Jaffa, kree.',
+      'Gould, Noom, nah-kwah-duh, Bahken, Pelkesh, Hahtak, ah-buy-doss, Chappa-eye, Sholvuh, Shah-ray, Nagahduh, Skaruh, Jaffa, kree.',
     );
     assert.equal(
       renderSpokenInputText(allLoanwords, 'scholarly_or_native'),
-      'go ah oold, Kuh-noom, nah-kwah-duh, Bahk-en, Pel-kesh, Hah-tahk, uh-bye-dose, Chah-pah-eye, Shohl-vah, Shah-ray, Nah-gah-dah, Skah-rah, Jah-fah, Kree.',
+      'go ah oold, Kuh-noom, nah-kwah-duh, Bahk-en, Pel-kesh, Hah-tahk, ah-buy-doss, Chah-pah-eye, Shohl-vah, Shah-ray, Nah-gah-dah, Skah-rah, Jah-fah, Kree.',
+    );
+
+    assert.equal(
+      renderSpokenInputText(
+        "Abydos's elders welcomed an Abydonian scout; all Abydonians knew Abydonian's oath before all-SG-leaders briefing.",
+        'colloquial_earth_military',
+      ),
+      "ah-buy-doss's elders welcomed an ab-ih-doh-nee-uhn scout; all ab-ih-doh-nee-uhns knew ab-ih-doh-nee-uhn's oath before all S G leaders briefing.",
     );
 
     // Curly internal apostrophe + apostrophe-safe non-matches + numeric boundary safety
@@ -641,14 +663,28 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
         "Report to DEVGRU at 0800 hours: Teal'c's Ma'toks and Zat'nik'tels held Chulak's pass against Shak'l's guard near Kasuf's camp. Tek'ma'te over Naquadria.",
         'colloquial_earth_military',
       ),
-      "Report to dev-groo at oh eight hundred hours: tee-ulk's mah-toks and zat-nik-tels held choo-lahk's pass against shack-ul's guard near kah-soof's camp. tek-mah-tay over nah-kwah-dree-uh.",
+      "Report to dev-groo at oh eight hundred hours: tee-ulk's Mahtoks and zat-nik-tels held choo-lahk's pass against shack-ul's guard near kah-soof's camp. tek-mah-tay over nah-kwah-dree-uh.",
     );
     assert.equal(
       renderSpokenInputText(
         "Teal'c carried a Ma'tok and Zat'nik'tel from Chulak past Shak'l and Kasuf.",
         'scholarly_or_native',
       ),
-      'tee-ulk carried a mah-tok and zat-nik-tel from choo-lahk past shack-ul and kah-soof.',
+      'tee-ulk carried a Mah-tohk and zat-nik-tel from choo-lahk past shack-ul and kah-soof.',
+    );
+    assert.equal(
+      renderSpokenInputText(
+        "Ma'tok, Ma'tok's, Ma'toks, Abydos, and Abydos's.",
+        'colloquial_earth_military',
+      ),
+      "Mahtok, Mahtok's, Mahtoks, ah-buy-doss, and ah-buy-doss's.",
+    );
+    assert.equal(
+      renderSpokenInputText(
+        "Ma'tok, Ma'tok's, Ma'toks, Abydos, and Abydos's.",
+        'scholarly_or_native',
+      ),
+      "Mah-tohk, Mah-tohk's, Mah-tohks, ah-buy-doss, and ah-buy-doss's.",
     );
 
     assert.throws(
@@ -2040,7 +2076,7 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
         pacingMode: 'reflective',
         outName: 'tts/mercer_line.wav',
         rootDir: tmpDir,
-        env: { ELEVENLABS_API_KEY: elKey },
+        env: { ELEVENLABS_API_KEY: elKey, ELEVENLABS_TTS_MODEL: 'eleven_v3' },
         fetchImpl: (async () => {
           dryFetchCalls += 1;
           return new Response('{}', { status: 200 });
@@ -2051,6 +2087,23 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
       assert.equal(dryTts.provider, 'elevenlabs');
       assert.equal(dryTts.spokenText, "[quietly] Watch Noom's Gould perimeter and check the malp.");
       assert.equal(dryTts.pacingMode, 'reflective');
+
+      // Custom non-eleven_v3 model from .env does not receive v3 square-bracket pacing tags
+      const customModelDryTts = await renderVoiceAsset({
+        provider: 'elevenlabs',
+        voice: 'ElVoiceMercer01',
+        text: sourceText,
+        voiceProfileId: 'vp_mercer',
+        pacingMode: 'reflective',
+        outName: 'tts/mercer_custom.wav',
+        rootDir: tmpDir,
+        env: { ELEVENLABS_API_KEY: elKey },
+      });
+      assert.equal(customModelDryTts.model, 'eleven_v3_custom');
+      assert.equal(
+        customModelDryTts.spokenText,
+        "Watch Noom's Gould perimeter and check the malp.",
+      );
 
       // Live TTS with pcm_24000 -> .wav wrapping + extension normalization + WPM QA
       const rawPcm2s = buildRawPcm16LeBuffer(24000, 2.0, 4096, 1);
@@ -2303,8 +2356,8 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
     const colloquial = buildSg2PronunciationDictionaryRules('colloquial_earth_military');
     const scholarly = buildSg2PronunciationDictionaryRules('scholarly_or_native');
 
-    assert.equal(colloquial.length, 48);
-    assert.equal(scholarly.length, 48);
+    assert.equal(colloquial.length, 54);
+    assert.equal(scholarly.length, 54);
 
     for (const rules of [colloquial, scholarly]) {
       for (const rule of rules) {
@@ -2339,6 +2392,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       ['SG-2', 'S G two'],
       ["SG-1's", "S G one's"],
       ['SG-1', 'S G one'],
+      ['all-SG-leaders', 'all S G leaders'],
       ['DEVGRU', 'dev-groo'],
       ['0800 hours', 'oh eight hundred hours'],
     ];
@@ -2363,8 +2417,12 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       ["Khnum's", 'Khnum'],
       ["Bak'en's", "Bak'en"],
       ["Ha'taks", "Ha'tak"],
+      ['Abydonians', 'Abydonian'],
+      ["Abydonian's", 'Abydonian'],
+      ["Abydos's", 'Abydos'],
       ["Teal'c's", "Teal'c"],
       ["Ma'toks", "Ma'tok"],
+      ["Ma'tok's", "Ma'tok"],
       ["Zat'nik'tels", "Zat'nik'tel"],
       ["Chulak's", 'Chulak'],
       ["Shak'l's", "Shak'l"],
@@ -2386,7 +2444,11 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       ["Pel'kesh", 'pel-kesh', 'pel-kesh'],
       ["Ha'taks", 'hah-tahks', 'hah-tahks'],
       ["Ha'tak", 'hah-tahk', 'hah-tahk'],
-      ['Abydos', 'uh-bye-dose', 'uh-bye-dose'],
+      ['Abydonians', 'ab-ih-doh-nee-uhnz', 'ab-ih-doh-nee-uhnz'],
+      ["Abydonian's", "ab-ih-doh-nee-uhn's", "ab-ih-doh-nee-uhn's"],
+      ['Abydonian', 'ab-ih-doh-nee-uhn', 'ab-ih-doh-nee-uhn'],
+      ["Abydos's", "ah-buy-doss's", "ah-buy-doss's"],
+      ['Abydos', 'ah-buy-doss', 'ah-buy-doss'],
       ["Chappa'ai", 'chah-pah-eye', 'chah-pah-eye'],
       ["Shol'va", 'shohl-vuh', 'shohl-vah'],
       ["Sha're", 'shah-ray', 'shah-ray'],
@@ -2396,8 +2458,9 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       ['Kree', 'kree', 'kree'],
       ["Teal'c's", "tee-ulk's", "tee-ulk's"],
       ["Teal'c", 'tee-ulk', 'tee-ulk'],
-      ["Ma'toks", 'mah-toks', 'mah-toks'],
-      ["Ma'tok", 'mah-tok', 'mah-tok'],
+      ["Ma'toks", 'mah-tohks', 'mah-tohks'],
+      ["Ma'tok's", "mah-tohk's", "mah-tohk's"],
+      ["Ma'tok", 'mah-tohk', 'mah-tohk'],
       ["Zat'nik'tels", 'zat-nik-tels', 'zat-nik-tels'],
       ["Zat'nik'tel", 'zat-nik-tel', 'zat-nik-tel'],
       ["Chulak's", "choo-lahk's", "choo-lahk's"],
@@ -2451,8 +2514,8 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       assert.equal(drySync.payloads.length, 2);
       assert.equal(drySync.payloads[0].name, 'sg2_colloquial_military');
       assert.equal(drySync.payloads[1].name, 'sg2_scholarly_native');
-      assert.equal(drySync.payloads[0].rules.length, 48);
-      assert.equal(drySync.payloads[1].rules.length, 48);
+      assert.equal(drySync.payloads[0].rules.length, 54);
+      assert.equal(drySync.payloads[1].rules.length, 54);
 
       // Live sync: updates active sg2_colloquial_military in place via set-rules, ignores archived sg2_scholarly_native and creates a fresh one
       const elKey = 'el-dict-secret-777';
@@ -2524,7 +2587,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       assert.equal(requests[1].key, elKey);
       const setRulesBody = JSON.parse(requests[1].body ?? '{}') as { rules: unknown[] };
       assert.deepEqual(Object.keys(setRulesBody), ['rules']);
-      assert.equal(setRulesBody.rules.length, 48);
+      assert.equal(setRulesBody.rules.length, 54);
       assert.deepEqual(setRulesBody.rules, buildSg2PronunciationDictionaryRules('colloquial_earth_military'));
 
       assert.equal(requests[2].method, 'POST');
@@ -2536,7 +2599,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
         rules: unknown[];
       };
       assert.equal(postedBody.name, 'sg2_scholarly_native');
-      assert.equal(postedBody.rules.length, 48);
+      assert.equal(postedBody.rules.length, 54);
 
       assert.equal(liveSync.mode, 'live');
       assert.equal(liveSync.synced, true);
@@ -3241,7 +3304,7 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
       '--voice-profile',
       'vp_hammond',
       '--line',
-      'ep00_l001,ep00_l003',
+      'ep00_l001,ep00_l002',
       '--out-dir',
       'custom-ep00',
       '--skip-existing',
@@ -3252,7 +3315,7 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
     assert.equal(filteredEpisode.mode, 'episode');
     assert.equal(filteredEpisode.provider, 'openai');
     assert.deepEqual(filteredEpisode.voiceProfiles, ['vp_mercer', 'vp_boone', 'vp_hammond']);
-    assert.deepEqual(filteredEpisode.lines, ['ep00_l001', 'ep00_l003']);
+    assert.deepEqual(filteredEpisode.lines, ['ep00_l001', 'ep00_l002']);
     assert.equal(filteredEpisode.outDir, 'custom-ep00');
     assert.equal(filteredEpisode.skipExisting, true);
     assert.equal(filteredEpisode.model, 'gpt-4o-mini-tts');
@@ -3336,14 +3399,16 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
         path.join(tmpVault, 'drafts', 'episodes', 'ep00', DEFAULT_EPISODE_VOICE_REPORT_FILENAME),
       );
       assert.equal(fs.existsSync(dryResult.reportPath), false);
-      assert.equal(dryResult.totalLines, 62);
+      assert.equal(dryResult.totalLines, 58);
       assert.equal(dryResult.renderedCount, 0);
       assert.equal(dryResult.skippedExistingCount, 0);
 
-      // Exact sequential node/line ordering ep00_l001..ep00_l062
+      // Exact sequential node/line ordering across all 58 lines of ep00
       assert.deepEqual(
         dryResult.lines.map((entry) => entry.lineId),
-        Array.from({ length: 62 }, (_v, idx) => `ep00_l${String(idx + 1).padStart(3, '0')}`),
+        Object.values(ep00PrologueManifest.dialogueGraph.nodes).flatMap((node) =>
+          node.lines.map((line) => line.id),
+        ),
       );
 
       // Dry Studio Master Rule & pacing checks
@@ -3355,10 +3420,10 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
       assert.equal(l001.ttsCacheKey, ep00PrologueManifest.dialogueGraph.nodes.ep00_elevator_summons.lines[0].ttsCacheKey);
       assert.match(l001.spokenText, /oh eight hundred hours/);
 
-      const l011 = dryResult.lines.find((entry) => entry.lineId === 'ep00_l011');
-      assert.ok(l011);
-      assert.equal(l011.pacingMode, 'reflective');
-      assert.ok(l011.spokenText.startsWith('[quietly] '));
+      const l035 = dryResult.lines.find((entry) => entry.lineId === 'ep00_l035');
+      assert.ok(l035);
+      assert.equal(l035.pacingMode, 'reflective');
+      assert.ok(l035.spokenText.startsWith('[quietly] '));
 
       const l061 = dryResult.lines.find((entry) => entry.lineId === 'ep00_l061');
       assert.ok(l061);
@@ -3464,11 +3529,11 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
       const expectedWav = buildTestWavBuffer(24000, 0.5, 4096, 1);
       const liveRequests: Array<{ url: string; body: Record<string, unknown> }> = [];
 
-      // 1. Live filtered render for ep00_l001 and ep00_l003
+      // 1. Live filtered render for ep00_l001 and ep00_l004
       const manifestPath = path.join(repoRoot, 'dist', 'episodes', 'ep00-manifest.json');
       const liveFirst = await renderEpisodeManifestVoices({
         episode: manifestPath,
-        lines: ['ep00_l001', 'ep00_l003'],
+        lines: ['ep00_l001', 'ep00_l004'],
         rootDir: tmpRoot,
         env: { ELEVENLABS_API_KEY: elKey },
         live: true,
@@ -3516,7 +3581,7 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
         ep00PrologueManifest.dialogueGraph.nodes.ep00_elevator_summons.lines[0].ttsCacheKey,
       );
 
-      // 2. Pre-create format-fallback ep00_l002.mp3 and resume ep00_l001..ep00_l004 with --skip-existing
+      // 2. Pre-create format-fallback ep00_l002.mp3 and resume ep00_l001, ep00_l002, ep00_l004, ep00_l005 with --skip-existing
       const mp3FallbackBuf = buildTestMp3Buffer(30);
       const mp3FallbackPath = path.join(draftsDir, 'episodes', 'ep00', 'ep00_l002.mp3');
       fs.writeFileSync(mp3FallbackPath, mp3FallbackBuf);
@@ -3524,7 +3589,7 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
       const resumeRequests: string[] = [];
       const resumed = await renderEpisodeManifestVoices({
         episode: manifestPath,
-        lines: ['ep00_l001', 'ep00_l002', 'ep00_l003', 'ep00_l004'],
+        lines: ['ep00_l001', 'ep00_l002', 'ep00_l004', 'ep00_l005'],
         skipExisting: true,
         rootDir: tmpRoot,
         env: { ELEVENLABS_API_KEY: elKey },
@@ -3535,7 +3600,7 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
         }) as typeof fetch,
       });
 
-      // ep00_l001 (.wav), ep00_l002 (.mp3), ep00_l003 (.wav) skipped; only ep00_l004 synthesized
+      // ep00_l001 (.wav), ep00_l002 (.mp3), ep00_l004 (.wav) skipped; only ep00_l005 synthesized
       assert.equal(resumeRequests.length, 1);
       assert.ok(
         resumeRequests[0].includes(
@@ -3584,7 +3649,7 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
       let zeroFetchCalls = 0;
       const allSkipped = await renderEpisodeManifestVoices({
         episode: manifestPath,
-        lines: ['ep00_l001', 'ep00_l002', 'ep00_l003', 'ep00_l004'],
+        lines: ['ep00_l001', 'ep00_l002', 'ep00_l004', 'ep00_l005'],
         skipExisting: true,
         rootDir: tmpRoot,
         env: {},
@@ -3616,6 +3681,788 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
       );
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('addElevenLabsSharedVoice and --add-shared-voice CLI', () => {
+  it('supports dry-run, auto-lookup live import, explicit publicOwnerId, key redaction, and CLI args', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-el-shared-voice-'));
+    try {
+      const elKey = 'el-shared-secret-333';
+
+      // Validation rejections
+      await assert.rejects(
+        addElevenLabsSharedVoice({ voiceId: '   ', voiceName: 'SG2 Hammond', rootDir: tmpDir, env: {} }),
+        /voiceId/,
+      );
+      await assert.rejects(
+        addElevenLabsSharedVoice({
+          voiceId: '../escape',
+          voiceName: 'SG2 Hammond',
+          rootDir: tmpDir,
+          env: {},
+        }),
+        /voiceId/,
+      );
+      await assert.rejects(
+        addElevenLabsSharedVoice({
+          voiceId: 'SharedVoice01',
+          voiceName: 'Sounds like Don S. Davis',
+          rootDir: tmpDir,
+          env: {},
+        }),
+        /Forbidden likeness/,
+      );
+      await assert.rejects(
+        addElevenLabsSharedVoice({
+          voiceId: 'SharedVoice01',
+          voiceName: 'SG2 Hammond',
+          publicOwnerId: 'bad/owner',
+          rootDir: tmpDir,
+          env: {},
+        }),
+        /publicOwnerId/,
+      );
+
+      // Dry-run without publicOwnerId (0 fetch calls)
+      let dryCalls = 0;
+      const dryNoOwner = await addElevenLabsSharedVoice({
+        voiceId: 'SharedVoice01',
+        voiceName: 'SG2 Hammond Pilot',
+        rootDir: tmpDir,
+        env: {},
+        fetchImpl: (async () => {
+          dryCalls += 1;
+          return new Response('{}', { status: 200 });
+        }) as typeof fetch,
+      });
+      assert.equal(dryCalls, 0);
+      assert.deepEqual(dryNoOwner, {
+        mode: 'dry-run',
+        added: false,
+        provider: 'elevenlabs',
+        sharedVoiceId: 'SharedVoice01',
+        publicOwnerId: null,
+        name: 'SG2 Hammond Pilot',
+        lookupEndpoint: `${ELEVENLABS_SHARED_VOICES_URL}?search=SharedVoice01`,
+        addEndpoint: `${ELEVENLABS_ADD_SHARED_VOICE_BASE_URL}/{publicOwnerId}/SharedVoice01`,
+      });
+
+      // Dry-run with explicit publicOwnerId
+      const dryWithOwner = await addElevenLabsSharedVoice({
+        voiceId: 'SharedVoice01',
+        voiceName: 'SG2 Hammond Pilot',
+        publicOwnerId: 'owner_abc123',
+        rootDir: tmpDir,
+        env: {},
+      });
+      assert.deepEqual(dryWithOwner, {
+        mode: 'dry-run',
+        added: false,
+        provider: 'elevenlabs',
+        sharedVoiceId: 'SharedVoice01',
+        publicOwnerId: 'owner_abc123',
+        name: 'SG2 Hammond Pilot',
+        lookupEndpoint: `${ELEVENLABS_SHARED_VOICES_URL}?search=SharedVoice01`,
+        addEndpoint: `${ELEVENLABS_ADD_SHARED_VOICE_BASE_URL}/owner_abc123/SharedVoice01`,
+      });
+
+      // Live requires ELEVENLABS_API_KEY
+      await assert.rejects(
+        addElevenLabsSharedVoice({
+          voiceId: 'SharedVoice01',
+          voiceName: 'SG2 Hammond Pilot',
+          live: true,
+          rootDir: tmpDir,
+          env: {},
+        }),
+        /Missing ELEVENLABS_API_KEY/,
+      );
+
+      // Live with omitted publicOwnerId: GET /v1/shared-voices?search=... -> POST /v1/voices/add/{owner}/{id}
+      const requests: Array<{ method: string; url: string; key: string; body?: string }> = [];
+      const liveAuto = await addElevenLabsSharedVoice({
+        voiceId: 'SharedVoice01',
+        voiceName: 'SG2 Hammond Pilot',
+        live: true,
+        rootDir: tmpDir,
+        env: { ELEVENLABS_API_KEY: elKey },
+        fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
+          const method = init?.method ?? 'GET';
+          const headers = (init?.headers ?? {}) as Record<string, string>;
+          requests.push({
+            method,
+            url: String(url),
+            key: headers['xi-api-key'] ?? '',
+            ...(init?.body !== undefined ? { body: String(init.body) } : {}),
+          });
+          if (method === 'GET') {
+            return new Response(
+              JSON.stringify({
+                voices: [
+                  { voice_id: 'OtherVoice99', public_owner_id: 'wrong_owner' },
+                  { voice_id: 'SharedVoice01', public_owner_id: 'owner_resolved_77' },
+                ],
+              }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } },
+            );
+          }
+          return new Response(JSON.stringify({ voice_id: 'AccountVoice900' }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }) as typeof fetch,
+      });
+
+      assert.equal(requests.length, 2);
+      assert.equal(requests[0].method, 'GET');
+      assert.equal(requests[0].url, `${ELEVENLABS_SHARED_VOICES_URL}?search=SharedVoice01`);
+      assert.equal(requests[0].key, elKey);
+      assert.equal(requests[1].method, 'POST');
+      assert.equal(
+        requests[1].url,
+        `${ELEVENLABS_ADD_SHARED_VOICE_BASE_URL}/owner_resolved_77/SharedVoice01`,
+      );
+      assert.equal(requests[1].key, elKey);
+      assert.deepEqual(JSON.parse(requests[1].body ?? '{}'), { new_name: 'SG2 Hammond Pilot' });
+      assert.deepEqual(liveAuto, {
+        mode: 'live',
+        added: true,
+        provider: 'elevenlabs',
+        sharedVoiceId: 'SharedVoice01',
+        publicOwnerId: 'owner_resolved_77',
+        voiceId: 'AccountVoice900',
+        name: 'SG2 Hammond Pilot',
+      });
+
+      // Live with explicit publicOwnerId skips GET search
+      const explicitRequests: string[] = [];
+      const liveExplicit = await addElevenLabsSharedVoice({
+        voiceId: 'SharedVoice02',
+        voiceName: 'SG2 Talia Pilot',
+        publicOwnerId: 'owner_explicit_88',
+        live: true,
+        rootDir: tmpDir,
+        env: { ELEVENLABS_API_KEY: elKey },
+        fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
+          explicitRequests.push(`${init?.method ?? 'GET'} ${String(url)}`);
+          return new Response(JSON.stringify({ voice_id: 'AccountVoice901' }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }) as typeof fetch,
+      });
+      assert.deepEqual(explicitRequests, [
+        `POST ${ELEVENLABS_ADD_SHARED_VOICE_BASE_URL}/owner_explicit_88/SharedVoice02`,
+      ]);
+      assert.equal(liveExplicit.mode, 'live');
+      if (liveExplicit.mode !== 'live') throw new Error('Expected live shared-voice result');
+      assert.equal(liveExplicit.voiceId, 'AccountVoice901');
+
+      // Missing voice in search + HTTP error key redaction
+      await assert.rejects(
+        addElevenLabsSharedVoice({
+          voiceId: 'MissingShared01',
+          voiceName: 'Missing Voice',
+          live: true,
+          rootDir: tmpDir,
+          env: { ELEVENLABS_API_KEY: elKey },
+          fetchImpl: (async () =>
+            new Response(JSON.stringify({ voices: [] }), { status: 200 })) as typeof fetch,
+        }),
+        /not found/,
+      );
+
+      await assert.rejects(
+        addElevenLabsSharedVoice({
+          voiceId: 'SharedVoice01',
+          voiceName: 'SG2 Hammond Pilot',
+          live: true,
+          rootDir: tmpDir,
+          env: { ELEVENLABS_API_KEY: elKey },
+          fetchImpl: (async () =>
+            new Response(`Forbidden ${elKey}`, { status: 403 })) as typeof fetch,
+        }),
+        (err: Error) => {
+          assert.match(err.message, /HTTP 403/);
+          assert.equal(err.message.includes(elKey), false);
+          assert.match(err.message, /\[REDACTED\]/);
+          return true;
+        },
+      );
+
+      // CLI parsing and mutual exclusion
+      const cliParsed = parseVoiceRenderCliArgs([
+        '--add-shared-voice',
+        ' SharedVoice01 ',
+        '--voice-name',
+        'SG2 Hammond',
+        '--public-owner-id',
+        ' owner_1 ',
+        '--live',
+      ]);
+      assert.equal(cliParsed.mode, 'add-shared-voice');
+      assert.equal(cliParsed.provider, 'elevenlabs');
+      assert.equal(cliParsed.addSharedVoiceId, 'SharedVoice01');
+      assert.equal(cliParsed.voiceName, 'SG2 Hammond');
+      assert.equal(cliParsed.publicOwnerId, 'owner_1');
+      assert.equal(cliParsed.live, true);
+
+      for (const badArgs of [
+        ['--add-shared-voice', '   ', '--voice-name', 'SG2'],
+        ['--add-shared-voice', 'SharedVoice01'],
+        ['--add-shared-voice', 'SharedVoice01', '--voice-name', 'SG2', '--provider', 'openai'],
+        ['--add-shared-voice', 'SharedVoice01', '--voice-name', 'SG2', '--delete-voice', 'v1'],
+        ['--add-shared-voice', 'SharedVoice01', '--voice-name', 'SG2', '--save-voice', 'g1', '--voice-description', 'D'],
+        ['--add-shared-voice', 'SharedVoice01', '--voice-name', 'SG2', '--sync-dictionaries'],
+        ['--add-shared-voice', 'SharedVoice01', '--voice-name', 'SG2', '--plan', 'p.json'],
+        ['--add-shared-voice', 'SharedVoice01', '--voice-name', 'SG2', '--episode', 'ep00'],
+        ['--add-shared-voice', 'SharedVoice01', '--voice-name', 'SG2', '--text', 'Hi'],
+        ['--voice', 'cedar', '--text', 'Hi', '--out', 'x.wav', '--public-owner-id', 'owner_1'],
+      ]) {
+        assert.throws(() => parseVoiceRenderCliArgs(badArgs));
+      }
+
+      // CLI dry-run execution
+      const repoRoot = path.resolve(import.meta.dirname, '..');
+      const stdout = execFileSync(
+        process.execPath,
+        [
+          'src/assets/render-voice.ts',
+          '--add-shared-voice',
+          'SharedVoice01',
+          '--voice-name',
+          'SG2 Hammond Pilot',
+        ],
+        { cwd: repoRoot, encoding: 'utf8' },
+      );
+      assert.match(stdout, /DRY-RUN add-shared-voice/);
+      const cliJson = JSON.parse(stdout.slice(stdout.indexOf('{'))) as {
+        mode: string;
+        added: boolean;
+        sharedVoiceId: string;
+        publicOwnerId: string | null;
+      };
+      assert.equal(cliJson.mode, 'dry-run');
+      assert.equal(cliJson.added, false);
+      assert.equal(cliJson.sharedVoiceId, 'SharedVoice01');
+      assert.equal(cliJson.publicOwnerId, null);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('ElevenLabs model-gated v3 tags, --voice-tag, and --speed', () => {
+  it('suppresses v3 tags on non-eleven_v3 models, wires --speed, and applies --voice-tag on standard_banter only', async () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..');
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-el-v2-tag-speed-'));
+    try {
+      // 1. Direct applyElevenLabsPacingTag checks
+      assert.equal(
+        applyElevenLabsPacingTag('Move out.', 'high_octane', 'eleven_multilingual_v2'),
+        'Move out.',
+      );
+      assert.equal(
+        applyElevenLabsPacingTag('Move out.', 'reflective', 'eleven_multilingual_v2'),
+        'Move out.',
+      );
+      assert.equal(
+        applyElevenLabsPacingTag('Move out.', 'standard_banter', 'eleven_multilingual_v2', '[briskly]'),
+        'Move out.',
+      );
+      assert.equal(
+        applyElevenLabsPacingTag('Move out.', 'standard_banter', 'eleven_v3', '[briskly]'),
+        '[briskly] Move out.',
+      );
+      assert.equal(
+        applyElevenLabsPacingTag('[sighs] Move out.', 'standard_banter', 'eleven_v3', '[briskly]'),
+        '[sighs] Move out.',
+      );
+      assert.equal(
+        applyElevenLabsPacingTag('Move out.', 'high_octane', 'eleven_v3', '[briskly]'),
+        '[tense] [rushed] Move out.',
+      );
+      assert.equal(
+        applyElevenLabsPacingTag('Move out.', 'reflective', 'eleven_v3', '[briskly]'),
+        '[quietly] Move out.',
+      );
+
+      // 2. buildElevenLabsVoiceRequest: eleven_multilingual_v2 suppresses v3 tags and accepts speed
+      const v2Req = buildElevenLabsVoiceRequest({
+        voice: 'ElVoiceHammond01',
+        text: 'Major Mercer, orientation convenes at 0800 hours.',
+        model: 'eleven_multilingual_v2',
+        pacingMode: 'high_octane',
+        voiceTag: '[briskly]',
+        speed: 1.12,
+        stability: 0.4,
+      });
+      assert.equal(v2Req.spokenText, 'Major Mercer, orientation convenes at oh eight hundred hours.');
+      assert.equal(v2Req.speed, 1.12);
+      assert.deepEqual(JSON.parse(v2Req.body), {
+        text: 'Major Mercer, orientation convenes at oh eight hundred hours.',
+        model_id: 'eleven_multilingual_v2',
+        voice_settings: { stability: 0.4, speed: 1.12 },
+      });
+
+      const v2SpeedOnly = buildElevenLabsVoiceRequest({
+        voice: 'ElVoiceHammond01',
+        text: 'Hold position.',
+        model: 'eleven_multilingual_v2',
+        speed: 0.85,
+      });
+      assert.deepEqual(JSON.parse(v2SpeedOnly.body), {
+        text: 'Hold position.',
+        model_id: 'eleven_multilingual_v2',
+        voice_settings: { speed: 0.85 },
+      });
+
+      // speed rejected on eleven_v3 and outside 0.7..1.2
+      assert.throws(
+        () =>
+          buildElevenLabsVoiceRequest({
+            voice: 'ElVoiceHammond01',
+            text: 'Hold position.',
+            model: 'eleven_v3',
+            speed: 1.1,
+          }),
+        /--speed is not supported for model eleven_v3/,
+      );
+      for (const badSpeed of [0.69, 1.21, Number.NaN]) {
+        assert.throws(
+          () =>
+            buildElevenLabsVoiceRequest({
+              voice: 'ElVoiceHammond01',
+              text: 'Hold position.',
+              model: 'eleven_multilingual_v2',
+              speed: badSpeed,
+            }),
+          /Invalid ElevenLabs speed/,
+        );
+      }
+
+      // voiceTag validation
+      for (const badTag of ['briskly', '[a]', `[${'x'.repeat(81)}]`, '[a] [b]', '[Sounds like Don S. Davis]']) {
+        assert.throws(
+          () =>
+            buildElevenLabsVoiceRequest({
+              voice: 'ElVoiceHammond01',
+              text: 'Hold position.',
+              voiceTag: badTag,
+            }),
+          /voiceTag|Forbidden likeness/,
+        );
+      }
+
+      // 3. renderVoiceAsset & renderEpisodeManifestVoices preserve DialogueLineSpec.text & ttsCacheKey
+      const epTagResult = await renderEpisodeManifestVoices({
+        episode: 'ep00',
+        lines: ['ep00_l001', 'ep00_l035', 'ep00_l061'],
+        voiceTag: '[briskly]',
+        rootDir: repoRoot,
+        vaultDir: tmpDir,
+        env: {},
+      });
+      const [epLine001, epLine035, epLine061] = epTagResult.lines;
+      assert.equal(
+        epLine001.text,
+        ep00PrologueManifest.dialogueGraph.nodes.ep00_elevator_summons.lines[0].text,
+      );
+      assert.equal(
+        epLine001.ttsCacheKey,
+        ep00PrologueManifest.dialogueGraph.nodes.ep00_elevator_summons.lines[0].ttsCacheKey,
+      );
+      assert.equal(epLine001.voiceTag, '[briskly]');
+      assert.ok(epLine001.spokenText.startsWith('[briskly] '));
+      assert.ok(epLine035.spokenText.startsWith('[quietly] '));
+      assert.ok(epLine061.spokenText.startsWith('[tense] [rushed] '));
+
+      const epV2Result = await renderEpisodeManifestVoices({
+        episode: 'ep00',
+        lines: ['ep00_l001', 'ep00_l061'],
+        model: 'eleven_multilingual_v2',
+        speed: 1.15,
+        voiceTag: '[briskly]',
+        rootDir: repoRoot,
+        vaultDir: tmpDir,
+        env: {},
+      });
+      assert.equal(epV2Result.lines[0].speed, 1.15);
+      assert.equal(epV2Result.lines[0].spokenText.startsWith('['), false);
+      assert.equal(epV2Result.lines[1].spokenText.startsWith('['), false);
+
+      await assert.rejects(
+        renderEpisodeManifestVoices({
+          episode: 'ep00',
+          lines: ['ep00_l001'],
+          speed: 1.1,
+          rootDir: repoRoot,
+          vaultDir: tmpDir,
+          env: {},
+        }),
+        /--speed is not supported for model eleven_v3/,
+      );
+
+      // 4. CLI parsing for --voice-tag & --speed
+      const tagCli = parseVoiceRenderCliArgs([
+        '--provider',
+        'elevenlabs',
+        '--voice',
+        'ElVoiceHammond01',
+        '--text',
+        'Briefing at 0800 hours.',
+        '--voice-tag',
+        '[briskly]',
+        '--out',
+        'hammond.wav',
+      ]);
+      assert.equal(tagCli.voiceTag, '[briskly]');
+
+      const epSpeedCli = parseVoiceRenderCliArgs([
+        '--episode',
+        'ep00',
+        '--model',
+        'eleven_multilingual_v2',
+        '--speed',
+        '1.1',
+        '--voice-tag',
+        '[briskly]',
+      ]);
+      assert.equal(epSpeedCli.model, 'eleven_multilingual_v2');
+      assert.equal(epSpeedCli.speed, 1.1);
+      assert.equal(epSpeedCli.voiceTag, '[briskly]');
+
+      assert.throws(
+        () =>
+          parseVoiceRenderCliArgs([
+            '--provider',
+            'elevenlabs',
+            '--voice',
+            'ElVoiceHammond01',
+            '--text',
+            'Hold.',
+            '--speed',
+            '1.1',
+            '--out',
+            'x.wav',
+          ]),
+        /--speed is not supported for model eleven_v3/,
+      );
+      assert.throws(
+        () =>
+          parseVoiceRenderCliArgs([
+            '--provider',
+            'openai',
+            '--voice',
+            'cedar',
+            '--text',
+            'Hold.',
+            '--voice-tag',
+            '[briskly]',
+            '--out',
+            'x.wav',
+          ]),
+        /--voice-tag is supported only for --provider elevenlabs/,
+      );
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('postProcessVoiceAudioBuffer and --tempo / --max-pause-sec pacing controls', () => {
+  it('supports no-op bypass, bounds validation, mocked FFmpeg filter chains, and --live WAV QA normalization', async () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..');
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-voice-pp-test-'));
+    try {
+      const inputWav = buildTestWavBuffer(24000, 1.0, 4096, 1);
+
+      // 1. Inactive filters bypass FFmpeg completely
+      let execCalls = 0;
+      const noop1 = postProcessVoiceAudioBuffer({
+        audioBuffer: inputWav,
+        detectedFormat: 'wav',
+        execFfmpegImpl: () => {
+          execCalls += 1;
+          return { status: 0 };
+        },
+      });
+      const noop2 = postProcessVoiceAudioBuffer({
+        audioBuffer: inputWav,
+        detectedFormat: 'wav',
+        tempo: 1.0,
+        execFfmpegImpl: () => {
+          execCalls += 1;
+          return { status: 0 };
+        },
+      });
+      assert.equal(execCalls, 0);
+      assert.deepEqual(noop1.filtersApplied, []);
+      assert.deepEqual(noop2.filtersApplied, []);
+      assert.equal(noop1.buffer, inputWav);
+      assert.equal(noop2.detectedFormat, 'wav');
+
+      // 2. Bounds rejections and missing FFmpeg binary check
+      for (const badTempo of [0.79, 1.51, Number.NaN]) {
+        assert.throws(
+          () =>
+            postProcessVoiceAudioBuffer({
+              audioBuffer: inputWav,
+              detectedFormat: 'wav',
+              tempo: badTempo,
+            }),
+          /Invalid voice tempo/,
+        );
+      }
+      for (const badPause of [0.14, 1.51, Number.NaN]) {
+        assert.throws(
+          () =>
+            postProcessVoiceAudioBuffer({
+              audioBuffer: inputWav,
+              detectedFormat: 'wav',
+              maxPauseSec: badPause,
+            }),
+          /Invalid maxPauseSec/,
+        );
+      }
+      assert.throws(
+        () =>
+          postProcessVoiceAudioBuffer({
+            audioBuffer: inputWav,
+            detectedFormat: 'wav',
+            tempo: 1.15,
+            env: { FFMPEG_BIN: path.join(tmpDir, 'missing-ffmpeg') },
+          }),
+        /FFMPEG_BIN|ffmpeg/i,
+      );
+
+      // 3. Mocked execFfmpegImpl verifies filter order, args, temp dir cleanup, and failure handling
+      const fakeFfmpeg = path.join(tmpDir, 'fake-ffmpeg');
+      fs.writeFileSync(fakeFfmpeg, '#!/bin/sh\n', { mode: 0o755 });
+      const tightenedWav = buildTestWavBuffer(24000, 1.5, 4096, 1);
+      let capturedBin = '';
+      let capturedArgs: string[] = [];
+      let capturedInBytes = Buffer.alloc(0);
+      let tempSubdir = '';
+
+      const processed = postProcessVoiceAudioBuffer({
+        audioBuffer: buildTestMp3Buffer(30),
+        detectedFormat: 'mp3',
+        tempo: 1.15,
+        maxPauseSec: 0.25,
+        env: { FFMPEG_BIN: fakeFfmpeg },
+        execFfmpegImpl: (bin, args) => {
+          capturedBin = bin;
+          capturedArgs = args;
+          const inPath = args[args.indexOf('-i') + 1];
+          const outPath = args[args.length - 1];
+          tempSubdir = path.dirname(outPath);
+          capturedInBytes = fs.readFileSync(inPath);
+          assert.ok(inPath.endsWith('.mp3'));
+          assert.ok(outPath.endsWith('.wav'));
+          fs.writeFileSync(outPath, tightenedWav);
+          return { status: 0, stderr: '' };
+        },
+      });
+      assert.equal(capturedBin, fakeFfmpeg);
+      assert.equal(capturedInBytes.byteLength, buildTestMp3Buffer(30).byteLength);
+      assert.equal(fs.existsSync(tempSubdir), false);
+      assert.deepEqual(processed.filtersApplied, [
+        'silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB:window=0.02',
+        'atempo=1.15',
+      ]);
+      assert.equal(processed.detectedFormat, 'wav');
+      assert.deepEqual(processed.buffer, tightenedWav);
+      assert.equal(
+        capturedArgs[capturedArgs.indexOf('-af') + 1],
+        'silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB:window=0.02,atempo=1.15',
+      );
+      assert.equal(capturedArgs[capturedArgs.indexOf('-c:a') + 1], 'pcm_s16le');
+      assert.equal(capturedArgs[capturedArgs.indexOf('-ar') + 1], '24000');
+      assert.equal(capturedArgs[capturedArgs.indexOf('-ac') + 1], '1');
+
+      // Non-zero exit cleans temp dir and throws cleanly
+      let failedTempDir = '';
+      assert.throws(
+        () =>
+          postProcessVoiceAudioBuffer({
+            audioBuffer: inputWav,
+            detectedFormat: 'wav',
+            tempo: 1.1,
+            env: { FFMPEG_BIN: fakeFfmpeg },
+            execFfmpegImpl: (_bin, args) => {
+              failedTempDir = path.dirname(args[args.length - 1]);
+              return { status: 1, stderr: 'filter error simulated' };
+            },
+          }),
+        /exited with code 1: filter error simulated/,
+      );
+      assert.equal(fs.existsSync(failedTempDir), false);
+
+      // 4. Live renderVoiceAsset: runs post-processing BEFORE sha256 & QA, normalizing .mp3 -> .wav
+      const elKey = 'el-pp-secret-111';
+      const rawMp3 = buildTestMp3Buffer(120); // ~3.13s MP3
+      const fastWav = buildTestWavBuffer(24000, 1.5, 4096, 1); // 1.5s WAV -> 6 words = 240 WPM
+      const livePp = await renderVoiceAsset({
+        provider: 'elevenlabs',
+        voice: 'ElVoiceHammond01',
+        text: 'Briefing starts at zero eight hundred.',
+        outName: 'tts/hammond_tight.mp3',
+        outputFormat: 'mp3_44100_192',
+        tempo: 1.2,
+        maxPauseSec: 0.25,
+        rootDir: tmpDir,
+        env: { ELEVENLABS_API_KEY: elKey, FFMPEG_BIN: fakeFfmpeg },
+        live: true,
+        fetchImpl: (async () =>
+          new Response(new Uint8Array(rawMp3), { status: 200 })) as typeof fetch,
+        execFfmpegImpl: (_bin, args) => {
+          fs.writeFileSync(args[args.length - 1], fastWav);
+          return { status: 0 };
+        },
+      });
+      if (livePp.mode !== 'live') throw new Error('Expected live mode');
+      assert.equal(livePp.detectedFormat, 'wav');
+      assert.equal(
+        livePp.outputPath,
+        path.join(tmpDir, '.sg2-vault', 'drafts', 'tts', 'hammond_tight.wav'),
+      );
+      assert.equal(livePp.sha256, computeSha256(fastWav));
+      assert.equal(livePp.qa.durationSec, 1.5);
+      assert.equal(livePp.qa.spokenWpm, 240);
+      assert.equal(livePp.tempo, 1.2);
+      assert.equal(livePp.maxPauseSec, 0.25);
+      assert.deepEqual(livePp.filtersApplied, [
+        'silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB:window=0.02',
+        'atempo=1.2',
+      ]);
+
+      // 5. Live renderEpisodeManifestVoices with post-processing + --skip-existing resume
+      const epPpLive = await renderEpisodeManifestVoices({
+        episode: 'ep00',
+        lines: ['ep00_l001'],
+        outputFormat: 'mp3_44100_192',
+        tempo: 1.15,
+        maxPauseSec: 0.3,
+        rootDir: repoRoot,
+        vaultDir: path.join(tmpDir, 'ep-vault'),
+        env: { ELEVENLABS_API_KEY: elKey, FFMPEG_BIN: fakeFfmpeg },
+        live: true,
+        fetchImpl: (async () =>
+          new Response(new Uint8Array(rawMp3), { status: 200 })) as typeof fetch,
+        execFfmpegImpl: (_bin, args) => {
+          fs.writeFileSync(args[args.length - 1], fastWav);
+          return { status: 0 };
+        },
+      });
+      assert.equal(epPpLive.renderedCount, 1);
+      const epPpLine = epPpLive.lines[0];
+      if (epPpLine.mode !== 'live') throw new Error('Expected live episode line');
+      assert.equal(epPpLine.detectedFormat, 'wav');
+      assert.equal(epPpLine.sha256, computeSha256(fastWav));
+      assert.equal(epPpLine.tempo, 1.15);
+      assert.equal(epPpLine.maxPauseSec, 0.3);
+
+      let resumedFetches = 0;
+      const epPpResume = await renderEpisodeManifestVoices({
+        episode: 'ep00',
+        lines: ['ep00_l001'],
+        outputFormat: 'mp3_44100_192',
+        tempo: 1.15,
+        maxPauseSec: 0.3,
+        skipExisting: true,
+        rootDir: repoRoot,
+        vaultDir: path.join(tmpDir, 'ep-vault'),
+        env: {},
+        live: true,
+        fetchImpl: (async () => {
+          resumedFetches += 1;
+          return new Response('{}', { status: 200 });
+        }) as typeof fetch,
+      });
+      assert.equal(resumedFetches, 0);
+      assert.equal(epPpResume.skippedExistingCount, 1);
+      assert.equal(epPpResume.lines[0].sha256, computeSha256(fastWav));
+
+      // 6. CLI parsing for --tempo & --max-pause-sec
+      const singlePpCli = parseVoiceRenderCliArgs([
+        '--provider',
+        'openai',
+        '--voice',
+        'cedar',
+        '--text',
+        'Check the gate.',
+        '--tempo',
+        '1.15',
+        '--max-pause-sec',
+        '0.25',
+        '--out',
+        'mercer.mp3',
+      ]);
+      assert.equal(singlePpCli.tempo, 1.15);
+      assert.equal(singlePpCli.maxPauseSec, 0.25);
+
+      const epPpCli = parseVoiceRenderCliArgs([
+        '--episode',
+        'ep00',
+        '--tempo',
+        '1.2',
+        '--max-pause-sec',
+        '0.3',
+      ]);
+      assert.equal(epPpCli.tempo, 1.2);
+      assert.equal(epPpCli.maxPauseSec, 0.3);
+
+      assert.throws(
+        () =>
+          parseVoiceRenderCliArgs([
+            '--voice',
+            'cedar',
+            '--text',
+            'Hi.',
+            '--tempo',
+            '2.0',
+            '--out',
+            'x.wav',
+          ]),
+        /Invalid voice tempo/,
+      );
+      assert.throws(
+        () =>
+          parseVoiceRenderCliArgs([
+            '--voice',
+            'cedar',
+            '--text',
+            'Hi.',
+            '--max-pause-sec',
+            '0.05',
+            '--out',
+            'x.wav',
+          ]),
+        /Invalid maxPauseSec/,
+      );
+
+      // 7. Real ffmpeg integration smoke test if discoverFfmpegBinary finds ffmpeg
+      const realFfmpeg = discoverFfmpegBinary();
+      if (realFfmpeg) {
+        const toneA = buildRawPcm16LeBuffer(24000, 0.4, 6000, 1);
+        const silence = Buffer.alloc(Math.round(24000 * 0.6) * 2);
+        const toneB = buildRawPcm16LeBuffer(24000, 0.4, 6000, 1);
+        const gappedWav = wrapPcm16LeToWav(Buffer.concat([toneA, silence, toneB]), 24000, 1);
+
+        const realProcessed = postProcessVoiceAudioBuffer({
+          audioBuffer: gappedWav,
+          detectedFormat: 'wav',
+          tempo: 1.25,
+          maxPauseSec: 0.2,
+        });
+        assert.equal(realProcessed.detectedFormat, 'wav');
+        assert.ok(realProcessed.buffer.byteLength < gappedWav.byteLength);
+      }
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
 });

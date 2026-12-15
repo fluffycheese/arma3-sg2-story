@@ -228,6 +228,12 @@ export function computeTtsCacheKey(
   return createHash('sha256').update(payload, 'utf8').digest('hex');
 }
 
+function canonicalizeFlagMutations(flags?: Record<string, FlagValue>): string {
+  if (!flags) return '{}';
+  const sortedEntries = Object.entries(flags).sort(([a], [b]) => a.localeCompare(b));
+  return JSON.stringify(Object.fromEntries(sortedEntries));
+}
+
 function validateFlagAssignment(
   flagMap: Record<string, WorldStateFlagSpec>,
   flagId: string,
@@ -682,6 +688,17 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
       for (const lane of CANONICAL_LANES) {
         if (!presentLanes.has(lane)) {
           errors.push(`${nodeCtx}: player_lanes node is missing canonical lane "${lane}"`);
+        }
+      }
+      if (choices.length >= 2) {
+        const distinctTargets = new Set(choices.map((c) => c.nextNodeId));
+        const distinctFlagMutations = new Set(
+          choices.map((c) => canonicalizeFlagMutations(c.setFlags)),
+        );
+        if (distinctTargets.size < 2 && distinctFlagMutations.size < 2) {
+          errors.push(
+            `${nodeCtx}: player_lanes node choices silently converge onto identical nextNodeId "${choices[0].nextNodeId}" with identical/empty setFlags; require at least 2 distinct nextNodeId targets or 2 distinct setFlags mutations per ADR-0011`,
+          );
         }
       }
     }

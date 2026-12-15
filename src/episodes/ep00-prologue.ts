@@ -246,46 +246,6 @@ export const ep00PrologueManifest: EpisodeManifest = {
           {
             id: 'ep00_c_elevator_opener',
             label: 'Step off the Level 28 elevator toward the Armory corridor',
-            nextNodeId: 'ep00_elevator_mercer_opener',
-          },
-        ],
-      },
-
-      ep00_elevator_mercer_opener: {
-        id: 'ep00_elevator_mercer_opener',
-        sceneId: 'scene_0_elevator',
-        zoneId: 'zone_sgc_elevator',
-        kind: 'player_lanes',
-        speaker: 'vp_mercer',
-        portraitId: 'portrait_mercer',
-        backdropId: 'backdrop_portrait_sgc_briefing_stairs',
-        lines: [
-          line(
-            'ep00_l003',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'Two years guarding mountain elevators, and my first morning in command starts with four errands before second coffee.',
-            'Dry, alert mid-Atlantic deadpan wit.',
-            { curatedAudioSha256: '343b4fe2dad1ceb1568594f54e1799983d470f689c3d7c69a0ee1d9b39a9701b' },
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_elevator_sardonic',
-            label: 'Sardonic: "At least nobody is shooting at the elevator doors today. Yet."',
-            lane: 'sardonic',
-            nextNodeId: 'ep00_armory_boone',
-          },
-          {
-            id: 'ep00_c_elevator_diplomatic',
-            label: 'Diplomatic: "Better to check on every teammate face-to-face before Hammond calls roll."',
-            lane: 'diplomatic',
-            nextNodeId: 'ep00_armory_boone',
-          },
-          {
-            id: 'ep00_c_elevator_pragmatic',
-            label: 'Pragmatic: "Start with Master Chief Boone in the Armory and work down the corridor."',
-            lane: 'pragmatic',
             nextNodeId: 'ep00_armory_boone',
           },
         ],
@@ -358,62 +318,51 @@ export const ep00PrologueManifest: EpisodeManifest = {
             id: 'ep00_c_armory_sardonic',
             label: 'Sardonic: "Tell me those pens are at least tactical ballistics grade, Mac."',
             lane: 'sardonic',
-            nextNodeId: 'ep00_armory_hub',
+            nextNodeId: 'ep00_armory_react_sardonic',
           },
           {
             id: 'ep00_c_armory_diplomatic',
             label: 'Diplomatic: "The professor knows ancient empires better than we do, Mac. Keep him upright."',
             lane: 'diplomatic',
-            nextNodeId: 'ep00_armory_hub',
+            nextNodeId: 'ep00_armory_react_diplomatic',
           },
           {
             id: 'ep00_c_armory_pragmatic',
             label: 'Pragmatic: "Good work on the range data. Strip his excess kit before we step off."',
             lane: 'pragmatic',
-            nextNodeId: 'ep00_armory_hub',
+            nextNodeId: 'ep00_armory_react_pragmatic',
           },
         ],
       },
 
-      ep00_armory_hub: {
-        id: 'ep00_armory_hub',
+      ep00_armory_react_sardonic: {
+        id: 'ep00_armory_react_sardonic',
         sceneId: 'scene_1a_armory',
         zoneId: 'zone_sgc_armory',
-        kind: 'inquiry_hub',
+        kind: 'narrative',
         speaker: 'vp_boone',
         portraitId: 'portrait_boone',
         backdropId: 'backdrop_portrait_sgc_armory_a',
         lines: [
           line(
-            'ep00_l008',
+            'ep00_l063',
             'vp_boone',
             'Master Chief Mac Boone',
-            'Got five minutes before you walk the floor, Major. Want the range notes or just my honest opinion?',
-            'Economical NCO brevity checking his watch.',
-            { curatedAudioSha256: 'e17ba9b7490123fbb655316b611212e837a317bfc397060e0df698da7c50384e' },
+            "Gold nibs won't stop a plasma bolt, Major, though I did tape two spare magazines inside his map satchel.",
+            'Dry NCO gallows humor sliding a spare magazine onto the bench.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_armory_topic_jaffa',
-            label: "Ask about Jaffa staff and armor weaknesses and sitting down with Teal'c",
-            nextNodeId: 'ep00_armory_topic_jaffa',
-          },
-          {
-            id: 'ep00_c_armory_topic_retirement',
-            label: 'Ask how Mac is settling back in after two years retired',
-            nextNodeId: 'ep00_armory_topic_retirement',
-          },
-          {
-            id: 'ep00_c_armory_to_controlroom',
+            id: 'ep00_c_armory_exit_sardonic',
             label: 'Head to the Control Room to check on Dr. Sterling',
             nextNodeId: 'ep00_controlroom_sterling',
           },
         ],
       },
 
-      ep00_armory_topic_jaffa: {
-        id: 'ep00_armory_topic_jaffa',
+      ep00_armory_react_diplomatic: {
+        id: 'ep00_armory_react_diplomatic',
         sceneId: 'scene_1a_armory',
         zoneId: 'zone_sgc_armory',
         kind: 'narrative',
@@ -422,33 +371,24 @@ export const ep00PrologueManifest: EpisodeManifest = {
         backdropId: 'backdrop_portrait_sgc_armory_a',
         lines: [
           line(
-            'ep00_l009',
+            'ep00_l064',
             'vp_boone',
             'Master Chief Mac Boone',
-            "Teal'c says their helmets blind their flanks. Hit them low at close range with tight controlled bursts.",
-            'Crisp, practical combat doctrine.',
-            { curatedAudioSha256: '77efc8883d584aa0f588a659d146a6085641b2485e51bd03f42e4d145f700cd1' },
-          ),
-          line(
-            'ep00_l010',
-            'vp_boone',
-            'Master Chief Mac Boone',
-            'Long staff poles throw loud plasma flashes, sure, yet our carbines beat them on aim and reloads.',
-            'Grounded soldier-to-soldier confidence.',
-            { curatedAudioSha256: 'a0292494132f2fedba08358ebc41309c6b5026988e30e5c3a9b6c31e2b1cdcd4' },
+            'He stays two paces off my left shoulder until our carbines clear the ridge. Nobody drops a scholar on my watch.',
+            'Steady, protective NCO resolve locking down the rifle rack.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_armory_back_1',
-            label: 'Return to Armory check-in topics',
-            nextNodeId: 'ep00_armory_hub',
+            id: 'ep00_c_armory_exit_diplomatic',
+            label: 'Head to the Control Room to check on Dr. Sterling',
+            nextNodeId: 'ep00_controlroom_sterling',
           },
         ],
       },
 
-      ep00_armory_topic_retirement: {
-        id: 'ep00_armory_topic_retirement',
+      ep00_armory_react_pragmatic: {
+        id: 'ep00_armory_react_pragmatic',
         sceneId: 'scene_1a_armory',
         zoneId: 'zone_sgc_armory',
         kind: 'narrative',
@@ -457,27 +397,18 @@ export const ep00PrologueManifest: EpisodeManifest = {
         backdropId: 'backdrop_portrait_sgc_armory_a',
         lines: [
           line(
-            'ep00_l011',
+            'ep00_l065',
             'vp_boone',
             'Master Chief Mac Boone',
-            'Quiet boatyards get loud at three in the morning, Major. Better pulling duty here than staring at ceiling paint.',
-            'Guarded, quiet candor beneath dry composure.',
-            { pacingMode: 'reflective', curatedAudioSha256: '541f04e4fef7a373e1c656b52058bb25e794d4c23a94fcb3959db97ddc9b1476' },
-          ),
-          line(
-            'ep00_l012',
-            'vp_boone',
-            'Master Chief Mac Boone',
-            "Just don't ask me to polish brass, and I'll watch your three youngsters when those doors spin open.",
-            'Steady protective NCO resolve.',
-            { curatedAudioSha256: '2f7a0c2742310e616af9a87ffbf6d6636d009540ad9d698d10ee22e2e539e3a2' },
+            'Already pulled the brass paperweight out of his pack, Major. Wait until you see him try keeping up in tweed.',
+            'Brisk, practical NCO brevity closing the armory checklist.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_armory_back_2',
-            label: 'Return to Armory check-in topics',
-            nextNodeId: 'ep00_armory_hub',
+            id: 'ep00_c_armory_exit_pragmatic',
+            label: 'Head to the Control Room to check on Dr. Sterling',
+            nextNodeId: 'ep00_controlroom_sterling',
           },
         ],
       },
@@ -548,62 +479,51 @@ export const ep00PrologueManifest: EpisodeManifest = {
             id: 'ep00_c_ctrl_sardonic',
             label: 'Sardonic: "Preferably not written in bent fountain pen on someone\'s priceless stone tablet, Jules."',
             lane: 'sardonic',
-            nextNodeId: 'ep00_controlroom_hub',
+            nextNodeId: 'ep00_controlroom_react_sardonic',
           },
           {
             id: 'ep00_c_ctrl_diplomatic',
             label: 'Diplomatic: "Glad you and Simon hit it off. Good brains keep teams alive out there."',
             lane: 'diplomatic',
-            nextNodeId: 'ep00_controlroom_hub',
+            nextNodeId: 'ep00_controlroom_react_diplomatic',
           },
           {
             id: 'ep00_c_ctrl_pragmatic',
             label: 'Pragmatic: "Memorize the Gate glyphs, stash a spare pen, and follow Boone\'s boots."',
             lane: 'pragmatic',
-            nextNodeId: 'ep00_controlroom_hub',
+            nextNodeId: 'ep00_controlroom_react_pragmatic',
           },
         ],
       },
 
-      ep00_controlroom_hub: {
-        id: 'ep00_controlroom_hub',
+      ep00_controlroom_react_sardonic: {
+        id: 'ep00_controlroom_react_sardonic',
         sceneId: 'scene_1b_controlroom',
         zoneId: 'zone_sgc_controlroom',
-        kind: 'inquiry_hub',
+        kind: 'narrative',
         speaker: 'vp_sterling',
         portraitId: 'portrait_sterling',
         backdropId: 'backdrop_portrait_sgc_controlroom_idle',
         lines: [
           line(
-            'ep00_l017',
+            'ep00_l066',
             'vp_sterling',
             'Dr. Jules Sterling',
-            "Care to inspect Dr. Jackson's Cartouche index before crossing the floor, Major, or head straight to the MALP Bay?",
-            'Crisp, polite academic inquiry.',
-            { curatedAudioSha256: '56a58afb49ed888821e2386e694424d4b5147a15522343d1ab5ebe853e47073b' },
+            "I wouldn't ruin an ancient stone tablet with ink, Major. That's why I packed archival graphite pencils inside my vest.",
+            'Quick, defensive-playful archaeologist banter with a boyish grin.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_ctrl_topic_cartouche',
-            label: "Ask about Daniel Jackson's Abydos Cartouche and the 39 glyphs",
-            nextNodeId: 'ep00_controlroom_topic_cartouche',
-          },
-          {
-            id: 'ep00_c_ctrl_topic_smithsonian',
-            label: 'Ask why the Smithsonian loaned him to Cheyenne Mountain',
-            nextNodeId: 'ep00_controlroom_topic_smithsonian',
-          },
-          {
-            id: 'ep00_c_ctrl_to_malpbay',
+            id: 'ep00_c_ctrl_exit_sardonic',
             label: 'Cross the Gate Room floor to the MALP Maintenance Bay',
             nextNodeId: 'ep00_malpbay_hale',
           },
         ],
       },
 
-      ep00_controlroom_topic_cartouche: {
-        id: 'ep00_controlroom_topic_cartouche',
+      ep00_controlroom_react_diplomatic: {
+        id: 'ep00_controlroom_react_diplomatic',
         sceneId: 'scene_1b_controlroom',
         zoneId: 'zone_sgc_controlroom',
         kind: 'narrative',
@@ -612,33 +532,24 @@ export const ep00PrologueManifest: EpisodeManifest = {
         backdropId: 'backdrop_portrait_sgc_controlroom_idle',
         lines: [
           line(
-            'ep00_l018',
+            'ep00_l067',
             'vp_sterling',
             'Dr. Jules Sterling',
-            'Each seven-symbol address pairs six constellation points with one home origin. The Cartouche records hundreds of lost worlds.',
-            'Crisp, excited philological clarity.',
-            { curatedAudioSha256: '40afbcf66e9eed496dbdfe3c27a6457239b87c96c2390f438e4a707bd5391be4' },
-          ),
-          line(
-            'ep00_l019',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            'Most symbols follow Old Kingdom phonetic roots, though several outer margin notes shift into older Akkadian dialects.',
-            'Thoughtful scholarly detail adjusting his glasses.',
-            { curatedAudioSha256: '67a6e46fba327f653c1d653384483e81200084f44fa81d0214cb1ae61ceac530' },
+            "Simon's brilliant once you get past the stern glare. Half the margin equations on that Cartouche only clicked because he checked my math.",
+            'Warm, enthusiastic collegial energy glancing toward the Gate floor.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_ctrl_back_1',
-            label: 'Return to Control Room topics',
-            nextNodeId: 'ep00_controlroom_hub',
+            id: 'ep00_c_ctrl_exit_diplomatic',
+            label: 'Cross the Gate Room floor to the MALP Maintenance Bay',
+            nextNodeId: 'ep00_malpbay_hale',
           },
         ],
       },
 
-      ep00_controlroom_topic_smithsonian: {
-        id: 'ep00_controlroom_topic_smithsonian',
+      ep00_controlroom_react_pragmatic: {
+        id: 'ep00_controlroom_react_pragmatic',
         sceneId: 'scene_1b_controlroom',
         zoneId: 'zone_sgc_controlroom',
         kind: 'narrative',
@@ -647,27 +558,18 @@ export const ep00PrologueManifest: EpisodeManifest = {
         backdropId: 'backdrop_portrait_sgc_controlroom_idle',
         lines: [
           line(
-            'ep00_l020',
+            'ep00_l068',
             'vp_sterling',
             'Dr. Jules Sterling',
-            'Pentagon brass flagged my work on pre-dynastic trade dialects and pulled my Smithsonian loan overnight without asking.',
-            'Brisk, mildly indignant academic candor.',
-            { curatedAudioSha256: '9dd1c65c0b3b053a36403900b40b79b617be736a8fb26aa2e3019adc5b98ee8f' },
-          ),
-          line(
-            'ep00_l021',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            'Once they walked me onto a floor holding a working star bridge, declining felt remarkably unscientific.',
-            'Wry, earnest scholarly conviction.',
-            { curatedAudioSha256: 'f7d8e2767bc6f72ef01e272d44af1ebb87f6f3747fde7e689622f62d8e268e7b' },
+            "I've already sketched all thirty-nine constellation symbols twice, Major, and my spare fountain pen is tucked right behind my radio.",
+            'Eager, fast-talking academic readiness tapping his vest pocket.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_ctrl_back_2',
-            label: 'Return to Control Room topics',
-            nextNodeId: 'ep00_controlroom_hub',
+            id: 'ep00_c_ctrl_exit_pragmatic',
+            label: 'Cross the Gate Room floor to the MALP Maintenance Bay',
+            nextNodeId: 'ep00_malpbay_hale',
           },
         ],
       },
@@ -731,62 +633,51 @@ export const ep00PrologueManifest: EpisodeManifest = {
             id: 'ep00_c_malp_sardonic',
             label: 'Sardonic: "Tell the elevator operator, Simon. Just don\'t bring the rover into Dr. Fraiser\'s clinic."',
             lane: 'sardonic',
-            nextNodeId: 'ep00_malpbay_hub',
+            nextNodeId: 'ep00_malpbay_react_sardonic',
           },
           {
             id: 'ep00_c_malp_diplomatic',
             label: 'Diplomatic: "Precision is why I picked you, Captain. Keep calling those numbers straight."',
             lane: 'diplomatic',
-            nextNodeId: 'ep00_malpbay_hub',
+            nextNodeId: 'ep00_malpbay_react_diplomatic',
           },
           {
             id: 'ep00_c_malp_pragmatic',
             label: 'Pragmatic: "Button up that housing and sync all four GDO beacons before briefing."',
             lane: 'pragmatic',
-            nextNodeId: 'ep00_malpbay_hub',
+            nextNodeId: 'ep00_malpbay_react_pragmatic',
           },
         ],
       },
 
-      ep00_malpbay_hub: {
-        id: 'ep00_malpbay_hub',
+      ep00_malpbay_react_sardonic: {
+        id: 'ep00_malpbay_react_sardonic',
         sceneId: 'scene_1c_malpbay',
         zoneId: 'zone_sgc_malpbay',
-        kind: 'inquiry_hub',
+        kind: 'narrative',
         speaker: 'vp_hale',
         portraitId: 'portrait_hale',
         backdropId: 'backdrop_portrait_sgc_malpbay',
         lines: [
           line(
-            'ep00_l025',
+            'ep00_l069',
             'vp_hale',
             'Capt. Simon Hale',
-            'Oscilloscope checks take thirty-four seconds more, Major. Any telemetry questions before we clear Medical downstairs?',
-            'Crisp, efficient lab brevity.',
-            { curatedAudioSha256: '4a599cfd93366499e0dd8ba88c29c3e35420f5abd138fc12fdc2f647885552e8' },
+            "That six-wheeled chassis is forty-two inches wide, Major. Dr. Fraiser's clinic doorframe clears thirty-six inches, so I couldn't fit it inside anyway.",
+            'Flat, literal analytical clarification checking the rover track width without blinking.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_malp_topic_transponders',
-            label: 'Ask what the MALP rover and GDO Iris transponders do',
-            nextNodeId: 'ep00_malpbay_topic_transponders',
-          },
-          {
-            id: 'ep00_c_malp_topic_lunch',
-            label: 'Ask about his Tuesday lunch glyph math with Dr. Sterling',
-            nextNodeId: 'ep00_malpbay_topic_lunch',
-          },
-          {
-            id: 'ep00_c_malp_to_infirmary',
+            id: 'ep00_c_malp_exit_sardonic',
             label: 'Report to Dr. Fraiser in the Infirmary',
             nextNodeId: 'ep00_infirmary_fraiser',
           },
         ],
       },
 
-      ep00_malpbay_topic_transponders: {
-        id: 'ep00_malpbay_topic_transponders',
+      ep00_malpbay_react_diplomatic: {
+        id: 'ep00_malpbay_react_diplomatic',
         sceneId: 'scene_1c_malpbay',
         zoneId: 'zone_sgc_malpbay',
         kind: 'narrative',
@@ -795,33 +686,24 @@ export const ep00PrologueManifest: EpisodeManifest = {
         backdropId: 'backdrop_portrait_sgc_malpbay',
         lines: [
           line(
-            'ep00_l026',
+            'ep00_l070',
             'vp_hale',
             'Capt. Simon Hale',
-            'The MALP rolls through first to sample air, radiation, and hostiles before any human boots touch alien dirt.',
-            'Fast, literal hardware explanation.',
-            { curatedAudioSha256: '82f6b38894427c8352339c9c8d5716f0f7b641b62dc0df34ae8bbd826802ffd3' },
-          ),
-          line(
-            'ep00_l027',
-            'vp_hale',
-            'Capt. Simon Hale',
-            'Your wrist GDO sends encrypted radio codes so Earth opens our titanium Iris instead of flattening your skull.',
-            'Blunt, matter-of-fact physics warning.',
-            { curatedAudioSha256: 'e895990be83a382ce5d1e4e9b9f2ef73adeb9b41cf4b035eb65f29d1d281d438' },
+            'Sloppy math breaks hardware on alien terrain, Major. Jules respects clean numbers too, which makes this squad easier to tolerate.',
+            'Clipped, matter-of-fact candor with a brief nod of dry respect.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_malp_back_1',
-            label: 'Return to MALP Bay topics',
-            nextNodeId: 'ep00_malpbay_hub',
+            id: 'ep00_c_malp_exit_diplomatic',
+            label: 'Report to Dr. Fraiser in the Infirmary',
+            nextNodeId: 'ep00_infirmary_fraiser',
           },
         ],
       },
 
-      ep00_malpbay_topic_lunch: {
-        id: 'ep00_malpbay_topic_lunch',
+      ep00_malpbay_react_pragmatic: {
+        id: 'ep00_malpbay_react_pragmatic',
         sceneId: 'scene_1c_malpbay',
         zoneId: 'zone_sgc_malpbay',
         kind: 'narrative',
@@ -830,27 +712,18 @@ export const ep00PrologueManifest: EpisodeManifest = {
         backdropId: 'backdrop_portrait_sgc_malpbay',
         lines: [
           line(
-            'ep00_l028',
+            'ep00_l071',
             'vp_hale',
             'Capt. Simon Hale',
-            'Jules spotted that those ancient margin tables count in base eight. Most officers mock my math; he pulled chairs.',
-            'Quiet, genuine respect beneath clipped lab cadence.',
-            { curatedAudioSha256: '5262b577c6687c225fce0e45cad3f97f9b0116e68d80420662e813b30a8f3777' },
-          ),
-          line(
-            'ep00_l029',
-            'vp_hale',
-            'Capt. Simon Hale',
-            'His pudding got cold while we charted octal harmonics on paper napkins. Easily my best Tuesday this month.',
-            'Dry, surprisingly warm analytical sincerity.',
-            { curatedAudioSha256: '0dc8b8a27bc9d8c279680997fe28df8c9b6428b04bc093ed3c46764930fe12a3' },
+            "Mounting bolts are torqued to spec and all four GDO codes match the mainframe. I'll meet you upstairs in eighty-eight seconds.",
+            'Rapid, precise engineering sign-off snapping the diagnostic case shut.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_malp_back_2',
-            label: 'Return to MALP Bay topics',
-            nextNodeId: 'ep00_malpbay_hub',
+            id: 'ep00_c_malp_exit_pragmatic',
+            label: 'Report to Dr. Fraiser in the Infirmary',
+            nextNodeId: 'ep00_infirmary_fraiser',
           },
         ],
       },
@@ -1248,7 +1121,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
         kind: 'narrative',
         speaker: 'vp_hale',
         portraitId: 'portrait_hale',
-        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        backdropId: 'backdrop_portrait_sgc_briefing_podium',
         lines: [
           line(
             'ep00_l046',
@@ -1283,15 +1156,14 @@ export const ep00PrologueManifest: EpisodeManifest = {
         kind: 'narrative',
         speaker: 'vp_boone',
         portraitId: 'portrait_boone',
-        backdropId: 'backdrop_portrait_sgc_briefing_stairs',
+        backdropId: 'backdrop_portrait_sgc_briefing_podium',
         lines: [
           line(
             'ep00_l048',
             'vp_boone',
             'Master Chief Mac Boone',
-            "Ma'tok staffs blast craters for terror, not aim, while coiled Zat'nik'tel sidearms drop targets fast. Armor stops neither.",
+            "Ma'tok staffs blast craters for terror, not aim, while Jaffa stun grenades blind whole rooms. Scale armor cracks under carbine bursts.",
             'Brisk, no-nonsense tactical doctrine briefing.',
-            { curatedAudioSha256: 'd677beea9a5f548aeebcc24538c5f11715bbdc1d2623f26b0cda848edac038fd' },
           ),
           line(
             'ep00_l049',
@@ -1318,7 +1190,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
         kind: 'narrative',
         speaker: 'vp_sterling',
         portraitId: 'portrait_sterling',
-        backdropId: 'backdrop_portrait_sgc_briefing_stairs',
+        backdropId: 'backdrop_portrait_sgc_briefing_podium',
         lines: [
           line(
             'ep00_l050',
@@ -1412,7 +1284,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
         id: 'ep00_briefing_orders_reply',
         sceneId: 'scene_3_briefing',
         zoneId: 'zone_sgc_briefing',
-        kind: 'player_lanes',
+        kind: 'narrative',
         speaker: 'vp_mercer',
         portraitId: 'portrait_mercer',
         backdropId: 'backdrop_portrait_sgc_briefing_window',
@@ -1428,21 +1300,8 @@ export const ep00PrologueManifest: EpisodeManifest = {
         ],
         choices: [
           {
-            id: 'ep00_c_orders_sardonic',
-            label: 'Sardonic: "Just tell quartermaster to pack extra sunscreen and spare ink for Dr. Sterling."',
-            lane: 'sardonic',
-            nextNodeId: 'ep00_briefing_private_hammond',
-          },
-          {
-            id: 'ep00_c_orders_diplomatic',
-            label: 'Diplomatic: "We appreciate the vote of confidence, sir. SG-2 will represent Earth well."',
-            lane: 'diplomatic',
-            nextNodeId: 'ep00_briefing_private_hammond',
-          },
-          {
-            id: 'ep00_c_orders_pragmatic',
-            label: 'Pragmatic: "Roger that, General. We will run gear checks and stand by for dial window."',
-            lane: 'pragmatic',
+            id: 'ep00_c_orders_ack_to_private',
+            label: 'Remain seated as General Hammond clears the Briefing Room',
             nextNodeId: 'ep00_briefing_private_hammond',
           },
         ],
@@ -1549,18 +1408,96 @@ export const ep00PrologueManifest: EpisodeManifest = {
             id: 'ep00_c_obs_sardonic',
             label: 'Sardonic: "At least the view beats staring at Sub-Level 19 elevator doors, General."',
             lane: 'sardonic',
-            nextNodeId: 'ep00_observation_finale_commit',
+            nextNodeId: 'ep00_observation_react_sardonic',
           },
           {
             id: 'ep00_c_obs_diplomatic',
             label: 'Diplomatic: "Thank you for the second chance, sir. I won\'t leave anyone behind out there."',
             lane: 'diplomatic',
-            nextNodeId: 'ep00_observation_finale_commit',
+            nextNodeId: 'ep00_observation_react_diplomatic',
           },
           {
             id: 'ep00_c_obs_pragmatic',
             label: 'Pragmatic: "Four out, four back, General. SG-2 will be ready when that light turns blue."',
             lane: 'pragmatic',
+            nextNodeId: 'ep00_observation_react_pragmatic',
+          },
+        ],
+      },
+
+      ep00_observation_react_sardonic: {
+        id: 'ep00_observation_react_sardonic',
+        sceneId: 'scene_4_observation_finale',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        lines: [
+          line(
+            'ep00_l072',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            "I figured you'd had enough concrete hallways for one tour, Major. Just promise me you'll keep your humor when things get strange.",
+            'Gentle, soft-spoken East Texas warmth with an unforced quiet smile.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_obs_exit_sardonic',
+            label: 'Watch the final chevron lock into place',
+            nextNodeId: 'ep00_observation_finale_commit',
+          },
+        ],
+      },
+
+      ep00_observation_react_diplomatic: {
+        id: 'ep00_observation_react_diplomatic',
+        sceneId: 'scene_4_observation_finale',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        lines: [
+          line(
+            'ep00_l073',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            "That creed is exactly why your name went on SG-2's orders, Cal. Bring every last one of your people home safe.",
+            'Warm, quiet grandfatherly sincerity looking out over the Gate Room.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_obs_exit_diplomatic',
+            label: 'Watch the final chevron lock into place',
+            nextNodeId: 'ep00_observation_finale_commit',
+          },
+        ],
+      },
+
+      ep00_observation_react_pragmatic: {
+        id: 'ep00_observation_react_pragmatic',
+        sceneId: 'scene_4_observation_finale',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        lines: [
+          line(
+            'ep00_l074',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            "Glad to hear it, Major. Grab a good night's sleep upstairs, because tomorrow morning that Gate opens for SG-2.",
+            'Calm, encouraging desk warmth as the chevrons lock below.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_obs_exit_pragmatic',
+            label: 'Watch the final chevron lock into place',
             nextNodeId: 'ep00_observation_finale_commit',
           },
         ],
@@ -1692,6 +1629,12 @@ export const ep00PrologueManifest: EpisodeManifest = {
       sha256: 'c61850208793baccae6edd92c20f34cd14ec259ee59fec1144364530c420d28a',
       kind: 'backdrop',
       r2Key: 'backdrops/portrait/sgc_briefing_stairs.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_briefing_podium: {
+      sha256: 'ff99e46346f87060ecd49137c2e9db513f3e7cd2568564c8d5508d6200a30819',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_briefing_podium.png',
       mimeType: 'image/png',
     },
     backdrop_portrait_sgc_infirmary_a: {
@@ -1868,12 +1811,6 @@ export const ep00PrologueManifest: EpisodeManifest = {
       r2Key: 'voice/ep00/ep00_l002.wav',
       mimeType: 'audio/wav',
     },
-    voice_ep00_l003: {
-      sha256: '343b4fe2dad1ceb1568594f54e1799983d470f689c3d7c69a0ee1d9b39a9701b',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l003.wav',
-      mimeType: 'audio/wav',
-    },
     voice_ep00_l004: {
       sha256: '526d3f0798a0225e975370a015072473f1aaa2743bde1af9820b0e62c3045215',
       kind: 'voice_audio',
@@ -1896,36 +1833,6 @@ export const ep00PrologueManifest: EpisodeManifest = {
       sha256: '8f30f66fa7d48466e7321555aadb785274b6032d3b7e3e52056fcb0c55d1ebbc',
       kind: 'voice_audio',
       r2Key: 'voice/ep00/ep00_l007.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l008: {
-      sha256: 'e17ba9b7490123fbb655316b611212e837a317bfc397060e0df698da7c50384e',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l008.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l009: {
-      sha256: '77efc8883d584aa0f588a659d146a6085641b2485e51bd03f42e4d145f700cd1',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l009.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l010: {
-      sha256: 'a0292494132f2fedba08358ebc41309c6b5026988e30e5c3a9b6c31e2b1cdcd4',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l010.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l011: {
-      sha256: '541f04e4fef7a373e1c656b52058bb25e794d4c23a94fcb3959db97ddc9b1476',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l011.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l012: {
-      sha256: '2f7a0c2742310e616af9a87ffbf6d6636d009540ad9d698d10ee22e2e539e3a2',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l012.wav',
       mimeType: 'audio/wav',
     },
     voice_ep00_l013: {
@@ -1952,36 +1859,6 @@ export const ep00PrologueManifest: EpisodeManifest = {
       r2Key: 'voice/ep00/ep00_l016.wav',
       mimeType: 'audio/wav',
     },
-    voice_ep00_l017: {
-      sha256: '56a58afb49ed888821e2386e694424d4b5147a15522343d1ab5ebe853e47073b',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l017.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l018: {
-      sha256: '40afbcf66e9eed496dbdfe3c27a6457239b87c96c2390f438e4a707bd5391be4',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l018.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l019: {
-      sha256: '67a6e46fba327f653c1d653384483e81200084f44fa81d0214cb1ae61ceac530',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l019.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l020: {
-      sha256: '9dd1c65c0b3b053a36403900b40b79b617be736a8fb26aa2e3019adc5b98ee8f',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l020.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l021: {
-      sha256: 'f7d8e2767bc6f72ef01e272d44af1ebb87f6f3747fde7e689622f62d8e268e7b',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l021.wav',
-      mimeType: 'audio/wav',
-    },
     voice_ep00_l022: {
       sha256: 'f95434b345a9ecd4b1cda9b0a11d702131f08caef8a35b14a98704d3a88cffb9',
       kind: 'voice_audio',
@@ -1998,36 +1875,6 @@ export const ep00PrologueManifest: EpisodeManifest = {
       sha256: '6a34b06c7a154ede723fa297f688cc8d65fbc2311b029749790d2a13bf0ff39d',
       kind: 'voice_audio',
       r2Key: 'voice/ep00/ep00_l024.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l025: {
-      sha256: '4a599cfd93366499e0dd8ba88c29c3e35420f5abd138fc12fdc2f647885552e8',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l025.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l026: {
-      sha256: '82f6b38894427c8352339c9c8d5716f0f7b641b62dc0df34ae8bbd826802ffd3',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l026.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l027: {
-      sha256: 'e895990be83a382ce5d1e4e9b9f2ef73adeb9b41cf4b035eb65f29d1d281d438',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l027.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l028: {
-      sha256: '5262b577c6687c225fce0e45cad3f97f9b0116e68d80420662e813b30a8f3777',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l028.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l029: {
-      sha256: '0dc8b8a27bc9d8c279680997fe28df8c9b6428b04bc093ed3c46764930fe12a3',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l029.wav',
       mimeType: 'audio/wav',
     },
     voice_ep00_l030: {
@@ -2136,12 +1983,6 @@ export const ep00PrologueManifest: EpisodeManifest = {
       sha256: '0332b65fc69f6ebd9110c230d2f098ce9b11195279dfe6e770e14baf99a5df99',
       kind: 'voice_audio',
       r2Key: 'voice/ep00/ep00_l047.wav',
-      mimeType: 'audio/wav',
-    },
-    voice_ep00_l048: {
-      sha256: 'd677beea9a5f548aeebcc24538c5f11715bbdc1d2623f26b0cda848edac038fd',
-      kind: 'voice_audio',
-      r2Key: 'voice/ep00/ep00_l048.wav',
       mimeType: 'audio/wav',
     },
     voice_ep00_l049: {
