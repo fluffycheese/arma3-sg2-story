@@ -74,7 +74,7 @@ npm run assets:sync
 
 # Upload approved local media to sg2-media-vault, mirror to .sg2-vault/, and print AssetLockEntry JSON
 # Copy example.env to .env for R2 credentials (never use global Wrangler OAuth)
-npm run assets:push -- --file <path> --key <r2Key> --kind <portrait|backdrop|character_ref|voice_audio|music_track>
+npm run assets:push -- --file <path> --key <r2Key> --kind <portrait|backdrop|character_ref|voice_audio|music_track|video_clip>
 
 # Optional stateless local visual drafting into gitignored .sg2-vault/drafts/
 # Requires optional OPENAI_API_KEY and OPENAI_IMAGE_MODEL in repo-local .env (copied from example.env)
@@ -94,4 +94,9 @@ npm run music:render -- --provider elevenlabs --plan-file docs/music/theme.plan.
 
 # Zero-cost local audio QA (sample rate, channels, duration, peak/RMS loudness, clipping)
 npm run music:inspect -- .sg2-vault/drafts/theme_master.mp3
+
+# Deterministic local video assembly from plain-text timelines (docs/video/*.plan.json) over locked Vault stills and score tracks
+# Always preview with --dry-run (default) first; --live requires explicit user confirmation (outputs into .sg2-vault/drafts/)
+npm run video:render -- --plan-file docs/video/intro_s01.plan.json --variant all --out-suffix _draft --dry-run
+npm run video:render -- --plan-file docs/video/intro_s01.plan.json --variant all --live
 ```

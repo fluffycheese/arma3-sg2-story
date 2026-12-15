@@ -15,7 +15,7 @@ export type FlagValue = boolean | string;
 export type CastingTier = 'regular' | 'recurring_guest' | 'one_off_guest';
 export type AudioEffect = 'none' | 'goauld_symbiote' | 'radio_comms' | 'sgc_intercom';
 export type ModVerificationStatus = 'verified' | 'core_only';
-export type MediaAssetKind = 'portrait' | 'backdrop' | 'character_ref' | 'voice_audio' | 'music_track';
+export type MediaAssetKind = 'portrait' | 'backdrop' | 'character_ref' | 'voice_audio' | 'music_track' | 'video_clip';
 
 export interface WorkshopDependenciesSpec {
   seasonCore: string[];
@@ -168,6 +168,7 @@ export const VALID_MEDIA_ASSET_KINDS: readonly MediaAssetKind[] = [
   'character_ref',
   'voice_audio',
   'music_track',
+  'video_clip',
 ];
 const CATALOG_MOD_ID_RE = /^[a-z0-9][a-z0-9_]*$/;
 const FORBIDDEN_LIKENESS_PATTERNS: readonly RegExp[] = [
