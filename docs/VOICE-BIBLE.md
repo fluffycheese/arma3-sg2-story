@@ -84,9 +84,9 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
 
 | `VoiceProfile` | Character | Culture ID | Target Debut | Status |
 |---|---|---|---|---|
-| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `ep01` | Pending Ep 1 Stage 2b lock |
-| `vp_baken` | First Prime Bak'en | `culture_jaffa` | `ep01` | Locked in §4.1 |
-| `vp_khnum` | Lord Khnum | `culture_goauld` | `ep01` / `ep08` | Pending Stage 2b lock (`goauld_symbiote`) |
+| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `ep01` | Spec locked in §4.1; `tier2-v1` ElevenLabs previews staged (pending Voice Lab slot selection) |
+| `vp_baken` | First Prime Bak'en | `culture_jaffa` | `ep01` | Spec locked in §4.1 (paced); `tier2-v1` ElevenLabs previews staged (pending Voice Lab slot selection) |
+| `vp_khnum` | Lord Khnum | `culture_goauld` | `ep01` / `ep08` | Spec locked in §4.1 (`goauld_symbiote` DSP at runtime); `tier2-v1` ElevenLabs previews staged (pending Voice Lab slot selection) |
 | `vp_hathor` | Hathor | `culture_goauld` | `ep07` | Pending Ep 7 Stage 0 acoustic recon |
 | `vp_rebel_warlord` | Rebel Jaffa Warlord | `culture_jaffa` | `ep09` | Pending Ep 9 Stage 2b lock |
 
@@ -102,20 +102,68 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
   - **`gender`:** `male`
   - **`timbre`:** `smooth cold iron bass-baritone` (deep resonant chest weight without gravelly American NCO rasp)
   - **`accent`:** `clipped pan-Mediterranean / Near-Eastern warrior cadence`
-  - **`cadence`:** `unhurried, austere surgical economy; zero Earth contractions, zero theatrical boasting; icy literal composure that fractures into quiet lethal fury only when Shak'l, Chulak, or his stolen honor is touched`
+  - **`cadence`:** `crisp, deliberate conversational pace (~185-200 WPM) with austere surgical economy and zero sluggishness; zero Earth contractions, zero theatrical boasting; icy literal composure that fractures into quiet lethal fury only when Shak'l, Chulak, or his stolen honor is touched`
   - **`deliveryTraits`:**
-    - `unhurried surgical economy with zero theatrical boasting`
+    - `crisp, deliberate conversational pace (~185-200 WPM) with surgical economy and zero sluggishness or theatrical boasting`
     - `zero Earth contractions and crisp glottal/consonant stops`
     - `icy literal composure toward sarcasm, paired with peer-soldier restraint toward veteran NCOs`
     - `quiet, razor-edged lethal fury reserved strictly for Shak'l, Chulak, or stolen honor`
 - **Dry Studio Master `actorPrompt`:**
-  > `Dry, close-miked, room-neutral studio speech with zero baked cavern reverb, radio static, crowd ambience, or background music. Middle-aged male Jaffa commander (44-50) with a smooth, cold iron bass-baritone carrying deep resonant chest weight and clean vocal fold closure without gravelly American NCO rasp. Clipped pan-Mediterranean and Near-Eastern warrior cadence, crisp consonant stops, unhurried austere surgical economy, zero Earth contractions, and zero theatrical boasting. Holds icy literal composure under banter or tactical stress, hardening into quiet lethal fury only when Shak'l, Chulak, or his stolen honor is invoked.`
-- **`persona`:** `Smooth cold-iron bass-baritone Jaffa tactician; unhurried surgical economy, zero contractions or boasting, icy composure broken only over Shak'l, Chulak, or stolen honor.`
-- **`defaultTone`:** `Austere, clipped cold-iron composure delivered as dry close-miked studio speech.`
+  > `Affect: Middle-aged Jaffa commander aged 44-50 with a smooth, cold-iron bass-baritone carrying deep resonant chest weight and clean vocal-fold closure without American NCO rasp, holding icy tactical composure and zero theatrical boasting. Accent: Clipped pan-Mediterranean and Near-Eastern warrior cadence with grounded open vowels and crisp consonant stops. Cadence: Crisp, deliberate conversational pace (~185-200 WPM) with surgical economy and zero sluggishness. Diction: Formal uncontracted English syntax, zero Earth contractions, and razor-clean consonant endings. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real disciplined soldier in the room, never like a polished voice-over announcer.`
+- **`persona`:** `Smooth cold-iron bass-baritone Jaffa tactician; crisp deliberate conversational pace (~185-200 WPM) with surgical economy and zero sluggishness, zero contractions or boasting, icy composure broken only over Shak'l, Chulak, or stolen honor.`
+- **`defaultTone`:** `Crisp, austere cold-iron composure delivered as dry close-miked studio speech.`
 - **`audioEffect` Usage Rule:**
   - `'none'` in face-to-face **Portrait Dialogue** (`ep01`, `ep06`, `ep10`) so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master.
   - `'radio_comms'` on intercepted tactical and overwatch transmissions (`ep05`, `ep08`) where downstream DSP applies field radio bandpass and squelch.
 - **Optional `openaiVoice` Adapter Hint:** `ballad` (non-colliding optional adapter hint; distinct from all Tier 1 regular hints `cedar`, `fable`, `coral`, `echo`, `onyx`, `ash`, `nova`).
+
+#### Elder Kasuf (`vp_kasuf`)
+
+- **`castingTier`:** `recurring_guest`
+- **`cultureVoiceId`:** `culture_abydonian`
+- **`role`:** Elder Leader of Nagada (Abydos) - Nagada's elder patriarch, father of Sha're and Skaara, and adoptive family guardian to orphaned Talia (not Talia's biological father)
+- **Acoustic Spec:**
+  - **`ageRange`:** `56-64`
+  - **`gender`:** `male`
+  - **`timbre`:** `warm weathered paternal baritone`
+  - **`accent`:** `gentle North African / Egyptian rhythmic English`
+  - **`cadence`:** `alert engaged conversational warmth (~185-200 WPM)`
+  - **`deliveryTraits`:**
+    - `warm, protective hospitality as Nagada's elder patriarch and adoptive family guardian to Talia`
+    - `alert, engaged conversational momentum (~185-200 WPM) with zero fragility or theatrical weeping`
+    - `learned, uncontracted English syntax with crisp pronunciation of proper names and earnest urgency`
+    - `quiet steel beneath gentle bearing when pleading for captured scholars and kin`
+- **Dry Studio Master `actorPrompt`:**
+  > `Affect: Alert, animated 58-year-old Abydonian community leader and protective father with a warm, weathered paternal baritone, earnest urgency, and lively human warmth, never delicate or melodramatic. Accent: Natural Egyptian and North African rhythmic English with warm open vowels and nimble inflection, free of caricature. Cadence: Alert, brisk everyday conversational warmth (~195-210 WPM) with quick forward momentum, tight clause transitions, and zero drawn-out pauses. Diction: Fluent uncontracted English syntax spoken swiftly and naturally with clean crisp consonants, never trailing off. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.`
+- **`persona`:** `Warm weathered paternal baritone; Nagada's elder patriarch (father of Sha're and Skaara, adoptive family guardian to Talia) speaking alert uncontracted English (~185-200 WPM) with gentle North African rhythmic warmth.`
+- **`defaultTone`:** `Warm, alert paternal earnestness delivered as dry close-miked studio speech.`
+- **`audioEffect` Usage Rule:**
+  - `'none'` across face-to-face **Portrait Dialogue** in Nagada (`ep01`) and return Abydos dispatches so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master.
+- **Optional `openaiVoice` Adapter Hint:** `sage` (non-colliding optional adapter hint; distinct from all Tier 1 regular hints and `vp_baken`'s `ballad`).
+
+#### Lord Khnum (`vp_khnum`)
+
+- **`castingTier`:** `recurring_guest`
+- **`cultureVoiceId`:** `culture_goauld`
+- **`role`:** Goa'uld System Lord & Master Shipwright (House Khnum)
+- **Acoustic Spec:**
+  - **`ageRange`:** `35-44` (prime male host carrying ancient symbiote)
+  - **`gender`:** `male`
+  - **`timbre`:** `commanding velvet-obsidian dark baritone`
+  - **`accent`:** `refined archaic-formal transatlantic scholarly cadence`
+  - **`cadence`:** `crisp razor-sharp imperial precision (~180-195 WPM)`
+  - **`deliveryTraits`:**
+    - `cold technician-tyrant calculation treating legions and ships as orbital logistics`
+    - `crisp razor-sharp imperial precision (~180-195 WPM) with zero cartoonish screaming, zero raspy snarling, and zero video-game boss yell`
+    - `formal uncontracted archaic syntax and immaculate surgical consonants`
+    - `100% dry single-voice studio master (zero baked dual-voice flange, chorus, pitch-shift, or cavern reverb); audioEffect: 'goauld_symbiote' is applied strictly downstream at runtime`
+- **Dry Studio Master `actorPrompt`:**
+  > `Affect: Prime male host aged 35-44 with a commanding velvet-obsidian dark baritone, impatient cold-blooded intellect, and crisp executive authority, zero cartoonish screaming, zero raspy snarling, and zero video-game boss yell. Accent: Refined transatlantic scholarly inflection with clean crisp vowels and dry understated superiority. Cadence: Brisk, razor-sharp rapid-fire command tempo (~195-210 WPM) with tight uninterrupted clause flow, impatient urgency, and zero theatrical pauses. Diction: Concise uncontracted syntax delivered swiftly and incisively with sharp consonants, like an impatient master shipwright issuing brisk tactical orders. Studio: Single-voice natural studio condenser clarity on a dry close-mic recording with zero hiss, no room echo, zero baked dual-voice flange, zero chorus, zero pitch-shift, zero cavern reverb, no radio static, and no background music; speak briskly like one real person in the room, never like a theatrical narrator.`
+- **`persona`:** `Commanding velvet-obsidian dark baritone Goa'uld shipwright; refined archaic-formal transatlantic scholarly cadence, crisp imperial precision (~180-195 WPM), strictly single-voice dry studio master for runtime goauld_symbiote DSP.`
+- **`defaultTone`:** `Cold, razor-sharp patrician precision delivered as strictly single-voice dry close-miked studio speech.`
+- **`audioEffect` Usage Rule:**
+  - `'goauld_symbiote'` applied strictly downstream at runtime for all Lord Khnum **Portrait Dialogue** and intercepted dockyard/relay transmissions (`ep01`, `ep08`, `ep10`) so dual-voice Goa'uld resonance never double-modulates the dry single-voice master.
+- **Optional `openaiVoice` Adapter Hint:** `verse` (non-colliding optional adapter hint; distinct from all Tier 1 regular hints and `vp_baken`'s `ballad` / `vp_kasuf`'s `sage`).
 
 ---
 

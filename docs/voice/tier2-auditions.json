@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Stargate SG-2 Tier 2 Recurring Guests Voice Audition Pack (Ep 1 Antagonists & Nagada Elder)",
+  "description": "Multi-provider audition plan for Episode 1 recurring guest cast (First Prime Bak'en, Elder Kasuf, and Lord Khnum) with 5-axis dry studio master prompts, scholarly_or_native loanword registration, and high-pressure character stability.",
+  "groups": [
+    {
+      "id": "group_jaffa",
+      "label": "House Khnum Jaffa Command (First Prime Bak'en)",
+      "description": "Smooth cold-iron bass-baritone Jaffa tactician with clipped pan-Mediterranean/Near-Eastern warrior cadence, crisp deliberate surgical economy, and zero Earth contractions.",
+      "voiceProfileIds": ["vp_baken"]
+    },
+    {
+      "id": "group_abydonian",
+      "label": "Abydos Elders (Elder Kasuf)",
+      "description": "Warm weathered paternal baritone for Nagada's elder patriarch with gentle North African/Egyptian rhythmic English, alert conversational warmth, and uncontracted syntax.",
+      "voiceProfileIds": ["vp_kasuf"]
+    },
+    {
+      "id": "group_goauld",
+      "label": "Goa'uld System Lords (Lord Khnum)",
+      "description": "Commanding velvet-obsidian dark baritone with refined archaic-formal transatlantic scholarly cadence and crisp imperial precision delivered strictly dry single-voice for runtime goauld_symbiote DSP.",
+      "voiceProfileIds": ["vp_khnum"]
+    }
+  ],
+  "characters": [
+    {
+      "voiceProfileId": "vp_baken",
+      "characterName": "First Prime Bak'en",
+      "groupId": "group_jaffa",
+      "cultureVoiceId": "culture_jaffa",
+      "phoneticRegister": "scholarly_or_native",
+      "actorPrompt": "Affect: Middle-aged Jaffa commander aged 44-50 with a smooth, cold-iron bass-baritone carrying deep resonant chest weight and clean vocal-fold closure without American NCO rasp, holding icy tactical composure and zero theatrical boasting. Accent: Clipped pan-Mediterranean and Near-Eastern warrior cadence with grounded open vowels and crisp consonant stops. Cadence: Crisp, deliberate conversational pace (~185-200 WPM) with surgical economy and zero sluggishness. Diction: Formal uncontracted English syntax, zero Earth contractions, and razor-clean consonant endings. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real disciplined soldier in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["ballad", "onyx", "ash"]
+      },
+      "lines": [
+        {
+          "id": "baken_line1",
+          "label": "Quarry Standoff & Surgical Economy",
+          "text": "Drop your weapons and step clear of that ridge. My Jaffa hold the canyon passes, and we do not leave survivors near the Chappa'ai.",
+          "toneInstruction": "Austere, clipped cold-iron bass-baritone composure with crisp deliberate forward momentum and zero boasting."
+        },
+        {
+          "id": "baken_line2",
+          "label": "High-Pressure Honor Fracture (Shak'l & Chulak)",
+          "text": "Do not speak the name of Shak'l in my presence. On Chulak I bled for an unworthy throne, yet my word remains iron where his was ash.",
+          "toneInstruction": "Quiet, razor-edged lethal fury breaking beneath icy self-control without shouting or theatrical rage."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_kasuf",
+      "characterName": "Elder Kasuf",
+      "groupId": "group_abydonian",
+      "cultureVoiceId": "culture_abydonian",
+      "phoneticRegister": "scholarly_or_native",
+      "actorPrompt": "Affect: Alert, animated 58-year-old Abydonian community leader and protective father with a warm, weathered paternal baritone, earnest urgency, and lively human warmth, never delicate or melodramatic. Accent: Natural Egyptian and North African rhythmic English with warm open vowels and nimble inflection, free of caricature. Cadence: Alert, brisk everyday conversational warmth (~195-210 WPM) with quick forward momentum, tight clause transitions, and zero drawn-out pauses. Diction: Fluent uncontracted English syntax spoken swiftly and naturally with clean crisp consonants, never trailing off. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["sage", "ash", "cedar"]
+      },
+      "lines": [
+        {
+          "id": "kasuf_line1",
+          "label": "Nagada Warning & Protective Plea",
+          "text": "Step inside from the heat of Nagada, Major. Raiders took Talia to the quarry, and after Sha're I will not fail someone under my protection.",
+          "toneInstruction": "Warm, alert paternal earnestness in gentle North African rhythmic English with steady protective urgency."
+        },
+        {
+          "id": "kasuf_line2",
+          "label": "Chappa'ai Watch & Abydos Resolve",
+          "text": "I gave my son Skaara to the sky in sorrow, and my people watch the Chappa'ai every night. Bring our scribes home to Nagada, and we shall stand beside you.",
+          "toneInstruction": "Quiet dignified resolve and grounded human warmth in uncontracted Abydonian English without melodrama."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_khnum",
+      "characterName": "Lord Khnum",
+      "groupId": "group_goauld",
+      "cultureVoiceId": "culture_goauld",
+      "phoneticRegister": "scholarly_or_native",
+      "actorPrompt": "Affect: Prime male host aged 35-44 with a commanding velvet-obsidian dark baritone, impatient cold-blooded intellect, and crisp executive authority, zero cartoonish screaming, zero raspy snarling, and zero video-game boss yell. Accent: Refined transatlantic scholarly inflection with clean crisp vowels and dry understated superiority. Cadence: Brisk, razor-sharp rapid-fire command tempo (~195-210 WPM) with tight uninterrupted clause flow, impatient urgency, and zero theatrical pauses. Diction: Concise uncontracted syntax delivered swiftly and incisively with sharp consonants, like an impatient master shipwright issuing brisk tactical orders. Studio: Single-voice natural studio condenser clarity on a dry close-mic recording with zero hiss, no room echo, zero baked dual-voice flange, zero chorus, zero pitch-shift, zero cavern reverb, no radio static, and no background music; speak briskly like one real person in the room, never like a theatrical narrator.",
+      "candidates": {
+        "openai": ["verse", "onyx", "ballad"]
+      },
+      "lines": [
+        {
+          "id": "khnum_line1",
+          "label": "P9X-777 Dockyard Command & Apophis Double-Game",
+          "text": "Apophis mistakes speed for dominion, yet his ships run on relays I alone command. Seal the Ha'tak cradles, and keep the scholar alive.",
+          "toneInstruction": "Cool, razor-sharp patrician precision delivered strictly dry single-voice without theatrical yelling."
+        },
+        {
+          "id": "khnum_line2",
+          "label": "Pre-Ra Relay Ambition & Bak'en Orders",
+          "text": "Ra hid his relays behind dead priestly ink because he feared a patient architect. Let Bak'en guard the outer gates, and seal the Chappa'ai before dawn.",
+          "toneInstruction": "Cold, calculating aristocratic authority with immaculate formal diction and effortless control."
+        }
+      ]
+    }
+  ]
+}
