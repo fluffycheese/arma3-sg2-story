@@ -3,7 +3,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { inspectAudioBuffer, inspectAudioFile } from '../scripts/inspect-audio.mjs';
+import {
+  inspectAudioBuffer,
+  inspectAudioFile,
+  parseInspectAudioCliArgs,
+} from '../scripts/inspect-audio.mjs';
 
 function buildPcm16WavBuffer(sampleRate: number, channels: number, frameAmplitudes: number[]): Buffer {
   const bytesPerSample = 2;
@@ -262,6 +266,276 @@ describe('inspectAudioBuffer MP3 & OGG Vorbis & inspectAudioFile', () => {
       assert.equal(fileReport.format, 'ogg');
       assert.equal(fileReport.durationSec, 6);
       assert.deepEqual(fileReport.warnings, []);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('inspectAudioBuffer voice mode (--mode voice) and CLI arg parsing', () => {
+  it('accepts spoken lines >= 0.4s without false < 5s warnings while rejecting < 0.4s and invalid modes', () => {
+    const sampleRate = 24000;
+    const halfSecFrames = Array.from({ length: Math.round(sampleRate * 0.5) }, (_, i) =>
+      i % 2 === 0 ? 4096 : -4096,
+    );
+    const halfSecWav = buildPcm16WavBuffer(sampleRate, 1, halfSecFrames);
+
+    // Default music mode still warns (< 5s)
+    const musicReport = inspectAudioBuffer(halfSecWav, 'spoken.wav');
+    assert.ok(musicReport.warnings.some((w) => w.includes('under 5s')));
+
+    // Voice mode (default minDurationSec = 0.4) passes cleanly
+    const voiceReport = inspectAudioBuffer(halfSecWav, 'spoken.wav', { mode: 'voice' });
+    assert.equal(voiceReport.durationSec, 0.5);
+    assert.deepEqual(voiceReport.warnings, []);
+
+    // Under 0.4s triggers voice duration warning
+    const shortFrames = Array.from({ length: Math.round(sampleRate * 0.2) }, (_, i) =>
+      i % 2 === 0 ? 4096 : -4096,
+    );
+    const shortWav = buildPcm16WavBuffer(sampleRate, 1, shortFrames);
+    const shortVoiceReport = inspectAudioBuffer(shortWav, 'clip.wav', { mode: 'voice' });
+    assert.ok(shortVoiceReport.warnings.some((w) => w.includes('under 0.4s')));
+
+    // Custom minDurationSec override works
+    const customReport = inspectAudioBuffer(halfSecWav, 'spoken.wav', {
+      mode: 'voice',
+      minDurationSec: 1.0,
+    });
+    assert.ok(customReport.warnings.some((w) => w.includes('under 1s')));
+
+    // Disk file inspection with { mode: 'voice' }
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-inspect-voice-'));
+    try {
+      const wavPath = path.join(tmpDir, 'line_mercer.wav');
+      fs.writeFileSync(wavPath, halfSecWav);
+      const diskVoiceReport = inspectAudioFile(wavPath, { mode: 'voice' });
+      assert.equal(diskVoiceReport.filename, 'line_mercer.wav');
+      assert.equal(diskVoiceReport.durationSec, 0.5);
+      assert.deepEqual(diskVoiceReport.warnings, []);
+
+      assert.throws(
+        () => inspectAudioFile(wavPath, { mode: 'podcast' }),
+        /Invalid inspect mode/,
+      );
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
+    assert.throws(
+      () => inspectAudioBuffer(halfSecWav, 'spoken.wav', { mode: 'bogus' }),
+      /Invalid inspect mode/,
+    );
+  });
+
+  it('parses --mode <music|voice> CLI arguments cleanly and rejects invalid flags or modes', () => {
+    assert.deepEqual(parseInspectAudioCliArgs(['track.mp3']), {
+      mode: 'music',
+      filePath: 'track.mp3',
+      help: false,
+    });
+
+    assert.deepEqual(parseInspectAudioCliArgs(['--mode', 'voice', 'take.wav']), {
+      mode: 'voice',
+      filePath: 'take.wav',
+      help: false,
+    });
+
+    assert.deepEqual(parseInspectAudioCliArgs(['take.wav', '--mode', 'voice']), {
+      mode: 'voice',
+      filePath: 'take.wav',
+      help: false,
+    });
+
+    assert.deepEqual(parseInspectAudioCliArgs(['--mode=voice', 'take.wav']), {
+      mode: 'voice',
+      filePath: 'take.wav',
+      help: false,
+    });
+
+    assert.throws(
+      () => parseInspectAudioCliArgs(['--mode', 'invalid', 'take.wav']),
+      /Invalid inspect mode/,
+    );
+    assert.throws(() => parseInspectAudioCliArgs(['--mode']), /Missing value/);
+    assert.throws(() => parseInspectAudioCliArgs(['--mode', 'voice']), /Missing required/);
+    assert.throws(
+      () => parseInspectAudioCliArgs(['--unknown', 'take.wav']),
+      /Unknown inspect-audio argument/,
+    );
+  });
+
+  it('computes spokenWpm, enforces 155 WPM & 8.5s voice QA targets, and supports --word-count/--pacing/--allow-long-preview', () => {
+    const sampleRate = 8000;
+    const threeSecFrames = Array.from({ length: sampleRate * 3 }, (_, i) =>
+      i % 2 === 0 ? 4096 : -4096,
+    );
+    const threeSecWav = buildPcm16WavBuffer(sampleRate, 1, threeSecFrames);
+
+    // Omitted wordCount leaves spokenWpm null
+    const noWordsReport = inspectAudioBuffer(threeSecWav, 'no_words.wav', { mode: 'voice' });
+    assert.equal(noWordsReport.spokenWpm, null);
+    assert.deepEqual(noWordsReport.warnings, []);
+
+    // 10 words in 3.0s = 200 WPM (passes >= 155 target)
+    const crispReport = inspectAudioBuffer(threeSecWav, 'crisp.wav', {
+      mode: 'voice',
+      wordCount: 10,
+      pacingMode: 'standard_banter',
+    });
+    assert.equal(crispReport.spokenWpm, 200);
+    assert.deepEqual(crispReport.warnings, []);
+
+    // 6 words in 3.0s = 120 WPM (< 155 target -> warns on standard_banter / high_octane, suppressed on reflective)
+    const sluggishBanter = inspectAudioBuffer(threeSecWav, 'sluggish.wav', {
+      mode: 'voice',
+      wordCount: 6,
+      pacingMode: 'standard_banter',
+    });
+    assert.equal(sluggishBanter.spokenWpm, 120);
+    assert.ok(
+      sluggishBanter.warnings.includes('Sluggish spoken pacing detected (120 WPM < 155 WPM target)'),
+    );
+
+    const sluggishHighOctane = inspectAudioBuffer(threeSecWav, 'sluggish_fast.wav', {
+      mode: 'voice',
+      wordCount: 6,
+      pacingMode: 'high_octane',
+    });
+    assert.ok(
+      sluggishHighOctane.warnings.includes(
+        'Sluggish spoken pacing detected (120 WPM < 155 WPM target)',
+      ),
+    );
+
+    const reflectiveReport = inspectAudioBuffer(threeSecWav, 'reflective.wav', {
+      mode: 'voice',
+      wordCount: 6,
+      pacingMode: 'reflective',
+    });
+    assert.equal(reflectiveReport.spokenWpm, 120);
+    assert.deepEqual(reflectiveReport.warnings, []);
+
+    // 9.0s voice line triggers > 8.5s warning unless allowLongPreview: true
+    const nineSecFrames = Array.from({ length: sampleRate * 9 }, (_, i) =>
+      i % 2 === 0 ? 4096 : -4096,
+    );
+    const nineSecWav = buildPcm16WavBuffer(sampleRate, 1, nineSecFrames);
+
+    const longBubbleReport = inspectAudioBuffer(nineSecWav, 'long_bubble.wav', {
+      mode: 'voice',
+      wordCount: 27,
+      pacingMode: 'standard_banter',
+    });
+    assert.equal(longBubbleReport.spokenWpm, 180);
+    assert.ok(
+      longBubbleReport.warnings.includes(
+        'Dialogue bubble duration exceeds 8.5s RPG reading target (9s)',
+      ),
+    );
+
+    const allowedLongPreviewReport = inspectAudioBuffer(nineSecWav, 'long_preview.wav', {
+      mode: 'voice',
+      wordCount: 27,
+      pacingMode: 'standard_banter',
+      allowLongPreview: true,
+    });
+    assert.equal(allowedLongPreviewReport.spokenWpm, 180);
+    assert.deepEqual(allowedLongPreviewReport.warnings, []);
+
+    // Invalid option checks
+    assert.throws(
+      () => inspectAudioBuffer(threeSecWav, 'bad.wav', { mode: 'voice', wordCount: 0 }),
+      /Invalid wordCount/,
+    );
+    assert.throws(
+      () =>
+        inspectAudioBuffer(threeSecWav, 'bad.wav', {
+          mode: 'voice',
+          pacingMode: 'frantic',
+        }),
+      /Invalid pacingMode/,
+    );
+
+    // CLI args parsing & inspectAudioFile forwarding
+    assert.deepEqual(
+      parseInspectAudioCliArgs([
+        '--mode',
+        'voice',
+        '--word-count',
+        '18',
+        '--pacing',
+        'reflective',
+        '--allow-long-preview',
+        'take.wav',
+      ]),
+      {
+        mode: 'voice',
+        filePath: 'take.wav',
+        help: false,
+        wordCount: 18,
+        pacingMode: 'reflective',
+        allowLongPreview: true,
+      },
+    );
+    assert.deepEqual(
+      parseInspectAudioCliArgs([
+        '--mode=voice',
+        '--word-count=12',
+        '--pacing=high_octane',
+        'take.wav',
+      ]),
+      {
+        mode: 'voice',
+        filePath: 'take.wav',
+        help: false,
+        wordCount: 12,
+        pacingMode: 'high_octane',
+      },
+    );
+
+    assert.throws(
+      () => parseInspectAudioCliArgs(['--word-count', '0', 'take.wav']),
+      /Invalid wordCount/,
+    );
+    assert.throws(
+      () => parseInspectAudioCliArgs(['--word-count', '-4', 'take.wav']),
+      /Invalid wordCount/,
+    );
+    assert.throws(
+      () => parseInspectAudioCliArgs(['--word-count']),
+      /Missing value/,
+    );
+    assert.throws(
+      () => parseInspectAudioCliArgs(['--pacing', 'bogus', 'take.wav']),
+      /Invalid pacingMode/,
+    );
+    assert.throws(
+      () => parseInspectAudioCliArgs(['--pacing']),
+      /Missing value/,
+    );
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-inspect-wpm-file-'));
+    try {
+      const wavPath = path.join(tmpDir, 'long_take.wav');
+      fs.writeFileSync(wavPath, nineSecWav);
+      const diskWarnReport = inspectAudioFile(wavPath, {
+        mode: 'voice',
+        wordCount: 18,
+        pacingMode: 'standard_banter',
+      });
+      assert.equal(diskWarnReport.spokenWpm, 120);
+      assert.ok(diskWarnReport.warnings.some((w) => w.includes('Sluggish spoken pacing')));
+      assert.ok(diskWarnReport.warnings.some((w) => w.includes('8.5s RPG reading target')));
+
+      const diskSuppressedReport = inspectAudioFile(wavPath, {
+        mode: 'voice',
+        wordCount: 18,
+        pacingMode: 'reflective',
+        allowLongPreview: true,
+      });
+      assert.equal(diskSuppressedReport.spokenWpm, 120);
+      assert.deepEqual(diskSuppressedReport.warnings, []);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

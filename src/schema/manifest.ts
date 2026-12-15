@@ -5,15 +5,16 @@
 
 import { createHash } from 'node:crypto';
 
-export type CommitTrigger = 'outbound_gate_transit' | 'episode_debrief';
+export type CommitTrigger = 'outbound_gate_transit' | 'episode_debrief' | 'prologue_cold_open';
 export type DialogueLane = 'sardonic' | 'diplomatic' | 'pragmatic';
 export type SpecialistId = string;
-export type NodeKind = 'narrative' | 'player_lanes' | 'specialist_bottleneck' | 'terminal';
+export type NodeKind = 'narrative' | 'inquiry_hub' | 'player_lanes' | 'specialist_bottleneck' | 'terminal';
 export type EngagementPosture = 'First Contact' | 'Covert' | 'Hostile';
 export type FlagKind = 'world_state_flag' | 'sgc_research_unlock' | 'off_world_alliance';
 export type FlagValue = boolean | string;
 export type CastingTier = 'regular' | 'recurring_guest' | 'one_off_guest';
 export type AudioEffect = 'none' | 'goauld_symbiote' | 'radio_comms' | 'sgc_intercom';
+export type PacingMode = 'high_octane' | 'standard_banter' | 'reflective';
 export type ModVerificationStatus = 'verified' | 'core_only';
 export type MediaAssetKind = 'portrait' | 'backdrop' | 'character_ref' | 'voice_audio' | 'music_track' | 'video_clip';
 
@@ -44,6 +45,7 @@ export interface VoiceProfileSpec {
   deliveryTraits: string[];
   actorPrompt: string;
   openaiVoice?: string;
+  elevenlabsVoiceId?: string;
   persona: string;
   defaultTone: string;
 }
@@ -95,6 +97,7 @@ export interface DialogueLineSpec {
   text: string;
   toneInstruction: string;
   audioEffect?: AudioEffect;
+  pacingMode?: PacingMode;
   ttsCacheKey: string;
   curatedAudioSha256?: string;
   backdropId?: string;
@@ -161,6 +164,11 @@ const VALID_AUDIO_EFFECTS: readonly AudioEffect[] = [
   'goauld_symbiote',
   'radio_comms',
   'sgc_intercom',
+];
+export const VALID_PACING_MODES: readonly PacingMode[] = [
+  'high_octane',
+  'standard_banter',
+  'reflective',
 ];
 export const VALID_MEDIA_ASSET_KINDS: readonly MediaAssetKind[] = [
   'portrait',
@@ -359,10 +367,11 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
   }
   if (
     manifest.commitTrigger !== 'outbound_gate_transit' &&
-    manifest.commitTrigger !== 'episode_debrief'
+    manifest.commitTrigger !== 'episode_debrief' &&
+    manifest.commitTrigger !== 'prologue_cold_open'
   ) {
     errors.push(
-      `Metadata: invalid commitTrigger "${String(manifest.commitTrigger)}" (expected "outbound_gate_transit" or "episode_debrief")`,
+      `Metadata: invalid commitTrigger "${String(manifest.commitTrigger)}" (expected "outbound_gate_transit", "episode_debrief", or "prologue_cold_open")`,
     );
   }
 
@@ -440,6 +449,7 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
     errors.push('voiceProfiles: manifest must declare at least one Voice Profile');
   }
   const seenRegularOpenaiVoices = new Map<string, string>();
+  const seenRegularElevenlabsVoices = new Map<string, string>();
   for (const [key, vp] of Object.entries(voiceProfiles)) {
     const vpCtx = `voiceProfiles["${key}"]`;
     if (vp.id !== key) {
@@ -469,13 +479,33 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
       errors.push(`${vpCtx}: deliveryTraits must be a non-empty array`);
     }
     if (vp.castingTier === 'regular' && vp.openaiVoice) {
-      const priorProfile = seenRegularOpenaiVoices.get(vp.openaiVoice);
-      if (priorProfile) {
-        errors.push(
-          `${vpCtx}: Tier 1 openaiVoice hint "${vp.openaiVoice}" collides with "${priorProfile}"`,
-        );
+      const normalizedOpenaiVoice = vp.openaiVoice.trim().toLowerCase();
+      if (normalizedOpenaiVoice.length > 0) {
+        const priorProfile = seenRegularOpenaiVoices.get(normalizedOpenaiVoice);
+        if (priorProfile) {
+          errors.push(
+            `${vpCtx}: Tier 1 openaiVoice hint "${vp.openaiVoice}" collides with "${priorProfile}"`,
+          );
+        } else {
+          seenRegularOpenaiVoices.set(normalizedOpenaiVoice, key);
+        }
+      }
+    }
+    if (vp.elevenlabsVoiceId !== undefined) {
+      if (typeof vp.elevenlabsVoiceId !== 'string') {
+        errors.push(`${vpCtx}: elevenlabsVoiceId must be a string`);
       } else {
-        seenRegularOpenaiVoices.set(vp.openaiVoice, key);
+        const trimmedElevenlabsVoice = vp.elevenlabsVoiceId.trim();
+        if (vp.castingTier === 'regular' && trimmedElevenlabsVoice.length > 0) {
+          const priorProfile = seenRegularElevenlabsVoices.get(trimmedElevenlabsVoice);
+          if (priorProfile) {
+            errors.push(
+              `${vpCtx}: Tier 1 elevenlabsVoiceId hint "${vp.elevenlabsVoiceId}" collides with "${priorProfile}"`,
+            );
+          } else {
+            seenRegularElevenlabsVoices.set(trimmedElevenlabsVoice, key);
+          }
+        }
       }
     }
     checkLikenessHygiene(vp.actorPrompt, `${vpCtx}.actorPrompt`, errors);
@@ -590,6 +620,11 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
         if (line.audioEffect && !VALID_AUDIO_EFFECTS.includes(line.audioEffect)) {
           errors.push(`${lineCtx}: invalid audioEffect "${String(line.audioEffect)}"`);
         }
+        if (line.pacingMode !== undefined && !VALID_PACING_MODES.includes(line.pacingMode)) {
+          errors.push(
+            `${lineCtx}: invalid pacingMode "${String(line.pacingMode)}" (expected one of ${VALID_PACING_MODES.join(', ')})`,
+          );
+        }
         const expectedHash = computeTtsCacheKey(
           line.voiceProfile,
           line.text,
@@ -634,6 +669,12 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
       }
     } else if (choices.length === 0) {
       errors.push(`${nodeCtx}: non-terminal node must have at least one outgoing choice`);
+    }
+
+    if (node.kind === 'inquiry_hub' && choices.length < 2) {
+      errors.push(
+        `${nodeCtx}: inquiry_hub node must have at least 2 outgoing choices (at least one optional lore topic plus an advance/exit choice)`,
+      );
     }
 
     if (node.kind === 'player_lanes') {

@@ -1,73 +1,83 @@
 # Episode 0 Storyboard & Wiring Specification: "Prologue: The Second Chance"
 
-> **Episode ID:** `ep00` | **Title:** `Prologue: The Second Chance` | **Location:** **SGC Hub** (Cheyenne Mountain) -> Outbound **Gate Transit** to Abydos
+> **Episode ID:** `ep00` | **Title:** `Prologue: The Second Chance` | **Location:** **SGC Hub** (Cheyenne Mountain) -> Observation Window Cold-Open | **Commit Trigger:** `prologue_cold_open`
 
 ---
 
 ## 1. Canon Timeline Anchor
 
-Set roughly two to three weeks after *Stargate SG-1* Season 1 Episode 3 (*The Enemy Within*):
-- Major Kawalsky is dead, leaving SG-2 leaderless.
-- SG-1 has returned from Abydos with Daniel Jackson's Cartouche, revealing hundreds of Stargate addresses.
-- Under General Hammond's canonical *Children of the Gods* directive establishing **4-person SG teams**, Major General George S. Hammond reassigns reprimanded USAF CSAR officer **Major Callum "Cal" Mercer** to rebuild SG-2 for an immediate survey deployment to Abydos alongside **Capt. Simon Hale**, **Master Chief Marcus "Mac" Boone**, and civilian Near-Eastern philologist **Dr. Julian "Jules" Sterling**.
+Set strictly **roughly two to three weeks after *Stargate SG-1* Season 1 Episode 3 (*The Enemy Within*)**:
+- Major Kawalsky is dead, his previous SG-2 has been disbanded, and **SG-1** is currently off-world after returning from Abydos with Daniel Jackson's Cartouche.
+- Under the Presidential directive establishing **9 four-person SG teams** (`SG-1` through `SG-9`), that two-to-three-week stand-up window covers Pentagon vetting, **Dr. Janet Fraiser**'s pre-deployment medical workups, and **Master Chief Marcus "Mac" Boone** running live-fire range tests on captured Chulak Jaffa gear plus personally interviewing **Teal'c** on Jaffa doctrine ahead of the 8-commander seminar.
+- Major General George S. Hammond reassigns reprimanded USAF CSAR officer **Major Callum "Cal" Mercer** out of Cheyenne Mountain security to command the rebuilt **SG-2**, allowing Mercer to personally hand-pick his four-person roster: **Master Chief Marcus "Mac" Boone**, **Dr. Julian "Jules" Sterling**, and **Capt. Simon Hale**.
+- `ep00` preserves zero premature Kasuf or Abydos emergency spoilers: `ep01` is pitched in `ep00` strictly as a routine off-world orientation on Abydos.
 
 ---
 
 ## 2. Required Thin Spatial Map (`mission.sqm`) Entity IDs
 
-All entity identifiers below MUST exist verbatim in the Episode 0 **Thin Spatial Map** (`mission.sqm`) consumed by `../arma3-sg2-mod`:
+All entity identifiers below MUST exist verbatim in the Episode 0 **Thin Spatial Map** (`mission.sqm`) consumed by `../arma3-sg2-mod` along the locked `HHD_SGC_FULL` route:
 
 | Category | Entity ID | Role / Placement | Voice Profile / Notes |
 |---|---|---|---|
-| **Units** | `sg2_mercer` | Major Callum "Cal" Mercer (Player, SG-2 Leader) | `vp_mercer` (Starts in Briefing Room) |
-| **Units** | `sg2_sterling` | Dr. Julian "Jules" Sterling (Slot 4 Linguist) | `vp_sterling` (Briefing Room -> joins formation) |
-| **Units** | `sg2_hale` | Capt. Simon Hale (Combat Engineer) | `vp_hale` (Starts in Armory -> joins formation) |
-| **Units** | `sg2_boone` | Master Chief Marcus "Mac" Boone (Heavy Recon) | `vp_boone` (Starts in Armory -> joins formation) |
-| **Units** | `npc_hammond` | Maj. Gen. George S. Hammond (SGC Commander) | `vp_hammond` (Stationed in Briefing Room) |
-| **Units** | `npc_fraiser` | Dr. Janet Fraiser (SGC Chief Medical Officer) | `vp_fraiser` (Stationed in Infirmary) |
-| **Zones** | `zone_sgc_briefing` | Stop 1: SGC Briefing Room | Orders, Jules introduction & Cartouche review |
-| **Zones** | `zone_sgc_infirmary` | Stop 2A: SGC Infirmary | Pre-deployment clearance & Boone recall briefing |
-| **Zones** | `zone_sgc_armory` | Stop 2B: SGC Armory | Gear prep & attaches Hale + Boone (`nearby`) |
-| **Zones** | `zone_sgc_gateroom` | Stop 3: SGC Gate Room & Embarkation Ramp | Final specialist check / Brute-Force Fallback |
-| **Triggers** | `trig_gate_transit_abydos` | Active Stargate Event Horizon | Outbound **Gate Transit** & `ep00` **Season Dossier** commit |
+| **Units** | `sg2_mercer` | Major Callum "Cal" Mercer (Player, SG-2 Leader) | `vp_mercer` (Spawns at `zone_sgc_elevator`; joins squad table in `zone_sgc_briefing`) |
+| **Units** | `sg2_boone` | Master Chief Marcus "Mac" Boone (Heavy Tactical & Recon) | `vp_boone` (Beat 1A in `zone_sgc_armory` -> Briefing Table) |
+| **Units** | `sg2_sterling` | Dr. Julian "Jules" Sterling (Slot 4 Linguist) | `vp_sterling` (Beat 1B in `zone_sgc_controlroom` -> Briefing Table) |
+| **Units** | `sg2_hale` | Capt. Simon Hale (Combat Engineer) | `vp_hale` (Beat 1C in `zone_sgc_malpbay` -> Briefing Table) |
+| **Units** | `npc_fraiser` | Dr. Janet Fraiser (SGC Chief Medical Officer) | `vp_fraiser` (Beat 2 in `zone_sgc_infirmary`) |
+| **Units** | `npc_hammond` | Maj. Gen. George S. Hammond (SGC Commander) | `vp_hammond` (`sgc_intercom` PA at spawn; Beats 3 & 4 in `zone_sgc_briefing`) |
+| **Zones** | `zone_sgc_elevator` | Spawn: Level 28 Elevator Landing | Mercer arrives unescorted and hears Hammond's `sgc_intercom` summons |
+| **Zones** | `zone_sgc_armory` | Beat 1A: SGC Armory | Boone habitat scene (captured Chulak gear & Teal'c interview) |
+| **Zones** | `zone_sgc_controlroom` | Beat 1B: SGC Control Room | Sterling habitat scene (Cartouche vs. 39 Gate glyphs, Tuesday lunch tie) |
+| **Zones** | `zone_sgc_malpbay` | Beat 1C: MALP Maintenance Bay | Hale habitat scene (12-Hertz MALP zeroing; reached via 3D Gate Room walk) |
+| **Zones** | `zone_sgc_infirmary` | Beat 2: SGC Infirmary | Closed-door Fraiser medical/psych review of all three hand-picked teammates |
+| **Zones** | `zone_sgc_briefing` | Beats 3 & 4: SGC Briefing Room | 8-Commander Seminar (`inquiry_hub`) + continuous 2D Hammond 1-on-1 |
+| **Triggers** | `trig_ep00_observation_finale` | Briefing Room Observation Window Trigger | Fires on `ep00_observation_finale_commit` inside `zone_sgc_briefing` -> 2D zoom (`backdrop_scene_sgc_observation_finale`) into `intro_s01_sterling.mp4` |
+
+- **Ambient Briefing Presence:** 7 silent ambient SG team leaders sit around the Briefing Table in `zone_sgc_briefing` (representing the remaining authorized SG teams alongside SG-2 while SG-1 is off-world).
+- **3D `Gate Room` Walkthrough:** Between `zone_sgc_controlroom` and `zone_sgc_malpbay`, Mercer walks unescorted across the 3D `Gate Room` floor past the dormant Stargate (architectural traversal only, zero passive cutscene lock).
 
 ---
 
 ## 3. Scene-by-Scene Narrative Breakdown
 
-### Stop 1: Briefing Room (`zone_sgc_briefing`) - Orders & Academic Friction
-- **Participants:** `sg2_mercer` (`vp_mercer`), `npc_hammond` (`vp_hammond`), `sg2_sterling` (`vp_sterling`).
-- **Beat 1 (Command Second Chance):** General Hammond addresses Mercer's Khafji CSAR reprimand and sets strict operational accountability for SG-2's deployment to Abydos.
-- **Beat 2 (Three-Lane Command Stance):** Player responds to Hammond across three lanes:
-  - `sardonic`: Dry O'Neill-style understatement about Pentagon brass and babysitting scholars.
-  - `diplomatic`: Respectful acknowledgment of Hammond's trust and commitment to crew accountability.
-  - `pragmatic`: Crisp tactical confirmation of ROE, containment, and return **GDO** windows.
-  - Emits `flag_ep0_command_stance`.
-- **Beat 3 (Jules Sterling's First Specialist Interjection):** Dr. Jules Sterling enters in tweed under an ill-fitting tactical vest. When conscious and nearby (`sg2_sterling`), he interjects on Daniel Jackson's Abydos Cartouche rubbings, spotting non-Ra astronomical drift annotations (`flag_ep0_cartouche_notes`).
+### Spawn: Level 28 Elevator (`zone_sgc_elevator`) - Unescorted Morning PA Summons
+- **Participants:** `sg2_mercer` (`vp_mercer`), `npc_hammond` (`vp_hammond`, `audioEffect: 'sgc_intercom'`).
+- **Beat:** As a former Cheyenne Mountain security officer, Major Mercer needs no NCO escort. Stepping off the Level 28 elevator, he hears General Hammond over the `sgc_intercom` PA ordering SG-2's final morning readiness check-ins ahead of the 0800 All-SG-Leaders Briefing.
 
-### Stop 2A: Infirmary (`zone_sgc_infirmary`) - Medical Clearance & Boone's Recall
+### Beat 1A: Armory (`zone_sgc_armory`) - Master Chief Mac Boone
+- **Participants:** `sg2_mercer` (`vp_mercer`), `sg2_boone` (`vp_boone`).
+- **Beat:** Boone strips and inspects captured Chulak Jaffa staff weapons and armor following two weeks of live-fire range tests and his personal **Teal'c** doctrine interview. With dry gallows humor, he warns Mercer that their civilian linguist showed up wearing an SGC tactical vest over tweed and packing three Waterman fountain pens like field hardware. Player responds across 3 consequence-free roleplay lanes (`sardonic`, `diplomatic`, `pragmatic`).
+
+### Beat 1B: Control Room (`zone_sgc_controlroom`) - Dr. Julian "Jules" Sterling
+- **Participants:** `sg2_mercer` (`vp_mercer`), `sg2_sterling` (`vp_sterling`).
+- **Beat:** Overlooking the dormant Stargate through the glass, Sterling matches Daniel Jackson's Abydos Cartouche rubbings against the Stargate's 39 glyphs while nursing a bent Waterman fountain pen nib. Planted naturally in banter: his warm Tuesday lunch friendship with **Capt. Simon Hale** and the dry *"leave breadcrumbs we can read"* callback. Player responds across 3 consequence-free lanes (`sardonic`, `diplomatic`, `pragmatic`).
+
+### Beat 1C: 3D `Gate Room` Walkthrough -> MALP Maintenance Bay (`zone_sgc_malpbay`) - Capt. Simon Hale
+- **Participants:** `sg2_mercer` (`vp_mercer`), `sg2_hale` (`vp_hale`).
+- **Beat:** Mercer walks unescorted across the 3D `Gate Room` floor into the MALP Maintenance Bay, finding Hale zeroing a 12-Hertz MALP sensor asymmetry and correcting Mercer's rough estimate to *"one hundred and fourteen seconds"*. Includes an optional consequence-free `MALP` / `GDO` primer for franchise newcomers plus 3-lane roleplay reactivity (`sardonic`, `diplomatic`, `pragmatic`).
+
+### Beat 2: Infirmary (`zone_sgc_infirmary`) - Dr. Janet Fraiser
 - **Participants:** `sg2_mercer` (`vp_mercer`), `npc_fraiser` (`vp_fraiser`).
-- **Beat 1 (Fit-for-Duty Sign-Off):** Dr. Janet Fraiser clears Mercer, Hale, and Sterling for **Gate Transit**, then speaks privately about **Mac Boone** (`sg2_boone`), noting his recent recall, chronic insomnia, and acute sensitivity around captive holding pens.
-- **Beat 2 (Three-Lane Response):**
-  - `sardonic`: Deflects with dry dark humor while promising not to let Boone wander off alone.
-  - `diplomatic`: Commits transparently to keeping Fraiser informed and watching Boone's triggers.
-  - `pragmatic`: Requests tactical field thresholds only, keeping medical chatter off squad comms.
-  - Emits `flag_ep0_fraiser_boone_trust` (truthful trust vs. command distance).
+- **Beat:** Closed-door pre-deployment medical and psychological review. Dr. Fraiser challenges Mercer on all three hand-picked teammates:
+  - **Hale:** acute symmetry OCD and sensory-overload risk under chaotic gunfire.
+  - **Boone:** bereavement insomnia and captive-pen / endangered-youth PTSD triggers.
+  - **Sterling:** unhardened civilian conditioning and zero combat instincts.
+- Player can inspect any combination of the three clinical file inquiry branches (looping cleanly) before delivering Mercer's 3-lane defense (`sardonic`, `diplomatic`, `pragmatic`). Zero flags emitted.
 
-### Stop 2B: Armory (`zone_sgc_armory`) - Squad Assembly & Formation Attachment
-- **Participants:** `sg2_mercer` (`vp_mercer`), `sg2_hale` (`vp_hale`), `sg2_boone` (`vp_boone`), `sg2_sterling` (`vp_sterling`).
-- **Beat 1 (Loadout & Voice Contrast):** Capt. Simon Hale (`vp_hale`) methodically aligns C4 blocks and **GDO** frequency crystals while correcting Mercer's timing estimates ("one hundred and fourteen seconds, Major"). Master Chief Mac Boone (`vp_boone`) inspects heavy suppression gear and ribs Jules's three fountain pens.
-- **Beat 2 (Formation State Change):** Completing Armory dialogue attaches `sg2_hale` and `sg2_boone` to Mercer's active squad formation (`nearby`), enabling their Gate Room **Specialist Interjections**. (Players who bypass the Armory proceed directly to the Gate Room, triggering the **Brute-Force Fallback**.)
+### Beat 3: Briefing Room (`zone_sgc_briefing`) - All-SG-Leaders Orientation Seminar (8 of 9 SG Leaders)
+- **Participants:** `sg2_mercer`, `sg2_hale`, `sg2_boone`, `sg2_sterling`, `npc_hammond` (plus 7 silent ambient SG team leaders).
+- **Beat:** With SG-1 off-world, SG-2 sits together as a four-man squad for the first time alongside 7 other silent SG leaders. Features a consequence-free **4-Topic Looping `inquiry_hub`** (skippable immediately by returning *SG-1* fans with zero penalty):
+  1. **Hale (`sg2_hale`):** Wormhole physics, the 38-minute open window, **MALP** telemetry, and **GDO** Iris authentication.
+  2. **Boone (`sg2_boone`):** Jaffa staff weapons, Zat/armor live-fire findings, larval symbiote pouches, and **Teal'c** tactical doctrine.
+  3. **Sterling (`sg2_sterling`):** System Lords, Ra's fall on Abydos, and Daniel Jackson's Abydos Cartouche.
+  4. **Hammond (`npc_hammond`):** Major Kawalsky's loss after *The Enemy Within* and symbiote containment protocols.
+- Hammond closes the seminar by announcing routine off-world orientation on **Abydos** with **SG-2** deploying first (3-lane Mercer response: `sardonic`, `diplomatic`, `pragmatic`; zero Abydos threat spoilers).
 
-### Stop 3: Gate Room Ramp (`zone_sgc_gateroom` -> `trig_gate_transit_abydos`) - Readiness Bottleneck
-- **Participants:** `sg2_mercer`, `sg2_sterling`, plus `sg2_hale` and `sg2_boone` if assembled (`nearby`).
-- **Specialist Interjection Path (`hale` + `boone` conscious and `nearby`):**
-  - Hale verifies **GDO** Iris carrier harmonics while Boone confirms squad stagger, muzzle discipline, and heavy ammo loadouts.
-  - Emits `flag_ep0_armory_calibrated`.
-- **Mandatory Brute-Force Fallback Path (Hale/Boone absent or player forces immediate step-off):**
-  - Mercer waves off final Armory/ramp specialist calibration and orders SG-2 onto the ramp under hasty standard-issue protocols (`sardonic`, `diplomatic`, or `pragmatic` justification).
-  - Emits `flag_ep0_rushed_dispatch`.
-- **Outbound Gate Transit Commit:** Entering `trig_gate_transit_abydos` executes seamless **Gate Transit** to Abydos and flushes all staged `ep00` **World State Flags** to `profileNamespace` (**Season Dossier**) per [`ADR-0003`](../adr/0003-staged-episode-state-and-debrief-commit.md).
+### Beat 4: Continuous 2D Private Hammond 1-on-1 & Observation Window Cold-Open (`zone_sgc_briefing` -> `trig_ep00_observation_finale`)
+- **Participants:** `sg2_mercer` (`vp_mercer`), `npc_hammond` (`vp_hammond`).
+- **Beat:** Flowing seamlessly in 2D inside `zone_sgc_briefing` without an Arma 3 walk gap, Hammond dismisses the other 7 team leaders and SG-2's specialists to speak privately with Mercer. He addresses disbanding Kawalsky's former SG-2, Mercer's Khafji CSAR extraction reprimand, watching Washington oversight, and Fraiser's quiet sign-off. Stepping to the Observation Window as the Stargate spins up below for a scheduled check-in/probe test, they trade a final 3-lane dry quip (`sardonic`, `diplomatic`, `pragmatic`).
+- **Cold-Open Commit:** Terminal node `ep00_observation_finale_commit` triggers `trig_ep00_observation_finale` (`commitTrigger: 'prologue_cold_open'`), transitioning directly into the `16:9` 2D Observation Window zoom (`backdrop_scene_sgc_observation_finale`) and launching `intro_s01_sterling.mp4` (`B-006` shippable stand-in for `B-014`).
 
 ---
 
@@ -75,43 +85,30 @@ All entity identifiers below MUST exist verbatim in the Episode 0 **Thin Spatial
 
 ```mermaid
 flowchart TD
-    START["Start Ep 0: SGC Hub (zone_sgc_briefing)"] --> BRIEF["Briefing Room: Hammond & Mercer"]
-    BRIEF --> LANE1{"Command Stance Choice"}
-    LANE1 -->|"sardonic"| STANCE["Stage flag_ep0_command_stance (sardonic)"]
-    LANE1 -->|"diplomatic"| STANCE
-    LANE1 -->|"pragmatic"| STANCE
-    STANCE --> JULES_INT["Specialist Interjection: Jules Sterling (sg2_sterling nearby)"]
-    JULES_INT -->|"Inspects Cartouche Notes"| CART["Stage flag_ep0_cartouche_notes"]
-    CART --> HUB_CHOICE{"Explore SGC Hub Stops"}
-
-    HUB_CHOICE -->|"Stop 2A: zone_sgc_infirmary"| INF["Infirmary: Dr. Fraiser on Mac Boone"]
-    INF --> FRAISER_LANE{"Three-Lane Response (sardonic / diplomatic / pragmatic)"}
-    FRAISER_LANE --> TRUST["Stage flag_ep0_fraiser_boone_trust"]
-    TRUST --> HUB_CHOICE
-
-    HUB_CHOICE -->|"Stop 2B: zone_sgc_armory"| ARM["Armory: Hale & Boone Join Formation (nearby)"]
-    ARM --> RAMP["Stop 3: Gate Room Ramp (zone_sgc_gateroom)"]
-    HUB_CHOICE -->|"Skip Armory Direct to Ramp"| RAMP
-
-    RAMP --> CHECK{"Hale & Boone Conscious and Nearby?"}
-    CHECK -->|"Yes (Specialist Interjection)"| SPEC["Hale GDO Sync + Boone Loadout Check"]
-    SPEC --> CALIB["Stage flag_ep0_armory_calibrated"]
-    CHECK -->|"No or Player Rushes Step-Off (Brute-Force Fallback)"| BRUTE["Mercer Orders Hasty Standard-Issue Step-Off"]
-    BRUTE --> RUSH["Stage flag_ep0_rushed_dispatch"]
-
-    CALIB --> TRANSIT["Enter trig_gate_transit_abydos (Outbound Gate Transit to Abydos)"]
-    RUSH --> TRANSIT
-    TRANSIT --> COMMIT["Commit Staged ep00 Flags to Season Dossier (profileNamespace)"]
+    START["Spawn: zone_sgc_elevator (Hammond sgc_intercom Summons)"] --> ARMORY["Beat 1A: zone_sgc_armory (Boone 3-Lane Roleplay)"]
+    ARMORY --> CTRL["Beat 1B: zone_sgc_controlroom (Sterling Cartouche & 3-Lane Roleplay)"]
+    CTRL --> WALK["3D Gate Room Walkthrough (Dormant Stargate Floor)"]
+    WALK --> MALP["Beat 1C: zone_sgc_malpbay (Hale 12Hz MALP & Optional Primer)"]
+    MALP --> INF["Beat 2: zone_sgc_infirmary (Fraiser Review & Optional File Inquiries)"]
+    INF --> INF_DEF{"Mercer 3-Lane Roster Defense"}
+    INF_DEF -->|"sardonic / diplomatic / pragmatic"| BRIEF["Beat 3: zone_sgc_briefing (8-Leader Seminar)"]
+    BRIEF --> HUB{"Consequence-Free 4-Topic inquiry_hub"}
+    HUB -->|"Topic 1: Hale (Physics / MALP / GDO)"| HUB
+    HUB -->|"Topic 2: Boone (Jaffa / Teal'c Doctrine)"| HUB
+    HUB -->|"Topic 3: Sterling (System Lords / Cartouche)"| HUB
+    HUB -->|"Topic 4: Hammond (Kawalsky / Symbiotes)"| HUB
+    HUB -->|"Skip or Proceed to Orders"| ORDERS["Hammond Announces Abydos Orientation (3-Lane Response)"]
+    ORDERS --> PRIV["Beat 4: Continuous 2D Private Hammond 1-on-1 (Khafji & Oversight)"]
+    PRIV --> OBS["Observation Window: Stargate Spins Up Below (Final 3-Lane Quip)"]
+    OBS --> COMMIT["ep00_observation_finale_commit -> trig_ep00_observation_finale"]
+    COMMIT --> VIDEO["prologue_cold_open: backdrop_scene_sgc_observation_finale -> intro_s01_sterling.mp4"]
 ```
 
 ---
 
-## 5. Episode 0 World State Flag Payoff Table
+## 5. Prologue State & Consequence-Free RPG Rule
 
-| Flag ID | Trigger Source | Staging Behavior | Downstream Payoff (Ep 1 & Season 1) |
-|---|---|---|---|
-| `flag_ep0_cartouche_notes` | Briefing Room (`sg2_sterling` **Specialist Interjection**) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Expands Jules's Pre-Ra translation insight in Ep 1 Encounter 1 & 3 and aids Ep 2 / Ep 10 Obelisk cipher decoding. |
-| `flag_ep0_command_stance` | Briefing Room (Mercer 3-lane choice with `npc_hammond`) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Tunes Hammond's opening dialogue and Pentagon scrutiny threshold at Ep 1 **Episode Debrief** and Ep 9. |
-| `flag_ep0_fraiser_boone_trust` | Infirmary (`npc_fraiser` briefing on `sg2_boone`) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Alters Fraiser's post-mission medical trust and unlocks an empathy bonus calming Boone's PTSD spike in Ep 5. |
-| `flag_ep0_armory_calibrated` | Gate Room (`sg2_hale` + `sg2_boone` **Specialist Interjection**) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Grants Hale's harmonic bypass bonus on Ep 1's sealed Naquadah lock and prevents early **GDO** telemetry jitter. |
-| `flag_ep0_rushed_dispatch` | Gate Room (**Brute-Force Fallback** when Hale/Boone skipped or rushed) | Staged in `missionNamespace`; committed at `trig_gate_transit_abydos` | Triggers Hammond's stricter readiness critique at Ep 1 **Episode Debrief** and denies calibration bonus in Ep 1. |
+Per [`ADR-0003`](../adr/0003-staged-episode-state-and-debrief-commit.md) and [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md), Episode 0 is a strictly non-combat, consequence-free character and Stargate lore introduction:
+- **`worldStateFlags: {}` (`0` Flags Emitted):** No **World State Flags**, **SGC Research Unlocks**, or **Off-World Alliances** are staged or committed during `ep00`.
+- **`recapSelector.questions: []`:** Because `ep00` emits zero flags, Episode 1 (`ep01`) launches directly without a pre-game **Recap Selector** quiz. Persistent **Season Dossier** mutations begin in `ep01`, and **Recap Selector** quizzes begin in `ep02+`.
+- **Zero Artificial Bottlenecks:** `ep00` contains zero `specialist_bottleneck` / **Brute-Force Fallback** nodes; SG-2's first field **Specialist Interjection** occurs in Episode 1 Act 1 on Abydos.

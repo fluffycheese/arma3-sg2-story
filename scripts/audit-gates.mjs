@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../src/assets/render-music.ts';
+import { FORBIDDEN_VOICE_HYGIENE_PATTERNS } from '../src/assets/render-voice.ts';
 import { compileEpisodeManifest } from '../src/build-manifests.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
 import { computeTtsCacheKey, validateEpisodeManifest } from '../src/schema/manifest.ts';
@@ -254,6 +255,14 @@ if (!fs.existsSync(exampleEnvPath)) {
       'ElevenLabs Music Env Template Guard',
       'example.env',
       'example.env must define a non-empty ELEVENLABS_MUSIC_MODEL',
+    );
+  }
+  if (!envEntries.get('OPENAI_TTS_MODEL')) {
+    addViolation(
+      'Gate 1',
+      'OpenAI Voice Env Template Guard',
+      'example.env',
+      'example.env must define a non-empty OPENAI_TTS_MODEL',
     );
   }
 }
@@ -542,6 +551,31 @@ if (fs.existsSync(docsVideoDir) && fs.statSync(docsVideoDir).isDirectory()) {
   }
 }
 
+const docsVoiceDir = path.join(ROOT_DIR, 'docs/voice');
+if (fs.existsSync(docsVoiceDir) && fs.statSync(docsVoiceDir).isDirectory()) {
+  const voiceJsonFiles = walkFiles(docsVoiceDir)
+    .filter((filePath) => filePath.endsWith('.json'))
+    .sort();
+  for (const jsonPath of voiceJsonFiles) {
+    const relJsonPath = rel(jsonPath);
+    const rawJson = fs.readFileSync(jsonPath, 'utf8');
+    rawJson.split('\n').forEach((lineText, idx) => {
+      for (const pattern of FORBIDDEN_VOICE_HYGIENE_PATTERNS) {
+        const match = lineText.match(pattern);
+        if (match) {
+          addViolation(
+            'Gate 2',
+            'Voice Plan Zero-Likeness & Zero-Mimicry',
+            relJsonPath,
+            `Forbidden likeness, mimicry phrase, or em-dash "${match[0]}" found in ${relJsonPath}`,
+            idx + 1,
+          );
+        }
+      }
+    });
+  }
+}
+
 // ============================================================================
 // Gate 3: Dialogue Graph, Manifest Parity, Lanes, Specialists & Fallbacks
 // ============================================================================
@@ -703,16 +737,6 @@ if (ep00Manifest) {
     );
   }
 
-  const bottleneckNodes = nodes.filter((n) => n.kind === 'specialist_bottleneck');
-  if (bottleneckNodes.length === 0) {
-    addViolation(
-      'Gate 3',
-      'Specialist Bottlenecks & Fallbacks',
-      ep00DistRel,
-      'Expected at least one node with kind "specialist_bottleneck"',
-    );
-  }
-
   const observedSpecialists = new Set();
   for (const node of nodes) {
     for (const choice of node.choices ?? []) {
@@ -738,14 +762,36 @@ if (ep00Manifest) {
     }
   }
 
-  for (const requiredSpecialist of ['sterling', 'hale', 'boone']) {
-    if (!observedSpecialists.has(requiredSpecialist)) {
+  if (ep00Manifest.commitTrigger === 'prologue_cold_open') {
+    const inquiryHubNodes = nodes.filter((n) => n.kind === 'inquiry_hub');
+    if (inquiryHubNodes.length === 0) {
       addViolation(
         'Gate 3',
-        'Specialist Interjection Balance',
+        'Optional RPG Lore Exploration',
         ep00DistRel,
-        `Missing Specialist Interjection choice for "${requiredSpecialist}"`,
+        'Expected at least one node with kind "inquiry_hub" for prologue_cold_open',
       );
+    }
+  } else {
+    const bottleneckNodes = nodes.filter((n) => n.kind === 'specialist_bottleneck');
+    if (bottleneckNodes.length === 0) {
+      addViolation(
+        'Gate 3',
+        'Specialist Bottlenecks & Fallbacks',
+        ep00DistRel,
+        'Expected at least one node with kind "specialist_bottleneck"',
+      );
+    }
+
+    for (const requiredSpecialist of ['sterling', 'hale', 'boone']) {
+      if (!observedSpecialists.has(requiredSpecialist)) {
+        addViolation(
+          'Gate 3',
+          'Specialist Interjection Balance',
+          ep00DistRel,
+          `Missing Specialist Interjection choice for "${requiredSpecialist}"`,
+        );
+      }
     }
   }
 }
@@ -799,12 +845,14 @@ if (ep00Manifest) {
     'npc_fraiser',
   ];
   const requiredZones = [
-    'zone_sgc_briefing',
-    'zone_sgc_infirmary',
+    'zone_sgc_elevator',
     'zone_sgc_armory',
-    'zone_sgc_gateroom',
+    'zone_sgc_controlroom',
+    'zone_sgc_malpbay',
+    'zone_sgc_infirmary',
+    'zone_sgc_briefing',
   ];
-  const requiredTriggers = ['trig_gate_transit_abydos'];
+  const requiredTriggers = ['trig_ep00_observation_finale'];
 
   const manifestUnits = new Set(ep00Manifest.spatialEntities?.units ?? []);
   const manifestZones = new Set(ep00Manifest.spatialEntities?.zones ?? []);

@@ -10,6 +10,8 @@
     "assets:push": "node src/assets/vault.ts push",
     "art:render": "node src/assets/render-art.ts",
     "art:composite": "node scripts/composite-preview.mjs",
+    "voice:render": "node src/assets/render-voice.ts",
+    "voice:inspect": "node scripts/inspect-audio.mjs --mode voice",
     "music:render": "node src/assets/render-music.ts",
     "music:inspect": "node scripts/inspect-audio.mjs",
     "video:render": "node src/assets/render-video.ts",

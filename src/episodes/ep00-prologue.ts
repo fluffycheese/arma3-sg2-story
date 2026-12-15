@@ -15,7 +15,7 @@ function line(
   speakerName: string,
   text: string,
   toneInstruction: string,
-  overrides?: Pick<DialogueLineSpec, 'backdropId' | 'backdropFlip' | 'audioEffect'>,
+  overrides?: Pick<DialogueLineSpec, 'backdropId' | 'backdropFlip' | 'audioEffect' | 'pacingMode'>,
 ): DialogueLineSpec {
   return {
     id,
@@ -23,7 +23,7 @@ function line(
     speakerName,
     text,
     toneInstruction,
-    ttsCacheKey: computeTtsCacheKey(voiceProfile, text, toneInstruction),
+    ttsCacheKey: computeTtsCacheKey(voiceProfile, text, toneInstruction, overrides?.audioEffect),
     ...(overrides ?? {}),
   };
 }
@@ -34,14 +34,14 @@ export const ep00PrologueManifest: EpisodeManifest = {
   title: 'Prologue: The Second Chance',
   canonAnchor:
     'Roughly two to three weeks after Stargate SG-1 Season 1 Episode 3 (The Enemy Within); Kawalsky lost, four-person SG team directive active.',
-  destination: 'Abydos',
+  destination: 'SGC Hub (Cheyenne Mountain)',
   protagonistUnitId: 'sg2_mercer',
   modVerificationStatus: 'core_only',
   workshopDependencies: {
     seasonCore: ['cba_a3', 'stargate_workshop_core'],
     episodeAddon: [],
   },
-  commitTrigger: 'outbound_gate_transit',
+  commitTrigger: 'prologue_cold_open',
 
   voiceProfiles: {
     vp_mercer: {
@@ -55,13 +55,14 @@ export const ep00PrologueManifest: EpisodeManifest = {
       gender: 'male',
       timbre: 'measured dry baritone',
       accent: 'Mid-Atlantic / Western American',
-      cadence: 'unhurried deadpan',
-      deliveryTraits: ['dry understatement', 'calm under heavy gunfire', 'anti-bureaucratic irony'],
+      cadence: 'alert dry deadpan',
+      deliveryTraits: ['dry understatement', 'calm tactical poise', 'anti-bureaucratic irony'],
       actorPrompt:
-        'Late-30s American special-operations officer with a measured, slightly dry baritone, calm unhurried delivery, and understated sardonic inflection even under gunfire.',
+        "Affect: Late-30s American special-operations commander with a clear, dry mid-baritone, quick-witted understated wry humor, and zero narrator polish. Accent: Everyday Mid-Atlantic to Western American English with natural relaxed vowels. Cadence: Alert, brisk everyday conversational tempo (~195-210 WPM) with crisp natural flow, zero sluggishness, and a natural pitch drop at sentence ends. Diction: Casual contractions like don't, let's, and I'd with natural conversational phrasing and zero announcer stiffness. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
       openaiVoice: 'cedar',
+      elevenlabsVoiceId: 'nNStecqvSG4ppEeXtuVl',
       persona:
-        'Measured baritone, dry mid-Atlantic/Western American cadence, unhurried deadpan inflection, calm even under heavy gunfire.',
+        'Measured dry mid-baritone, Mid-Atlantic/Western American cadence, alert conversational deadpan inflection, calm under tactical pressure.',
       defaultTone: 'Dry, grounded CSAR commander with deadpan understatement.',
     },
     vp_hammond: {
@@ -71,15 +72,16 @@ export const ep00PrologueManifest: EpisodeManifest = {
       role: 'Stargate Command (SGC) Commander',
       castingTier: 'regular',
       cultureVoiceId: 'culture_sgc_usaf',
-      ageRange: '55-62',
+      ageRange: '58-64',
       gender: 'male',
-      timbre: 'resonant command baritone',
+      timbre: 'gentle soft-spoken older baritone',
       accent: 'refined East Texas American',
-      cadence: 'steady, measured gravity',
+      cadence: 'calm unpretentious desk warmth',
       deliveryTraits: ['polite institutional authority', 'measured diplomatic poise', 'exacting expectations'],
       actorPrompt:
-        'Late-50s Air Force general with a warm yet commanding Texas baritone, unhurried diplomatic gravity, polite firmness, and crisp institutional authority.',
+        'Affect: Kind, soft-spoken 60-year-old civilian-sounding grandfatherly administrator talking quietly across a wooden office desk with understated human warmth, calm fatherly care, and zero machismo, zero bravado, and zero theatrical booming. Accent: Gentle, polite everyday East Texas vowel warmth with natural conversational ease, never a heavy drawl or gruff military bark. Cadence: Alert, natural everyday office conversation (~195-210 WPM) with relaxed breathing and unforced sincerity. Diction: Plainspoken conversational English, natural contractions, soft clean consonants, and zero gravelly rasp or announcer projection. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.',
       openaiVoice: 'ash',
+      elevenlabsVoiceId: 'quJbpUH5igRtUztttjLt',
       persona:
         'Authoritative Texas command baritone, steady diplomatic gravity, crisp operational authority.',
       defaultTone: 'Firm, fatherly yet exacting Air Force general.',
@@ -93,16 +95,17 @@ export const ep00PrologueManifest: EpisodeManifest = {
       cultureVoiceId: 'culture_sgc_civilian_academic',
       ageRange: '35-42',
       gender: 'male',
-      timbre: 'cultured light tenor',
-      accent: 'British-inflected New England academic',
-      cadence: 'brisk, articulate, faintly fussy',
+      timbre: 'warm boyish light tenor',
+      accent: 'Northeast American academic',
+      cadence: 'fast eager conversational bounce',
       deliveryTraits: ['precise scholarly diction', 'exasperated sighs at military slang', 'quiet resolve under pressure'],
       actorPrompt:
-        'Late-30s civilian philologist with a crisp, cultured British-New England tenor, precise scholarly diction, audible sighs at military slang, and quiet grit under stress.',
+        "Affect: Excited, coffee-fueled 36-year-old field archaeologist and ancient-languages geek talking fast to a friend in a cluttered basement lab with warm boyish light-tenor energy, genuine human enthusiasm, and zero museum-narrator stiffness or pompous stage formality. Accent: Everyday educated Northeast American English with natural relaxed vowels and zero stuffy aristocratic affectation. Cadence: Fast, lively, spontaneous conversational tempo (~200-215 WPM) that tumbles eagerly into discoveries with natural quick breaths. Diction: Casual everyday contractions like don't, I've, that's, and isn't with warm human spontaneity and zero elocution-coach over-enunciation. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
       openaiVoice: 'fable',
+      elevenlabsVoiceId: 'RBMgyiY9qGVegc31DuA0',
       persona:
-        'Cultured, slightly fussy British/New England academic tenor, crisp diction, exasperated sighs at military slang, quiet resolve under pressure.',
-      defaultTone: 'Precise, faintly flustered academic earnestness.',
+        'Warm boyish Northeast American academic light tenor, fast eager conversational bounce, natural contractions, and genuine archaeological enthusiasm.',
+      defaultTone: 'Brisk, spontaneous, coffee-fueled archaeologist enthusiasm.',
     },
     vp_hale: {
       id: 'vp_hale',
@@ -118,8 +121,9 @@ export const ep00PrologueManifest: EpisodeManifest = {
       cadence: 'clipped, hyper-precise',
       deliveryTraits: ['exact numerical enunciation', 'literal interpretation of metaphors', 'audible irritation at asymmetry'],
       actorPrompt:
-        'Late-20s applied physicist and engineer with a crisp, slightly rapid tenor, flat analytical cadence, exact numerical enunciation, and audible irritation at asymmetry.',
+        'Affect: Late-20s applied physicist and electronics lab engineer with a bright, crisp tenor, dry literal detachment, and mild impatience toward sloppy measurements. Accent: Clean, flat everyday mid-continent American English with zero regional drawl and zero military bravado. Cadence: Fast, alert lab-bench tempo (~200-215 WPM) with quick matter-of-fact delivery and clipped transitions. Diction: Precise rapid numbers, crisp word endings, casual contractions, and blunt literal phrasing like a sleep-deprived grad-lab perfectionist. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.',
       openaiVoice: 'echo',
+      elevenlabsVoiceId: '3v71teRjgz8cDEajHEs7',
       persona:
         'Crisp, slightly rapid tenor, flatly analytical cadence, clipped precision on numbers and measurements, audible irritation at asymmetrical layouts.',
       defaultTone: 'Rapid, exact, hyper-analytical lab engineer.',
@@ -133,16 +137,17 @@ export const ep00PrologueManifest: EpisodeManifest = {
       cultureVoiceId: 'culture_sgc_usaf',
       ageRange: '46-52',
       gender: 'male',
-      timbre: 'gravelly low baritone',
+      timbre: 'solid low-mid baritone with subtle lived-in texture',
       accent: 'weathered American NCO',
-      cadence: 'deliberate tactical rasp',
+      cadence: 'alert economical tactical cadence',
       deliveryTraits: ['dry gallows humor', 'quiet hyper-vigilant intensity', 'protective NCO edge'],
       actorPrompt:
-        'Late-40s retired senior Navy NCO with a gravelly, weathered low baritone, unhurried tactical rasp, dry gallows humor, and quiet intensity that tightens around stress triggers.',
+        'Affect: Late-40s career Navy special-warfare senior NCO with a solid, grounded low-mid baritone, subtle lived-in texture (never exaggerated gravel or throat rasp), watchful protective edge, and dry gallows humor. Accent: Weathered coastal working-class American English. Cadence: Alert, brisk, no-nonsense tactical tempo (~195-210 WPM) with steady composure and zero movie-trailer booming. Diction: Clipped economical NCO phrasing, blunt brevity, and clean natural articulation without shouting. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.',
       openaiVoice: 'onyx',
+      elevenlabsVoiceId: 'BHRX6SmS1WQBX9ZBq2Gp',
       persona:
-        'Gravelly, weathered low baritone, unhurried tactical rasp, controlled quiet intensity that tightens during PTSD trigger moments.',
-      defaultTone: 'Weathered senior NCO rasp with dry gallows humor.',
+        'Solid, grounded low-mid baritone with subtle lived-in texture, brisk tactical composure, and dry gallows humor that tightens during PTSD trigger moments.',
+      defaultTone: 'Grounded senior NCO composure with clipped brevity and dry gallows humor.',
     },
     vp_fraiser: {
       id: 'vp_fraiser',
@@ -158,8 +163,9 @@ export const ep00PrologueManifest: EpisodeManifest = {
       cadence: 'direct, warm clinical poise',
       deliveryTraits: ['bedside warmth', 'decisive medical authority', 'unflinching candor'],
       actorPrompt:
-        'Mid-30s military chief medical officer with a clear, grounded alto, calm clinical candor, gentle bedside warmth, and unwavering authority when overriding reckless orders.',
+        'Affect: Mid-30s chief physician and emergency trauma doctor with a warm, grounded clear alto, real bedside empathy, and brisk no-nonsense protective authority, zero broadcast narrator stiffness. Accent: Everyday educated North American English with natural relaxed vowels. Cadence: Alert, brisk clinic conversational pace (~195-210 WPM) with direct unhedged turns and crisp natural rhythm. Diction: Plainspoken medical candor, natural everyday contractions, and warm human brevity without gravelly edge or theatrical drama. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.',
       openaiVoice: 'nova',
+      elevenlabsVoiceId: 'jlqgXVX8dzOYS1eqG0KG',
       persona:
         'Clear, grounded clinical alto with warm authority, direct bedside candor, unshakeable medical resolve.',
       defaultTone: 'Warm, decisive clinical candor.',
@@ -169,945 +175,1358 @@ export const ep00PrologueManifest: EpisodeManifest = {
   spatialEntities: {
     units: [
       'sg2_mercer',
+      'sg2_boone',
       'sg2_sterling',
       'sg2_hale',
-      'sg2_boone',
-      'npc_hammond',
       'npc_fraiser',
+      'npc_hammond',
     ],
     zones: [
-      'zone_sgc_briefing',
-      'zone_sgc_infirmary',
+      'zone_sgc_elevator',
       'zone_sgc_armory',
-      'zone_sgc_gateroom',
+      'zone_sgc_controlroom',
+      'zone_sgc_malpbay',
+      'zone_sgc_infirmary',
+      'zone_sgc_briefing',
     ],
-    triggers: ['trig_gate_transit_abydos'],
+    triggers: ['trig_ep00_observation_finale'],
   },
 
-  worldStateFlags: {
-    flag_ep0_cartouche_notes: {
-      id: 'flag_ep0_cartouche_notes',
-      kind: 'world_state_flag',
-      valueType: 'boolean',
-      allowedValues: [true, false],
-      defaultValue: false,
-      stagingNamespace: 'missionNamespace',
-      commitTarget: 'profileNamespace',
-      description:
-        "Jules Sterling translates Kasuf's and Daniel Jackson's base-8 pre-Ra quarry margin rubbings during the SGC Briefing.",
-      downstreamPayoff:
-        "Expands Jules's Pre-Ra translation insight in Ep 1 Encounter 1 & 3 and aids Ep 2 / Ep 10 Obelisk cipher decoding.",
-    },
-    flag_ep0_command_stance: {
-      id: 'flag_ep0_command_stance',
-      kind: 'world_state_flag',
-      valueType: 'enum',
-      allowedValues: ['sardonic', 'principled', 'pragmatic'],
-      defaultValue: 'pragmatic',
-      stagingNamespace: 'missionNamespace',
-      commitTarget: 'profileNamespace',
-      description:
-        "Defines Major Mercer's initial command posture before General Hammond following his Khafji extraction reprimand.",
-      downstreamPayoff:
-        "Shapes Hammond's trust and Pentagon scrutiny thresholds during Ep 1 Episode Debrief and Ep 9 Cheyenne Mountain inquiry.",
-    },
-    flag_ep0_fraiser_boone_trust: {
-      id: 'flag_ep0_fraiser_boone_trust',
-      kind: 'world_state_flag',
-      valueType: 'boolean',
-      allowedValues: [true, false],
-      defaultValue: false,
-      stagingNamespace: 'missionNamespace',
-      commitTarget: 'profileNamespace',
-      description:
-        "Records whether Mercer commits transparently to Dr. Fraiser to watch Master Chief Mac Boone around recall triggers.",
-      downstreamPayoff:
-        "Governs Fraiser's willingness to keep Boone on active duty and unlocks an empathetic calming check during Mac's Ep 5 PTSD crisis.",
-    },
-    flag_ep0_armory_calibrated: {
-      id: 'flag_ep0_armory_calibrated',
-      kind: 'world_state_flag',
-      valueType: 'boolean',
-      allowedValues: [true, false],
-      defaultValue: false,
-      stagingNamespace: 'missionNamespace',
-      commitTarget: 'profileNamespace',
-      description:
-        'Hale and Boone completed Gate Room ramp harmonic probe and GDO calibration before outbound Gate Transit.',
-      downstreamPayoff:
-        'Grants Hale a harmonic calibration bonus on the Ep 1 Naquadah lock and prevents early GDO telemetry jitter during Ep 1 exfiltration.',
-    },
-    flag_ep0_rushed_dispatch: {
-      id: 'flag_ep0_rushed_dispatch',
-      kind: 'world_state_flag',
-      valueType: 'boolean',
-      allowedValues: [true, false],
-      defaultValue: false,
-      stagingNamespace: 'missionNamespace',
-      commitTarget: 'profileNamespace',
-      description:
-        'SG-2 bypassed specialist ramp calibration via Brute-Force Fallback and departed under hasty standard-issue protocols.',
-      downstreamPayoff:
-        'Triggers a harsher Hammond reprimand at Ep 1 Episode Debrief and forces Boone/Hale into improvised field calibration in Ep 1.',
-    },
-  },
+  worldStateFlags: {},
 
   recapSelector: {
     episodeId: 'ep00',
-    title: 'Prologue: The Second Chance (SGC Hub Departure)',
+    title: 'Prologue: The Second Chance (SGC Hub)',
     summary:
-      "Review or configure SG-2's pre-deployment choices inside Cheyenne Mountain prior to stepping through the Stargate to Abydos.",
-    questions: [
-      {
-        id: 'recap_ep0_command_stance',
-        prompt:
-          'How did Major Cal Mercer answer General Hammond regarding his Khafji CSAR reprimand and SG-2 rules of engagement?',
-        flagId: 'flag_ep0_command_stance',
-        defaultOptionId: 'stance_pragmatic',
-        options: [
-          {
-            id: 'stance_sardonic',
-            label: 'Sardonic Defiance',
-            summary:
-              "Mercer cracked dry O'Neill-style remarks about Pentagon brass while promising to bring his squad home.",
-            setFlags: { flag_ep0_command_stance: 'sardonic' },
-          },
-          {
-            id: 'stance_principled',
-            label: 'Principled Oath',
-            summary:
-              'Mercer pledged to put both SG-2 lives and off-world civilians ahead of rigid bureaucratic directives.',
-            setFlags: { flag_ep0_command_stance: 'principled' },
-          },
-          {
-            id: 'stance_pragmatic',
-            label: 'Military Pragmatism',
-            summary:
-              'Mercer locked onto crisp ROE, containment discipline, and strict GDO return schedules.',
-            setFlags: { flag_ep0_command_stance: 'pragmatic' },
-          },
-        ],
-      },
-      {
-        id: 'recap_ep0_cartouche_notes',
-        prompt:
-          "Did Dr. Julian 'Jules' Sterling translate Kasuf's and Daniel Jackson's base-8 quarry rubbings before deployment?",
-        flagId: 'flag_ep0_cartouche_notes',
-        defaultOptionId: 'cartouche_yes',
-        options: [
-          {
-            id: 'cartouche_yes',
-            label: 'Translated Pre-Ra Drift Notes',
-            summary:
-              'Jules identified pre-Ra astronomical drift markers in the quarry margins before stepping onto the ramp.',
-            setFlags: { flag_ep0_cartouche_notes: true },
-          },
-          {
-            id: 'cartouche_no',
-            label: 'Relied on Raw Survey Grids',
-            summary:
-              'Mercer skipped the philology briefing to deploy solely on standard topographic coordinates.',
-            setFlags: { flag_ep0_cartouche_notes: false },
-          },
-        ],
-      },
-      {
-        id: 'recap_ep0_fraiser_boone_trust',
-        prompt:
-          "How did Mercer respond when Dr. Janet Fraiser raised Mac Boone's recall insomnia and PTSD triggers?",
-        flagId: 'flag_ep0_fraiser_boone_trust',
-        defaultOptionId: 'fraiser_trust_yes',
-        options: [
-          {
-            id: 'fraiser_trust_yes',
-            label: 'Committed Transparently to Fraiser',
-            summary:
-              'Mercer promised to watch Mac around enclosed pens and keep SGC Medical informed.',
-            setFlags: { flag_ep0_fraiser_boone_trust: true },
-          },
-          {
-            id: 'fraiser_trust_no',
-            label: 'Maintained Command Distance',
-            summary:
-              'Mercer asked only for tactical thresholds and kept medical concerns off squad channels.',
-            setFlags: { flag_ep0_fraiser_boone_trust: false },
-          },
-        ],
-      },
-      {
-        id: 'recap_ep0_readiness',
-        prompt:
-          'How did SG-2 clear the Gate Room embarkation ramp before outbound Gate Transit to Abydos?',
-        flagId: 'flag_ep0_armory_calibrated',
-        defaultOptionId: 'readiness_calibrated',
-        options: [
-          {
-            id: 'readiness_calibrated',
-            label: 'Hale & Boone Calibrated Departure',
-            summary:
-              'Capt. Hale tuned the GDO harmonic probe and Master Chief Boone completed full canyon ambush kit checks.',
-            setFlags: {
-              flag_ep0_armory_calibrated: true,
-              flag_ep0_rushed_dispatch: false,
-            },
-          },
-          {
-            id: 'readiness_rushed',
-            label: 'Rushed Standard-Issue Dispatch',
-            summary:
-              'SG-2 bypassed specialist ramp checks via Brute-Force Fallback and departed immediately.',
-            setFlags: {
-              flag_ep0_armory_calibrated: false,
-              flag_ep0_rushed_dispatch: true,
-            },
-          },
-        ],
-      },
-    ],
+      "Episode 0 is a consequence-free Cheyenne Mountain Prologue introducing SG-2 and the Stargate baseline prior to SG-2's first deployment in Episode 1.",
+    questions: [],
   },
 
   dialogueGraph: {
-    entryNodeId: 'ep00_briefing_orders',
+    entryNodeId: 'ep00_elevator_summons',
     nodes: {
-      ep00_briefing_orders: {
-        id: 'ep00_briefing_orders',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
+      ep00_elevator_summons: {
+        id: 'ep00_elevator_summons',
+        sceneId: 'scene_0_elevator',
+        zoneId: 'zone_sgc_elevator',
         kind: 'narrative',
         speaker: 'vp_hammond',
         portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_controlroom_idle',
         lines: [
           line(
             'ep00_l001',
             'vp_hammond',
             'Maj. Gen. Hammond',
-            'At ease, Major Mercer. Weeks ago, we lost Major Kawalsky inside this mountain. Every four-person SG team on my roster is stretched thin, and SG-2 goes back onto active status today.',
-            'Solemn, steady command authority with quiet weight over Kawalsky.',
+            "Major Mercer, all-SG-leaders orientation convenes on Level 27 at 0800 hours. Wrap up SG-2's morning rounds before reporting.",
+            'Crisp, resonant command authority delivering a clean morning schedule directive.',
+            {
+              audioEffect: 'sgc_intercom',
+              backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+            },
           ),
           line(
             'ep00_l002',
             'vp_hammond',
             'Maj. Gen. Hammond',
-            'Your personnel file still carries a bright red ink flag from the Khafji extraction. Half the Pentagon intelligence committee wanted you counting supply crates in Sub-Level 19 for the rest of your career.',
-            'Measured, candid appraisal without raising his voice.',
-          ),
-          line(
-            'ep00_l003',
-            'vp_hammond',
-            'Maj. Gen. Hammond',
-            'I pulled that file onto my desk because you flew back into a kill box for a local interpreter nobody else had the spine to retrieve. That ends up being a virtue out here. SG-1 is off-world, and Abydos needs eyes.',
-            'Respectful command gravity, emphasizing the second chance.',
-          ),
-          line(
-            'ep00_l004',
-            'vp_hammond',
-            'Maj. Gen. Hammond',
-            "Elder Kasuf sent word through the Abydos Gate: armored strangers forced open an unsealed pre-Ra quarry chamber beyond Dr. Jackson's Cartouche site. You will link up with Captain Hale and Master Chief Boone, and take our new Slot Four specialist.",
-            'Crisp operational briefing cadence.',
+            'Check your specialists in the Armory, Control Room, and MALP Bay, then clear your medical folders with Dr. Fraiser.',
+            'Measured, purposeful command instruction wrapping up a concise morning dispatch.',
+            {
+              audioEffect: 'sgc_intercom',
+              backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+            },
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_meet_sterling',
-            label: 'Turn toward the Briefing Room doorway as Slot Four arrives',
-            nextNodeId: 'ep00_briefing_sterling_intro',
+            id: 'ep00_c_elevator_opener',
+            label: 'Step off the Level 28 elevator toward the Armory corridor',
+            nextNodeId: 'ep00_elevator_mercer_opener',
           },
         ],
       },
 
-      ep00_briefing_sterling_intro: {
-        id: 'ep00_briefing_sterling_intro',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
-        kind: 'narrative',
-        speaker: 'vp_sterling',
-        portraitId: 'portrait_sterling',
+      ep00_elevator_mercer_opener: {
+        id: 'ep00_elevator_mercer_opener',
+        sceneId: 'scene_0_elevator',
+        zoneId: 'zone_sgc_elevator',
+        kind: 'player_lanes',
+        speaker: 'vp_mercer',
+        portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_portrait_sgc_briefing_stairs',
         lines: [
           line(
+            'ep00_l003',
+            'vp_mercer',
+            'Maj. Cal Mercer',
+            'Two years guarding mountain elevators, and my first morning in command starts with four errands before second coffee.',
+            'Dry, alert mid-Atlantic deadpan wit.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_elevator_sardonic',
+            label: 'Sardonic: "At least nobody is shooting at the elevator doors today. Yet."',
+            lane: 'sardonic',
+            nextNodeId: 'ep00_armory_boone',
+          },
+          {
+            id: 'ep00_c_elevator_diplomatic',
+            label: 'Diplomatic: "Better to check on every teammate face-to-face before Hammond calls roll."',
+            lane: 'diplomatic',
+            nextNodeId: 'ep00_armory_boone',
+          },
+          {
+            id: 'ep00_c_elevator_pragmatic',
+            label: 'Pragmatic: "Start with Master Chief Boone in the Armory and work down the corridor."',
+            lane: 'pragmatic',
+            nextNodeId: 'ep00_armory_boone',
+          },
+        ],
+      },
+
+      ep00_armory_boone: {
+        id: 'ep00_armory_boone',
+        sceneId: 'scene_1a_armory',
+        zoneId: 'zone_sgc_armory',
+        kind: 'narrative',
+        speaker: 'vp_boone',
+        portraitId: 'portrait_boone',
+        backdropId: 'backdrop_portrait_sgc_armory_a',
+        lines: [
+          line(
+            'ep00_l004',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            'Two weeks on the sub-level range, and that Chulak scale vest finally cracked under steel-core armor-piercing rounds.',
+            'Brisk, weathered senior NCO report inspecting captured armor.',
+          ),
+          line(
             'ep00_l005',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            'Forgive my tardiness, General. Quartermaster Sergeant Davis insisted a Kevlar vest goes over the Harris tweed rather than beneath it, and the webbing has already crushed two of my Waterman nibs.',
-            'Breathless, fussy academic apology adjusting wire-rimmed spectacles.',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            "Teal'c spent an hour walking me through their flanking habits. Those Ma'tok staffs hit hard, never fast.",
+            'Alert, matter-of-fact tactical assessment.',
           ),
           line(
             'ep00_l006',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            "Dr. Julian Sterling, Near-Eastern Philology, Smithsonian loan to Pentagon Special Projects. Look at these charcoal rubbings from Dr. Jackson's Abydos Cartouche: the syntactical casing shifts from late Old Kingdom phonetic markers into an older octonary margin glyph.",
-            'Excited scholarly precision, tapping rolled paper tubes on the table.',
-          ),
-          line(
-            'ep00_l007',
-            'vp_hammond',
-            'Maj. Gen. Hammond',
-            'Major Mercer, meet your fourth man. Try to keep his fountain pens intact until you clear the Gate Room.',
-            'Dry, understated amusement beneath military composure.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_greet_sterling',
-            label: 'Size up Dr. Julian Sterling',
-            nextNodeId: 'ep00_briefing_sterling_greeting',
-          },
-        ],
-      },
-
-      ep00_briefing_sterling_greeting: {
-        id: 'ep00_briefing_sterling_greeting',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
-        kind: 'player_lanes',
-        speaker: 'vp_mercer',
-        portraitId: 'portrait_mercer',
-        lines: [
-          line(
-            'ep00_l008',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'Tweed in a desert quarry. Tell me you at least know which end of a canteen to unscrew, Doctor.',
-            "Deadpan mid-Atlantic dry wit while eyeing Sterling's kit.",
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_greet_sardonic',
-            label: 'Sardonic: "In English, Doc! We are packing M4 carbines, not an Oxford reading list."',
-            lane: 'sardonic',
-            nextNodeId: 'ep00_briefing_jules_cartouche',
-          },
-          {
-            id: 'ep00_c_greet_diplomatic',
-            label: 'Diplomatic: "Welcome to SG-2, Dr. Sterling. Glad to have a scholar who can read what is on those walls."',
-            lane: 'diplomatic',
-            nextNodeId: 'ep00_briefing_jules_cartouche',
-          },
-          {
-            id: 'ep00_c_greet_pragmatic',
-            label: 'Pragmatic: "Stow the pens inside an interior pouch and stay behind Master Chief Boone once we clear the ramp."',
-            lane: 'pragmatic',
-            nextNodeId: 'ep00_briefing_jules_cartouche',
-          },
-        ],
-      },
-
-      ep00_briefing_jules_cartouche: {
-        id: 'ep00_briefing_jules_cartouche',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
-        kind: 'specialist_bottleneck',
-        speaker: 'vp_sterling',
-        portraitId: 'portrait_sterling',
-        lines: [
-          line(
-            'ep00_l009',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            "With respect, Major, ignoring epigraphy on an alien world is how archaeologists walk onto pressure plates. Kasuf's runner delivered these quarry margin sketches alongside Dr. Jackson's Cartouche notes.",
-            'Crisp academic pushback, flattening the rubbing sheet across the table.',
-          ),
-          line(
-            'ep00_l010',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            "If you give me ninety seconds, I can cross-index these base-eight astronomical drift marks against Ra's dynasty boundary stones before we step through the event horizon.",
-            "Earnest scholarly focus waiting on Mercer's call.",
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_jules_cartouche_spec',
-            label: '[Specialist Interjection: Dr. Jules Sterling] Have Jules translate the base-8 pre-Ra quarry margin glyphs',
-            specialist: 'sterling',
-            requiresConsciousNearby: ['sg2_sterling'],
-            setFlags: { flag_ep0_cartouche_notes: true },
-            nextNodeId: 'ep00_briefing_jules_translation',
-          },
-          {
-            id: 'ep00_c_jules_cartouche_fallback',
-            label: '[Brute-Force Fallback] Skip the philology breakdown and deploy strictly on grid survey coordinates',
-            fallback: true,
-            setFlags: { flag_ep0_cartouche_notes: false },
-            nextNodeId: 'ep00_briefing_cartouche_skipped',
-          },
-        ],
-      },
-
-      ep00_briefing_jules_translation: {
-        id: 'ep00_briefing_jules_translation',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
-        kind: 'narrative',
-        speaker: 'vp_sterling',
-        portraitId: 'portrait_sterling',
-        lines: [
-          line(
-            'ep00_l011',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            "Aha! Look right along the bevel. This is not Ra's royal cartouche script at all. It is an older stellar alignment ledger, counted in base eight, pointing toward a buried relay seam beneath the southern quarry.",
-            'Triumphant, crisp scholarly discovery.',
-          ),
-          line(
-            'ep00_l012',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'All right, Doc. Keep that sheet dry. Something tells me whoever showed up in armor did not hike out there for sand samples.',
-            'Quiet, dry respect acknowledging Jules just earned his seat.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_to_command_stance_a',
-            label: 'Address General Hammond before leaving the Briefing Room',
-            nextNodeId: 'ep00_briefing_command_stance',
-          },
-        ],
-      },
-
-      ep00_briefing_cartouche_skipped: {
-        id: 'ep00_briefing_cartouche_skipped',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
-        kind: 'narrative',
-        speaker: 'vp_sterling',
-        portraitId: 'portrait_sterling',
-        lines: [
-          line(
-            'ep00_l013',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            'Very well, Major. Raw grid coordinates it is. Though for the record, skipping a primary-source margin translation feels akin to flying blindfolded.',
-            'Exasperated sigh, folding the untouched paper neatly into his map pocket.',
-          ),
-          line(
-            'ep00_l014',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'Been there, survived that, Doc. We read the walls once we know nobody is shooting at them.',
-            'Unhurried, practical brush-off.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_to_command_stance_b',
-            label: 'Address General Hammond before leaving the Briefing Room',
-            nextNodeId: 'ep00_briefing_command_stance',
-          },
-        ],
-      },
-
-      ep00_briefing_command_stance: {
-        id: 'ep00_briefing_command_stance',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
-        kind: 'player_lanes',
-        speaker: 'vp_hammond',
-        portraitId: 'portrait_hammond',
-        lines: [
-          line(
-            'ep00_l015',
-            'vp_hammond',
-            'Maj. Gen. Hammond',
-            'Before I authorize dialing Abydos, Major, I need to know where your head is. Washington is watching SG-2 closer than any other unit on this level. How are you running this command?',
-            'Direct, probing command expectation across the briefing table.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_stance_sardonic',
-            label: 'Sardonic: "If Washington wanted robotic yes-men, General, they should have sent a probe. I bring my team back intact."',
-            lane: 'sardonic',
-            setFlags: { flag_ep0_command_stance: 'sardonic' },
-            nextNodeId: 'ep00_briefing_dispatch',
-          },
-          {
-            id: 'ep00_c_stance_diplomatic',
-            label: 'Diplomatic: "You have my word, sir. SG-2 will protect our people and any local allies caught in the crossfire."',
-            lane: 'diplomatic',
-            setFlags: { flag_ep0_command_stance: 'principled' },
-            nextNodeId: 'ep00_briefing_dispatch',
-          },
-          {
-            id: 'ep00_c_stance_pragmatic',
-            label: 'Pragmatic: "Tight ROE, strict containment, and on-time GDO check-ins, General. Zero cowboy detours."',
-            lane: 'pragmatic',
-            setFlags: { flag_ep0_command_stance: 'pragmatic' },
-            nextNodeId: 'ep00_briefing_dispatch',
-          },
-        ],
-      },
-
-      ep00_briefing_dispatch: {
-        id: 'ep00_briefing_dispatch',
-        sceneId: 'scene_1_briefing',
-        zoneId: 'zone_sgc_briefing',
-        kind: 'narrative',
-        speaker: 'vp_hammond',
-        portraitId: 'portrait_hammond',
-        lines: [
-          line(
-            'ep00_l016',
-            'vp_hammond',
-            'Maj. Gen. Hammond',
-            'See that you stick to it, Major. Clear medical with Dr. Fraiser in the Infirmary, rally Captain Hale and Chief Boone in the Armory, and form up on the Gate Room ramp. Embarkation is in fifteen minutes.',
-            'Decisive dismissal with a firm nod.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_route_infirmary',
-            label: 'Stop 2A: Report to Dr. Fraiser in the Infirmary first',
-            nextNodeId: 'ep00_infirmary_arrival',
-          },
-          {
-            id: 'ep00_c_route_armory',
-            label: 'Stop 2B: Skip Infirmary and head straight to the Armory for Hale and Boone',
-            nextNodeId: 'ep00_armory_arrival',
-          },
-          {
-            id: 'ep00_c_route_gateroom_direct',
-            label: 'Stop 3: Bypass prep stops and march directly to the Gate Room Ramp',
-            nextNodeId: 'ep00_gateroom_arrival',
-          },
-        ],
-      },
-
-      ep00_infirmary_arrival: {
-        id: 'ep00_infirmary_arrival',
-        sceneId: 'scene_2a_infirmary',
-        zoneId: 'zone_sgc_infirmary',
-        kind: 'narrative',
-        speaker: 'vp_fraiser',
-        portraitId: 'portrait_fraiser',
-        lines: [
-          line(
-            'ep00_l017',
-            'vp_fraiser',
-            'Dr. Janet Fraiser',
-            "Your bloodwork and Dr. Sterling's inoculations check out, Major. Jules is outside arguing with my corpsman about camel ticks, so listen carefully while we have thirty seconds alone.",
-            'Warm clinical clarity lowering into quiet urgency.',
-          ),
-          line(
-            'ep00_l018',
-            'vp_fraiser',
-            'Dr. Janet Fraiser',
-            'Master Chief Boone retired from DEVGRU two years ago after losing his twelve-year-old daughter while he was unreachable on a black-ops deployment. General Hammond pulled him back because he is the best tactical NCO we have.',
-            'Compassionate, unflinching medical candor.',
-          ),
-          line(
-            'ep00_l019',
-            'vp_fraiser',
-            'Dr. Janet Fraiser',
-            'His chart shows chronic insomnia and sharp physiological stress spikes around enclosed holding pens and endangered kids. I cleared him for Gate Transit on one condition: his team leader actually watches his back instead of treating him like armor plating.',
-            'Firm medical boundary delivered eye-to-eye.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_reply_fraiser',
-            label: 'Respond to Dr. Fraiser about Master Chief Boone',
-            nextNodeId: 'ep00_infirmary_boone_choice',
-          },
-        ],
-      },
-
-      ep00_infirmary_boone_choice: {
-        id: 'ep00_infirmary_boone_choice',
-        sceneId: 'scene_2a_infirmary',
-        zoneId: 'zone_sgc_infirmary',
-        kind: 'player_lanes',
-        speaker: 'vp_mercer',
-        portraitId: 'portrait_mercer',
-        lines: [
-          line(
-            'ep00_l020',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'Mac is forty-eight and carries twenty years of saltwater and bad nights. What exactly are you asking me to sign off on, Janet?',
-            'Quiet, steady CSAR commander weighing his NCO.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_fraiser_sardonic',
-            label: 'Sardonic: "Half the flyers I pulled out of Iraq hate cages and sleep three hours a night. I will keep him out of tight boxes and on my wing."',
-            lane: 'sardonic',
-            setFlags: { flag_ep0_fraiser_boone_trust: true },
-            nextNodeId: 'ep00_infirmary_clearance',
-          },
-          {
-            id: 'ep00_c_fraiser_diplomatic',
-            label: 'Diplomatic: "Thank you for trusting me with that, Doctor. Nobody on SG-2 gets treated as expendable, and I will keep your medbay posted."',
-            lane: 'diplomatic',
-            setFlags: { flag_ep0_fraiser_boone_trust: true },
-            nextNodeId: 'ep00_infirmary_clearance',
-          },
-          {
-            id: 'ep00_c_fraiser_pragmatic',
-            label: 'Pragmatic: "Give me his field redlines only, Doctor. We keep medical chatter off the squad tactical net."',
-            lane: 'pragmatic',
-            setFlags: { flag_ep0_fraiser_boone_trust: false },
-            nextNodeId: 'ep00_infirmary_clearance',
-          },
-        ],
-      },
-
-      ep00_infirmary_clearance: {
-        id: 'ep00_infirmary_clearance',
-        sceneId: 'scene_2a_infirmary',
-        zoneId: 'zone_sgc_infirmary',
-        kind: 'narrative',
-        speaker: 'vp_fraiser',
-        portraitId: 'portrait_fraiser',
-        lines: [
-          line(
-            'ep00_l021',
-            'vp_fraiser',
-            'Dr. Janet Fraiser',
-            'All four SG-2 flight folders are stamped green. Just remember, Major: if someone goes down off-world, get them back through that Iris. My infirmary can put almost anything back together except an empty ramp.',
-            'Measured clinical sincerity with subtle resolve.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_infirmary_to_armory',
-            label: 'Proceed to the Armory (Stop 2B) to assemble Hale and Boone',
-            nextNodeId: 'ep00_armory_arrival',
-          },
-          {
-            id: 'ep00_c_infirmary_to_gateroom',
-            label: 'Skip the Armory and head directly to the Gate Room Ramp',
-            nextNodeId: 'ep00_gateroom_arrival',
-          },
-        ],
-      },
-
-      ep00_armory_arrival: {
-        id: 'ep00_armory_arrival',
-        sceneId: 'scene_2b_armory',
-        zoneId: 'zone_sgc_armory',
-        kind: 'narrative',
-        speaker: 'vp_hale',
-        portraitId: 'portrait_hale',
-        lines: [
-          line(
-            'ep00_l022',
-            'vp_hale',
-            'Capt. Simon Hale',
-            'Major, look at this Naquadah field scanner. Standard issue, and the emitter casing is off by twelve Hertz on the base-eight harmonic axis. Whoever milled this housing had zero respect for radial symmetry.',
-            'Rapid, clipped analytical frustration while aligning C4 blocks in an exact square.',
-          ),
-          line(
-            'ep00_l023',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            'In fairness, Major, Captain Hale explained the base-eight harmonics over lunch on Tuesday. Rather illuminating, even if my pudding went cold.',
-            'Warm, slightly amused academic defense of his lab colleague.',
-          ),
-          line(
-            'ep00_l024',
             'vp_boone',
             'Master Chief Mac Boone',
-            'Rule one of alien temples, Doc: if it hums, take two steps back before the Captain pokes it with a multimeter. And lose two of those fountain pens before a canyon ambush rattles them like brass maracas.',
-            'Gravelly NCO gallows humor, racking an M249 feed tray shut.',
+            'By the way, your new Smithsonian linguist strapped Kevlar over Harris tweed with three gold fountain pens.',
+            'Dry NCO gallows humor, shaking his head at the armory rack.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_rally_armory',
-            label: 'Address Hale and Boone to form up SG-2',
-            nextNodeId: 'ep00_armory_rally',
+            id: 'ep00_c_armory_reply',
+            label: "Answer Boone's warning about Dr. Sterling",
+            nextNodeId: 'ep00_armory_mercer_lanes',
           },
         ],
       },
 
-      ep00_armory_rally: {
-        id: 'ep00_armory_rally',
-        sceneId: 'scene_2b_armory',
+      ep00_armory_mercer_lanes: {
+        id: 'ep00_armory_mercer_lanes',
+        sceneId: 'scene_1a_armory',
         zoneId: 'zone_sgc_armory',
         kind: 'player_lanes',
         speaker: 'vp_mercer',
         portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_portrait_sgc_armory_a',
+        backdropFlip: true,
         lines: [
           line(
-            'ep00_l025',
+            'ep00_l007',
             'vp_mercer',
             'Maj. Cal Mercer',
-            'Looks like everybody already made friends. Lock down your harnesses, SG-2; Hammond wants boots on the ramp in two minutes.',
-            'Calm, wry squad leadership.',
+            "Nobody told Dr. Sterling this unit runs tactical vests instead of faculty blazers? Let's hope he shoots straight.",
+            'Dry, amused understatement leaning against the locker frame.',
           ),
         ],
         choices: [
           {
             id: 'ep00_c_armory_sardonic',
-            label: 'Sardonic: "Leave the multimeter in the rack for two minutes, Simon. Boone, try not to adopt our linguist before we cross the puddle."',
+            label: 'Sardonic: "Tell me those pens are at least tactical ballistics grade, Mac."',
             lane: 'sardonic',
-            attachSquadmates: ['sg2_hale', 'sg2_boone'],
-            nextNodeId: 'ep00_armory_attached',
+            nextNodeId: 'ep00_armory_hub',
           },
           {
             id: 'ep00_c_armory_diplomatic',
-            label: 'Diplomatic: "Good prep, team. Simon, grab your harmonic rig; Mac, anchor Jules on our flank. SG-2 moves as four."',
+            label: 'Diplomatic: "The professor knows ancient empires better than we do, Mac. Keep him upright."',
             lane: 'diplomatic',
-            attachSquadmates: ['sg2_hale', 'sg2_boone'],
-            nextNodeId: 'ep00_armory_attached',
+            nextNodeId: 'ep00_armory_hub',
           },
           {
             id: 'ep00_c_armory_pragmatic',
-            label: 'Pragmatic: "Load live mags, verify GDO keys, and form up on my six. Two minutes to ramp clearance."',
+            label: 'Pragmatic: "Good work on the range data. Strip his excess kit before we step off."',
             lane: 'pragmatic',
-            attachSquadmates: ['sg2_hale', 'sg2_boone'],
-            nextNodeId: 'ep00_armory_attached',
+            nextNodeId: 'ep00_armory_hub',
           },
         ],
       },
 
-      ep00_armory_attached: {
-        id: 'ep00_armory_attached',
-        sceneId: 'scene_2b_armory',
+      ep00_armory_hub: {
+        id: 'ep00_armory_hub',
+        sceneId: 'scene_1a_armory',
         zoneId: 'zone_sgc_armory',
+        kind: 'inquiry_hub',
+        speaker: 'vp_boone',
+        portraitId: 'portrait_boone',
+        backdropId: 'backdrop_portrait_sgc_armory_a',
+        lines: [
+          line(
+            'ep00_l008',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            'Got five minutes before you walk the floor, Major. Want the range notes or just my honest opinion?',
+            'Economical NCO brevity checking his watch.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_armory_topic_jaffa',
+            label: "Ask about Jaffa staff and armor weaknesses and sitting down with Teal'c",
+            nextNodeId: 'ep00_armory_topic_jaffa',
+          },
+          {
+            id: 'ep00_c_armory_topic_retirement',
+            label: 'Ask how Mac is settling back in after two years retired',
+            nextNodeId: 'ep00_armory_topic_retirement',
+          },
+          {
+            id: 'ep00_c_armory_to_controlroom',
+            label: 'Head to the Control Room to check on Dr. Sterling',
+            nextNodeId: 'ep00_controlroom_sterling',
+          },
+        ],
+      },
+
+      ep00_armory_topic_jaffa: {
+        id: 'ep00_armory_topic_jaffa',
+        sceneId: 'scene_1a_armory',
+        zoneId: 'zone_sgc_armory',
+        kind: 'narrative',
+        speaker: 'vp_boone',
+        portraitId: 'portrait_boone',
+        backdropId: 'backdrop_portrait_sgc_armory_a',
+        lines: [
+          line(
+            'ep00_l009',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            "Teal'c says their helmets blind their flanks. Hit them low at close range with tight controlled bursts.",
+            'Crisp, practical combat doctrine.',
+          ),
+          line(
+            'ep00_l010',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            'Long staff poles throw loud plasma flashes, sure, yet our carbines beat them on aim and reloads.',
+            'Grounded soldier-to-soldier confidence.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_armory_back_1',
+            label: 'Return to Armory check-in topics',
+            nextNodeId: 'ep00_armory_hub',
+          },
+        ],
+      },
+
+      ep00_armory_topic_retirement: {
+        id: 'ep00_armory_topic_retirement',
+        sceneId: 'scene_1a_armory',
+        zoneId: 'zone_sgc_armory',
+        kind: 'narrative',
+        speaker: 'vp_boone',
+        portraitId: 'portrait_boone',
+        backdropId: 'backdrop_portrait_sgc_armory_a',
+        lines: [
+          line(
+            'ep00_l011',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            'Quiet boatyards get loud at three in the morning, Major. Better pulling duty here than staring at ceiling paint.',
+            'Guarded, quiet candor beneath dry composure.',
+            { pacingMode: 'reflective' },
+          ),
+          line(
+            'ep00_l012',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            "Just don't ask me to polish brass, and I'll watch your three youngsters when those doors spin open.",
+            'Steady protective NCO resolve.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_armory_back_2',
+            label: 'Return to Armory check-in topics',
+            nextNodeId: 'ep00_armory_hub',
+          },
+        ],
+      },
+
+      ep00_controlroom_sterling: {
+        id: 'ep00_controlroom_sterling',
+        sceneId: 'scene_1b_controlroom',
+        zoneId: 'zone_sgc_controlroom',
+        kind: 'narrative',
+        speaker: 'vp_sterling',
+        portraitId: 'portrait_sterling',
+        backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+        lines: [
+          line(
+            'ep00_l013',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            "Thirty-nine constellation glyphs on that dormant ring, Major, and every stroke matches Dr. Jackson's Abydos Cartouche rubbings.",
+            'Animated scholarly fascination peering through the Control Room blast glass.',
+          ),
+          line(
+            'ep00_l014',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            'Sadly, Quartermaster Davis strapped Kevlar straight across my tweed pocket and bent my best Waterman gold nib.',
+            'Fussy, faintly indignant academic complaint.',
+          ),
+          line(
+            'ep00_l015',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            'At least Captain Hale sat through my base-eight harmonics sketch over Tuesday lunch, even when my pudding went cold.',
+            'Warm, appreciative collegial aside.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_ctrl_reply',
+            label: 'Respond to Dr. Sterling beside the Control Room window',
+            nextNodeId: 'ep00_controlroom_mercer_lanes',
+          },
+        ],
+      },
+
+      ep00_controlroom_mercer_lanes: {
+        id: 'ep00_controlroom_mercer_lanes',
+        sceneId: 'scene_1b_controlroom',
+        zoneId: 'zone_sgc_controlroom',
+        kind: 'player_lanes',
+        speaker: 'vp_mercer',
+        portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+        lines: [
+          line(
+            'ep00_l016',
+            'vp_mercer',
+            'Maj. Cal Mercer',
+            'Promise me one thing, Doc. If you ever get turned around out there, leave breadcrumbs we can read.',
+            'Dry, playful command banter masking genuine CSAR instinct.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_ctrl_sardonic',
+            label: 'Sardonic: "Preferably not written in bent fountain pen on someone\'s priceless stone tablet, Jules."',
+            lane: 'sardonic',
+            nextNodeId: 'ep00_controlroom_hub',
+          },
+          {
+            id: 'ep00_c_ctrl_diplomatic',
+            label: 'Diplomatic: "Glad you and Simon hit it off. Good brains keep teams alive out there."',
+            lane: 'diplomatic',
+            nextNodeId: 'ep00_controlroom_hub',
+          },
+          {
+            id: 'ep00_c_ctrl_pragmatic',
+            label: 'Pragmatic: "Memorize the Gate glyphs, stash a spare pen, and follow Boone\'s boots."',
+            lane: 'pragmatic',
+            nextNodeId: 'ep00_controlroom_hub',
+          },
+        ],
+      },
+
+      ep00_controlroom_hub: {
+        id: 'ep00_controlroom_hub',
+        sceneId: 'scene_1b_controlroom',
+        zoneId: 'zone_sgc_controlroom',
+        kind: 'inquiry_hub',
+        speaker: 'vp_sterling',
+        portraitId: 'portrait_sterling',
+        backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+        lines: [
+          line(
+            'ep00_l017',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            "Care to inspect Dr. Jackson's Cartouche index before crossing the floor, Major, or head straight to the MALP Bay?",
+            'Crisp, polite academic inquiry.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_ctrl_topic_cartouche',
+            label: "Ask about Daniel Jackson's Abydos Cartouche and the 39 glyphs",
+            nextNodeId: 'ep00_controlroom_topic_cartouche',
+          },
+          {
+            id: 'ep00_c_ctrl_topic_smithsonian',
+            label: 'Ask why the Smithsonian loaned him to Cheyenne Mountain',
+            nextNodeId: 'ep00_controlroom_topic_smithsonian',
+          },
+          {
+            id: 'ep00_c_ctrl_to_malpbay',
+            label: 'Cross the Gate Room floor to the MALP Maintenance Bay',
+            nextNodeId: 'ep00_malpbay_hale',
+          },
+        ],
+      },
+
+      ep00_controlroom_topic_cartouche: {
+        id: 'ep00_controlroom_topic_cartouche',
+        sceneId: 'scene_1b_controlroom',
+        zoneId: 'zone_sgc_controlroom',
+        kind: 'narrative',
+        speaker: 'vp_sterling',
+        portraitId: 'portrait_sterling',
+        backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+        lines: [
+          line(
+            'ep00_l018',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            'Each seven-symbol address pairs six constellation points with one home origin. The Cartouche records hundreds of lost worlds.',
+            'Crisp, excited philological clarity.',
+          ),
+          line(
+            'ep00_l019',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            'Most symbols follow Old Kingdom phonetic roots, though several outer margin notes shift into older Akkadian dialects.',
+            'Thoughtful scholarly detail adjusting his glasses.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_ctrl_back_1',
+            label: 'Return to Control Room topics',
+            nextNodeId: 'ep00_controlroom_hub',
+          },
+        ],
+      },
+
+      ep00_controlroom_topic_smithsonian: {
+        id: 'ep00_controlroom_topic_smithsonian',
+        sceneId: 'scene_1b_controlroom',
+        zoneId: 'zone_sgc_controlroom',
+        kind: 'narrative',
+        speaker: 'vp_sterling',
+        portraitId: 'portrait_sterling',
+        backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+        lines: [
+          line(
+            'ep00_l020',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            'Pentagon brass flagged my work on pre-dynastic trade dialects and pulled my Smithsonian loan overnight without asking.',
+            'Brisk, mildly indignant academic candor.',
+          ),
+          line(
+            'ep00_l021',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            'Once they walked me onto a floor holding a working star bridge, declining felt remarkably unscientific.',
+            'Wry, earnest scholarly conviction.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_ctrl_back_2',
+            label: 'Return to Control Room topics',
+            nextNodeId: 'ep00_controlroom_hub',
+          },
+        ],
+      },
+
+      ep00_malpbay_hale: {
+        id: 'ep00_malpbay_hale',
+        sceneId: 'scene_1c_malpbay',
+        zoneId: 'zone_sgc_malpbay',
         kind: 'narrative',
         speaker: 'vp_hale',
         portraitId: 'portrait_hale',
+        backdropId: 'backdrop_portrait_sgc_malpbay',
+        lines: [
+          line(
+            'ep00_l022',
+            'vp_hale',
+            'Capt. Simon Hale',
+            'This MALP sensor housing carries a twelve-Hertz radial asymmetry. Whoever machined these mounts ignored basic radial balance.',
+            'Rapid, clipped analytical frustration adjusting diagnostic probes.',
+          ),
+          line(
+            'ep00_l023',
+            'vp_hale',
+            'Capt. Simon Hale',
+            'General Hammond wants us upstairs in two minutes. Technically one hundred and fourteen seconds accounting for elevator transit.',
+            'Flat, literal timing precision without glancing up from the oscilloscope.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_malp_reply',
+            label: "Acknowledge Hale's exact countdown",
+            nextNodeId: 'ep00_malpbay_mercer_lanes',
+          },
+        ],
+      },
+
+      ep00_malpbay_mercer_lanes: {
+        id: 'ep00_malpbay_mercer_lanes',
+        sceneId: 'scene_1c_malpbay',
+        zoneId: 'zone_sgc_malpbay',
+        kind: 'player_lanes',
+        speaker: 'vp_mercer',
+        portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_portrait_sgc_malpbay',
+        backdropFlip: true,
+        lines: [
+          line(
+            'ep00_l024',
+            'vp_mercer',
+            'Maj. Cal Mercer',
+            'One hundred and fourteen seconds. Nice knowing somebody on this squad runs a calibrated stopwatch inside his skull.',
+            'Dry, appreciative half-smirk.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_malp_sardonic',
+            label: 'Sardonic: "Tell the elevator operator, Simon. Just don\'t bring the rover into Dr. Fraiser\'s clinic."',
+            lane: 'sardonic',
+            nextNodeId: 'ep00_malpbay_hub',
+          },
+          {
+            id: 'ep00_c_malp_diplomatic',
+            label: 'Diplomatic: "Precision is why I picked you, Captain. Keep calling those numbers straight."',
+            lane: 'diplomatic',
+            nextNodeId: 'ep00_malpbay_hub',
+          },
+          {
+            id: 'ep00_c_malp_pragmatic',
+            label: 'Pragmatic: "Button up that housing and sync all four GDO beacons before briefing."',
+            lane: 'pragmatic',
+            nextNodeId: 'ep00_malpbay_hub',
+          },
+        ],
+      },
+
+      ep00_malpbay_hub: {
+        id: 'ep00_malpbay_hub',
+        sceneId: 'scene_1c_malpbay',
+        zoneId: 'zone_sgc_malpbay',
+        kind: 'inquiry_hub',
+        speaker: 'vp_hale',
+        portraitId: 'portrait_hale',
+        backdropId: 'backdrop_portrait_sgc_malpbay',
+        lines: [
+          line(
+            'ep00_l025',
+            'vp_hale',
+            'Capt. Simon Hale',
+            'Oscilloscope checks take thirty-four seconds more, Major. Any telemetry questions before we clear Medical downstairs?',
+            'Crisp, efficient lab brevity.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_malp_topic_transponders',
+            label: 'Ask what the MALP rover and GDO Iris transponders do',
+            nextNodeId: 'ep00_malpbay_topic_transponders',
+          },
+          {
+            id: 'ep00_c_malp_topic_lunch',
+            label: 'Ask about his Tuesday lunch glyph math with Dr. Sterling',
+            nextNodeId: 'ep00_malpbay_topic_lunch',
+          },
+          {
+            id: 'ep00_c_malp_to_infirmary',
+            label: 'Report to Dr. Fraiser in the Infirmary',
+            nextNodeId: 'ep00_infirmary_fraiser',
+          },
+        ],
+      },
+
+      ep00_malpbay_topic_transponders: {
+        id: 'ep00_malpbay_topic_transponders',
+        sceneId: 'scene_1c_malpbay',
+        zoneId: 'zone_sgc_malpbay',
+        kind: 'narrative',
+        speaker: 'vp_hale',
+        portraitId: 'portrait_hale',
+        backdropId: 'backdrop_portrait_sgc_malpbay',
         lines: [
           line(
             'ep00_l026',
             'vp_hale',
             'Capt. Simon Hale',
-            'One hundred and fourteen seconds, Major, accounting for elevator transit and Iris carrier lock. C4 blocks are balanced evenly left to right. Ready.',
-            'Exact, deadpan timing correction.',
+            'The MALP rolls through first to sample air, radiation, and hostiles before any human boots touch alien dirt.',
+            'Fast, literal hardware explanation.',
           ),
           line(
             'ep00_l027',
-            'vp_boone',
-            'Master Chief Mac Boone',
-            'Right behind you, Major. Keep your head down and your pens tucked, Doc.',
-            'Steady, low tactical rasp falling into four-man formation.',
+            'vp_hale',
+            'Capt. Simon Hale',
+            'Your wrist GDO sends encrypted radio codes so Earth opens our titanium Iris instead of flattening your skull.',
+            'Blunt, matter-of-fact physics warning.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_armory_to_gateroom',
-            label: 'March to the Gate Room Embarkation Ramp',
-            nextNodeId: 'ep00_gateroom_arrival',
+            id: 'ep00_c_malp_back_1',
+            label: 'Return to MALP Bay topics',
+            nextNodeId: 'ep00_malpbay_hub',
           },
         ],
       },
 
-      ep00_gateroom_arrival: {
-        id: 'ep00_gateroom_arrival',
-        sceneId: 'scene_3_gateroom',
-        zoneId: 'zone_sgc_gateroom',
-        kind: 'narrative',
-        speaker: 'vp_hammond',
-        portraitId: 'portrait_hammond',
-        lines: [
-          line(
-            'ep00_l028',
-            'vp_hammond',
-            'Maj. Gen. Hammond',
-            'Chevron seven is locked. Stand clear of the ramp!',
-            'Resonant command voice over the Gate Room PA above the Stargate kawoosh.',
-            { backdropId: 'backdrop_portrait_sgc_controlroom' },
-          ),
-          line(
-            'ep00_l029',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'Never gets old watching a swimming pool stand on edge. Final pre-transit check before we step through.',
-            'Dry, unhurried calm bathed in shimmering blue event-horizon light.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_run_ramp_check',
-            label: 'Conduct final ramp readiness check before stepping into the wormhole',
-            nextNodeId: 'ep00_gateroom_readiness_check',
-          },
-        ],
-      },
-
-      ep00_gateroom_readiness_check: {
-        id: 'ep00_gateroom_readiness_check',
-        sceneId: 'scene_3_gateroom',
-        zoneId: 'zone_sgc_gateroom',
-        kind: 'specialist_bottleneck',
-        speaker: 'vp_mercer',
-        portraitId: 'portrait_mercer',
-        lines: [
-          line(
-            'ep00_l030',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'Abydos dial is active and we have a clean carrier window. Do we run final harmonic and ambush kit calibration on the ramp, or step straight into the event horizon?',
-            'Crisp pre-departure command check.',
-          ),
-        ],
-        choices: [
-          {
-            id: 'ep00_c_ramp_hale_spec',
-            label: '[Specialist Interjection: Capt. Simon Hale] Tune the base-8 harmonic Naquadah telemetry probe and GDO Iris frequency',
-            specialist: 'hale',
-            requiresConsciousNearby: ['sg2_hale'],
-            setFlags: {
-              flag_ep0_armory_calibrated: true,
-              flag_ep0_rushed_dispatch: false,
-            },
-            nextNodeId: 'ep00_gateroom_specialist_ready',
-          },
-          {
-            id: 'ep00_c_ramp_boone_spec',
-            label: '[Specialist Interjection: Master Chief Mac Boone] Run Abydos canyon ambush overwatch protocol and staggered kit check',
-            specialist: 'boone',
-            requiresConsciousNearby: ['sg2_boone'],
-            setFlags: {
-              flag_ep0_armory_calibrated: true,
-              flag_ep0_rushed_dispatch: false,
-            },
-            nextNodeId: 'ep00_gateroom_specialist_ready',
-          },
-          {
-            id: 'ep00_c_ramp_bruteforce',
-            label: '[Brute-Force Fallback] Wave off specialist calibration and force an immediate standard-issue departure',
-            fallback: true,
-            setFlags: {
-              flag_ep0_armory_calibrated: false,
-              flag_ep0_rushed_dispatch: true,
-            },
-            nextNodeId: 'ep00_gateroom_rushed_departure',
-          },
-        ],
-      },
-
-      ep00_gateroom_specialist_ready: {
-        id: 'ep00_gateroom_specialist_ready',
-        sceneId: 'scene_3_gateroom',
-        zoneId: 'zone_sgc_gateroom',
+      ep00_malpbay_topic_lunch: {
+        id: 'ep00_malpbay_topic_lunch',
+        sceneId: 'scene_1c_malpbay',
+        zoneId: 'zone_sgc_malpbay',
         kind: 'narrative',
         speaker: 'vp_hale',
         portraitId: 'portrait_hale',
+        backdropId: 'backdrop_portrait_sgc_malpbay',
         lines: [
           line(
-            'ep00_l031',
+            'ep00_l028',
             'vp_hale',
             'Capt. Simon Hale',
-            'Twelve-Hertz phase offset zeroed. GDO carrier lock is symmetrical across all four transponders. Zero telemetry jitter expected on return.',
-            'Satisfied, clipped technical precision.',
+            'Jules spotted that those ancient margin tables count in base eight. Most officers mock my math; he pulled chairs.',
+            'Quiet, genuine respect beneath clipped lab cadence.',
           ),
           line(
-            'ep00_l032',
-            'vp_boone',
-            'Master Chief Mac Boone',
-            "Wedge spacing set for sandy canyons, spare drums slung, and Dr. Sterling's vest straps actually buckled straight. We are green to push.",
-            "Gravelly readiness report tightening Jules's chest buckle.",
+            'ep00_l029',
+            'vp_hale',
+            'Capt. Simon Hale',
+            'His pudding got cold while we charted octal harmonics on paper napkins. Easily my best Tuesday this month.',
+            'Dry, surprisingly warm analytical sincerity.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_specialist_to_climax',
-            label: 'Advance up the ramp toward the shimmering event horizon',
-            nextNodeId: 'ep00_gateroom_climax',
+            id: 'ep00_c_malp_back_2',
+            label: 'Return to MALP Bay topics',
+            nextNodeId: 'ep00_malpbay_hub',
           },
         ],
       },
 
-      ep00_gateroom_rushed_departure: {
-        id: 'ep00_gateroom_rushed_departure',
-        sceneId: 'scene_3_gateroom',
-        zoneId: 'zone_sgc_gateroom',
+      ep00_infirmary_fraiser: {
+        id: 'ep00_infirmary_fraiser',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
         kind: 'narrative',
-        speaker: 'vp_mercer',
-        portraitId: 'portrait_mercer',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
+        lines: [
+          line(
+            'ep00_l030',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'All four two-week physicals are stamped green, Major. Shut that exam door before you step out of my clinic.',
+            'Warm clinical poise shifting cleanly into closed-door candor.',
+          ),
+          line(
+            'ep00_l031',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'General Hammond let you hand-pick an unorthodox roster. As Chief Medical Officer, I want straight answers on three files.',
+            'Firm, protective medical authority.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_inf_to_hub',
+            label: 'Review the SG-2 medical and psych folders with Dr. Fraiser',
+            nextNodeId: 'ep00_infirmary_hub',
+          },
+        ],
+      },
+
+      ep00_infirmary_hub: {
+        id: 'ep00_infirmary_hub',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'inquiry_hub',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
+        lines: [
+          line(
+            'ep00_l032',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'Which SG-2 file should we pull first, Major, or are you ready to defend your selections?',
+            'Direct, unhedged clinical inquiry.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_inf_topic_hale',
+            label: "Inspect Capt. Simon Hale's sensory thresholds",
+            nextNodeId: 'ep00_infirmary_topic_hale',
+          },
+          {
+            id: 'ep00_c_inf_topic_boone',
+            label: "Inspect Master Chief Mac Boone's bereavement and triggers",
+            nextNodeId: 'ep00_infirmary_topic_boone',
+          },
+          {
+            id: 'ep00_c_inf_topic_sterling',
+            label: "Inspect Dr. Julian Sterling's field readiness",
+            nextNodeId: 'ep00_infirmary_topic_sterling',
+          },
+          {
+            id: 'ep00_c_inf_defend',
+            label: "Defend SG-2's roster directly",
+            nextNodeId: 'ep00_infirmary_defense',
+          },
+        ],
+      },
+
+      ep00_infirmary_topic_hale: {
+        id: 'ep00_infirmary_topic_hale',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'narrative',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
         lines: [
           line(
             'ep00_l033',
-            'vp_mercer',
-            'Maj. Cal Mercer',
-            'No time for multimeter recitals today. Standard-issue packs, keep your safeties ready, and calibrate once we clear the far side.',
-            'Brisk, no-nonsense departure override.',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            "Simon's symmetry compulsion makes him brilliant in a quiet lab, yet heavy crossfire spikes his sensory overload fast.",
+            'Plainspoken medical candor.',
           ),
           line(
             'ep00_l034',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            'Standard-issue rushing right through an Einstein-Rosen bridge. Splendid. Just splendid.',
-            'Nervous yet stoic murmur clutching his satchel.',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'He locks onto crooked gear if nobody breaks his spiral. Keep tasks tidy and give crisp verbal orders.',
+            'Practical operational guidance from the CMO.',
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_rushed_to_climax',
-            label: 'Advance up the ramp toward the shimmering event horizon',
-            nextNodeId: 'ep00_gateroom_climax',
+            id: 'ep00_c_inf_back_1',
+            label: 'Return to Infirmary medical folders',
+            nextNodeId: 'ep00_infirmary_hub',
           },
         ],
       },
 
-      ep00_gateroom_climax: {
-        id: 'ep00_gateroom_climax',
-        sceneId: 'scene_3_gateroom',
-        zoneId: 'zone_sgc_gateroom',
-        kind: 'player_lanes',
-        speaker: 'vp_sterling',
-        portraitId: 'portrait_sterling',
+      ep00_infirmary_topic_boone: {
+        id: 'ep00_infirmary_topic_boone',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'narrative',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
         lines: [
           line(
             'ep00_l035',
-            'vp_hammond',
-            'Maj. Gen. Hammond',
-            'SG-2, you have a go. Godspeed.',
-            'Solemn, echoing SGC Control Room send-off.',
-            { backdropId: 'backdrop_portrait_sgc_controlroom' },
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'Mac lost his twelve-year-old daughter while unreachable on a DEVGRU mission. He carries chronic insomnia and deep survivor guilt.',
+            'Quiet, compassionate medical gravity without melodrama.',
+            { pacingMode: 'reflective' },
           ),
           line(
             'ep00_l036',
-            'vp_sterling',
-            'Dr. Jules Sterling',
-            'Remarkable. Six thousand years of dead stone, and the event horizon hums like spun glass. One step onto another sun.',
-            'Quiet, breathless academic wonder staring into the cyan puddle.',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            "Watch him around captive holding pens and endangered kids. Do not let him volunteer as anyone's human shield.",
+            'Firm, protective clinical boundary.',
+            { pacingMode: 'reflective' },
           ),
         ],
         choices: [
           {
-            id: 'ep00_c_final_sardonic',
-            label: 'Sardonic: "Try not to fall in love with the plumbing, Doc. Single file, keep your fountain pens dry."',
-            lane: 'sardonic',
-            nextNodeId: 'ep00_gate_transit_commit',
-          },
-          {
-            id: 'ep00_c_final_diplomatic',
-            label: 'Diplomatic: "Stay tight on my wing, all three of you. Four out, four back. No exceptions."',
-            lane: 'diplomatic',
-            nextNodeId: 'ep00_gate_transit_commit',
-          },
-          {
-            id: 'ep00_c_final_pragmatic',
-            label: 'Pragmatic: "Watches synced, safeties off. Step through on my mark and secure the DHD perimeter."',
-            lane: 'pragmatic',
-            nextNodeId: 'ep00_gate_transit_commit',
+            id: 'ep00_c_inf_back_2',
+            label: 'Return to Infirmary medical folders',
+            nextNodeId: 'ep00_infirmary_hub',
           },
         ],
       },
 
-      ep00_gate_transit_commit: {
-        id: 'ep00_gate_transit_commit',
-        sceneId: 'scene_3_gateroom',
-        zoneId: 'zone_sgc_gateroom',
-        triggerId: 'trig_gate_transit_abydos',
+      ep00_infirmary_topic_sterling: {
+        id: 'ep00_infirmary_topic_sterling',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'narrative',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
+        lines: [
+          line(
+            'ep00_l037',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'Julian cleared baseline labs, barely, yet he brings zero combat conditioning and still wears tweed beneath Kevlar armor.',
+            'Direct, mildly exasperated clinical assessment.',
+          ),
+          line(
+            'ep00_l038',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'One panicked sprint over rough rock could drop a museum scholar before anyone even draws a sidearm.',
+            'Candid medical realism.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_inf_back_3',
+            label: 'Return to Infirmary medical folders',
+            nextNodeId: 'ep00_infirmary_hub',
+          },
+        ],
+      },
+
+      ep00_infirmary_defense: {
+        id: 'ep00_infirmary_defense',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'player_lanes',
+        speaker: 'vp_mercer',
+        portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_portrait_sgc_infirmary_a',
+        backdropFlip: true,
+        lines: [
+          line(
+            'ep00_l039',
+            'vp_mercer',
+            'Maj. Cal Mercer',
+            'Every file on your desk has sharp edges, Janet. You still stamped them green. Why push back now?',
+            'Steady, respectful command pushback across the exam room.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_inf_sardonic',
+            label: 'Sardonic: "Relax, Doc. Nobody ever accused the Air Force of building squads out of choirboys."',
+            lane: 'sardonic',
+            nextNodeId: 'ep00_infirmary_react_sardonic',
+          },
+          {
+            id: 'ep00_c_inf_diplomatic',
+            label: 'Diplomatic: "I picked brains and grit over brass checklists. I will watch every redline you flagged."',
+            lane: 'diplomatic',
+            nextNodeId: 'ep00_infirmary_react_diplomatic',
+          },
+          {
+            id: 'ep00_c_inf_pragmatic',
+            label: 'Pragmatic: "Give me their exact clinical thresholds, and I will keep all three inside safe limits."',
+            lane: 'pragmatic',
+            nextNodeId: 'ep00_infirmary_react_pragmatic',
+          },
+        ],
+      },
+
+      ep00_infirmary_react_sardonic: {
+        id: 'ep00_infirmary_react_sardonic',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'narrative',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
+        lines: [
+          line(
+            'ep00_l040',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'Spare me the pilot bravado, Major. Bring all three back walking upright, or I will ground you myself.',
+            'Crisp, unblinking CMO authority overriding swagger.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_inf_exit_sardonic',
+            label: 'Head upstairs to Level 27 Briefing Room for 0800 orientation',
+            nextNodeId: 'ep00_briefing_seminar_open',
+          },
+        ],
+      },
+
+      ep00_infirmary_react_diplomatic: {
+        id: 'ep00_infirmary_react_diplomatic',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'narrative',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
+        lines: [
+          line(
+            'ep00_l041',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'Fair enough, Cal. Just remember my clinic fixes almost everything except an empty Gate Room ramp. Watch them.',
+            'Warm bedside sincerity laced with real concern.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_inf_exit_diplomatic',
+            label: 'Head upstairs to Level 27 Briefing Room for 0800 orientation',
+            nextNodeId: 'ep00_briefing_seminar_open',
+          },
+        ],
+      },
+
+      ep00_infirmary_react_pragmatic: {
+        id: 'ep00_infirmary_react_pragmatic',
+        sceneId: 'scene_2_infirmary',
+        zoneId: 'zone_sgc_infirmary',
+        kind: 'narrative',
+        speaker: 'vp_fraiser',
+        portraitId: 'portrait_fraiser',
+        backdropId: 'backdrop_portrait_sgc_infirmary_c',
+        lines: [
+          line(
+            'ep00_l042',
+            'vp_fraiser',
+            'Dr. Janet Fraiser',
+            'Clinical thresholds are logged in your packet. Stick to them, Major, because those three will follow your lead.',
+            'Direct, practical medical sign-off.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_inf_exit_pragmatic',
+            label: 'Head upstairs to Level 27 Briefing Room for 0800 orientation',
+            nextNodeId: 'ep00_briefing_seminar_open',
+          },
+        ],
+      },
+
+      ep00_briefing_seminar_open: {
+        id: 'ep00_briefing_seminar_open',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_head',
+        lines: [
+          line(
+            'ep00_l043',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            'Take your seats, commanders. Under the Presidential directive, nine four-person SG teams stand active on our roster today.',
+            'Measured institutional authority addressing the packed Briefing Room table.',
+          ),
+          line(
+            'ep00_l044',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            "SG-1 is off-world. Before I assign initial deployments, SG-2's specialists will brief our shared operational baseline.",
+            'Crisp, purposeful briefing cadence.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_brief_to_hub',
+            label: 'Open the 8-Commander Orientation Seminar topics',
+            nextNodeId: 'ep00_briefing_seminar_hub',
+          },
+        ],
+      },
+
+      ep00_briefing_seminar_hub: {
+        id: 'ep00_briefing_seminar_hub',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'inquiry_hub',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_head',
+        lines: [
+          line(
+            'ep00_l045',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            'Select any topic around the table, commanders, or signal when your units are ready for deployment orders.',
+            'Firm, hospitable seminar moderation.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_brief_topic_physics',
+            label: 'Wormhole Physics & Telemetry (Capt. Simon Hale)',
+            nextNodeId: 'ep00_briefing_topic_physics',
+          },
+          {
+            id: 'ep00_c_brief_topic_jaffa',
+            label: 'Jaffa Weapons, Armor & Symbiotes (Master Chief Mac Boone)',
+            nextNodeId: 'ep00_briefing_topic_jaffa',
+          },
+          {
+            id: 'ep00_c_brief_topic_goauld',
+            label: "The Goa'uld System Lords, Ra & The Cartouche (Dr. Julian Sterling)",
+            nextNodeId: 'ep00_briefing_topic_goauld',
+          },
+          {
+            id: 'ep00_c_brief_topic_kawalsky',
+            label: 'Major Kawalsky & Containment Protocol (Gen. George Hammond)',
+            nextNodeId: 'ep00_briefing_topic_kawalsky',
+          },
+          {
+            id: 'ep00_c_brief_to_orders',
+            label: 'Proceed to Deployment Orders',
+            nextNodeId: 'ep00_briefing_orders',
+          },
+        ],
+      },
+
+      ep00_briefing_topic_physics: {
+        id: 'ep00_briefing_topic_physics',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hale',
+        portraitId: 'portrait_hale',
+        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        lines: [
+          line(
+            'ep00_l046',
+            'vp_hale',
+            'Capt. Simon Hale',
+            'Matter transits one way only inside a thirty-eight-minute ceiling. Radio signals still cross both directions cleanly.',
+            'Rapid, exact briefing lecture.',
+          ),
+          line(
+            'ep00_l047',
+            'vp_hale',
+            'Capt. Simon Hale',
+            'That ring is pure Naquadah. Wait for MALP clearance, then transmit your GDO code before approaching our Iris.',
+            'Clipped, matter-of-fact technical protocol.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_brief_back_1',
+            label: 'Return to Orientation Seminar topics',
+            nextNodeId: 'ep00_briefing_seminar_hub',
+          },
+        ],
+      },
+
+      ep00_briefing_topic_jaffa: {
+        id: 'ep00_briefing_topic_jaffa',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_boone',
+        portraitId: 'portrait_boone',
+        backdropId: 'backdrop_portrait_sgc_briefing_stairs',
+        lines: [
+          line(
+            'ep00_l048',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            "Ma'tok staffs blast craters for terror, not aim, while coiled Zat'nik'tel sidearms drop targets fast. Armor stops neither.",
+            'Brisk, no-nonsense tactical doctrine briefing.',
+          ),
+          line(
+            'ep00_l049',
+            'vp_boone',
+            'Master Chief Mac Boone',
+            "Teal'c confirmed their pouches carry larval parasites granting strength. Doc, leave that tweed jacket behind during real firefights.",
+            'Economical NCO warning finishing with a dry glance toward Sterling.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_brief_back_2',
+            label: 'Return to Orientation Seminar topics',
+            nextNodeId: 'ep00_briefing_seminar_hub',
+          },
+        ],
+      },
+
+      ep00_briefing_topic_goauld: {
+        id: 'ep00_briefing_topic_goauld',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_sterling',
+        portraitId: 'portrait_sterling',
+        backdropId: 'backdrop_portrait_sgc_briefing_stairs',
+        lines: [
+          line(
+            'ep00_l050',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            'System Lords are parasitic snakes ruling scattered human worlds as living gods. Ra fell above Abydos last year.',
+            'Crisp, articulate academic overview.',
+          ),
+          line(
+            'ep00_l051',
+            'vp_sterling',
+            'Dr. Jules Sterling',
+            "Our Cartouche holds hundreds of forgotten gate coordinates across Goa'uld space. Most peoples remember only ancient fear.",
+            'Earnest scholarly clarity.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_brief_back_3',
+            label: 'Return to Orientation Seminar topics',
+            nextNodeId: 'ep00_briefing_seminar_hub',
+          },
+        ],
+      },
+
+      ep00_briefing_topic_kawalsky: {
+        id: 'ep00_briefing_topic_kawalsky',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_head',
+        lines: [
+          line(
+            'ep00_l052',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            'Weeks ago, a hidden parasite rode Major Kawalsky home inside his skull and died on our surgical table.',
+            'Quiet, solemn command gravity honoring a fallen officer.',
+            { pacingMode: 'reflective' },
+          ),
+          line(
+            'ep00_l053',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            "That is why our Iris stays sealed and Dr. Fraiser's quarantine orders hold absolute force across every team.",
+            'Firm, non-negotiable institutional rule.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_brief_back_4',
+            label: 'Return to Orientation Seminar topics',
+            nextNodeId: 'ep00_briefing_seminar_hub',
+          },
+        ],
+      },
+
+      ep00_briefing_orders: {
+        id: 'ep00_briefing_orders',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_head',
+        lines: [
+          line(
+            'ep00_l054',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            "SG-1's scouting reports list Abydos under friendly local stewardship. Routine off-world orientation begins there, and SG-2 deploys first.",
+            'Decisive, encouraging command dispatch.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_orders_reply',
+            label: "Accept SG-2's first deployment orders",
+            nextNodeId: 'ep00_briefing_orders_reply',
+          },
+        ],
+      },
+
+      ep00_briefing_orders_reply: {
+        id: 'ep00_briefing_orders_reply',
+        sceneId: 'scene_3_briefing',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'player_lanes',
+        speaker: 'vp_mercer',
+        portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        lines: [
+          line(
+            'ep00_l055',
+            'vp_mercer',
+            'Maj. Cal Mercer',
+            'Friendly desert, routine survey walk, and four rookies stepping through a star gate. Sounds almost simple, General.',
+            'Dry, understated confidence nodding toward his squad.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_orders_sardonic',
+            label: 'Sardonic: "Just tell quartermaster to pack extra sunscreen and spare ink for Dr. Sterling."',
+            lane: 'sardonic',
+            nextNodeId: 'ep00_briefing_private_hammond',
+          },
+          {
+            id: 'ep00_c_orders_diplomatic',
+            label: 'Diplomatic: "We appreciate the vote of confidence, sir. SG-2 will represent Earth well."',
+            lane: 'diplomatic',
+            nextNodeId: 'ep00_briefing_private_hammond',
+          },
+          {
+            id: 'ep00_c_orders_pragmatic',
+            label: 'Pragmatic: "Roger that, General. We will run gear checks and stand by for dial window."',
+            lane: 'pragmatic',
+            nextNodeId: 'ep00_briefing_private_hammond',
+          },
+        ],
+      },
+
+      ep00_briefing_private_hammond: {
+        id: 'ep00_briefing_private_hammond',
+        sceneId: 'scene_4_observation_finale',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_head',
+        lines: [
+          line(
+            'ep00_l056',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            'Team leaders, dismissed. Major Mercer, hold up a minute while the rest of SG-2 clears the stairwell.',
+            'Measured authority clearing the Briefing Room.',
+          ),
+          line(
+            'ep00_l057',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            'After we lost Kawalsky, I disbanded his SG-2 and pulled your red-flagged Khafji file from base security.',
+            'Direct, candid private appraisal.',
+          ),
+          line(
+            'ep00_l058',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            'You flew back into a kill box for a local interpreter, Major. Washington demands obedience; I need judgment.',
+            'Quiet fatherly gravity emphasizing why Mercer was chosen.',
+            { pacingMode: 'reflective' },
+          ),
+          line(
+            'ep00_l059',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            "Pentagon oversight keeps a tight lens on this room, yet Fraiser signed your squad green. Don't waste it.",
+            'Exacting institutional candor.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_to_observation_window',
+            label: 'Step with General Hammond toward the Gate Room Observation Window',
+            nextNodeId: 'ep00_briefing_observation_window',
+          },
+        ],
+      },
+
+      ep00_briefing_observation_window: {
+        id: 'ep00_briefing_observation_window',
+        sceneId: 'scene_4_observation_finale',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'narrative',
+        speaker: 'vp_hammond',
+        portraitId: 'portrait_hammond',
+        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        lines: [
+          line(
+            'ep00_l060',
+            'vp_hammond',
+            'Maj. Gen. Hammond',
+            'Scheduled probe check-in on the lower ramp. Step to the window, Major. That ring is your desk now.',
+            'Calm, proud command presence looking down into the Gate Room.',
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_obs_reply',
+            label: 'Watch the Stargate spin up below the Observation Window',
+            nextNodeId: 'ep00_briefing_observation_quip',
+          },
+        ],
+      },
+
+      ep00_briefing_observation_quip: {
+        id: 'ep00_briefing_observation_quip',
+        sceneId: 'scene_4_observation_finale',
+        zoneId: 'zone_sgc_briefing',
+        kind: 'player_lanes',
+        speaker: 'vp_mercer',
+        portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_portrait_sgc_briefing_window',
+        lines: [
+          line(
+            'ep00_l061',
+            'vp_mercer',
+            'Maj. Cal Mercer',
+            'Klaxons howling, chevrons locking below. Funny how a sub-level desk suddenly feels light-years away.',
+            'Brisk, dry CSAR irony above the spinning Gate.',
+            { pacingMode: 'high_octane' },
+          ),
+        ],
+        choices: [
+          {
+            id: 'ep00_c_obs_sardonic',
+            label: 'Sardonic: "At least the view beats staring at Sub-Level 19 elevator doors, General."',
+            lane: 'sardonic',
+            nextNodeId: 'ep00_observation_finale_commit',
+          },
+          {
+            id: 'ep00_c_obs_diplomatic',
+            label: 'Diplomatic: "Thank you for the second chance, sir. I won\'t leave anyone behind out there."',
+            lane: 'diplomatic',
+            nextNodeId: 'ep00_observation_finale_commit',
+          },
+          {
+            id: 'ep00_c_obs_pragmatic',
+            label: 'Pragmatic: "Four out, four back, General. SG-2 will be ready when that light turns blue."',
+            lane: 'pragmatic',
+            nextNodeId: 'ep00_observation_finale_commit',
+          },
+        ],
+      },
+
+      ep00_observation_finale_commit: {
+        id: 'ep00_observation_finale_commit',
+        sceneId: 'scene_4_observation_finale',
+        zoneId: 'zone_sgc_briefing',
+        triggerId: 'trig_ep00_observation_finale',
         kind: 'terminal',
         speaker: 'vp_mercer',
         portraitId: 'portrait_mercer',
+        backdropId: 'backdrop_scene_sgc_observation_finale',
         isTerminal: true,
         commitsSeasonDossier: true,
         lines: [
           line(
-            'ep00_l037',
+            'ep00_l062',
             'vp_mercer',
             'Maj. Cal Mercer',
-            'SG-2, stepping off. See you on Abydos.',
-            'Calm, resolute command confirmation stepping into the blue flash.',
+            'Thirty-nine symbols on an ancient ring. Tomorrow morning, SG-2 finds out what waits on the far side.',
+            'Quiet, resolute command reflection as the blue Event Horizon blooms below.',
+            { pacingMode: 'reflective' },
           ),
         ],
         choices: [],
@@ -1265,6 +1684,18 @@ export const ep00PrologueManifest: EpisodeManifest = {
       r2Key: 'backdrops/portrait/sgc_controlroom.png',
       mimeType: 'image/png',
     },
+    backdrop_portrait_sgc_controlroom_idle: {
+      sha256: '9128770e655583367d85a52ab8eb2ae30780c27f519c96c237121f6fa71312ed',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_controlroom_idle.png',
+      mimeType: 'image/png',
+    },
+    backdrop_portrait_sgc_malpbay: {
+      sha256: '5e6f43846f07476a81067cc414e72c178a842454dfaf49bb713ee81e5825ddde',
+      kind: 'backdrop',
+      r2Key: 'backdrops/portrait/sgc_malpbay.png',
+      mimeType: 'image/png',
+    },
     backdrop_scene_sgc_gate_hero_sterling: {
       sha256: '1d4fbc42a55e49fc4853e563cef01816164654fe379e6108dd64a993af305807',
       kind: 'backdrop',
@@ -1299,6 +1730,12 @@ export const ep00PrologueManifest: EpisodeManifest = {
       sha256: '3185076ef18246c2348711837de111fcb9b8d59cfb92926be066dba160655412',
       kind: 'backdrop',
       r2Key: 'backdrops/scenes/ep10_volcanic_shipyard.png',
+      mimeType: 'image/png',
+    },
+    backdrop_scene_sgc_observation_finale: {
+      sha256: '8451c25d9ccb093177ed58415fd3c4b50900fe5f3f174921178b1c84efdad463',
+      kind: 'backdrop',
+      r2Key: 'backdrops/scenes/sgc_observation_finale.png',
       mimeType: 'image/png',
     },
     theme_sg2_opening: {

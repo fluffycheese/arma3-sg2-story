@@ -96,12 +96,15 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
     - **Wave 2 (DONE - 12 `Desert Recon` `kit_desert_recon` + `ep01` Abydos Cutouts)**: All 12 hands-free `1:1` & `2:3` transparent cutouts across 6 character sets (`mercer_desert`, `hale_desert`, `boone_desert`, `sterling_desert`, plus dual Talia variants: `talia_abydos` in her 1994 olive field jacket + Abydonian desert robes/scarf for `ep01`, and `talia_desert` in full 1990s US 3-color Desert Camo `DCU` + scarf for future desert ops) pre-staged in Cloudflare R2 (`sg2-media-vault` under `portraits/*`, `character_refs/*`) and registered in `docs/ART-BIBLE.md` §4.8.
     - **Wave 3 (DONE - 8 `Arctic Cold-Weather` `kit_arctic` Cutouts)**: All 8 hands-free `1:1` & `2:3` transparent cutouts across 4 character sets (`mercer_arctic`, `hale_arctic`, `boone_arctic`, `talia_arctic` in insulated white/slate-grey alpine parkas with frost-rimmed hoods pushed back at collar) pre-staged in Cloudflare R2 (`sg2-media-vault` under `portraits/*`, `character_refs/*`) and registered in `docs/ART-BIBLE.md` §4.8.
 
-### `B-008` · Local Voice Audition CLI (`npm run voice:render`) & 2-Pass Tier 1-2 Audition Pack
-- **Status**: Parked (Queued behind Season 1 Opening Theme `theme_sg2_opening`)
+### `B-008` · Multi-Provider Voice Audition CLI (`npm run voice:render`) & 2-Pass Tier 1-2 Audition Pack
+- **Status**: In Progress (All 7 Tier 1 Series Regulars Cast & Locked in ElevenLabs [7/10 Slots]; Pending Tier 2 Guest Auditions, Optional R2 Reference Vault Upload & `ep00` Dialogue Synthesis)
 - **Target Slot**: Pre-Production Voice Casting & Episode 0 Studio QA
 - **Context & Design**:
-  - Build a local `VOICE-DIRECTOR` audition CLI (`npm run voice:render`) mirroring `art:render` and `music:render` with `--dry-run` default, explicit `--live` user confirmation gate, and gitignored `.sg2-vault/drafts/` staging.
-  - Enforce `VOICE-DIRECTOR.md` Section 4 guardrails: verify Dry Studio Master purity (zero baked cavern reverb, radio static, or **Score Cue** music), run `$0` `inspect-audio` QA (sample rate, loudness, clipping, Arma `.ogg` readiness), and lock 1-2 signature audition lines per Tier 1/2 voice before batch-voicing full Episodes.
+  - Built a zero-dependency multi-provider `VOICE-DIRECTOR` audition & synthesis CLI (`npm run voice:render` in `src/assets/render-voice.ts`) mirroring `art:render` and `music:render` with `--dry-run` default, explicit `--live` user confirmation gate, and gitignored `.sg2-vault/drafts/` staging.
+  - All **7 Tier 1 Series Regulars** are permanently cast and locked in ElevenLabs (`7/10` Voice Lab slots used: `vp_mercer`, `vp_boone`, `vp_hammond`, `vp_sterling`, `vp_hale`, `vp_talia`, `vp_fraiser`; `3/10` slots reserved for Tier 2 recurring guests such as `vp_baken`, `vp_kasuf`, and `vp_khnum`).
+  - `src/assets/render-voice.ts` supports `--provider elevenlabs-design`, `--provider elevenlabs` (`eleven_v3` lossless `pcm_24000` 24kHz WAV negotiation, `high_octane` `stability: 0` + `[tense] [rushed]` defaults), `--save-voice`, `--delete-voice`, and `--sync-dictionaries` (`set-rules` in-place updates for the 32-rule `type: 'alias'` `sg2_colloquial_military` and `sg2_scholarly_native` dictionaries), alongside `$0` `--text-only` and OpenAI `gpt-4o-mini-tts` fallback with non-colliding `elevenlabsVoiceId` and `openaiVoice` hints across Tier 1 regulars (`group1_baritones`, `group2_tenors`, `group3_altos`).
+  - Enforces 5-axis `actorPrompt` directives (`Affect`, `Accent`, `Cadence`, `Diction`, `Studio`) for Dry Studio Master purity (zero baked cavern reverb, radio static, **Score Cue** music, or `"1990s/smoky/rough"` lo-fi grain), speaker-aware two-register Stargate loanword phonetics (`scholarly_or_native` vs. `colloquial_earth_military`) without altering `DialogueLineSpec.text`, and the 4-part RPG pacing & WPM QA guardrails (`high_octane`, `standard_banter`, `reflective` modes, alert `~195-210 WPM` base tempo, word/punctuation budgets, and `$0` `npm run voice:inspect` sample rate, loudness, clipping, WPM, and Arma `.ogg` readiness checks).
+  - **Remaining Work**: Tier 2 guest voice auditions (`vp_baken`, `vp_kasuf`, `vp_khnum` prior to `ep01`), optional Cloudflare R2 `voice/auditions/vp_<id>_ref.wav` reference vault upload, and Episode 0 dialogue voice synthesis.
 
 ### `B-012` · Dynamic Per-Episode Opening Credits Overlay (`Season Core Modpack` & "Guest Starring" `Episode Add-On Modpack` Billing)
 - **Status**: Ready (B-006 Clean 1080p Video Masters Locked in R2)
@@ -109,6 +112,14 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 - **Context & Design**:
   - Keep upstream `intro_s01_{sterling|talia}.mp4` masters 100% clean and textless so downstream `arma3-sg2-portal` (HTML/CSS timed cues) and `arma3-sg2-mod` (Arma 3 `RscTitles` / per-Episode overlay) dynamically render 1997 TV credits directly from `manifest.workshopDependencies` + `mod-catalog.json`.
   - Bill **Season Core Modpack** (`seasonCore`) as `"Starring"` regulars across `0:02.00 - 0:35.50` over the 6 Gate pans, **Episode Add-On Modpack** (`episodeAddon`) as `"Guest Starring"` per Episode across `0:37.50 - 0:51.00` over the Bust pan/zoom-out (clearing before the `51.55s` forehead ignition), and lower-ramp `STARGATE SG-2` + `manifest.title` (`y = 78%..90%`) on Slam 3 (`0:55.85 - 0:59.60`).
+
+### `B-014` · Gameplay-Spliced Season 1 Launch Trailer for `ep00` Finale (Owned Eden / `Splendid Camera` 1-Second Action Cuts)
+- **Status**: Parked (Using Locked `B-006` `intro_s01_sterling.mp4` as Immediate Shippable Stand-In; Pending `B-011` Verified Mods)
+- **Target Slot**: Post-Episode 1/2 Launch Trailer Upgrade (Hot-Swapped via R2 `assetLock`)
+- **Context & Design**:
+  - Capture 100% owned, HUD-free `1080p60` 1-second tactical vignettes in `../arma3-sg2-mod` via `Splendid Camera` (strictly zero third-party YouTube clips).
+  - Obey the Version A `Mercer, Hale, Boone, Sterling` spoiler guardrail (zero Talia reveals or post-`ep01` spoilers), dark `#0b0f14` chiaroscuro vignette grading, and progressive medium handoff over `theme_sg2_opening.mp3`: `0:00-0:36.75` / `0:40.00` 2D Gate and Pharaoh Bust build -> `0:40.00-0:55.85` 128 BPM war-drum gameplay blitz -> `0:55.85-1:00.02` Slam 3 `sgc_gate_hero_sterling`.
+  - Hot-swapped via R2 `assetLock` (`video_clip`) once `B-011` `Verified` mods allow live Eden capture.
 
 ---
 
@@ -123,12 +134,15 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
   - Locked Stage 2b **Voice Profile** (`docs/VOICE-BIBLE.md`, `vp_baken`) and Stage 2c **Visual Profile** (`docs/ART-BIBLE.md`, `vis_baken` §3.2 Ma'tok spec + §5.2 cutouts, `visual_jaffa` / crimson **Ram-Guard** IFF), with both neutral-lit transparent cutouts verified and uploaded to Cloudflare R2 (`sg2-media-vault`): `portraits/portrait_baken.png` (`sha256: 67145c72debc31f2c7d34feebab54b864837ed504702b08de0592eb1cc7b32c0`) and `character_refs/fullbody_baken.png` (`sha256: b7ee57cf9a92c76f4bf89212e9eaa7f3dc4b36cb64e7b443cf7e07c55db63439`).
 
 ### `B-010` · Episode 0 Prologue Rewrite (`ep00-prologue.md` + `ep00-prologue.ts`)
-- **Status**: Queued (Stage 1 Storyboard Locked in [`docs/SEASON-1-BIBLE.md`](SEASON-1-BIBLE.md) §4)
-- **Target Slot**: Synchronized Stage 1 -> Stage 2a Overhaul
+- **Status**: Done (Overhauled ep00-prologue.md, ep00-prologue.ts, 3 R2 Backdrops & Zero-Flag RPG Inquiry Hub Architecture)
+- **Target Slot**: Synchronized Stage 1 -> Stage 2c -> Stage 2a -> Stage 2b -> Stage 3 Overhaul
 - **Context & Design**:
-  - Overhaul `docs/episodes/ep00-prologue.md` (Stage 1) and `src/episodes/ep00-prologue.ts` + `dist/episodes/ep00-manifest.json` (Stage 2a) to match the locked non-combat 4-beat structure: Guided SGC Base Tour (Hale MALP telemetry; Boone + Sterling Armory callback) -> Fraiser Infirmary clinical review -> 8-Commander SG Orientation Seminar -> Private Hammond 1-on-1 at the Observation Window cold-opening into `theme_sg2_opening` (`B-006`).
-  - Strictly enforce the **2-to-3-week post-*The Enemy Within* timeline** across all `ep00` briefing/dialogue lines (zero 24-to-72-hour or "immediately after" phrasing) to cover Pentagon vetting, Fraiser's clearances, Boone's captured-gear live-fire range tests and **Teal'c** interview, and Chulak `Shak'l`/Bak'en fallout.
-  - Reconcile Section 7 (`Season 1 Consequence Matrix`) and `scripts/audit-gates.mjs` Gate 4 spatial IDs (`Control Room`, `Gate / MALP Bay`, `Armory`, `Infirmary`, `Briefing Room`, `Observation Window`) atomically during the same Stage 1 -> Stage 2a pass.
+  - Locked `HHD_SGC_FULL` route in [`docs/SEASON-1-BIBLE.md`](SEASON-1-BIBLE.md) §4 and [`docs/episodes/ep00-prologue.md`](episodes/ep00-prologue.md): `zone_sgc_elevator` (Hammond `sgc_intercom` PA summons) -> `zone_sgc_armory` (Boone) -> `zone_sgc_controlroom` (Sterling Cartouche-to-Stargate glyph match & Tuesday lunch tie) -> 3D `Gate Room` walkthrough -> `zone_sgc_malpbay` (Hale 12-Hertz MALP symmetry & optional primer) -> `zone_sgc_infirmary` (Fraiser closed-door review) -> `zone_sgc_briefing` (8-Leader Seminar 4-topic `inquiry_hub` + continuous 2D Hammond 1-on-1 -> 2D Observation Window zoom `backdrop_scene_sgc_observation_finale` into `intro_s01_sterling.mp4` via `trig_ep00_observation_finale` / `prologue_cold_open`).
+  - Enforces the zero-flag **Season Dossier** design (`worldStateFlags: {}`, empty `recapSelector.questions: []`, zero artificial `specialist_bottleneck` / **Brute-Force Fallback** checks in `ep00`) and the strict **2-to-3-week post-*The Enemy Within* timeline** across all dialogue lines.
+  - Delivered Stage 2c, Stage 2a, and Stage 2b execution:
+    - Stage 2c locked and uploaded `backdrop_portrait_sgc_controlroom_idle`, `backdrop_portrait_sgc_malpbay`, and `backdrop_scene_sgc_observation_finale` in R2 (`sg2-media-vault`) and `docs/ART-BIBLE.md`.
+    - Stage 2a added `inquiry_hub` and `prologue_cold_open` to `src/schema/manifest.ts`, updated `scripts/audit-gates.mjs` (Gate 3/4) and unit tests, and compiled `src/episodes/ep00-prologue.ts` -> `dist/episodes/ep00-manifest.json` (38 nodes, 62 lines, 44 pinned `assetLock` entries, 0 flags).
+    - Stage 2b verified `voiceProfiles`, `audioEffect`, and Dry Studio Master `toneInstruction` hygiene across all 62 lines.
 
 ### `B-011` · `Field Banter` & Playable Vignette Manifest Schema Extension + Stage 0 `ep01` Mod Verification
 - **Status**: Queued (Required Before Locking `docs/episodes/ep01-*.md`)

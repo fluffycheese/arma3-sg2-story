@@ -53,11 +53,11 @@ A non-blocking, trigger- or condition-driven voiced squad exchange that plays du
 _Avoid_: Walk-and-talk script, ambient bark, radio cutscene
 
 **Dialogue Graph**:
-The declarative, statically validated tree of Portrait Dialogue nodes, player choices, Specialist Interjections, Brute-Force Fallbacks, and World State Flag mutations authored for an Episode.
+The declarative, statically validated tree of Portrait Dialogue nodes, player choices, optional lore inquiry hubs, Specialist Interjections, Brute-Force Fallbacks, and World State Flag mutations authored for an Episode.
 _Avoid_: Raw SQF script, conversation file, stringtable
 
 **Voice Profile**:
-The persistent, provider-agnostic vocal identity, accent, cadence, likeness-safe actor design prompt, and optional audio effect tags assigned to a character for automated voice line synthesis across Portrait Dialogues.
+The persistent, provider-agnostic vocal identity, accent, cadence, likeness-safe actor design prompt, and optional audio effect tags assigned to a character for automated voice line synthesis across Portrait Dialogues and Field Banter.
 _Avoid_: Audio preset, TTS prompt, sound config
 
 **Specialist Interjection**:
@@ -93,7 +93,7 @@ The persistent cross-episode record storing all committed World State Flags, SGC
 _Avoid_: Save file, profile state, global DB
 
 **Episode Debrief**:
-The concluding interaction in the SGC Hub after SG-2 completes return Gate Transit from an off-world mission, where mission outcomes are reviewed and staged Episode choices are permanently committed to the Season Dossier (whereas the SGC-only Prologue commits its staged choices upon outbound Gate Transit).
+The concluding interaction in the SGC Hub after SG-2 completes return Gate Transit from an off-world mission, where mission outcomes are reviewed and staged Episode choices are permanently committed to the Season Dossier (whereas the SGC-only Prologue serves as a consequence-free character and lore introduction prior to Episode 1 deployment).
 _Avoid_: Level end screen, mission summary, victory trigger
 
 **Recap Selector**:

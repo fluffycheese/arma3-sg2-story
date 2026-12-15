@@ -3,15 +3,22 @@
  * Supports WAV (PCM 8/16/24/32 & IEEE float32), MP3 (ID3v2 + MPEG1/2/2.5 Layer III),
  * OGG Vorbis, and FLAC container metadata.
  * Usage: npm run music:inspect -- <audio-file>
+ *        npm run voice:inspect -- <audio-file>
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { detectAudioFormat } from '../src/assets/render-music.ts';
+import { VALID_PACING_MODES } from '../src/schema/manifest.ts';
 
 const MIN_DBFS = -120;
 const SILENCE_LINEAR_THRESHOLD = 0.001; // -60 dBFS
+export const VALID_INSPECT_MODES = ['music', 'voice'];
+const DEFAULT_MIN_DURATION_BY_MODE = {
+  music: 5,
+  voice: 0.4,
+};
 
 const MP3_BITRATES_V1_L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
 const MP3_BITRATES_V2_L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
@@ -485,10 +492,72 @@ function inspectFlac(buf, warnings) {
   };
 }
 
+function parsePositiveWordCount(rawValue) {
+  if (typeof rawValue === 'number') {
+    if (!Number.isInteger(rawValue) || rawValue <= 0) {
+      throw new Error(`Invalid wordCount "${String(rawValue)}": expected a positive integer`);
+    }
+    return rawValue;
+  }
+  if (typeof rawValue === 'string') {
+    const trimmed = rawValue.trim();
+    if (!/^\d+$/.test(trimmed)) {
+      throw new Error(`Invalid wordCount "${rawValue}": expected a positive integer`);
+    }
+    const parsed = Number(trimmed);
+    if (!Number.isInteger(parsed) || parsed <= 0) {
+      throw new Error(`Invalid wordCount "${rawValue}": expected a positive integer`);
+    }
+    return parsed;
+  }
+  throw new Error(`Invalid wordCount "${String(rawValue)}": expected a positive integer`);
+}
+
+function resolveInspectOptions(options = {}) {
+  const mode = options.mode ?? 'music';
+  if (!VALID_INSPECT_MODES.includes(mode)) {
+    throw new Error(
+      `Invalid inspect mode "${String(mode)}": expected one of ${VALID_INSPECT_MODES.join(', ')}`,
+    );
+  }
+  const minDurationSec =
+    options.minDurationSec !== undefined
+      ? options.minDurationSec
+      : DEFAULT_MIN_DURATION_BY_MODE[mode];
+  if (typeof minDurationSec !== 'number' || !Number.isFinite(minDurationSec) || minDurationSec < 0) {
+    throw new Error(
+      `Invalid minDurationSec "${String(options.minDurationSec)}": expected a finite non-negative number`,
+    );
+  }
+  const wordCount =
+    options.wordCount !== undefined ? parsePositiveWordCount(options.wordCount) : undefined;
+  let pacingMode;
+  if (options.pacingMode !== undefined) {
+    if (
+      typeof options.pacingMode !== 'string' ||
+      !VALID_PACING_MODES.includes(options.pacingMode)
+    ) {
+      throw new Error(
+        `Invalid pacingMode "${String(options.pacingMode)}": expected one of ${VALID_PACING_MODES.join(', ')}`,
+      );
+    }
+    pacingMode = options.pacingMode;
+  }
+  if (options.allowLongPreview !== undefined && typeof options.allowLongPreview !== 'boolean') {
+    throw new Error(
+      `Invalid allowLongPreview "${String(options.allowLongPreview)}": expected a boolean`,
+    );
+  }
+  const allowLongPreview = Boolean(options.allowLongPreview);
+  return { mode, minDurationSec, wordCount, pacingMode, allowLongPreview };
+}
+
 /**
  * Inspects an audio buffer without external binaries and returns deterministic QA metrics and warnings.
  */
-export function inspectAudioBuffer(buffer, filename = 'audio') {
+export function inspectAudioBuffer(buffer, filename = 'audio', options = {}) {
+  const { mode, minDurationSec, wordCount, pacingMode, allowLongPreview } =
+    resolveInspectOptions(options);
   const buf = Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer);
   const warnings = [];
 
@@ -509,6 +578,7 @@ export function inspectAudioBuffer(buffer, filename = 'audio') {
       leadingSilenceSec: null,
       trailingSilenceSec: null,
       energyBuckets5s: [],
+      spokenWpm: null,
       warnings,
     };
   }
@@ -543,8 +613,8 @@ export function inspectAudioBuffer(buffer, filename = 'audio') {
   if (metrics.durationSec !== null) {
     if (metrics.durationSec === 0) {
       warnings.push('Audio duration is 0s (empty audio)');
-    } else if (metrics.durationSec < 5) {
-      warnings.push(`Duration is under 5s (${metrics.durationSec.toFixed(2)}s)`);
+    } else if (metrics.durationSec < minDurationSec) {
+      warnings.push(`Duration is under ${minDurationSec}s (${metrics.durationSec.toFixed(2)}s)`);
     }
   }
 
@@ -567,11 +637,31 @@ export function inspectAudioBuffer(buffer, filename = 'audio') {
     );
   }
 
+  const spokenWpm =
+    Number.isFinite(wordCount) &&
+    wordCount > 0 &&
+    metrics.durationSec !== null &&
+    metrics.durationSec > 0
+      ? roundTo((wordCount / metrics.durationSec) * 60, 1)
+      : null;
+
+  if (mode === 'voice') {
+    if (spokenWpm !== null && pacingMode !== 'reflective' && spokenWpm < 155) {
+      warnings.push(`Sluggish spoken pacing detected (${spokenWpm} WPM < 155 WPM target)`);
+    }
+    if (!allowLongPreview && metrics.durationSec !== null && metrics.durationSec > 8.5) {
+      warnings.push(
+        `Dialogue bubble duration exceeds 8.5s RPG reading target (${metrics.durationSec}s)`,
+      );
+    }
+  }
+
   return {
     filename,
     bytes: buf.byteLength,
     format,
     ...metrics,
+    spokenWpm,
     warnings,
   };
 }
@@ -579,18 +669,95 @@ export function inspectAudioBuffer(buffer, filename = 'audio') {
 /**
  * Reads an audio file from disk and runs inspectAudioBuffer on its contents.
  */
-export function inspectAudioFile(filePath) {
+export function inspectAudioFile(filePath, options = {}) {
+  const resolved = resolveInspectOptions(options);
   const absPath = path.resolve(filePath);
   if (!fs.existsSync(absPath) || !fs.statSync(absPath).isFile()) {
     throw new Error(`Audio file not found: ${absPath}`);
   }
   const buf = fs.readFileSync(absPath);
-  return inspectAudioBuffer(buf, path.basename(absPath));
+  return inspectAudioBuffer(buf, path.basename(absPath), resolved);
 }
 
-function formatSummaryLine(report) {
+/**
+ * Parses CLI arguments for scripts/inspect-audio.mjs.
+ */
+export function parseInspectAudioCliArgs(argv) {
+  let mode = 'music';
+  let filePath;
+  let wordCount;
+  let pacingMode;
+  let allowLongPreview = false;
+  let help = false;
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--help' || arg === '-h') {
+      help = true;
+    } else if (arg === '--mode') {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) {
+        throw new Error('Missing value for CLI flag "--mode"');
+      }
+      mode = argv[i + 1];
+      i += 1;
+    } else if (arg.startsWith('--mode=')) {
+      mode = arg.slice('--mode='.length);
+    } else if (arg === '--word-count') {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) {
+        throw new Error('Missing value for CLI flag "--word-count"');
+      }
+      wordCount = parsePositiveWordCount(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--word-count=')) {
+      wordCount = parsePositiveWordCount(arg.slice('--word-count='.length));
+    } else if (arg === '--pacing') {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) {
+        throw new Error('Missing value for CLI flag "--pacing"');
+      }
+      pacingMode = argv[i + 1];
+      i += 1;
+    } else if (arg.startsWith('--pacing=')) {
+      pacingMode = arg.slice('--pacing='.length);
+    } else if (arg === '--allow-long-preview') {
+      allowLongPreview = true;
+    } else if (arg.startsWith('-')) {
+      throw new Error(`Unknown inspect-audio argument "${arg}"`);
+    } else if (filePath === undefined) {
+      filePath = arg;
+    } else {
+      throw new Error(`Unexpected extra positional argument "${arg}"`);
+    }
+  }
+
+  if (!VALID_INSPECT_MODES.includes(mode)) {
+    throw new Error(
+      `Invalid inspect mode "${String(mode)}": expected one of ${VALID_INSPECT_MODES.join(', ')}`,
+    );
+  }
+  if (pacingMode !== undefined && !VALID_PACING_MODES.includes(pacingMode)) {
+    throw new Error(
+      `Invalid pacingMode "${String(pacingMode)}": expected one of ${VALID_PACING_MODES.join(', ')}`,
+    );
+  }
+
+  if (!help && !filePath) {
+    throw new Error('Missing required <audio-file> path');
+  }
+
+  return {
+    mode,
+    filePath,
+    help,
+    ...(wordCount !== undefined ? { wordCount } : {}),
+    ...(pacingMode !== undefined ? { pacingMode } : {}),
+    ...(allowLongPreview ? { allowLongPreview: true } : {}),
+  };
+}
+
+function formatSummaryLine(report, mode = 'music') {
+  const prefix = mode === 'voice' ? '[voice:inspect]' : '[music:inspect]';
   const parts = [
-    `[music:inspect] ${report.filename}`,
+    `${prefix} ${report.filename}`,
     `format=${report.format}`,
     `duration=${report.durationSec !== null ? `${report.durationSec}s` : 'unknown'}`,
     `sr=${report.sampleRate ?? 'unknown'}Hz`,
@@ -608,6 +775,9 @@ function formatSummaryLine(report) {
   if (report.clippingSamples !== null) {
     parts.push(`clip=${report.clippingSamples}`);
   }
+  if (report.spokenWpm !== null && report.spokenWpm !== undefined) {
+    parts.push(`wpm=${report.spokenWpm}`);
+  }
   parts.push(`warnings=${report.warnings.length}`);
   return parts.join(' | ');
 }
@@ -619,16 +789,29 @@ const isMainEntry =
 if (isMainEntry) {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
-    console.log('Usage: npm run music:inspect -- <audio-file>');
+    console.log(
+      'Usage: npm run music:inspect -- [--mode <music|voice>] [--word-count <n>] [--pacing <mode>] [--allow-long-preview] <audio-file>',
+    );
+    console.log(
+      '       npm run voice:inspect -- [--word-count <n>] [--pacing <high_octane|standard_banter|reflective>] [--allow-long-preview] <audio-file>',
+    );
     process.exit(args.length === 0 ? 1 : 0);
   }
   try {
-    const report = inspectAudioFile(args[0]);
+    const parsed = parseInspectAudioCliArgs(args);
+    const report = inspectAudioFile(parsed.filePath, {
+      mode: parsed.mode,
+      ...(parsed.wordCount !== undefined ? { wordCount: parsed.wordCount } : {}),
+      ...(parsed.pacingMode !== undefined ? { pacingMode: parsed.pacingMode } : {}),
+      ...(parsed.allowLongPreview !== undefined
+        ? { allowLongPreview: parsed.allowLongPreview }
+        : {}),
+    });
     console.log(JSON.stringify(report, null, 2));
-    console.log(formatSummaryLine(report));
+    console.log(formatSummaryLine(report, parsed.mode));
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    console.error(`[music:inspect] ERROR: ${message}`);
+    console.error(`[audio:inspect] ERROR: ${message}`);
     process.exit(1);
   }
 }
