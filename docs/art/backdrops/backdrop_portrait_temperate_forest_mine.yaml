@@ -1,0 +1,13 @@
+id: backdrop_portrait_temperate_forest_mine
+kind: backdrop
+category: portrait_backdrop
+status: pending
+r2Key: backdrops/portrait/temperate_forest_mine.png
+zoneId: zone_temperate_forest
+flippable: true
+size: 1024x1024
+background: opaque
+refs:
+  - .sg2-vault/drafts/backdrop_portrait_temperate_forest_left.png
+poiPatternNote: |-
+  **Documented `--ref` POI Pattern for `ep02` (`backdrop_portrait_temperate_forest_mine`):** When `ep02` ("The P3X-412 Mining Camp") enters Stage 2c production, pass `.sg2-vault/drafts/backdrop_portrait_temperate_forest_left.png` via `--ref` to `npm run art:render` (`1024x1024`, `--background opaque`) to paint weathered timber ore-tipple scaffolding and corrugated iron mine sheds emerging from pine mist inside the upper-left/upper-right quadrants (`y=40..620`) while keeping the center column clear and banning readable signage (`flippable: true`).

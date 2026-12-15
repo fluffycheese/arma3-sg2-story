@@ -1,0 +1,17 @@
+id: backdrop_portrait_sgc_controlroom
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_controlroom.png
+mimeType: image/png
+sha256: 621c5e8c00a5c0679a29e5cf578fa2ba559c4f078373dccdcb0abaa92caacfbb
+zoneId: zone_sgc_gateroom
+flippable: false
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Pre-embarkation ramp facing the Gate (camera looking back toward rear wall, Control Room behind SG-2, washed in cyan Event Horizon bounce light):\nRight-gazing speakers (`sg2_hale`, `sg2_boone`) -> `backdrop_portrait_sgc_gateroom_left` (`receding rightward`)\nLeft-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_gateroom_right` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropId: 'backdrop_portrait_sgc_controlroom'` (active Gate) or `backdrop_portrait_sgc_controlroom_idle` (dormant Gate, `flippable: false`, centered slight oblique PA view) whenever `npc_hammond` or technicians speak over PA (`sgc_intercom`) from inside the Control Room.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty interior location plate inside the authentic 1997 Cheyenne Mountain SGC Control Room (Level 28 Operations Room) with zero people and zero silhouettes anywhere in frame. Standing eye-level 50mm-85mm view (strictly NO floor visible, subtle shallow depth-of-field background softening) from behind the empty supervisor and dialing station looking straight ahead (slightly oblique) toward the wide flat rectangular inward-slanted steel-mullioned blast-glass window flanked by heavy grey steel blast-shutter tracks, utilitarian flat light-to-mid-grey painted concrete walls, exposed grey steel conduit pipes, and recessed cool-white rectangular fluorescent ceiling panels of a grounded 1990s military operations bunker. Along the lower edge directly beneath the blast-glass window sits the angled dialing desk lined with boxy 1997 beige and grey CRT monitors displaying pure abstract cyan (#38bdf8) and amber (#f59e0b) waveform telemetry graphics (strictly zero readable words, zero letters, zero digits). Looking straight through the wide rectangular blast-glass window stands the monumental dark naquadah Stargate ring inside the grey concrete Gate Room beyond, with glowing warm amber chevrons (#f59e0b) and a blazing swirling cyan Event Horizon (#38bdf8) casting cool cyan highlights onto the slanted window glass and CRT monitor bezels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered 1990s military concrete, steel, and beige CRT plastic grit. Negative: no people, no technicians, no silhouettes, no office chairs blocking center face height, no floor visible, no curved sci-fi spaceship bridge, no glowing orange wall tubes, no readable text, no letters, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_briefing_stairs
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_briefing_stairs.png
+mimeType: image/png
+sha256: c61850208793baccae6edd92c20f34cd14ec259ee59fec1144364530c420d28a
+zoneId: zone_sgc_briefing
+flippable: false
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "`npc_hammond` -> `backdrop_portrait_sgc_briefing_head` (slight camera-left oblique, `receding rightward` for Right-gazing Hammond)\n`sg2_mercer`, `sg2_hale` -> `backdrop_portrait_sgc_briefing_window` (camera-left near Hammond's head-of-table end, `receding rightward` down the Gate Room observation window so Left-gazing Mercer looks toward Hammond out-of-frame left; shared window-wall seating for `sg2_hale`)\n`sg2_boone`, `sg2_sterling`, `sg2_talia` -> `backdrop_portrait_sgc_briefing_stairs` (`receding rightward` for Right-gazing Boone; shared stairwell-side seating for `sg2_sterling`, `sg2_talia`)\nOpposite-end guest presenter podium -> `backdrop_portrait_sgc_briefing_podium` (camera-right, `receding leftward`, `flippable: false`: opposite-end guest presenter podium facing General Hammond's office with recessed wall briefing screen and far-left corner spiral staircase descending downward to the Level 28 Control Room; native `receding leftward` match for Left-gazing presenters such as `sg2_sterling`, `sg2_talia`, `sg2_mercer`)"
+overrideNotes: |-
+  Orientation-locked canon room geometry (`flippable: false`); never set `backdropFlip: true`. Apply `backdropId: 'backdrop_portrait_sgc_briefing_podium'` via node/line override when a speaker presents from the opposite-end podium with the wall briefing screen and corner spiral staircase descending to Control Room behind them.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain Level 27 SGC Briefing Room with zero people and zero silhouettes anywhere in frame. Seated eye-level 50mm-85mm 3/4 oblique view from the upper Briefing Room landing cropped cleanly above waist level (strictly NO floor visible in foreground, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward (railing closer on left, receding diagonally rightward in natural two-point perspective). Across mid-to-lower frame runs the waist-high grey-steel tubular safety railing along the upper landing edge, and directly behind it the open grey-steel staircase strictly descends DOWNWARD step-by-step from the top landing at left-center down into the lower Level 28 Control Room landing below the bottom-right edge (top stair landing flush on the left, stair treads and angled handrail dropping sharply downward toward bottom-right, NEVER ascending upward). Backed at realistic standing human height by flat light-to-mid-grey painted concrete stairwell walls, a flush grey steel personnel door frame on the landing wall, exposed grey steel conduits, and bright recessed cool-white rectangular fluorescent ceiling panels overhead. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered painted steel and poured concrete texture. Negative: no people, no figures, no silhouettes, no stairs ascending upward, no upper flight rising toward ceiling, no mezzanine above, no floor visible, no high foreground table blocking frame, no dark orange submarine lighting, no amber bulkhead cage lamps, no readable words, no letters, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

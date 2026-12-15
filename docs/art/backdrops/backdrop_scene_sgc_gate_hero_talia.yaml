@@ -1,0 +1,18 @@
+id: backdrop_scene_sgc_gate_hero_talia
+kind: backdrop
+category: hero_scene
+status: locked
+r2Key: backdrops/scenes/sgc_gate_hero_talia.png
+mimeType: image/png
+sha256: c82eb1775454b0ee40563acb15fd98807511f2fec5288cda2c62010967013b08
+wave: Wave 1 Wide
+kit: Temperate Kit
+size: 1536x864
+renderSize: 1536x1024
+background: opaque
+workflowNotes: |-
+  Rather than relying on unconstrained multi-ref edits, synthesize the Stage (a) `1024x1024` ramp cluster from the erased Gate Room platform + all 4 locked `fullbody_*_temperate.png` cutouts (`Hale, Mercer, Talia, Boone`), harmonize via `art:render`, splice back into `1536x1024`, then scale proportionally to `1296x864` and share the identical outpainted `+120px` left/right concrete silo wings from Version A before exporting lossless `1536x864` (`16:9`).
+refSpec: |-
+  Pre-composited Gate Room squad guide (Stage (a) `1024x1024` cluster built from the erased Gate Room base + downsampled `.sg2-vault/character_refs/fullbody_{hale,mercer,talia,boone}_temperate.png`).
+prompt: |-
+  Seamless lighting-harmonization and painterly integration edit on the attached Cheyenne Mountain Gate Room reference image: keep 100% of the wide distant interior architecture, strictly windowless towering poured-concrete blast walls (strictly zero side observation windows or glass control booths anywhere), full empty steel-grating embarkation ramp, colossal blazing cyan-white Stargate Event Horizon (#38bdf8) with seven glowing amber chevrons (#f59e0b), exact camera framing (~22% distant top-of-ramp figure height), and the exact positions and appearances of all four operatives (Hale far-left, Mercer center-left, Talia of Abydos center-right in Slot 3, and Boone far-right) completely preserved. Focus on seamlessly integrating and relighting ONLY the third character from the left (Talia of Abydos: young Middle Eastern woman with warm golden-olive skin, center-parted dark brunette hair in a low nape bun, 100% uncovered face, weathered cuffed 1994 olive-drab field jacket with left-shoulder repair patch over an earth-brown woven Abydonian neck scarf and clean matte-black chest harness without a center-chest logo, olive BDU cargo trousers, compact crossbody hip satchel, right thigh holster, black combat boots, and BOTH hands completely empty at her sides) into the Gate Room environment: restore continuous swirling cyan-white Event Horizon light behind her shoulders and legs, soften thick black cutout ink outlines to match her three teammates' matte-painting brushwork, wrap intense cyan-white Event Horizon rim-backlight (#38bdf8) and subtle warm amber chevron edge highlights (#f59e0b) around her hair, scarf, jacket shoulders, and boots, deepen moody chiaroscuro front shadows (#0b0f14) to match Mercer and Boone's exact exposure, and cast natural dark contact shadows and wet cyan floor reflections directly beneath her boots on the steel-grating platform. Leave Hale, Mercer, and Boone 100% unchanged. Negative: no Sterling, no brown tweed jacket, no eyeglasses, no sandstone tablet, no handheld props, no rifle, no side observation windows, no upper-right glass booth, no scale or pose change, no thick cartoon sticker outlines, no HUD text, no watermarks.

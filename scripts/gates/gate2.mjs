@@ -4,6 +4,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadArtRegistry } from '../../src/assets/art-registry.ts';
 import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../../src/assets/render-music.ts';
 import {
   FORBIDDEN_VOICE_ACTOR_PATTERNS,
@@ -206,6 +207,41 @@ export function runGate2(ctx) {
     });
   }
 
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/art',
+    ext: '.yaml',
+    patterns: FORBIDDEN_ART_LIKENESS_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Art Registry Zero-Likeness',
+    formatMessage: (match, f) =>
+      `Forbidden likeness or impersonation phrase "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  const artDirExists = fs.existsSync(path.join(rootDir, 'docs/art'));
+  let artRegistry = null;
+  if (artDirExists) {
+    if (!fs.existsSync(path.join(rootDir, 'docs/art/README.md'))) {
+      addViolation(
+        GATE_NAME,
+        'Art Registry Schema Docs',
+        'docs/art/README.md',
+        'Missing schema documentation docs/art/README.md',
+      );
+    }
+    try {
+      artRegistry = loadArtRegistry(rootDir);
+    } catch (err) {
+      addViolation(
+        GATE_NAME,
+        'Art Registry YAML Schema',
+        'docs/art/',
+        err instanceof Error ? err.message : String(err),
+      );
+    }
+  }
+
   if (musicBibleContent) {
     scanLinesForPatterns({
       content: musicBibleContent,
@@ -291,7 +327,18 @@ export function runGate2(ctx) {
   }
 
   const nodes = Object.values(ep00Manifest.dialogueGraph?.nodes ?? {});
-  const referencedPortraits = collectIdsByKind(ep00Manifest.assetLock, 'portrait');
+  const assetLock = ep00Manifest.assetLock ?? {};
+
+  if (!artDirExists) {
+    addViolation(
+      GATE_NAME,
+      'Art Registry Directory',
+      'docs/art/',
+      'Missing structured art registry directory docs/art/',
+    );
+  }
+
+  const referencedPortraits = collectIdsByKind(assetLock, 'portrait');
   for (const node of nodes) {
     if (node.portraitId) referencedPortraits.add(node.portraitId);
   }
@@ -301,12 +348,69 @@ export function runGate2(ctx) {
         GATE_NAME,
         'Art Bible Portrait Parity',
         'docs/ART-BIBLE.md',
-        `Portrait "${portraitId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+        `Portrait "${portraitId}" from ${ep00DistRel} is not indexed in docs/ART-BIBLE.md`,
+      );
+    }
+    const profileEntry = artRegistry?.profileAssetsById.get(portraitId);
+    if (!profileEntry || profileEntry.asset.kind !== 'portrait') {
+      addViolation(
+        GATE_NAME,
+        'Art Registry Portrait Parity',
+        'docs/art/profiles/',
+        `Portrait "${portraitId}" from ${ep00DistRel} is missing from docs/art/profiles/*.yaml`,
+      );
+    } else if (assetLock[portraitId]) {
+      if (profileEntry.asset.r2Key && profileEntry.asset.r2Key !== assetLock[portraitId].r2Key) {
+        addViolation(
+          GATE_NAME,
+          'Art Registry Asset Lock Parity',
+          profileEntry.filePath,
+          `Portrait "${portraitId}" r2Key "${profileEntry.asset.r2Key}" mismatches ${ep00DistRel} ("${assetLock[portraitId].r2Key}")`,
+        );
+      }
+      if (profileEntry.asset.sha256 && profileEntry.asset.sha256 !== assetLock[portraitId].sha256) {
+        addViolation(
+          GATE_NAME,
+          'Art Registry Asset Lock Parity',
+          profileEntry.filePath,
+          `Portrait "${portraitId}" sha256 mismatches ${ep00DistRel}`,
+        );
+      }
+    }
+  }
+
+  const referencedCharacterRefs = collectIdsByKind(assetLock, 'character_ref');
+  for (const charRefId of [...referencedCharacterRefs].sort()) {
+    if (!artBibleContent.includes(`\`${charRefId}\``)) {
+      addViolation(
+        GATE_NAME,
+        'Art Bible Character Ref Parity',
+        'docs/ART-BIBLE.md',
+        `Character ref "${charRefId}" from ${ep00DistRel} is not indexed in docs/ART-BIBLE.md`,
+      );
+    }
+    const profileEntry = artRegistry?.profileAssetsById.get(charRefId);
+    if (!profileEntry || profileEntry.asset.kind !== 'character_ref') {
+      addViolation(
+        GATE_NAME,
+        'Art Registry Character Ref Parity',
+        'docs/art/profiles/',
+        `Character ref "${charRefId}" from ${ep00DistRel} is missing from docs/art/profiles/*.yaml`,
+      );
+    } else if (
+      profileEntry.asset.r2Key &&
+      profileEntry.asset.r2Key !== assetLock[charRefId].r2Key
+    ) {
+      addViolation(
+        GATE_NAME,
+        'Art Registry Asset Lock Parity',
+        profileEntry.filePath,
+        `Character ref "${charRefId}" r2Key "${profileEntry.asset.r2Key}" mismatches ${ep00DistRel} ("${assetLock[charRefId].r2Key}")`,
       );
     }
   }
 
-  const referencedBackdrops = collectIdsByKind(ep00Manifest.assetLock, 'backdrop');
+  const referencedBackdrops = collectIdsByKind(assetLock, 'backdrop');
   for (const node of nodes) {
     if (node.backdropId) referencedBackdrops.add(node.backdropId);
     for (const line of node.lines ?? []) {
@@ -319,12 +423,41 @@ export function runGate2(ctx) {
         GATE_NAME,
         'Art Bible Backdrop Parity',
         'docs/ART-BIBLE.md',
-        `Backdrop "${backdropId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+        `Backdrop "${backdropId}" from ${ep00DistRel} is not indexed in docs/ART-BIBLE.md`,
       );
+    }
+    const backdropEntry = artRegistry?.backdropsById.get(backdropId);
+    if (!backdropEntry) {
+      addViolation(
+        GATE_NAME,
+        'Art Registry Backdrop Parity',
+        'docs/art/backdrops/',
+        `Backdrop "${backdropId}" from ${ep00DistRel} is missing from docs/art/backdrops/*.yaml`,
+      );
+    } else if (assetLock[backdropId]) {
+      if (backdropEntry.backdrop.r2Key !== assetLock[backdropId].r2Key) {
+        addViolation(
+          GATE_NAME,
+          'Art Registry Asset Lock Parity',
+          backdropEntry.filePath,
+          `Backdrop "${backdropId}" r2Key "${backdropEntry.backdrop.r2Key}" mismatches ${ep00DistRel} ("${assetLock[backdropId].r2Key}")`,
+        );
+      }
+      if (
+        backdropEntry.backdrop.sha256 &&
+        backdropEntry.backdrop.sha256 !== assetLock[backdropId].sha256
+      ) {
+        addViolation(
+          GATE_NAME,
+          'Art Registry Asset Lock Parity',
+          backdropEntry.filePath,
+          `Backdrop "${backdropId}" sha256 mismatches ${ep00DistRel}`,
+        );
+      }
     }
   }
 
-  const referencedMusicTracks = collectIdsByKind(ep00Manifest.assetLock, 'music_track');
+  const referencedMusicTracks = collectIdsByKind(assetLock, 'music_track');
   for (const trackId of [...referencedMusicTracks].sort()) {
     if (!musicBibleContent.includes(`\`${trackId}\``)) {
       addViolation(
@@ -336,15 +469,41 @@ export function runGate2(ctx) {
     }
   }
 
-  const referencedVideoClips = collectIdsByKind(ep00Manifest.assetLock, 'video_clip');
+  const referencedVideoClips = collectIdsByKind(assetLock, 'video_clip');
   for (const videoId of [...referencedVideoClips].sort()) {
     if (!artBibleContent.includes(`\`${videoId}\``)) {
       addViolation(
         GATE_NAME,
         'Art Bible Video Clip Parity',
         'docs/ART-BIBLE.md',
-        `Video clip "${videoId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+        `Video clip "${videoId}" from ${ep00DistRel} is not indexed in docs/ART-BIBLE.md`,
       );
+    }
+    const videoEntry = artRegistry?.videoMastersById.get(videoId);
+    if (!videoEntry) {
+      addViolation(
+        GATE_NAME,
+        'Art Registry Video Clip Parity',
+        'docs/art/shotlists/',
+        `Video clip "${videoId}" from ${ep00DistRel} is missing from docs/art/shotlists/*.yaml`,
+      );
+    } else if (assetLock[videoId]) {
+      if (videoEntry.master.r2Key !== assetLock[videoId].r2Key) {
+        addViolation(
+          GATE_NAME,
+          'Art Registry Asset Lock Parity',
+          videoEntry.filePath,
+          `Video clip "${videoId}" r2Key "${videoEntry.master.r2Key}" mismatches ${ep00DistRel} ("${assetLock[videoId].r2Key}")`,
+        );
+      }
+      if (videoEntry.master.sha256 !== assetLock[videoId].sha256) {
+        addViolation(
+          GATE_NAME,
+          'Art Registry Asset Lock Parity',
+          videoEntry.filePath,
+          `Video clip "${videoId}" sha256 mismatches ${ep00DistRel}`,
+        );
+      }
     }
   }
 }

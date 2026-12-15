@@ -173,6 +173,30 @@ describe('audit-gates runner, --gate filtering, and --json output', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('catches likeness violations and missing schema README inside docs/art/ in Gate 2', () => {
+    const tmpDir = createMinimalValidFixtureRoot();
+    try {
+      const backdropsDir = path.join(tmpDir, 'docs/art/backdrops');
+      fs.mkdirSync(backdropsDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(backdropsDir, 'backdrop_bad.yaml'),
+        'id: backdrop_bad\nkind: backdrop\ncategory: portrait_backdrop\nstatus: locked\nr2Key: backdrops/portrait/bad.png\nprompt: Looks like Richard Dean Anderson\n',
+        'utf8',
+      );
+      const failing = runAuditGates({
+        rootDir: tmpDir,
+        gates: [2],
+        skipSiblingCheck: true,
+      });
+      assert.equal(failing.passed, false);
+      const rules = new Set(failing.violations.map((v) => v.rule));
+      assert.ok(rules.has('Art Registry Zero-Likeness'));
+      assert.ok(rules.has('Art Registry Schema Docs'));
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('precommit Gate 1 subset checks', () => {

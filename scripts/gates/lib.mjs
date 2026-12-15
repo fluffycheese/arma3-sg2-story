@@ -38,6 +38,7 @@ export function isPermanentMarkdownDoc(relPath) {
   return (
     normalized.startsWith('docs/adr/') ||
     normalized.startsWith('docs/agents/') ||
+    normalized.startsWith('docs/art/') ||
     normalized.startsWith('docs/episodes/')
   );
 }

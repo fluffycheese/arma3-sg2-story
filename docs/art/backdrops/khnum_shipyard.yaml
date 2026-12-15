@@ -1,0 +1,11 @@
+id: khnum_shipyard
+kind: backdrop
+category: showcase_16_9
+status: locked
+r2Key: backdrops/khnum_shipyard.png
+mimeType: image/png
+size: 1376x768
+background: opaque
+placement: "`ep10` (\"Obelisk Triad\") & Season 1 4-to-2 Finale anchor"
+visualComposition: |-
+  `16:9` sweeping high-angle volcanic cavern dockyard on P9X-777 lit from below by molten orange-gold lava rivers and industrial work lamps. Two monumental pyramidal Ha'tak motherships hang suspended inside steel dry-dock cradles linked by crackling amber lightning arcing from three glowing Pre-Ra Relay Obelisks. On the dark obsidian ledge at right foreground stands **Lord Khnum** (`vis_khnum`) overlooking his fleet with ornate ram-headed helmet and staff weapon.

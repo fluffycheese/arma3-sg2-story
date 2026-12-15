@@ -1,0 +1,18 @@
+id: backdrop_portrait_abydos_dunes_left
+kind: backdrop
+category: portrait_backdrop
+status: pre_staged
+r2Key: backdrops/portrait/abydos_dunes_left.png
+mimeType: image/png
+sha256: 7ad4ec9480d2d38baf25d6bad55fd03fdae10e735a4380b276993825e6981f71
+zoneId: zone_abydos_dunes
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Generic desert travel pair:\nRight-gazing / camera-left ridge -> `backdrop_portrait_abydos_dunes_left` (`receding rightward`)\nLeft-gazing / camera-right ridge -> `backdrop_portrait_abydos_dunes_right` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropFlip: true` whenever an opposite-gazing speaker uses `_left` or `_right`. Apply `backdropId: 'backdrop_portrait_abydos_dunes_pyramid'` (`--ref` POI variant, base `receding rightward` with Great Pyramid off-center right) for `ep01` Great Pyramid perimeter beats, adding `backdropFlip: true` for Left-gazing speakers so the pyramid stays in front of their look-room.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty exterior off-world desert location plate on Abydos with zero people, zero pyramids, and strictly zero readable text anywhere in frame. Standing eye-level 50mm-85mm portrait view cropped above flat ground plane (strictly NO flat foreground sand floor visible, subtle shallow depth-of-field background softening), camera positioned on a wind-carved ridge crest looking diagonally rightward (closer golden-ochre dune crest rising on left, receding diagonally rightward across layered wind-rippled desert dunes and sculpted sandstone mesa ridges toward a distant rightward horizon). Vast bright dusty desert sky overhead washed in warm amber sunlight (#f59e0b) fading into pale cyan-blue horizon haze (#38bdf8), with sweeping sculpted dune contours and layered sandstone ridges filling lower-to-mid frame at natural human eye-level scale. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, crisp wind-rippled sand cross-hatching. Negative: no people, no Jaffa, no gliders, no silhouettes, no pyramids, no flat foreground dirt floor, no symmetrical centered rock spire, no readable text, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

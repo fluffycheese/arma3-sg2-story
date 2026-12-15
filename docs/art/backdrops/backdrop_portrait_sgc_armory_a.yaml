@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_armory_a
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_armory_a.png
+mimeType: image/png
+sha256: a6287cd050d4f1226677b507edb3944478b8e6daa190087ea2e6499614d32872
+zoneId: zone_sgc_armory
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "2 plates -> 4 framings:\n`sg2_boone`, `sg2_mercer` -> `backdrop_portrait_sgc_armory_a` (base `receding rightward`; native match for Right-gazing Boone, flip for Left-gazing Mercer)\n`sg2_hale`, `sg2_sterling`, `sg2_talia` -> `backdrop_portrait_sgc_armory_b` (base `receding leftward`; native match for Left-gazing Sterling/Talia, flip for Right-gazing Hale)"
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `armory_a` or Right-gazing speakers on `armory_b` so speakers keep open look-room and face across weapon cages or workbenches.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain SGC subterranean Armory gear locker room with zero people and strictly zero stenciled letters, numbers, or labels anywhere in frame. Close-medium standing eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward down a continuous Armory rack-and-locker wall (closer cage edge on left, receding diagonally rightward in natural two-point perspective). Floor-standing full-height heavy diamond-mesh grey steel tactical storage cages extend continuously from near ceiling conduits past the bottom edge of frame, holding racked matte-black compact military sci-fi prop silhouettes (bullpup and tactical field-carbine profiles) locked inside at realistic human arm-reach height, directly flanked further right by matching full-height olive-green military steel storage lockers with top louver vents and chest-height handles extending unbroken past the bottom edge of frame (grounded solidly on the unseen floor below, NEVER stacked or floating above cages), against flat light-to-mid-grey painted concrete walls and exposed grey steel conduits under bright cool-white industrial rectangular fluorescent ceiling panels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered steel and poured concrete texture. Negative: no people, no soldiers, no silhouettes, no floor visible, no arched submarine tunnel, no floating lockers stacked above cages, no symmetrical hallway, no dark orange submarine lighting, no amber bulkhead cage lamps, no readable text, no stenciled letters, no numbers, no decals, no placards, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

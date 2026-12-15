@@ -1,0 +1,100 @@
+id: vis_mercer
+characterName: Major Callum "Cal" Mercer
+unitId: sg2_mercer
+voiceProfileId: vp_mercer
+castingTier: regular
+cultureVisualId: visual_sgc_usaf
+vaultStatus: |-
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_mercer.png`, `character_refs/fullbody_mercer_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_mercer_desert.png`, `character_refs/fullbody_mercer_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_mercer_arctic.png`, `character_refs/fullbody_mercer_arctic.png`)
+layer1Identity: |-
+  Caucasian male, late 30s to early 40s (`38-44`), lean athletic build, strong weathered jawline, short-cropped slightly tousled dark brown hair with **distinct salt-and-pepper silvering at the temples** and sideburns; creased expressive brow, steady blue-grey eyes with faint crow's feet, rugged short salt-and-pepper stubble beard, composed wry half-smirk conveying dry CSAR calm under fire.
+layer2Overrides: |-
+  Crisp, newly issued solid unpatterned **dark flat olive-green (`#3D4A30`) SGC cotton-ripstop BDU jacket** with neat short fold/stand collar over a dark olive crewneck tee, covered front button placket, twin upper-arm flap pockets, **Left sleeve = subdued circular `SGC` winged-sword patch**, and **Right sleeve = subdued circular `SG-2` unit patch**; unified **matte charcoal-black Cordura tactical vest (`#1C2126`)** with matching charcoal-black dual chest magazine pouches and shoulder buckles; **single-ear black tactical comms headset** worn over left ear with curved boom mic crossing lower cheek and cable tucked down into collar.
+composableFormula: |-
+  [vis_mercer Layer 1 Identity] + [Selected Kit: kit_temperate_green / kit_desert_recon / kit_on_base_blue / kit_arctic / kit_black_ops / kit_service_formal / kit_off_duty + M4A1 or FN P90] + [Neutral-Lit Cutout / Environmental Scene Lighting]
+turnaroundPrompt: |-
+  3:2 horizontal turnaround sheet on a flat neutral bunker-grey (#172130) background in gritty inked graphic-novel illustration style with bold charcoal ink outlines and clean cel-shading. Left two-thirds: full-body front, three-quarter, and side-profile views of [vis_mercer Layer 1 Identity] wearing [Selected Kit] with combat boots and single-ear comms headset. Right third: three head-and-shoulders expression insets (composed wry half-smirk, focused tactical command, quiet guarded concern). Even studio lighting, consistent height and proportions across all views, zero HUD text or watermarks.
+assets:
+  - id: portrait_mercer
+    kind: portrait
+    status: locked
+    wave: Wave 1
+    kit: kit_temperate_green
+    r2Key: portraits/portrait_mercer.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    promptLabel: Ready-to-Paste `1:1` Portrait Prompt (`portrait_mercer` | Neutral-Lit Cutout Standard)
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero CRT monitor, zero concrete bunker wall, zero cast shadow). Late-30s to early-40s American Air Force special tactics major, strong weathered jaw, short tousled dark brown hair with salt-and-pepper temples, steady blue-grey eyes, rugged short salt-and-pepper stubble, wry understated half-smirk. Wearing a crisp newly issued solid unpatterned dark flat olive-green (#3D4A30) SGC BDU field jacket with neat short fold/stand collar over a dark olive crewneck tee, covered front placket, subdued circular SGC winged-sword patch on left sleeve, matte charcoal-black Cordura tactical vest (#1C2126) with matching black front magazine pouches and shoulder buckles, and a single-ear black tactical comms headset with curved boom microphone. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading with cross-hatched shadow grit, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT rim wash or orange environmental casts. Negative: no camouflage mottling, no weathered stains, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.
+  - id: fullbody_mercer_temperate
+    kind: character_ref
+    status: locked
+    wave: Wave 1
+    kit: kit_temperate_green
+    r2Key: character_refs/fullbody_mercer_temperate.png
+    mimeType: image/png
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_mercer.png
+    refNote: |-
+      Pass `--ref` pointing to approved `portrait_mercer` via same `ART-DIRECTOR` `send_message` continuation; render with `--background transparent --size 1024x1536`.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background (zero background scenery, zero cast floor shadow). Match the exact facial geometry, short tousled dark brown hair with salt-and-pepper temples, steady blue-grey eyes, rugged salt-and-pepper stubble, wry understated half-smirk, and single-ear black tactical comms headset with curved boom mic from the attached Pass 1 portrait reference. Standing centered in calm command poise wearing a crisp newly issued solid unpatterned dark flat olive-green (#3D4A30) SGC temperate BDU jacket and matching solid #3D4A30 cargo trousers with neat short fold/stand collar over dark olive crewneck tee, covered front button placket, twin upper-arm flap pockets, Left sleeve = subdued circular SGC winged-sword patch, Right sleeve = subdued circular SG-2 unit patch, bloused trousers tucked into clean matte black lace-up tactical combat boots, matte charcoal-black Cordura tactical vest (#1C2126) with matching black dual chest magazine pouches and black rigger belt, tactical drop-leg holster holding a holstered Beretta M9 on right thigh, and an HK MP5A3 slung cleanly at low ready across the front. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading with cross-hatched fabric grit, balanced neutral studio comic key lighting with zero baked cyan CRT or orange environmental color casts. Negative: no camouflage print, no mottled wash, no background room, no floor shadow, no cropped head or boots, no baked-in HUD text, no watermarks, no photorealism, no flat cartoon vector.
+  - id: portrait_mercer_desert
+    kind: portrait
+    status: pre_staged
+    wave: Wave 2
+    kit: kit_desert_recon
+    r2Key: portraits/portrait_mercer_desert.png
+    mimeType: image/png
+    sha256: 4bcc33a3bcbc4e1df2c191b655509e288f0c827c55976846e3f4d5e0767288e3
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portrait_mercer.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated on a fully transparent alpha background (zero background scenery, zero cast shadow). Match the exact facial geometry, tousled dark brown hair with salt-and-pepper temples, steady blue-grey eyes, short stubble, wry half-smirk, and single-ear black left comms headset with boom mic from the attached portrait reference (100% uncovered face and hair, zero helmet, zero mask). Wearing a classic 1990s US 3-color Desert Camo (DCU) ripstop BDU field jacket (Left sleeve = subdued circular SGC winged-sword patch, Right sleeve = subdued circular SG-2 unit patch) under a matte charcoal-black tactical vest with dual chest pouches, tan shemagh and dust goggles worn loosely around the neck ONLY, hands-free bust framing. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading, balanced neutral studio comic key lighting with zero baked environmental casts. Negative: no helmet, no goggles over eyes, no mask, no handheld props, no background room, no baked-in HUD text, no watermarks, no photorealism.
+  - id: fullbody_mercer_desert
+    kind: character_ref
+    status: pre_staged
+    wave: Wave 2
+    kit: kit_desert_recon
+    r2Key: character_refs/fullbody_mercer_desert.png
+    mimeType: image/png
+    sha256: 96b080112ef213c63b0a110c6143583f7d5c19330ddd9554e6bb3811e46769aa
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portrait_mercer_desert.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact face, salt-and-pepper temples, left comms headset, and uncovered head from the attached portrait reference. Wearing a 1990s US 3-color Desert Camo (DCU) BDU jacket and matching cargo trousers (Left sleeve = SGC patch, Right sleeve = SG-2 patch) tucked into desert tan lace-up combat boots, matte charcoal-black/tan tactical vest with dual chest pouches, loose neck shemagh/goggles around collar ONLY, right drop-leg holstered Beretta M9, and an HK MP5A3 slung cleanly at low ready across his chest. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no helmet, no face mask, no background scenery, no floor shadow, no cropped boots, no HUD text, no watermarks.
+  - id: portrait_mercer_arctic
+    kind: portrait
+    status: pre_staged
+    wave: Wave 3
+    kit: kit_arctic
+    r2Key: portraits/portrait_mercer_arctic.png
+    mimeType: image/png
+    sha256: 089bc2e39441413bbafb02559f1f5e37fc70f873b608da3785cbe43174285e41
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portrait_mercer.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated on a fully transparent alpha background (zero background scenery, zero cast shadow). Match the exact face, salt-and-pepper temples, wry half-smirk, and left-ear black comms headset with boom mic from the attached portrait reference (face, hairline, and headset 100% uncovered, zero helmet, zero balaclava, zero goggles). Wearing an insulated white and slate-grey alpine winter parka with frost-rimmed hood pushed cleanly back behind his shoulders/collar over subdued SGC/SG-2 upper-sleeve patches and a matte charcoal-black tactical vest with dual chest pouches, hands-free bust framing. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting with zero cyan/amber environmental wash. Negative: no hood over head, no balaclava, no goggles, no helmet, no background wall, no HUD text, no watermarks.
+  - id: fullbody_mercer_arctic
+    kind: character_ref
+    status: pre_staged
+    wave: Wave 3
+    kit: kit_arctic
+    r2Key: character_refs/fullbody_mercer_arctic.png
+    mimeType: image/png
+    sha256: 1205727d71672fffca9605bb47b2fb712b12b7b40338415e898c4915f96904c8
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portrait_mercer_arctic.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, salt-and-pepper hair, and left-ear comms headset from the attached portrait reference. Wearing an insulated white and slate-grey alpine parka with frost-rimmed hood pushed back behind shoulders/collar beneath a matte charcoal-black tactical vest with dual chest pouches, snow-camo overwhite/slate thermal cargo trousers, insulated winter combat boots, right drop-leg holstered Beretta M9, and an HK MP5A3 slung cleanly at low ready. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no hood up, no helmet, no balaclava, no goggles over eyes, no background scenery, no floor shadow, no cropped boots, no HUD text.

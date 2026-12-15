@@ -1,0 +1,11 @@
+id: hero_gate_room
+kind: backdrop
+category: showcase_16_9
+status: locked
+r2Key: backdrops/hero_gate_room.png
+mimeType: image/png
+size: 1376x768
+background: opaque
+placement: Primary **SGC Hub** showcase & `ep00` Gate Room anchor
+visualComposition: |-
+  `16:9` wide angle looking toward the Stargate mounted in reinforced concrete. Blazing cyan-white swirling Event Horizon (`#38bdf8`) illuminates the steel grating embarkation ramp and wet concrete floor, framed by warm glowing amber chevrons, hanging conduit cables, and warm tungsten light inside the elevated glass Control Room on upper right. Four armed SGC operatives in olive BDUs, black vests, SGC sleeve patches, and M4 carbines march purposefully up the ramp into the wormhole.

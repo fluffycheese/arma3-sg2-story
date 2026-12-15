@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_infirmary_a
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_infirmary_a.png
+mimeType: image/png
+sha256: 4724516027842712041691d0f9bff0f39aba9d456d3e993f89e5ff0536e6c9fc
+zoneId: zone_sgc_infirmary
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "3 plates -> 6 framings:\n`npc_fraiser` -> `backdrop_portrait_sgc_infirmary_c` (`receding rightward`, native match for Right-gazing Fraiser)\n`sg2_mercer`, `sg2_sterling`, `sg2_talia` -> `backdrop_portrait_sgc_infirmary_a` (base `receding rightward`; flip via `backdropFlip: true` for Left-gazing speakers)\n`sg2_boone`, `sg2_hale` -> `backdrop_portrait_sgc_infirmary_b` (base `receding leftward`; flip via `backdropFlip: true` for Right-gazing speakers)"
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override whenever a Left-gazing speaker (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) pairs with `receding rightward` `_a`/`_c`, or a Right-gazing speaker (`sg2_boone`, `sg2_hale`, `npc_fraiser`) pairs with `receding leftward` `_b`, and during reverse-angle exam bay cuts.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain SGC subterranean Infirmary bay with zero people and strictly zero readable text, letters, or numbers anywhere in frame. Close-medium standing eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward (near foreground bay edge closer on left, receding diagonally rightward down the exam bay in natural two-point perspective). On the closer left stands a full-height pale blue-green hospital privacy curtain hanging from a ceiling track cleanly past the bottom edge of frame alongside a wheeled brushed-stainless IV pole (clear saline IV pouch at natural human head height, steel pole extending past bottom edge), opening diagonally rightward along bright painted off-white and light-grey cinderblock clinical bunker walls with brushed stainless grab rails and recessed hospital wall outlets under bright cool-white rectangular fluorescent ceiling panels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, clean sterile 1990s military clinic texture. Negative: no people, no doctors, no patients, no silhouettes, no floor visible, no wide-angle room shot, no symmetrical front-on hallway, no dark orange lighting, no amber bulkhead cage lamps, no readable text, no letters, no digits, no numbers, no wall charts, no signage, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

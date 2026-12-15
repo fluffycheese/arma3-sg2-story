@@ -1,0 +1,20 @@
+id: backdrop_portrait_temperate_forest_left
+kind: backdrop
+category: portrait_backdrop
+status: pre_staged
+r2Key: backdrops/portrait/temperate_forest_left.png
+mimeType: image/png
+sha256: f15f3cf4e162fc564877c7d6f9b78a33110509d71effd5f31412c36d2b9a33c0
+zoneId: zone_temperate_forest
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Generic forest travel pair:\nRight-gazing / trail-left -> `backdrop_portrait_temperate_forest_left` (`receding rightward`)\nLeft-gazing / trail-right -> `backdrop_portrait_temperate_forest_right` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropFlip: true` whenever an opposite-gazing speaker uses `_left`, `_right`, or future POI plates. For `ep02` (P3X-412 mining camp), render `backdrop_portrait_temperate_forest_mine` via `--ref` to `_left` or `_right` so weathered timber mine framing emerges from pine mist, and bind via node/line `backdropId` + `backdropFlip`.
+poiPatternNote: |-
+  **Documented `--ref` POI Pattern for `ep02` (`backdrop_portrait_temperate_forest_mine`):** When `ep02` ("The P3X-412 Mining Camp") enters Stage 2c production, pass `.sg2-vault/drafts/backdrop_portrait_temperate_forest_left.png` via `--ref` to `npm run art:render` (`1024x1024`, `--background opaque`) to paint weathered timber ore-tipple scaffolding and corrugated iron mine sheds emerging from pine mist inside the upper-left/upper-right quadrants (`y=40..620`) while keeping the center column clear and banning readable signage (`flippable: true`).
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty off-world exterior Pacific-Northwest temperate conifer forest plate with zero people, zero buildings, and strictly zero readable text anywhere in frame. Standing eye-level 50mm-85mm portrait view cropped cleanly above ground level (strictly NO flat dirt foreground floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned slightly camera-left shooting diagonally rightward (closer towering weathered Douglas-fir trunk and mossy slate-grey granite boulder on left, receding diagonally rightward through deep misty conifer forest). Waist-high dense woodland fern undergrowth and moss-draped rocks extend cleanly past the bottom edge of frame at realistic human scale, opening diagonally rightward into cool overcast cyan-blue forest fog (#38bdf8) laced with warm afternoon amber sunbeams (#f59e0b) filtering between tall pine trunks. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, crisp bark, fern, and moss cross-hatching. Negative: no people, no soldiers, no locals, no silhouettes, no buildings, no flat dirt foreground floor, no symmetrical centered path, no readable text, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

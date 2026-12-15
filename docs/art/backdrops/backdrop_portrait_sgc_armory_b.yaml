@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_armory_b
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_armory_b.png
+mimeType: image/png
+sha256: d4176f8cddfcaf1a1ab9c303d1d0d2f80a166d49206eb0aa486e357bd39ccd7a
+zoneId: zone_sgc_armory
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "2 plates -> 4 framings:\n`sg2_boone`, `sg2_mercer` -> `backdrop_portrait_sgc_armory_a` (base `receding rightward`; native match for Right-gazing Boone, flip for Left-gazing Mercer)\n`sg2_hale`, `sg2_sterling`, `sg2_talia` -> `backdrop_portrait_sgc_armory_b` (base `receding leftward`; native match for Left-gazing Sterling/Talia, flip for Right-gazing Hale)"
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `armory_a` or Right-gazing speakers on `armory_b` so speakers keep open look-room and face across weapon cages or workbenches.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain SGC subterranean Armory workbench bay with zero people and strictly zero readable text, letters, or digits anywhere in frame. Distinct standing eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-right shooting diagonally leftward along a completely different wall (closer bench and pegboard on right, receding diagonally leftward in natural two-point perspective). Along the lower frame edge at realistic waist height sits a heavy brushed-steel Armory gear-prep workbench carrying stacked unmarked matte-black tactical equipment cases and a boxy 1997 beige-grey diagnostic oscilloscope displaying a pure glowing cyan (#38bdf8) sine-wave trace only (strictly zero text, zero digits, zero dial markings), backed at natural chest-to-eye arm reach by a dark perforated steel tool pegboard holding full-scale steel wrenches, screwdrivers, and calipers receding leftward past flat light-to-mid-grey painted concrete walls and exposed grey steel conduit pipes under bright neutral-cool industrial rectangular fluorescent ceiling panels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered steel and concrete grit. Negative: no people, no figures, no silhouettes, no floor visible, no arched tunnel, no floating cabinets above cages, no symmetrical front-on hallway view, no dark orange lighting, no amber bulkhead cage lamps, no readable text, no letters, no digits, no stencils, no labels, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.
