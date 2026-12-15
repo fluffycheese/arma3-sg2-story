@@ -12,7 +12,7 @@ export const scene1bControlroomNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_controlroom',
     kind: 'narrative',
     speaker: 'vp_sterling',
-    portraitId: 'portrait_sterling',
+    portraitId: 'portrait_sterling_onbase',
     backdropId: 'backdrop_portrait_sgc_controlroom_idle',
     lines: [
       ep00Line(
@@ -26,7 +26,7 @@ export const scene1bControlroomNodes: Record<string, DialogueNodeSpec> = {
         'ep00_l014',
         'vp_sterling',
         'Dr. Jules Sterling',
-        'Sadly, Quartermaster Davis strapped Kevlar straight across my tweed pocket and bent my best Waterman gold nib.',
+        "During yesterday's kit fitting, Quartermaster Davis strapped Kevlar straight across my tweed pocket and bent my best Waterman gold nib.",
         'Fussy, faintly indignant academic complaint.',
       ),
       ep00Line(
@@ -52,7 +52,7 @@ export const scene1bControlroomNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_controlroom',
     kind: 'player_lanes',
     speaker: 'vp_mercer',
-    portraitId: 'portrait_mercer',
+    portraitId: 'portrait_mercer_onbase',
     backdropId: 'backdrop_portrait_sgc_controlroom_idle',
     lines: [
       ep00Line(
@@ -68,18 +68,96 @@ export const scene1bControlroomNodes: Record<string, DialogueNodeSpec> = {
         id: 'ep00_c_ctrl_sardonic',
         label: 'Sardonic: "Preferably not written in bent fountain pen on someone\'s priceless stone tablet, Jules."',
         lane: 'sardonic',
-        nextNodeId: 'ep00_controlroom_react_sardonic',
+        nextNodeId: 'ep00_controlroom_say_sardonic',
       },
       {
         id: 'ep00_c_ctrl_diplomatic',
         label: 'Diplomatic: "Glad you and Simon hit it off. Good brains keep teams alive out there."',
         lane: 'diplomatic',
-        nextNodeId: 'ep00_controlroom_react_diplomatic',
+        nextNodeId: 'ep00_controlroom_say_diplomatic',
       },
       {
         id: 'ep00_c_ctrl_pragmatic',
         label: 'Pragmatic: "Memorize the Gate glyphs, stash a spare pen, and follow Boone\'s boots."',
         lane: 'pragmatic',
+        nextNodeId: 'ep00_controlroom_say_pragmatic',
+      },
+    ],
+  },
+
+  ep00_controlroom_say_sardonic: {
+    id: 'ep00_controlroom_say_sardonic',
+    sceneId: 'scene_1b_controlroom',
+    zoneId: 'zone_sgc_controlroom',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+    lines: [
+      ep00Line(
+        'ep00_l078',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        "Preferably not written in bent fountain pen on someone's priceless stone tablet, Jules.",
+        'Dry deadpan teasing beside the Control Room glass.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_ctrl_say_sardonic_to_react',
+        label: "Hear Dr. Sterling's reply",
+        nextNodeId: 'ep00_controlroom_react_sardonic',
+      },
+    ],
+  },
+
+  ep00_controlroom_say_diplomatic: {
+    id: 'ep00_controlroom_say_diplomatic',
+    sceneId: 'scene_1b_controlroom',
+    zoneId: 'zone_sgc_controlroom',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+    lines: [
+      ep00Line(
+        'ep00_l079',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        'Glad you and Simon hit it off. Good brains keep teams alive out there.',
+        'Warm, genuine command encouragement.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_ctrl_say_diplomatic_to_react',
+        label: "Hear Dr. Sterling's reply",
+        nextNodeId: 'ep00_controlroom_react_diplomatic',
+      },
+    ],
+  },
+
+  ep00_controlroom_say_pragmatic: {
+    id: 'ep00_controlroom_say_pragmatic',
+    sceneId: 'scene_1b_controlroom',
+    zoneId: 'zone_sgc_controlroom',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+    lines: [
+      ep00Line(
+        'ep00_l080',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        "Memorize the Gate glyphs, stash a spare pen, and follow Boone's boots.",
+        'Crisp, grounded pre-deployment pointer.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_ctrl_say_pragmatic_to_react',
+        label: "Hear Dr. Sterling's reply",
         nextNodeId: 'ep00_controlroom_react_pragmatic',
       },
     ],
@@ -91,14 +169,14 @@ export const scene1bControlroomNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_controlroom',
     kind: 'narrative',
     speaker: 'vp_sterling',
-    portraitId: 'portrait_sterling',
+    portraitId: 'portrait_sterling_onbase',
     backdropId: 'backdrop_portrait_sgc_controlroom_idle',
     lines: [
       ep00Line(
         'ep00_l066',
         'vp_sterling',
         'Dr. Jules Sterling',
-        "I wouldn't ruin an ancient stone tablet with ink, Major. That's why I packed archival graphite pencils inside my vest.",
+        "I wouldn't ruin an ancient stone tablet with ink, Major. That's why I packed archival graphite pencils in my field satchel.",
         'Quick, defensive-playful archaeologist banter with a boyish grin.',
       ),
     ],
@@ -117,7 +195,7 @@ export const scene1bControlroomNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_controlroom',
     kind: 'narrative',
     speaker: 'vp_sterling',
-    portraitId: 'portrait_sterling',
+    portraitId: 'portrait_sterling_onbase',
     backdropId: 'backdrop_portrait_sgc_controlroom_idle',
     lines: [
       ep00Line(
@@ -143,15 +221,15 @@ export const scene1bControlroomNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_controlroom',
     kind: 'narrative',
     speaker: 'vp_sterling',
-    portraitId: 'portrait_sterling',
+    portraitId: 'portrait_sterling_onbase',
     backdropId: 'backdrop_portrait_sgc_controlroom_idle',
     lines: [
       ep00Line(
         'ep00_l068',
         'vp_sterling',
         'Dr. Jules Sterling',
-        "I've already sketched all thirty-nine constellation symbols twice, Major, and my spare fountain pen is tucked right behind my radio.",
-        'Eager, fast-talking academic readiness tapping his vest pocket.',
+        "I've already sketched all thirty-nine constellation symbols twice, Major, and my spare fountain pen is stowed inside my field satchel.",
+        'Eager, fast-talking academic readiness tapping his leather notebook.',
       ),
     ],
     choices: [

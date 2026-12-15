@@ -1,0 +1,21 @@
+id: backdrop_portrait_sgc_commissary_a
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_commissary_a.png
+mimeType: image/png
+sha256: 73d40bd5508ff0555c6cf68c950df416a6e6cf22eaa145b11bac53f2c19997bf
+zoneId: zone_sgc_commissary
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: |-
+  2 plates -> 4 framings:
+  Right-gazing speakers (`sg2_hale`, `sg2_boone`, `npc_hammond`, `npc_fraiser`) -> `backdrop_portrait_sgc_commissary_a` (`receding rightward`, native match)
+  Left-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_commissary_b` (`receding leftward`, native match); apply `backdropFlip: true` for reverse cuts.
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `commissary_a` or Right-gazing speakers on `commissary_b` so speakers keep open look-room across the mess hall.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain SGC subterranean Commissary mess hall with zero people and strictly zero readable text, letters, numbers, or signage anywhere in frame. Eye-level / seated-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward across the dining bay toward the serving line in natural two-point perspective (closer painted concrete column on left, receding diagonally rightward). Framed along the left-to-mid background stands a light-to-mid-grey painted poured-concrete bunker structural column and concrete wall under bright recessed cool-white rectangular industrial fluorescent ceiling panels, opening diagonally rightward toward a brushed stainless-steel 1990s cafeteria serving counter, angled clear-glass sneeze-guard shield, polished chrome tray slide rail, and plain unmarked brushed-stainless beverage dispensers with blank silver taps (strictly zero brand logos, zero menu boards, zero printed labels), with the upper back edges of utilitarian 1990s formica laminate dining tables visible low at the lower periphery without blocking center-bottom bust space. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, clean weathered stainless steel and poured concrete texture. Negative: no people, no diners, no cooks, no silhouettes, no floor visible, no menu boards, no exit signs, no readable letters, no digits, no numbers, no brand logos, no dark orange submarine lighting, no amber bulkhead cage lamps, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

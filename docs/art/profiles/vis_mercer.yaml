@@ -5,7 +5,7 @@ voiceProfileId: vp_mercer
 castingTier: regular
 cultureVisualId: visual_sgc_usaf
 vaultStatus: |-
-  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_mercer.png`, `character_refs/fullbody_mercer_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_mercer_desert.png`, `character_refs/fullbody_mercer_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_mercer_arctic.png`, `character_refs/fullbody_mercer_arctic.png`)
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_mercer.png`, `character_refs/fullbody_mercer_temperate.png`, `portraits/portrait_mercer_onbase.png`, `character_refs/fullbody_mercer_onbase.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_mercer_desert.png`, `character_refs/fullbody_mercer_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_mercer_arctic.png`, `character_refs/fullbody_mercer_arctic.png`)
 layer1Identity: |-
   Caucasian male, late 30s to early 40s (`38-44`), lean athletic build, strong weathered jawline, short-cropped slightly tousled dark brown hair with **distinct salt-and-pepper silvering at the temples** and sideburns; creased expressive brow, steady blue-grey eyes with faint crow's feet, rugged short salt-and-pepper stubble beard, composed wry half-smirk conveying dry CSAR calm under fire.
 layer2Overrides: |-
@@ -98,3 +98,35 @@ assets:
     - portrait_mercer_arctic.png
     prompt: |-
       Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, salt-and-pepper hair, and left-ear comms headset from the attached portrait reference. Wearing an insulated white and slate-grey alpine parka with frost-rimmed hood pushed back behind shoulders/collar beneath a matte charcoal-black tactical vest with dual chest pouches, snow-camo overwhite/slate thermal cargo trousers, insulated winter combat boots, right drop-leg holstered Beretta M9, and an HK MP5A3 slung cleanly at low ready. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no hood up, no helmet, no balaclava, no goggles over eyes, no background scenery, no floor shadow, no cropped boots, no HUD text.
+  - id: portrait_mercer_onbase
+    kind: portrait
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: portraits/portrait_mercer_onbase.png
+    mimeType: image/png
+    sha256: c02a202f1d7a739b4e15720ba9b4eac7feafe6dbd621a571ac63a69d4f255b21
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portraits/portrait_mercer.png
+    refNote: |-
+      Pass `--ref .sg2-vault/portraits/portrait_mercer.png` to lock face, left-gaze, hair, and stubble while stripping tactical vest and comms headset for flip-safe On-Base Blue.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero CRT glow, zero concrete wall, zero cast shadow). Match the exact facial geometry, left-gazing 3/4 turn, short tousled dark brown hair with salt-and-pepper silvering at the temples, steady blue-grey eyes, rugged short salt-and-pepper stubble beard, and wry understated half-smirk from the attached portrait reference, with completely bare uncovered ears and neck (zero comms headset, zero boom mic, zero collar cord, zero tactical vest). Wearing an unarmored, crisp solid unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU shirt with sleeves down, short fold/stand collar worn open at the throat over a dark navy crew-neck tee, covered front placket, blank twin chest flap pockets with strictly zero name tapes or lettering, and a subdued circular embroidered geometric winged-sword emblem patch on the left upper sleeve featuring purely geometric wings and sword graphic with strictly zero letters, zero words, zero acronyms, and zero numbers so horizontal mirroring stays identical. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading with cross-hatched fabric grit, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT or orange environmental casts. Negative: no headset, no microphone, no tactical vest, no holster, no weapons, no readable letters, no acronyms, no numbers, no name tapes, no nameplates, no background room, no shadow, no HUD text, no watermarks, no photorealism.
+  - id: fullbody_mercer_onbase
+    kind: character_ref
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: character_refs/fullbody_mercer_onbase.png
+    mimeType: image/png
+    sha256: 6f905b0b08e0aeae443671cb9924d731b93f0b050c02782535846366a94a6ef7
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_mercer_onbase.png
+    refNote: |-
+      Pass `--ref .sg2-vault/drafts/portrait_mercer_onbase.png` in Pass 2 after Pass 1 visual QA.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background with generous clean margins above head and below boots (zero background scenery, zero cast floor shadow). Match the exact facial geometry, left-gazing 3/4 turn, short tousled dark brown hair with salt-and-pepper temples, steady blue-grey eyes, short stubble, wry half-smirk, bare uncovered ears without any headset, and unarmored flat slate-blue utility BDU shirt from the attached Pass 1 portrait reference. Standing centered in calm relaxed command poise with both bare hands completely empty and relaxed naturally at his sides, wearing an unarmored solid unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU shirt (sleeves down, top collar open over dark navy crew-neck tee, blank chest pockets with zero name tapes, emblem-only circular geometric winged-sword sleeve patches with strictly zero letters or numbers), matching flat slate-blue BDU cargo trousers tucked into clean matte black lace-up tactical combat boots, and a plain black web belt with simple matte-black buckle (strictly zero tactical vest, zero drop-leg or hip holster, zero weapons, zero headset). Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading, balanced neutral studio comic key lighting with zero environmental color casts. Negative: no weapons, no pistol, no rifle, no holster, no tactical vest, no headset, no boom mic, no gloves, no readable letters, no numbers, no name tapes, no background room, no floor shadow, no cropped boots or head, no HUD text, no watermarks, no photorealism.

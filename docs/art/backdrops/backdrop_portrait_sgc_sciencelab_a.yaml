@@ -1,0 +1,21 @@
+id: backdrop_portrait_sgc_sciencelab_a
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_sciencelab_a.png
+mimeType: image/png
+sha256: f249044cfb918dbd9e70e68b7b9916372033a948fe0e0f485ba6e2f639c77e15
+zoneId: zone_sgc_sciencelab
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: |-
+  2 plates -> 4 framings:
+  Right-gazing speakers (`sg2_hale`, `sg2_boone`, `npc_hammond`, `npc_fraiser`) -> `backdrop_portrait_sgc_sciencelab_a` (`receding rightward`, native match)
+  Left-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_sciencelab_b` (`receding leftward`, native match); apply `backdropFlip: true` for reverse cuts.
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `sciencelab_a` or Right-gazing speakers on `sciencelab_b` so speakers keep open look-room across the electronics and containment lab.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside a 1997 Cheyenne Mountain SGC Sub-Level Physics and Engineering Lab with zero people and strictly zero readable text, letters, numbers, or labels anywhere in frame. Standing eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward past a grey anti-static ESD workbench edge in natural two-point perspective (closer rack on left, receding diagonally rightward). Framed along light-to-mid-grey painted poured-concrete bunker walls with exposed grey steel conduits, overhead steel cable trays, and bright cool-white recessed rectangular fluorescent ceiling panels stands a 1990s steel instrument rack holding rack-mounted beige-and-charcoal oscilloscopes displaying pure glowing phosphor-green (#22c55e) and cyan (#38bdf8) sine and square waveform traces only (blank control faces, unmarked rotary knobs, strictly zero letters, zero digits, zero dial labels), flanked rightward by two boxy 1990s beige and charcoal CRT monitors displaying pure text-free geometric waveform curves and wall-mounted symmetrical dark-grey steel precision hand-tool racks above the ESD bench edge. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered concrete and 1990s military laboratory hardware grit. Negative: no people, no scientists, no silhouettes, no floor visible, no readable letters, no digits, no numbers, no dial markings, no wall signs, no dark orange submarine lighting, no amber bulkhead cage lamps, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

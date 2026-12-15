@@ -1,0 +1,21 @@
+id: backdrop_portrait_sgc_sciencelab_b
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_sciencelab_b.png
+mimeType: image/png
+sha256: 0f32b2f25f17ad99a943106456fe199adee15b6b5ab96f2afe42a598a96cb7d0
+zoneId: zone_sgc_sciencelab
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: |-
+  2 plates -> 4 framings:
+  Right-gazing speakers (`sg2_hale`, `sg2_boone`, `npc_hammond`, `npc_fraiser`) -> `backdrop_portrait_sgc_sciencelab_a` (`receding rightward`, native match)
+  Left-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_sciencelab_b` (`receding leftward`, native match); apply `backdropFlip: true` for reverse cuts.
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `sciencelab_a` or Right-gazing speakers on `sciencelab_b` so speakers keep open look-room across the electronics and containment lab.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the opposite wall of a 1997 Cheyenne Mountain SGC Sub-Level Physics and Engineering Lab with zero people and strictly zero readable text, letters, numbers, or labels anywhere in frame. Distinct standing eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-right shooting diagonally leftward along the opposite concrete wall in natural two-point perspective (closer lab bench on right, receding diagonally leftward). On a heavy grey steel lab bench at the lower right sits an empty clear acrylic-and-brushed-steel artifact containment test hood with sealed rubber glove ports and overhead fume ducting, beside the upper tray of a rolling stainless-steel instrument cart (cropped cleanly above wheel and floor level) holding unmarked metal calipers and coiled test leads, receding diagonally leftward past light-to-mid-grey painted poured-concrete walls, exposed steel conduits, overhead steel cable trays, bright cool-white recessed rectangular fluorescent ceiling panels, a wall-mounted diagram board drawn strictly with pure text-free geometric wave curves and concentric arcs (zero words, zero letters, zero numbers), and a wire-reinforced safety-glass corridor door window opening onto an empty grey concrete bunker hallway. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered steel and concrete grit. Negative: no people, no scientists, no silhouettes, no floor visible, no readable letters, no words, no digits, no numbers, no labels, no wall signs, no dark orange submarine lighting, no amber bulkhead cage lamps, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

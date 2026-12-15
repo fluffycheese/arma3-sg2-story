@@ -5,7 +5,7 @@ voiceProfileId: vp_sterling
 castingTier: regular
 cultureVisualId: visual_sgc_civilian_academic
 vaultStatus: |-
-  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_sterling.png`, `character_refs/fullbody_sterling_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_sterling_desert.png`, `character_refs/fullbody_sterling_desert.png`)
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_sterling.png`, `character_refs/fullbody_sterling_temperate.png`, `portraits/portrait_sterling_onbase.png`, `character_refs/fullbody_sterling_onbase.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_sterling_desert.png`, `character_refs/fullbody_sterling_desert.png`)
 layer1Identity: |-
   Male, late 30s (`35-42`), slender academic build, refined sharp cheekbones and angular chin, faint five-o'clock jaw stubble; neat side-parted **warm medium-brown hair** with one loose lock curving across his right brow; thin **dark-rimmed rectangular-rounded wire-frame eyeglasses**; faintly fastidious, skeptical brow and pursed lips.
 layer2Overrides: |-
@@ -70,3 +70,35 @@ assets:
     - portrait_sterling_desert.png
     prompt: |-
       Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, warm brown hair, and thin wire-frame spectacles from the attached portrait reference. Wearing a tan-dusted brown herringbone tweed jacket over a khaki/light Oxford shirt and muted tan tie under a matte charcoal-black MOLLE tactical vest with two gold fountain pens clipped upright in the left chest vest pocket, 1990s US 3-color Desert Camo (DCU) or khaki tactical cargo trousers tucked into desert tan lace-up combat boots, hip-holstered Beretta M9 on right belt, scuffed brown leather crossbody field satchel with rolled paper rubbings at left hip, and both hands empty/relaxed. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no helmet, no face mask, no handheld props, no background scenery, no floor shadow, no cropped boots, no HUD text.
+  - id: portrait_sterling_onbase
+    kind: portrait
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: portraits/portrait_sterling_onbase.png
+    mimeType: image/png
+    sha256: 967b3f34f21a759a5529200c516590b655e566c5e025c1c81e31ffd470c1986f
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portraits/portrait_sterling_desert.png
+    refNote: |-
+      CRITICAL: Pass `--ref .sg2-vault/portraits/portrait_sterling_desert.png` (transparent cutout, NOT opaque portrait_sterling.png) to lock face, left-gaze, glasses, and hair cleanly on alpha background.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero bunker wall, zero CRT monitor, zero cast shadow). Match the exact facial geometry, left-gazing 3/4 turn, refined sharp cheekbones, angular jaw with light five-o'clock stubble, side-parted warm medium-brown hair with loose curving forehead lock, thin dark-rimmed rectangular-rounded wire-frame eyeglasses, and faintly skeptical scholar expression from the attached transparent portrait reference. Strictly unarmored academic torso with ZERO Kevlar or MOLLE tactical vest, ZERO crossbody satchel strap, and ZERO handheld props. Wearing a clean tailored brown herringbone tweed blazer worn unarmored over a crisp powder-blue button-down Oxford shirt and muted tan-grey necktie, with two gold-capped fountain pens clipped upright side-by-side inside the blazer's left breast welt pocket (strictly zero readable text or logos anywhere on pens or jacket). Bold charcoal-black ink outlines (#0b0f14), crisp herringbone textile cross-hatching, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT or amber environmental casts. Negative: no tactical vest, no Kevlar vest, no leather satchel strap, no holster, no weapons, no handheld props, no readable letters, no numbers, no nameplates, no background wall, no shadow, no HUD text, no watermarks, no photorealism.
+  - id: fullbody_sterling_onbase
+    kind: character_ref
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: character_refs/fullbody_sterling_onbase.png
+    mimeType: image/png
+    sha256: 16db6d7b4abb1956329c3622fb1392555d6e4bfebc58ab2147e08fabf4541aa9
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_sterling_onbase.png
+    refNote: |-
+      Pass `--ref .sg2-vault/drafts/portrait_sterling_onbase.png` in Pass 2 after Pass 1 visual QA.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background with generous clean margins above head and below boots (zero background scenery, zero cast floor shadow). Match the exact facial geometry, left-gazing 3/4 turn, side-parted warm medium-brown hair with loose forehead lock, thin dark wire-frame eyeglasses, light jaw stubble, faintly skeptical poise, and unarmored brown herringbone tweed blazer over powder-blue Oxford shirt and muted tan-grey tie with two gold-capped fountain pens clipped upright in left breast pocket from the attached Pass 1 portrait reference. Standing centered with slight scholarly stiffness and both bare hands completely empty and relaxed naturally at his sides, wearing the tailored brown herringbone tweed blazer unarmored (strictly zero Kevlar or MOLLE vest, zero satchel, zero belt holster) paired with unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU cargo trousers tucked cleanly into matte black lace-up tactical combat boots, and a plain black web belt with simple matte-black buckle visible beneath the open blazer front. Bold charcoal-black ink outlines (#0b0f14), detailed herringbone tweed ink cross-hatching, painterly cel-shading, balanced neutral studio comic key lighting with zero environmental color casts. Negative: no tactical vest, no Kevlar, no crossbody satchel, no holster, no weapons, no handheld scrolls or books, no readable letters, no numbers, no background room, no floor shadow, no cropped boots or head, no HUD text, no watermarks, no photorealism.

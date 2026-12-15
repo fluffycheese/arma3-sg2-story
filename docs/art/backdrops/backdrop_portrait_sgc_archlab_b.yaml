@@ -1,0 +1,21 @@
+id: backdrop_portrait_sgc_archlab_b
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_archlab_b.png
+mimeType: image/png
+sha256: 0ae40e9e25bfe7c5205e92cd1850d2d1ec71e07c770515aefa7067cb26f6637f
+zoneId: zone_sgc_archlab
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: |-
+  2 plates -> 4 framings:
+  Right-gazing speakers (`sg2_hale`, `sg2_boone`, `npc_hammond`, `npc_fraiser`) -> `backdrop_portrait_sgc_archlab_a` (`receding rightward`, native match)
+  Left-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_archlab_b` (`receding leftward`, native match); apply `backdropFlip: true` for reverse cuts.
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `archlab_a` or Right-gazing speakers on `archlab_b` so speakers (especially Sterling and Talia) keep open look-room across the archaeology study.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the opposite side of a 1997 Cheyenne Mountain SGC Sub-Level Archaeology and Linguistics Study with zero people and strictly zero readable modern letters, words, or numbers anywhere in frame. Distinct standing/seated eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-right shooting diagonally leftward across the work area in natural two-point perspective (closer light-table edge on right, receding diagonally leftward). Framed against light-to-mid-grey painted poured-concrete bunker walls with exposed grey steel conduits under cool-white fluorescent ceiling panels warmed by a brass-and-green-shaded task lamp and a brushed-steel gooseneck magnifier lamp sits an angled warm-backlit frosted-glass tracing light-table glowing softly with amber light beneath faint text-free ancient geometric line tracings on translucent vellum, flanked leftward by a heavy industrial grey steel flat-file map cabinet (blank unlabelled metal drawers) and a large wall-mounted cork pinboard and dark slate chalkboard covered strictly with pure text-free chalk constellation dot-and-line diagrams and ancient pictorial symbol sketches (strictly zero English letters, zero words, zero numbers, zero handwritten notes). Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, warm amber task light against cool concrete bunker shadows. Negative: no people, no scholars, no silhouettes, no floor visible, no readable English or Latin text, no letters, no words, no numbers, no drawer labels, no signage, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

@@ -41,7 +41,7 @@ import {
 import { compileEpisodeManifest } from '../src/build-manifests.ts';
 import { ep00AssetLock } from '../src/episodes/ep00/assets.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
-import { ep00VoiceProfiles } from '../src/episodes/ep00/voice.ts';
+import { ep00VoiceAssetLock, ep00VoiceProfiles } from '../src/episodes/ep00/voice.ts';
 
 describe('live-render guardrail (--confirm / SG2_ALLOW_LIVE=1) and cost estimates', () => {
   it('prints estimate first and refuses unless confirm=true or SG2_ALLOW_LIVE=1', () => {
@@ -220,11 +220,13 @@ describe('ADR-0012 modular voice, cast, and owner-split ep00 imports', () => {
     assert.ok(SCHOLARLY_OR_NATIVE_PROFILES.has('vp_sterling'));
     assert.ok(COLLOQUIAL_EARTH_PROFILES.has('vp_mercer'));
     assert.equal(Object.keys(TIER1_VOICE_PROFILES).length, 6);
-    assert.equal(PHONETIC_GLOSSARY.length, 20);
-    assert.ok(SPOKEN_INPUT_GLOSSARY.length >= 34);
+    assert.equal(PHONETIC_GLOSSARY.length, 22);
+    assert.ok(SPOKEN_INPUT_GLOSSARY.length >= 36);
 
     assert.equal(Object.keys(ep00VoiceProfiles).length, 6);
-    assert.equal(Object.keys(ep00AssetLock).length, 105);
+    assert.equal(Object.keys(ep00AssetLock).length, 63);
+    assert.equal(Object.keys(ep00VoiceAssetLock).length, 122);
+    assert.equal(Object.keys(ep00PrologueManifest.assetLock ?? {}).length, 185);
 
     const compiled = `${JSON.stringify(compileEpisodeManifest(ep00PrologueManifest), null, 2)}\n`;
     const disk = fs.readFileSync(

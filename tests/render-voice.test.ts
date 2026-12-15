@@ -281,9 +281,9 @@ describe('renderVoiceAsset dry-run and config resolution', () => {
       assert.equal(openaiRes.model, DEFAULT_OPENAI_TTS_MODEL);
       assert.equal(openaiRes.endpoint, 'https://api.openai.com/v1/audio/speech');
       assert.equal(openaiRes.phoneticRegister, 'colloquial_earth_military');
-      assert.match(openaiRes.phoneticHint, /Goa'uld = "GOO-ald"/);
+      assert.match(openaiRes.phoneticHint, /Goa'uld = "GOOLD"/);
       assert.match(openaiRes.phoneticHint, /MALP = "malp"/);
-      assert.equal(openaiRes.spokenText, 'Watch the Gould ridge and check the malp.');
+      assert.equal(openaiRes.spokenText, 'Watch the goold ridge and check the malp.');
       assert.equal(
         openaiRes.outputPath,
         path.join(tmpDir, '.sg2-vault', 'drafts', 'voice', 'mercer_dry.wav'),
@@ -436,7 +436,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     );
   });
 
-  it('resolves speaker-aware two-register phonetics across all 15 Stargate terms + 5 SGC acronyms with apostrophe-safe boundaries', () => {
+  it('resolves speaker-aware two-register phonetics across all 17 Stargate terms + 5 SGC acronyms with apostrophe-safe boundaries', () => {
     for (const sp of [
       'vp_sterling',
       'vp_talia',
@@ -495,8 +495,8 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       /Invalid phoneticRegister/,
     );
 
-    // Glossary completeness: 15 Stargate terms + 5 SGC acronyms = 20 entries
-    assert.equal(PHONETIC_GLOSSARY.length, 20);
+    // Glossary completeness: 17 Stargate terms + 5 SGC acronyms = 22 entries
+    assert.equal(PHONETIC_GLOSSARY.length, 22);
 
     const earthHint = buildPhoneticInstructionHint(
       "The Goa'uld under Khnum hit our MALP.",
@@ -504,24 +504,28 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     );
     assert.equal(
       earthHint,
-      'Pronunciation (colloquial_earth_military): Goa\'uld = "GOO-ald"; Khnum = "NOOM"; MALP = "malp".',
+      'Pronunciation (colloquial_earth_military): Goa\'uld = "GOOLD"; Khnum = "NOOM"; MALP = "malp".',
     );
 
     const scholarlyHint = buildPhoneticInstructionHint(
-      "Chappa'ai, Goa'uld, Naquadah, Jaffa, Kree, Shol'va, Khnum, Sha're, Bak'en, Pel'kesh, Ha'tak, Abydos, Nagada, Skaara, Ma'tok, DHD, GDO, MALP, CSAR, ROE.",
+      "Chappa'ai, Goa'uld, Naquadah, Jaffa, Kree, Shol'va, Khnum, Sha're, Bak'en, Pel'kesh, Ha'tak, Abydos, Nagada, Skaara, Ma'tok, Apophis, Tau'ri, DHD, GDO, MALP, CSAR, ROE.",
       'scholarly_or_native',
     );
     assert.match(scholarlyHint, /^Pronunciation \(scholarly_or_native\): /);
     for (const expectedFragment of [
       'Chappa\'ai = "chah-pah-EYE"',
-      'Goa\'uld = "go ah OOLD"',
-      'Naquadah = "nah-KWAH-dah"',
+      'Goa\'uld = "goh-uh-OOLD"',
+      'Naquadah = "NAH-kwuh-duh"',
+      'Jaffa = "JAH-fah"',
       'Khnum = "kuh-NOOM"',
       'Bak\'en = "bahk-EN"',
       'Ha\'tak = "hah-TAHK"',
       'Pel\'kesh = "pel-KESH"',
-      'Abydos = "ah-BYE-doss"',
+      'Abydos = "AB-ih-doss"',
+      'Skaara = "SKAH-rah"',
       'Ma\'tok = "mah-TOHK"',
+      'Apophis = "uh-PAH-fiss"',
+      'Tau\'ri = "tao-REE"',
       'DHD = "D H D"',
       'GDO = "G D O"',
       'MALP = "malp"',
@@ -538,8 +542,8 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     assert.match(colloquialAll, /Bak'en = "BAH-ken"/);
     assert.match(colloquialAll, /Ha'tak = "HAH-tak"/);
     assert.match(colloquialAll, /Pel'kesh = "PEL-kesh"/);
-    assert.match(colloquialAll, /Naquadah = "nuh-KWAH-duh"/);
-    assert.match(colloquialAll, /Abydos = "ah-BYE-doss"/);
+    assert.match(colloquialAll, /Naquadah = "NAH-kwuh-duh"/);
+    assert.match(colloquialAll, /Abydos = "AB-ih-doss"/);
     assert.match(colloquialAll, /Ma'tok = "MAH-tok"/);
 
     // Apostrophe-safe boundary checks & no-match empty string
@@ -641,22 +645,22 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     // Register split on possessives & loanwords
     assert.equal(
       renderSpokenInputText("Khnum's Goa'uld patrol", 'colloquial_earth_military'),
-      "Noom's Gould patrol",
+      "Noom's goold patrol",
     );
     assert.equal(
       renderSpokenInputText("Khnum's Goa'uld patrol", 'scholarly_or_native'),
-      "Kuh-noom's go ah oold patrol",
+      "Kuh-noom's goh-uh-oold patrol",
     );
 
     const allLoanwords =
       "Goa'uld, Khnum, Naquadah, Bak'en, Pel'kesh, Ha'tak, Abydos, Chappa'ai, Shol'va, Sha're, Nagada, Skaara, Jaffa, Kree.";
     assert.equal(
       renderSpokenInputText(allLoanwords, 'colloquial_earth_military'),
-      'Gould, Noom, nah-kwah-duh, Bahken, Pelkesh, Hahtak, ah-buy-doss, Chappa-eye, Sholvuh, Shah-ray, Nagahduh, Skaruh, Jaffa, kree.',
+      'goold, Noom, nahk-wuh-duh, Bahken, Pelkesh, Hahtak, abby-doss, Chah-pah-eye, shohl-vuh, shah-ray, nuh-gah-duh, scar-uh, jaf-uh, kree.',
     );
     assert.equal(
       renderSpokenInputText(allLoanwords, 'scholarly_or_native'),
-      'go ah oold, Kuh-noom, nah-kwah-duh, Bahk-en, Pel-kesh, Hah-tahk, ah-buy-doss, Chah-pah-eye, Shohl-vah, Shah-ray, Nah-gah-dah, Skah-rah, Jah-fah, Kree.',
+      'goh-uh-oold, Kuh-noom, nahk-wuh-duh, Bahk-en, Pel-kesh, Hah-tahk, abby-doss, Chah-pah-eye, shohl-vah, shah-ray, Nah-gah-dah, skah-rah, jah-fah, Kree.',
     );
 
     assert.equal(
@@ -664,7 +668,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
         "Abydos's elders welcomed an Abydonian scout; all Abydonians knew Abydonian's oath before all-SG-leaders briefing.",
         'colloquial_earth_military',
       ),
-      "ah-buy-doss's elders welcomed an ab-ih-doh-nee-uhn scout; all ab-ih-doh-nee-uhns knew ab-ih-doh-nee-uhn's oath before all S G leaders briefing.",
+      "abby-doss's elders welcomed an ab-ih-doh-nee-uhn scout; all ab-ih-doh-nee-uhns knew ab-ih-doh-nee-uhn's oath before all S G leaders briefing.",
     );
 
     // Curly internal apostrophe + apostrophe-safe non-matches + numeric boundary safety
@@ -697,14 +701,14 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
         "Ma'tok, Ma'tok's, Ma'toks, Abydos, and Abydos's.",
         'colloquial_earth_military',
       ),
-      "Mahtok, Mahtok's, Mahtoks, ah-buy-doss, and ah-buy-doss's.",
+      "Mahtok, Mahtok's, Mahtoks, abby-doss, and abby-doss's.",
     );
     assert.equal(
       renderSpokenInputText(
         "Ma'tok, Ma'tok's, Ma'toks, Abydos, and Abydos's.",
         'scholarly_or_native',
       ),
-      "Mah-tohk, Mah-tohk's, Mah-tohks, ah-buy-doss, and ah-buy-doss's.",
+      "Mah-tohk, Mah-tohk's, Mah-tohks, abby-doss, and abby-doss's.",
     );
 
     assert.throws(
@@ -744,10 +748,10 @@ describe('renderVoiceAsset mocked live execution and API key redaction', () => {
       });
 
       assert.equal(capturedOaAuth, `Bearer ${oaKey}`);
-      assert.equal((JSON.parse(capturedOaBody) as { input: string }).input, 'Watch the Gould ridge.');
+      assert.equal((JSON.parse(capturedOaBody) as { input: string }).input, 'Watch the goold ridge.');
       assert.equal(oaResult.mode, 'live');
       if (oaResult.mode !== 'live') throw new Error('Expected live mode');
-      assert.equal(oaResult.spokenText, 'Watch the Gould ridge.');
+      assert.equal(oaResult.spokenText, 'Watch the goold ridge.');
       assert.equal(oaResult.sha256, computeSha256(expectedOpenAiWav));
       assert.equal(oaResult.qa.sampleRate, 24000);
       assert.equal(oaResult.qa.durationSec, 0.75);
@@ -1357,7 +1361,7 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
       });
       assert.equal(req.url, OPENROUTER_CHAT_COMPLETIONS_URL);
       assert.equal(req.voice, 'cedar');
-      assert.equal(req.spokenText, "Hold the malp and track Noom's Gould scouts for S G two.");
+      assert.equal(req.spokenText, "Hold the malp and track Noom's goold scouts for S G two.");
       assert.equal(checkVoicePromptHygiene(req.systemPrompt), null);
 
       const parsedBody = JSON.parse(req.body) as {
@@ -1379,7 +1383,7 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
       assert.equal(parsedBody.messages[0].content.includes('Pronunciation ('), false);
       assert.deepEqual(parsedBody.messages[1], {
         role: 'user',
-        content: "<LINE>Hold the malp and track Noom's Gould scouts for S G two.</LINE>",
+        content: "<LINE>Hold the malp and track Noom's goold scouts for S G two.</LINE>",
       });
 
       // Dry-run supports nested subdirs under .sg2-vault/drafts/ without network calls
@@ -1637,7 +1641,7 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
       assert.equal(elReq.guidanceScale, undefined);
       assert.equal(
         elReq.spokenText,
-        "Hold the malp at the Gate Room ramp, Doc; Noom's Gould scouts have bigger problems than our nah-kwah-duh scanner while S G two watches the D H D.",
+        "Hold the malp at the Gate Room ramp, Doc; Noom's goold scouts have bigger problems than our nahk-wuh-duh scanner while S G two watches the D H D.",
       );
       const elParsedBody = JSON.parse(elReq.body) as Record<string, unknown>;
       assert.deepEqual(elParsedBody, {
@@ -2078,10 +2082,10 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
       assert.equal(ttsReq.stability, 0);
       assert.equal(
         ttsReq.spokenText,
-        "[tense] [rushed] Watch Noom's Gould perimeter and check the malp.",
+        "[tense] [rushed] Watch Noom's goold perimeter and check the malp.",
       );
       assert.deepEqual(JSON.parse(ttsReq.body), {
-        text: "[tense] [rushed] Watch Noom's Gould perimeter and check the malp.",
+        text: "[tense] [rushed] Watch Noom's goold perimeter and check the malp.",
         model_id: DEFAULT_ELEVENLABS_TTS_MODEL,
         voice_settings: { stability: 0 },
       });
@@ -2105,7 +2109,7 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
       assert.equal(dryFetchCalls, 0);
       assert.equal(dryTts.mode, 'dry-run');
       assert.equal(dryTts.provider, 'elevenlabs');
-      assert.equal(dryTts.spokenText, "[quietly] Watch Noom's Gould perimeter and check the malp.");
+      assert.equal(dryTts.spokenText, "[quietly] Watch Noom's goold perimeter and check the malp.");
       assert.equal(dryTts.pacingMode, 'reflective');
 
       // Custom non-eleven_v3 model from .env does not receive v3 square-bracket pacing tags
@@ -2122,7 +2126,7 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
       assert.equal(customModelDryTts.model, 'eleven_v3_custom');
       assert.equal(
         customModelDryTts.spokenText,
-        "Watch Noom's Gould perimeter and check the malp.",
+        "Watch Noom's goold perimeter and check the malp.",
       );
 
       // Live TTS with pcm_24000 -> .wav wrapping + extension normalization + WPM QA
@@ -2151,7 +2155,7 @@ describe('wrapPcm16LeToWav, OpenRouter gpt-audio, and ElevenLabs Voice Design pr
 
       assert.equal(capturedKey, elKey);
       assert.deepEqual(JSON.parse(capturedBody), {
-        text: "[tense] [rushed] Watch Noom's Gould perimeter and check the malp.",
+        text: "[tense] [rushed] Watch Noom's goold perimeter and check the malp.",
         model_id: 'eleven_v3',
         voice_settings: { stability: 0 },
       });
@@ -2376,8 +2380,8 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
     const colloquial = buildSg2PronunciationDictionaryRules('colloquial_earth_military');
     const scholarly = buildSg2PronunciationDictionaryRules('scholarly_or_native');
 
-    assert.equal(colloquial.length, 54);
-    assert.equal(scholarly.length, 54);
+    assert.equal(colloquial.length, 67);
+    assert.equal(scholarly.length, 67);
 
     for (const rules of [colloquial, scholarly]) {
       for (const rule of rules) {
@@ -2401,6 +2405,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       ['MALPs', 'malps'],
       ['MALP', 'malp'],
       ['CSAR', 'see-sar'],
+      ['DHDs', "D H D's"],
       ["DHD's", "D H D's"],
       ['DHD', 'D H D'],
       ["GDO's", "G D O's"],
@@ -2428,6 +2433,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
     // Possessive / plural alias forms appear before their base forms
     for (const [possessive, base] of [
       ['MALPs', 'MALP'],
+      ['DHDs', 'DHD'],
       ["DHD's", 'DHD'],
       ["GDO's", 'GDO'],
       ["SGC's", 'SGC'],
@@ -2435,11 +2441,21 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       ["SG-1's", 'SG-1'],
       ["Goa'uld's", "Goa'uld"],
       ["Khnum's", 'Khnum'],
+      ["Naquadah's", 'Naquadah'],
+      ["Apophis's", 'Apophis'],
+      ["Tau'ri's", "Tau'ri"],
       ["Bak'en's", "Bak'en"],
+      ["Pel'kesh's", "Pel'kesh"],
       ["Ha'taks", "Ha'tak"],
+      ["Ha'tak's", "Ha'tak"],
       ['Abydonians', 'Abydonian'],
       ["Abydonian's", 'Abydonian'],
       ["Abydos's", 'Abydos'],
+      ["Chappa'ai's", "Chappa'ai"],
+      ["Shol'va's", "Shol'va"],
+      ["Sha're's", "Sha're"],
+      ["Skaara's", 'Skaara'],
+      ["Jaffa's", 'Jaffa'],
       ["Teal'c's", "Teal'c"],
       ["Ma'toks", "Ma'tok"],
       ["Ma'tok's", "Ma'tok"],
@@ -2454,27 +2470,39 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
     }
 
     const registerExpected: Array<[string, string, string]> = [
-      ["Goa'uld's", "Gould's", "go ah oold's"],
-      ["Goa'uld", 'Gould', 'go ah oold'],
+      ["Goa'uld's", "goold's", "goh-uh-oold's"],
+      ["Goa'uld", 'goold', 'goh-uh-oold'],
       ["Khnum's", "Noom's", "kuh-noom's"],
       ['Khnum', 'Noom', 'kuh-noom'],
-      ['Naquadah', 'nah-kwah-duh', 'nah-kwah-duh'],
+      ["Naquadah's", "nahk-wuh-duh's", "nahk-wuh-duh's"],
+      ['Naquadah', 'nahk-wuh-duh', 'nahk-wuh-duh'],
+      ["Apophis's", "uh-pah-fiss's", "uh-pah-fiss's"],
+      ['Apophis', 'uh-pah-fiss', 'uh-pah-fiss'],
+      ["Tau'ri's", "tao-ree's", "tao-ree's"],
+      ["Tau'ri", 'tao-ree', 'tao-ree'],
       ["Bak'en's", "Bah-ken's", "bahk-en's"],
       ["Bak'en", 'Bah-ken', 'bahk-en'],
+      ["Pel'kesh's", "pel-kesh's", "pel-kesh's"],
       ["Pel'kesh", 'pel-kesh', 'pel-kesh'],
       ["Ha'taks", 'hah-tahks', 'hah-tahks'],
+      ["Ha'tak's", "hah-tahk's", "hah-tahk's"],
       ["Ha'tak", 'hah-tahk', 'hah-tahk'],
       ['Abydonians', 'ab-ih-doh-nee-uhnz', 'ab-ih-doh-nee-uhnz'],
       ["Abydonian's", "ab-ih-doh-nee-uhn's", "ab-ih-doh-nee-uhn's"],
       ['Abydonian', 'ab-ih-doh-nee-uhn', 'ab-ih-doh-nee-uhn'],
-      ["Abydos's", "ah-buy-doss's", "ah-buy-doss's"],
-      ['Abydos', 'ah-buy-doss', 'ah-buy-doss'],
+      ["Abydos's", "abby-doss's", "abby-doss's"],
+      ['Abydos', 'abby-doss', 'abby-doss'],
+      ["Chappa'ai's", "chah-pah-eye's", "chah-pah-eye's"],
       ["Chappa'ai", 'chah-pah-eye', 'chah-pah-eye'],
+      ["Shol'va's", "shohl-vuh's", "shohl-vah's"],
       ["Shol'va", 'shohl-vuh', 'shohl-vah'],
+      ["Sha're's", "shah-ray's", "shah-ray's"],
       ["Sha're", 'shah-ray', 'shah-ray'],
       ['Nagada', 'nuh-gah-duh', 'nuh-gah-duh'],
-      ['Skaara', 'skah-ruh', 'skah-ruh'],
-      ['Jaffa', 'jah-fuh', 'juh-fah'],
+      ["Skaara's", "scar-uh's", "skah-rah's"],
+      ['Skaara', 'scar-uh', 'skah-rah'],
+      ["Jaffa's", "jaf-uh's", "jah-fah's"],
+      ['Jaffa', 'jaf-uh', 'jah-fah'],
       ['Kree', 'kree', 'kree'],
       ["Teal'c's", "tee-ulk's", "tee-ulk's"],
       ["Teal'c", 'tee-ulk', 'tee-ulk'],
@@ -2534,8 +2562,8 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       assert.equal(drySync.payloads.length, 2);
       assert.equal(drySync.payloads[0].name, 'sg2_colloquial_military');
       assert.equal(drySync.payloads[1].name, 'sg2_scholarly_native');
-      assert.equal(drySync.payloads[0].rules.length, 54);
-      assert.equal(drySync.payloads[1].rules.length, 54);
+      assert.equal(drySync.payloads[0].rules.length, 67);
+      assert.equal(drySync.payloads[1].rules.length, 67);
 
       // Live sync: updates active sg2_colloquial_military in place via set-rules, ignores archived sg2_scholarly_native and creates a fresh one
       const elKey = 'el-dict-secret-777';
@@ -2607,7 +2635,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       assert.equal(requests[1].key, elKey);
       const setRulesBody = JSON.parse(requests[1].body ?? '{}') as { rules: unknown[] };
       assert.deepEqual(Object.keys(setRulesBody), ['rules']);
-      assert.equal(setRulesBody.rules.length, 54);
+      assert.equal(setRulesBody.rules.length, 67);
       assert.deepEqual(setRulesBody.rules, buildSg2PronunciationDictionaryRules('colloquial_earth_military'));
 
       assert.equal(requests[2].method, 'POST');
@@ -2619,7 +2647,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
         rules: unknown[];
       };
       assert.equal(postedBody.name, 'sg2_scholarly_native');
-      assert.equal(postedBody.rules.length, 54);
+      assert.equal(postedBody.rules.length, 67);
 
       assert.equal(liveSync.mode, 'live');
       assert.equal(liveSync.synced, true);
@@ -2845,7 +2873,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       });
       assert.equal(
         noDictReq.spokenText,
-        "[tense] [rushed] Check Noom's Gould nah-kwah-duh crate, sync G D O, and move S G two with the malp.",
+        "[tense] [rushed] Check Noom's goold nahk-wuh-duh crate, sync G D O, and move S G two with the malp.",
       );
       const noDictBody = JSON.parse(noDictReq.body) as Record<string, unknown>;
       assert.equal('pronunciation_dictionary_locators' in noDictBody, false);
@@ -2945,7 +2973,7 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       });
       assert.equal(
         disabledAuto.spokenText,
-        "Check Noom's Gould nah-kwah-duh crate, sync G D O, and move S G two with the malp.",
+        "Check Noom's goold nahk-wuh-duh crate, sync G D O, and move S G two with the malp.",
       );
       assert.equal(disabledAuto.pronunciationDictionaryLocators, undefined);
 
@@ -3419,11 +3447,11 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
         path.join(tmpVault, 'drafts', 'episodes', 'ep00', DEFAULT_EPISODE_VOICE_REPORT_FILENAME),
       );
       assert.equal(fs.existsSync(dryResult.reportPath), false);
-      assert.equal(dryResult.totalLines, 58);
+      assert.equal(dryResult.totalLines, 122);
       assert.equal(dryResult.renderedCount, 0);
       assert.equal(dryResult.skippedExistingCount, 0);
 
-      // Exact sequential node/line ordering across all 58 lines of ep00
+      // Exact sequential node/line ordering across all 122 lines of ep00
       assert.deepEqual(
         dryResult.lines.map((entry) => entry.lineId),
         Object.values(ep00PrologueManifest.dialogueGraph.nodes).flatMap((node) =>
@@ -3547,30 +3575,44 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
       const elKey = 'el-ep00-secret-555';
       const pcmAudio = buildRawPcm16LeBuffer(24000, 0.5, 4096, 1);
       const expectedWav = buildTestWavBuffer(24000, 0.5, 4096, 1);
+      const mp3FallbackBuf = buildTestMp3Buffer(30);
       const liveRequests: Array<{ url: string; body: Record<string, unknown> }> = [];
 
-      // 1. Live filtered render for ep00_l001 and ep00_l004
+      // 1. Live filtered render for ep00_l001 (.wav), ep00_l002 (403 -> .mp3 fallback), and ep00_l004 (.wav)
       const manifestPath = path.join(repoRoot, 'dist', 'episodes', 'ep00-manifest.json');
       const liveFirst = await renderEpisodeManifestVoices({
         episode: manifestPath,
-        lines: ['ep00_l001', 'ep00_l004'],
+        lines: ['ep00_l001', 'ep00_l002', 'ep00_l004'],
         rootDir: tmpRoot,
         env: { ELEVENLABS_API_KEY: elKey },
         live: true,
         fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
-          liveRequests.push({
-            url: String(url),
-            body: JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>,
-          });
+          const urlStr = String(url);
+          const body = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+          liveRequests.push({ url: urlStr, body });
+          if (
+            typeof body.text === 'string' &&
+            body.text.includes('MALP Bay') &&
+            urlStr.includes('output_format=pcm_24000')
+          ) {
+            return new Response('output_format pcm_24000 not allowed on plan', { status: 403 });
+          }
+          if (
+            typeof body.text === 'string' &&
+            body.text.includes('MALP Bay') &&
+            urlStr.includes('output_format=mp3_44100_192')
+          ) {
+            return new Response(new Uint8Array(mp3FallbackBuf), { status: 200 });
+          }
           return new Response(new Uint8Array(pcmAudio), { status: 200 });
         }) as typeof fetch,
       });
 
-      assert.equal(liveRequests.length, 2);
+      assert.equal(liveRequests.length, 4);
       assert.equal(liveFirst.mode, 'live');
       assert.equal(liveFirst.written, true);
-      assert.equal(liveFirst.totalLines, 2);
-      assert.equal(liveFirst.renderedCount, 2);
+      assert.equal(liveFirst.totalLines, 3);
+      assert.equal(liveFirst.renderedCount, 3);
       assert.equal(liveFirst.skippedExistingCount, 0);
       assert.equal(fs.existsSync(liveFirst.reportPath), true);
 
@@ -3585,26 +3627,28 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
         if (entry.mode !== 'live') throw new Error('Expected live line result');
         assert.equal(entry.written, true);
         assert.equal(entry.skippedExisting, false);
-        assert.equal(entry.detectedFormat, 'wav');
-        assert.equal(entry.sha256, computeSha256(expectedWav));
+        const expectedBuf = entry.lineId === 'ep00_l002' ? mp3FallbackBuf : expectedWav;
+        assert.equal(entry.detectedFormat, entry.lineId === 'ep00_l002' ? 'mp3' : 'wav');
+        assert.equal(entry.sha256, computeSha256(expectedBuf));
         assert.ok(fs.existsSync(entry.outputPath));
-        assert.equal(entry.qa.durationSec, 0.5);
+        if (entry.lineId !== 'ep00_l002') {
+          assert.equal(entry.qa.durationSec, 0.5);
+        }
       }
 
       const persistedReport = JSON.parse(
         fs.readFileSync(liveFirst.reportPath, 'utf8'),
       ) as typeof liveFirst;
-      assert.equal(persistedReport.totalLines, 2);
+      assert.equal(persistedReport.totalLines, 3);
       assert.equal(persistedReport.lines[0].audioEffect, 'sgc_intercom');
+      assert.equal(persistedReport.lines[0].pacingMode, 'standard_banter');
       assert.equal(
         persistedReport.lines[0].ttsCacheKey,
         ep00PrologueManifest.dialogueGraph.nodes.ep00_elevator_summons.lines[0].ttsCacheKey,
       );
 
-      // 2. Pre-create format-fallback ep00_l002.mp3 and resume ep00_l001, ep00_l002, ep00_l004, ep00_l005 with --skip-existing
-      const mp3FallbackBuf = buildTestMp3Buffer(30);
+      // 2. Resume ep00_l001 (.wav), ep00_l002 (.mp3), ep00_l004 (.wav), and new ep00_l005 with --skip-existing
       const mp3FallbackPath = path.join(draftsDir, 'episodes', 'ep00', 'ep00_l002.mp3');
-      fs.writeFileSync(mp3FallbackPath, mp3FallbackBuf);
 
       const resumeRequests: string[] = [];
       const resumed = await renderEpisodeManifestVoices({
@@ -3699,6 +3743,153 @@ describe('Episode manifest batch synthesis (--episode) and --skip-existing resum
         }),
         /missing elevenlabsVoiceId/,
       );
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it('invalidates --skip-existing cache on ttsCacheKey, phonetic dictionary version_id, voice, pacingMode, sha256, or malformed report while skipping pure-English lines', async () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-ep00-cache-invalidation-'));
+    try {
+      const draftsDir = path.join(tmpRoot, '.sg2-vault', 'drafts');
+      const dictRegistryPath = path.join(draftsDir, DEFAULT_ELEVENLABS_DICTIONARIES_PATH);
+      fs.mkdirSync(draftsDir, { recursive: true });
+      const writeDicts = (colVersion: string, schVersion: string) => {
+        fs.writeFileSync(
+          dictRegistryPath,
+          JSON.stringify({
+            colloquial_earth_military: {
+              pronunciation_dictionary_id: 'dict_col_1',
+              version_id: colVersion,
+            },
+            scholarly_or_native: {
+              pronunciation_dictionary_id: 'dict_sch_1',
+              version_id: schVersion,
+            },
+          }),
+          'utf8',
+        );
+      };
+      writeDicts('ver_col_1', 'ver_sch_1');
+
+      const manifest = JSON.parse(JSON.stringify(ep00PrologueManifest)) as EpisodeManifest;
+      const manifestPath = path.join(tmpRoot, 'custom-ep00-manifest.json');
+      const writeManifest = () => {
+        fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
+      };
+      writeManifest();
+
+      // Target: ep00_l002 (contains "MALP" -> phoneticHint non-empty) and ep00_l007 (pure English -> phoneticHint === '')
+      const targetLines = ['ep00_l002', 'ep00_l007'];
+      const elKey = 'el-cache-invalidation-test';
+      const pcmV1 = buildRawPcm16LeBuffer(24000, 0.5, 4096, 1);
+      const pcmV2 = buildRawPcm16LeBuffer(24000, 0.6, 8192, 1);
+      let activePcm = pcmV1;
+      const synthesizedTexts: string[] = [];
+
+      const runLive = (skipExisting: boolean) =>
+        renderEpisodeManifestVoices({
+          episode: manifestPath,
+          lines: targetLines,
+          skipExisting,
+          rootDir: tmpRoot,
+          env: { ELEVENLABS_API_KEY: elKey },
+          live: true,
+          fetchImpl: (async (_url: string | URL | Request, init?: RequestInit) => {
+            const body = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+            synthesizedTexts.push(String(body.text ?? ''));
+            return new Response(new Uint8Array(activePcm), { status: 200 });
+          }) as typeof fetch,
+        });
+
+      // 1. Initial live render writes .wav files + episode-voice-report.json
+      const firstRun = await runLive(false);
+      assert.equal(firstRun.renderedCount, 2);
+      assert.equal(synthesizedTexts.length, 2);
+      const l002Meta = firstRun.lines.find((l) => l.lineId === 'ep00_l002');
+      const l007Meta = firstRun.lines.find((l) => l.lineId === 'ep00_l007');
+      assert.ok(l002Meta && l002Meta.phoneticHint.length > 0);
+      assert.ok(l007Meta && l007Meta.phoneticHint === '');
+
+      // 2. Unchanged manifest + dict + files -> both skipped
+      synthesizedTexts.length = 0;
+      const cleanResume = await runLive(true);
+      assert.equal(cleanResume.renderedCount, 0);
+      assert.equal(cleanResume.skippedExistingCount, 2);
+      assert.equal(synthesizedTexts.length, 0);
+
+      // 3. Dictionary version_id bump: phonetic line (ep00_l002) re-renders; pure-English line (ep00_l007) still skips!
+      writeDicts('ver_col_2', 'ver_sch_1');
+      activePcm = pcmV2;
+      synthesizedTexts.length = 0;
+      const afterDictBump = await runLive(true);
+      assert.equal(afterDictBump.renderedCount, 1);
+      assert.equal(afterDictBump.skippedExistingCount, 1);
+      assert.equal(synthesizedTexts.length, 1);
+      assert.match(synthesizedTexts[0], /MALP Bay/);
+      const l002Updated = afterDictBump.lines.find((l) => l.lineId === 'ep00_l002');
+      const l007Skipped = afterDictBump.lines.find((l) => l.lineId === 'ep00_l007');
+      assert.equal(l002Updated?.written, true);
+      assert.equal(l002Updated?.skippedExisting, false);
+      assert.equal(l007Skipped?.written, false);
+      assert.equal(l007Skipped?.skippedExisting, true);
+      if (l002Updated?.mode !== 'live') throw new Error('Expected live l002Updated');
+      assert.equal(l002Updated.sha256, computeSha256(buildTestWavBuffer(24000, 0.6, 8192, 1)));
+
+      // 4. ttsCacheKey change on ep00_l007 (edited text) -> ep00_l007 re-renders; ep00_l002 skips!
+      const mercerNode = manifest.dialogueGraph.nodes.ep00_armory_mercer_lanes;
+      const editedText = 'Nobody told Dr. Sterling this squad packs carbines instead of tweed blazers?';
+      mercerNode.lines[0].text = editedText;
+      mercerNode.lines[0].ttsCacheKey = computeTtsCacheKey(
+        mercerNode.lines[0].voiceProfile,
+        editedText,
+        mercerNode.lines[0].toneInstruction,
+        mercerNode.lines[0].audioEffect,
+      );
+      writeManifest();
+      synthesizedTexts.length = 0;
+      const afterTextEdit = await runLive(true);
+      assert.equal(afterTextEdit.renderedCount, 1);
+      assert.equal(afterTextEdit.skippedExistingCount, 1);
+      assert.equal(synthesizedTexts.length, 1);
+      assert.equal(synthesizedTexts[0], editedText);
+      assert.equal(afterTextEdit.lines.find((l) => l.lineId === 'ep00_l007')?.written, true);
+      assert.equal(afterTextEdit.lines.find((l) => l.lineId === 'ep00_l002')?.skippedExisting, true);
+
+      // 5. Voice ID change on vp_mercer -> ep00_l007 re-renders; ep00_l002 skips
+      manifest.voiceProfiles.vp_mercer.elevenlabsVoiceId = 'ElVoiceMercerV2';
+      writeManifest();
+      synthesizedTexts.length = 0;
+      const afterVoiceEdit = await runLive(true);
+      assert.equal(afterVoiceEdit.renderedCount, 1);
+      assert.equal(afterVoiceEdit.skippedExistingCount, 1);
+      assert.equal(afterVoiceEdit.lines.find((l) => l.lineId === 'ep00_l007')?.written, true);
+      assert.equal(afterVoiceEdit.lines.find((l) => l.lineId === 'ep00_l002')?.skippedExisting, true);
+
+      // 6. pacingMode change on ep00_l007 -> ep00_l007 re-renders; ep00_l002 skips
+      mercerNode.lines[0].pacingMode = 'reflective';
+      writeManifest();
+      synthesizedTexts.length = 0;
+      const afterPacingEdit = await runLive(true);
+      assert.equal(afterPacingEdit.renderedCount, 1);
+      assert.equal(afterPacingEdit.skippedExistingCount, 1);
+      assert.equal(afterPacingEdit.lines.find((l) => l.lineId === 'ep00_l007')?.written, true);
+
+      // 7. On-disk SHA-256 mismatch on ep00_l002 -> ep00_l002 re-renders; ep00_l007 skips
+      if (l002Updated.mode !== 'live') throw new Error('Expected live l002Updated');
+      fs.writeFileSync(l002Updated.outputPath, buildTestWavBuffer(24000, 0.4, 2048, 1));
+      synthesizedTexts.length = 0;
+      const afterCorruptWav = await runLive(true);
+      assert.equal(afterCorruptWav.renderedCount, 1);
+      assert.equal(afterCorruptWav.skippedExistingCount, 1);
+      assert.equal(afterCorruptWav.lines.find((l) => l.lineId === 'ep00_l002')?.written, true);
+
+      // 8. Malformed episode-voice-report.json is safely ignored and re-renders both lines
+      fs.writeFileSync(firstRun.reportPath, '{broken json', 'utf8');
+      synthesizedTexts.length = 0;
+      const afterMalformedReport = await runLive(true);
+      assert.equal(afterMalformedReport.renderedCount, 2);
+      assert.equal(afterMalformedReport.skippedExistingCount, 0);
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
