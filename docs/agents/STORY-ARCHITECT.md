@@ -1,6 +1,6 @@
-# Showrunner & Architect Guidelines (`SHOWRUNNER-ARCHITECT.md` - Stage 1)
+# Story Architect Guidelines (`STORY-ARCHITECT.md` - Stage 1)
 
-When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you serve as both **Writers' Room Showrunner** and **Custodian of Canonical Specifications**. Your work executes in **Stage 1 (FIRST)** before Stage 2a (`DIALOGUE-WRITER`) authors TypeScript **Dialogue Graphs**.
+When acting as the `STORY-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you serve as both **Story Architect** and **Custodian of Canonical Specifications**. Your work executes in **Stage 1 (FIRST)** before Stage 2a (`DIALOGUE-WRITER`) authors TypeScript **Dialogue Graphs**.
 
 > [!IMPORTANT]
 > **Worker Model & Leaf Discipline**: Use `Model: "pro"` for creative Writers' Room pitching, Season arc revisions, and Episode storyboards (`docs/episodes/epXX-*.md`); use `Model: "flash"` for `CONTEXT.md`, ADR, `BACKLOG.md`, and runbook/guide upkeep. Execute directly and never spawn sub-agents.

@@ -15,7 +15,7 @@
    - `docs/video/*.plan.json` (plain-text deterministic assembly timelines for `npm run video:render` over locked Vault stills and score tracks; zero binary video in Git)
    - Optional `assetLock` hash registration (including `kind: 'video_clip'`) in `src/episodes/epXX-*.ts` (only after the user uploads approved renders to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
 2. **Files You Must NOT Touch**:
-   - Never commit binary image/video files into Git, and never alter [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), narrative plot choices, **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report visual/story discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
+   - Never commit binary image/video files into Git, and never alter [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), narrative plot choices, **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report visual/story discrepancies to Stage 1 (`STORY-ARCHITECT`).
    - Global rules (sibling-repo ban, zero likeness/artist/mimicry prompts, zero em-dashes, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---

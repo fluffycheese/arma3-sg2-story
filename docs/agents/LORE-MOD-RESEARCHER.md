@@ -10,7 +10,7 @@ The `LORE-MOD-RESEARCHER` Sub-Agent is the read-only *Stargate SG-1* canon, acou
 
 ## Mode 1a: Canon, Set-Architecture & Actor-Agnostic Acoustic Recon
 
-Executes *before* Stage 1 (`SHOWRUNNER-ARCHITECT`), Stage 2b (`VOICE-DIRECTOR`), or Stage 2c (`ART-DIRECTOR`) when onboarding new SG-1 crossovers, races, canon personnel, or canon locations:
+Executes *before* Stage 1 (`STORY-ARCHITECT`), Stage 2b (`VOICE-DIRECTOR`), or Stage 2c (`ART-DIRECTOR`) when onboarding new SG-1 crossovers, races, canon personnel, or canon locations:
 1. **Verify *Stargate SG-1* Season 1 Anchor Points**:
    - Confirm chronology (post-S01E03 *The Enemy Within* through *Within the Serpent's Grasp*), **4-person SG teams**, DHD dialing, **GDO** Iris codes, staff weapons, capture rings, and Ha'tak fleet counts against [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md).
 2. **Research Canon Races & Character Speech (Zero Real Actor Names)**:

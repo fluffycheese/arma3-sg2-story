@@ -1,6 +1,6 @@
 # Dialogue Writer Guidelines (`DIALOGUE-WRITER.md` - Stage 2a)
 
-> **When to read this**: Whenever Stage 2a (`DIALOGUE-WRITER`) is invoked to author TypeScript **Dialogue Graphs**, update manifest schemas, compile **Episode Manifests**, or maintain build/audit scripts after Stage 1 (`SHOWRUNNER-ARCHITECT`) has locked the Episode storyboard and confirmed `Verified` mod status.
+> **When to read this**: Whenever Stage 2a (`DIALOGUE-WRITER`) is invoked to author TypeScript **Dialogue Graphs**, update manifest schemas, compile **Episode Manifests**, or maintain build/audit scripts after Stage 1 (`STORY-ARCHITECT`) has locked the Episode storyboard and confirmed `Verified` mod status.
 
 > [!IMPORTANT]
 > **Worker Model & Leaf Discipline**: Provision `DIALOGUE-WRITER` with `Model: "pro"` when authoring deep multi-branch Episode **Dialogue Graphs** (`src/episodes/epXX-*.ts`); use `Model: "flash"` only for schema, compiler, or audit-script updates. Execute directly and never spawn sub-agents.

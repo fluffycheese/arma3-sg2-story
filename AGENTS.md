@@ -31,12 +31,12 @@ Coordinators orchestrating multi-stage pipelines, `/plan`, or `/grill-with-docs`
 
 | Artifact | Purpose | Owner Stage |
 |---|---|---|
-| [`CONTEXT.md`](CONTEXT.md) | 36 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/adr/*.md`](docs/adr/) | Architectural decisions (`0001..0012+`) | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md) | SG-2 & SGC Hub personalities, idioms & arcs | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) & [`docs/season-1/consequences.yaml`](docs/season-1/consequences.yaml) | Canon anchor, Khnum arc, Ep 0-10 roadmap & Consequence Matrix | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/BACKLOG.md`](docs/BACKLOG.md) | Deferred pitches, crossover seeds & brainstorm log | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| `docs/episodes/epXX-*.md` | Per-Episode storyboard, entity IDs, Mermaid graph & flags | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`CONTEXT.md`](CONTEXT.md) | 36 canonical domain terms & `_Avoid_` list | Stage 1 (`STORY-ARCHITECT`) |
+| [`docs/adr/*.md`](docs/adr/) | Architectural decisions (`0001..0012+`) | Stage 1 (`STORY-ARCHITECT`) |
+| [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md) | SG-2 & SGC Hub personalities, idioms & arcs | Stage 1 (`STORY-ARCHITECT`) |
+| [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) & [`docs/season-1/consequences.yaml`](docs/season-1/consequences.yaml) | Canon anchor, Khnum arc, Ep 0-10 roadmap & Consequence Matrix | Stage 1 (`STORY-ARCHITECT`) |
+| [`docs/BACKLOG.md`](docs/BACKLOG.md) | Deferred pitches, crossover seeds & brainstorm log | Stage 1 (`STORY-ARCHITECT`) |
+| `docs/episodes/epXX-*.md` | Per-Episode storyboard, entity IDs, Mermaid graph & flags | Stage 1 (`STORY-ARCHITECT`) |
 | [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md) | **Culture Voice Guides**, 3-tier cast specs & phonetics | Stage 2b (`VOICE-DIRECTOR`) |
 | [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md) | House Style, **Culture Visual Guides**, Armory Kits, **Visual Profiles**, Shot-Lists | Stage 2c (`ART-DIRECTOR`) |
 | [`docs/MUSIC-BIBLE.md`](docs/MUSIC-BIBLE.md) | House Sonic Identity, **Culture Music Guides**, Leitmotifs & **Score Cues** | Stage 2d (`MUSIC-DIRECTOR`) |
@@ -49,7 +49,7 @@ Coordinators orchestrating multi-stage pipelines, `/plan`, or `/grill-with-docs`
 | Pipeline Stage | Assigned Guide | Key Objective |
 |---|---|---|
 | **Stage 0: Lore & Mod Researcher** | [`docs/agents/LORE-MOD-RESEARCHER.md`](docs/agents/LORE-MOD-RESEARCHER.md) | SG-1 canon, actor-agnostic vocal/set recon, Workshop scouting & drift audits (`flash`). |
-| **Stage 1: Showrunner & Architect** | [`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md) | Pitch Cards, `CONTEXT.md`, ADRs, Bibles, Backlog & storyboards (`pro` / `flash`). |
+| **Stage 1: Story Architect** | [`docs/agents/STORY-ARCHITECT.md`](docs/agents/STORY-ARCHITECT.md) | Pitch Cards, `CONTEXT.md`, ADRs, Bibles, Backlog & storyboards (`pro` / `flash`). |
 | **Stage 2a: Dialogue Writer** | [`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md) | TypeScript **Dialogue Graphs**, schemas, compiler & gate scripts (`pro` / `flash`). |
 | **Stage 2b: Voice Director** | [`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md) | `VOICE-BIBLE.md`, Culture Voice Guides, 3-tier casting & delivery FX (`pro` / `flash`). |
 | **Stage 2c: Art Director** | [`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md) | `ART-BIBLE.md`, Culture Visual Guides, **Visual Profiles** & Shot-Lists (`pro` / `flash`). |

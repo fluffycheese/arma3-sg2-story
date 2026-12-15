@@ -6,7 +6,7 @@
 
 ## 1. Dynamic Stage Selection Matrix (Do Not Burn Tokens on Unneeded Stages)
 
-| Task Scope / Example | Stage 0 (`LORE-MOD-RESEARCHER`) | Stage 1 (`SHOWRUNNER-ARCHITECT`) | Stage 2a (`DIALOGUE-WRITER`) | Stage 2b (`VOICE-DIRECTOR`) | Stage 2c (`ART-DIRECTOR`) | Stage 2d (`MUSIC-DIRECTOR`) | Stage 3 (`LORE-VALIDATOR`) |
+| Task Scope / Example | Stage 0 (`LORE-MOD-RESEARCHER`) | Stage 1 (`STORY-ARCHITECT`) | Stage 2a (`DIALOGUE-WRITER`) | Stage 2b (`VOICE-DIRECTOR`) | Stage 2c (`ART-DIRECTOR`) | Stage 2d (`MUSIC-DIRECTOR`) | Stage 3 (`LORE-VALIDATOR`) |
 |---|---|---|---|---|---|---|---|
 | **Glossary / ADR / Backlog / Meta** (no `.ts`) | Optional (`flash`) | **Run First** (`flash`) | Skip | Skip | Skip | Skip | Skip (Coordinator runs `npm run check`) |
 | **Writers' Room Pitch / Storyboard** | **Run First** (`flash`) | **Run Second** (`pro`) | Skip | Skip | Skip | Skip | **Run** (`flash`, subjective QA) |
