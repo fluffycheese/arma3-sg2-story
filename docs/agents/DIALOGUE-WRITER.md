@@ -15,7 +15,7 @@
    - `src/build-manifests.ts` (Manifest compiler)
    - `src/assets/vault.ts` (Zero-dependency **Media Asset Vault** CLI for `assets:sync` and `assets:push`)
    - `src/assets/render-voice.ts` & `src/assets/voice/*.ts` (Zero-dependency multi-provider voice audition & synthesis CLI for `voice:render`)
-   - `src/assets/render-video.ts` (Deterministic local video assembly CLI for `video:render` over locked Vault stills and score tracks)
+   - `src/assets/render-video.ts` & `src/assets/video/*.ts` (Deterministic local video assembly CLI for `video:render` over locked Vault stills and score tracks)
    - `dist/episodes/epXX-manifest.json` (Validated read-only Episode Manifest outputs consumed by `../arma3-sg2-mod`)
    - `scripts/audit-gates.mjs` & `scripts/gates/gate{1..4}.mjs` (Deterministic validation scripts for Gates 1-4; enable the Gate 1 subset pre-commit hook via `npm run hooks:install`)
    - `tests/*.test.ts` (Zero-dependency unit tests executed by `npm test`)
