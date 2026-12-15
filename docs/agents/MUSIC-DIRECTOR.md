@@ -14,7 +14,7 @@
    - [`docs/music/`](../music/README.md) (`cultures/*.yaml` **Culture Music Guides**, `leitmotifs/*.yaml` Season Leitmotifs, `cues/*.yaml` **Score Cues**, and `*.plan.json` composition plans; zero binary audio in Git)
    - Optional `kind: 'music_track'` `assetLock` hash registration in `src/episodes/epXX/assets.ts` (only after the user uploads approved audio masters to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
 2. **Files You Must NOT Touch**:
-   - Never commit binary audio files into Git, and never modify [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), [`docs/ART-BIBLE.md`](../ART-BIBLE.md), **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report story/music discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
+   - Never commit binary audio files into Git, and never modify [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), [`docs/ART-BIBLE.md`](../ART-BIBLE.md), **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report story/music discrepancies to Stage 1 (`STORY-ARCHITECT`).
    - Global rules (sibling-repo ban, zero composer/franchise/mimicry prompts, zero em-dashes, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---

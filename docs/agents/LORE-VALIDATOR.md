@@ -20,7 +20,7 @@ The `LORE-VALIDATOR` Sub-Agent provides subjective narrative, voice-hygiene, mod
 
 - [ ] `npm run check` (`npm run build && npm run audit:gates && npm test`) exits `0` (`PASS`), and every `dist/episodes/epXX-manifest.json` validates against `src/schema/manifest.ts`.
 - [ ] `CLAUDE.md` and `GEMINI.md` exist at the repository root and symlink directly to `AGENTS.md`.
-- [ ] Exactly the 8 canonical agent guides exist in `docs/agents/` (`LORE-MOD-RESEARCHER.md`, `SHOWRUNNER-ARCHITECT.md`, `DIALOGUE-WRITER.md`, `VOICE-DIRECTOR.md`, `ART-DIRECTOR.md`, `MUSIC-DIRECTOR.md`, `LORE-VALIDATOR.md`, `COORDINATOR.md`), each `<= 10,240` bytes.
+- [ ] Exactly the 8 canonical agent guides exist in `docs/agents/` (`LORE-MOD-RESEARCHER.md`, `STORY-ARCHITECT.md`, `DIALOGUE-WRITER.md`, `VOICE-DIRECTOR.md`, `ART-DIRECTOR.md`, `MUSIC-DIRECTOR.md`, `LORE-VALIDATOR.md`, `COORDINATOR.md`), each `<= 10,240` bytes.
 - [ ] Zero `.yml` files, zero stale home or absolute path references, zero references to throwaway handoff files in permanent docs (`README.md`, `AGENTS.md`, `CONTEXT.md`, ADRs, agent guides, Bibles, storyboards; delete throwaway handoff files once actioned), zero em-dashes (U+2014 or HTML em-dash entity) exist anywhere, and `.gitignore` (`.sg2-vault/`, `.env`) plus `example.env` maintain zero-secret hygiene.
 
 ---
