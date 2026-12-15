@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { AudioEffect, PacingMode } from '../../schema/manifest.ts';
 import { resolveDraftOutputPath } from '../render-art.ts';
-import { detectAudioFormat } from '../render-music.ts';
+import { detectAudioFormat } from '../music/audio-format.ts';
 import { computeSha256, DEFAULT_VAULT_DIR, loadLocalEpisodeManifest } from '../vault.ts';
 import {
   resolveElevenLabsVoiceConfig,

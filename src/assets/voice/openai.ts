@@ -2,7 +2,7 @@
  * OpenAI TTS voice normalization, config resolution, request builder, and live executor.
  */
 
-import { detectAudioFormat } from '../render-music.ts';
+import { detectAudioFormat } from '../music/audio-format.ts';
 import {
   formatPostProcessMetaFields,
   normalizeOutputPathExtension,

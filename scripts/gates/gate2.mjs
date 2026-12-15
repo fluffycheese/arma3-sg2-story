@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadArtRegistry } from '../../src/assets/art-registry.ts';
 import { loadMusicRegistry } from '../../src/assets/music-registry.ts';
-import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../../src/assets/render-music.ts';
+import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../../src/assets/music/shared.ts';
 import {
   FORBIDDEN_VOICE_ACTOR_PATTERNS,
   FORBIDDEN_VOICE_HYGIENE_PATTERNS,

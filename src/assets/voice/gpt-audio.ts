@@ -2,12 +2,12 @@
  * OpenRouter openai/gpt-audio voice normalization, PCM-to-WAV wrapping, request builder, and live executor.
  */
 
+import { detectAudioFormat } from '../music/audio-format.ts';
 import {
-  detectAudioFormat,
   extractAudioFromOpenRouterResponse,
   extractAudioFromOpenRouterSseStream,
-  OPENROUTER_CHAT_COMPLETIONS_URL,
-} from '../render-music.ts';
+} from '../music/openrouter-response.ts';
+import { OPENROUTER_CHAT_COMPLETIONS_URL } from '../music/types.ts';
 import {
   formatPostProcessMetaFields,
   normalizeOutputPathExtension,

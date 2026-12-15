@@ -6,7 +6,7 @@
 import path from 'node:path';
 import { VALID_PACING_MODES, type PacingMode } from '../../schema/manifest.ts';
 import { resolveDraftOutputPath } from '../render-art.ts';
-import { detectAudioFormat } from '../render-music.ts';
+import { detectAudioFormat } from '../music/audio-format.ts';
 import { wrapPcm16LeToWav } from './gpt-audio.ts';
 import {
   applyElevenLabsPacingTag,

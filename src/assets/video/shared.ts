@@ -4,7 +4,7 @@
 
 import path from 'node:path';
 import { checkArtPromptHygiene } from '../render-art.ts';
-import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../render-music.ts';
+import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../music/shared.ts';
 
 const EM_DASH = '\u2014';
 const EM_DASH_ENTITY = '&' + 'mdash;';
