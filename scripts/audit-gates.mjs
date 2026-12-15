@@ -9,7 +9,10 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../src/assets/render-music.ts';
-import { FORBIDDEN_VOICE_HYGIENE_PATTERNS } from '../src/assets/render-voice.ts';
+import {
+  FORBIDDEN_VOICE_ACTOR_PATTERNS,
+  FORBIDDEN_VOICE_HYGIENE_PATTERNS,
+} from '../src/assets/render-voice.ts';
 import { compileEpisodeManifest } from '../src/build-manifests.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
 import { computeTtsCacheKey, validateEpisodeManifest } from '../src/schema/manifest.ts';
@@ -440,20 +443,75 @@ const musicBibleContent = fs.existsSync(musicBiblePath)
   : '';
 
 const FORBIDDEN_ART_LIKENESS_PATTERNS = [
-  /\bdon\s+s\.?\s+davis\b/i,
-  /\brichard\s+dean\s+anderson\b/i,
-  /\bamanda\s+tapping\b/i,
-  /\bmichael\s+shanks\b/i,
-  /\bteryl\s+rothery\b/i,
-  /\bchristopher\s+judge\b/i,
-  /\bsuanne\s+braun\b/i,
-  /\bpeter\s+williams\b/i,
-  /\btom\s+mcbeath\b/i,
-  /\bkurt\s+russell\b/i,
-  /\bjames\s+spader\b/i,
+  ...FORBIDDEN_VOICE_ACTOR_PATTERNS,
   /\bsounds\s+like\b/i,
   /\bimpersonate\b/i,
 ];
+
+const VOICE_MIMICRY_PATTERNS = [
+  /\bsounds\s+like\b/i,
+  /\bimpersonate\b/i,
+  /\bin\s+the\s+style\s+of\b/i,
+  /\bvoice\s+of\b/i,
+];
+const VOICE_BIBLE_PROMPT_LINE_RE =
+  /^\|\s*`vp_|^>\s*`?Affect:|^\s*-\s*\*\*`(?:actorPrompt|persona|defaultTone)`:\*\*/i;
+
+if (voiceBibleContent) {
+  voiceBibleContent.split('\n').forEach((lineText, idx) => {
+    for (const pattern of FORBIDDEN_VOICE_ACTOR_PATTERNS) {
+      const match = lineText.match(pattern);
+      if (match) {
+        addViolation(
+          'Gate 2',
+          'Voice Bible Zero-Likeness',
+          'docs/VOICE-BIBLE.md',
+          `Forbidden real-world actor name "${match[0]}" found in docs/VOICE-BIBLE.md`,
+          idx + 1,
+        );
+      }
+    }
+    if (VOICE_BIBLE_PROMPT_LINE_RE.test(lineText)) {
+      for (const pattern of VOICE_MIMICRY_PATTERNS) {
+        const match = lineText.match(pattern);
+        if (match) {
+          addViolation(
+            'Gate 2',
+            'Voice Bible Zero-Mimicry',
+            'docs/VOICE-BIBLE.md',
+            `Forbidden mimicry phrase "${match[0]}" found in docs/VOICE-BIBLE.md prompt spec`,
+            idx + 1,
+          );
+        }
+      }
+    }
+  });
+}
+
+const episodesDir = path.join(ROOT_DIR, 'src/episodes');
+if (fs.existsSync(episodesDir) && fs.statSync(episodesDir).isDirectory()) {
+  const episodeTsFiles = walkFiles(episodesDir)
+    .filter((filePath) => filePath.endsWith('.ts'))
+    .sort();
+  for (const epPath of episodeTsFiles) {
+    const relEpPath = rel(epPath);
+    const rawEp = fs.readFileSync(epPath, 'utf8');
+    rawEp.split('\n').forEach((lineText, idx) => {
+      for (const pattern of FORBIDDEN_VOICE_HYGIENE_PATTERNS) {
+        const match = lineText.match(pattern);
+        if (match) {
+          addViolation(
+            'Gate 2',
+            'Episode Source Zero-Likeness & Zero-Mimicry',
+            relEpPath,
+            `Forbidden likeness, mimicry phrase, or em-dash "${match[0]}" found in ${relEpPath}`,
+            idx + 1,
+          );
+        }
+      }
+    });
+  }
+}
 
 if (artBibleContent) {
   artBibleContent.split('\n').forEach((lineText, idx) => {

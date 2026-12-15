@@ -36,11 +36,11 @@
    - Enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md)'s **Anti-Menu-Bloat, Single-Owner Exposition & `player_lanes` Voiced Reactivity** rules on every **Dialogue Graph**: every `player_lanes` choice MUST trigger distinct voiced NPC reactivity or state divergence (zero silent convergence onto identical `nextNodeId` + state), assign each lore topic to one `inquiry_hub` owner, and avoid solo traversal menus or stacked same-speaker `player_lanes`. Honor sequential `lines[0..n-1]` playback and cross-zone 3D walk boundaries (`nextNode.zoneId !== currentNode.zoneId`).
 3. **Character Voice Fidelity**:
    - **Mercer (`vp_mercer`)**: Dry 1990s O'Neill-style deadpan wit + "No Man Left Behind" CSAR resolve.
-   - **Sterling (`vp_sterling`)**: Fussy British/New England academic complaints + quiet courage under fire.
+   - **Sterling (`vp_sterling`)**: Fast, eager Northeast American field archaeologist (`~200-215 WPM`, casual contractions, zero British or museum-narrator stiffness) + quiet courage under fire.
    - **Talia (`vp_talia`)**: Formal textbook English + literal reaction to idioms + off-world empathy.
    - **Hale (`vp_hale`)**: Rapid analytical precision, exact timings, symmetry OCD, Earth R&D priority.
-   - **Boone (`vp_boone`)**: Weathered tactical rasp, gallows humor, hyper-vigilant PTSD triggers.
-   - **Hammond / Fraiser (`vp_hammond`, `vp_fraiser`)**: Authoritative SGC command cadence / clinical warmth.
+   - **Boone (`vp_boone`)**: Grounded low-mid coastal NCO baritone with subtle lived-in texture (never exaggerated rasp), gallows humor, hyper-vigilant PTSD triggers.
+   - **Hammond / Fraiser (`vp_hammond`, `vp_fraiser`)**: Warm soft-spoken East Texas desk authority (never gruff military bark) / brisk grounded North American clinical warmth.
 4. **Specialist Interjections & Mandatory Brute-Force Fallbacks**:
    - Gate every **Specialist Interjection** on specialist consciousness + proximity (`requiresConsciousNearby`) using any unit declared in `spatialEntities.units` (supporting both **SG-2** and **Guest Detachment** specialists).
    - Every off-world bottleneck (`ep01`-`ep10`) gated by a specialist MUST provide a reachable **Brute-Force Fallback** when that specialist is **Incapacitated** or absent, emitting its own distinct **World State Flag** (non-combat **SGC Hub** Prologue `ep00`, culminating in `prologue_cold_open`, carries zero **World State Flags** and zero artificial `specialist_bottleneck` / **Brute-Force Fallbacks**).
@@ -48,5 +48,5 @@
    - Keep **Portrait Dialogue** lines tight and scannable: `standard_banter` = `15-24 words` (`4.5-6.5s`), `high_octane` = `6-14 word` bursts (`2.5-4.5s`), `reflective` = `15-22 words` with at most 1 earned pause, and zero front-loaded comma clutter.
    - **Zero Alien Noun Stacking Rule**: Cap spoken clauses at **at most 1 off-world loanword per clause** (never stack alien proper nouns back-to-back like `"Khnum's Goa'uld"` or `"Goa'uld Naquadah"`), and let military pragmatists (Mercer, Boone) substitute natural shorthand (`"his patrols"`, `"that glowing box"`, `"snakes"`, `"the gate"`) where appropriate.
 6. **Voice Hand-Off & Hygiene**:
-   - Populate provisional `VoiceProfileSpec` entries from [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md) and hand off to Stage 2b (`VOICE-DIRECTOR`) for final casting, `audioEffect` tags, and delivery polish.
+   - Copy locked `actorPrompt`, `elevenlabsVoiceId`, and `openaiVoice` verbatim from [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md) into Episode `voiceProfiles`, tag urgent lines with `pacingMode: 'high_octane'`, flag new off-world loanwords for `SPOKEN_INPUT_GLOSSARY`, and hand off to Stage 2b (`VOICE-DIRECTOR`) for final casting, `audioEffect` tags, and delivery polish.
    - Match unit/zone/trigger IDs and `flag_*`/`unlock_*`/`alliance_*` names 1:1 with `docs/episodes/epXX-*.md`, insert zero em-dashes anywhere, and run `npm run check` (`npm run build && npm run audit:gates && npm test`) before reporting completion.

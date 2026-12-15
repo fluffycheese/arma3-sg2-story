@@ -119,7 +119,7 @@ export const ELEVENLABS_DICTIONARY_NAMES: Record<PhoneticRegister, string> = {
   scholarly_or_native: 'sg2_scholarly_native',
 };
 
-export const FORBIDDEN_VOICE_HYGIENE_PATTERNS: readonly RegExp[] = [
+export const FORBIDDEN_VOICE_ACTOR_PATTERNS: readonly RegExp[] = [
   /\bdon\s+s\.?\s+davis\b/i,
   /\brichard\s+dean\s+anderson\b/i,
   /\bamanda\s+tapping\b/i,
@@ -131,6 +131,15 @@ export const FORBIDDEN_VOICE_HYGIENE_PATTERNS: readonly RegExp[] = [
   /\btom\s+mcbeath\b/i,
   /\bkurt\s+russell\b/i,
   /\bjames\s+spader\b/i,
+  /\berick\s+avari\b/i,
+  /\balexis\s+cruz\b/i,
+  /\bvaitiare\s+bandera\b/i,
+  /\bjay\s+acovone\b/i,
+  /\btony\s+amendola\b/i,
+];
+
+export const FORBIDDEN_VOICE_HYGIENE_PATTERNS: readonly RegExp[] = [
+  ...FORBIDDEN_VOICE_ACTOR_PATTERNS,
   /\bsounds\s+like\b/i,
   /\bimpersonate\b/i,
   /\bin\s+the\s+style\s+of\b/i,
@@ -153,7 +162,7 @@ export const PHONETIC_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
   },
   {
     term: "Goa'uld",
-    scholarly_or_native: 'go-ah-OOLD',
+    scholarly_or_native: 'go ah OOLD',
     colloquial_earth_military: 'GOO-ald',
   },
   {
@@ -203,8 +212,8 @@ export const PHONETIC_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
   },
   {
     term: 'Abydos',
-    scholarly_or_native: 'ah-BYE-dohs',
-    colloquial_earth_military: 'uh-BYE-duhs',
+    scholarly_or_native: 'ah-BYE-doss',
+    colloquial_earth_military: 'ah-BYE-doss',
   },
   {
     term: 'Nagada',
@@ -223,13 +232,13 @@ export const PHONETIC_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
   },
   {
     term: 'DHD',
-    scholarly_or_native: 'D-H-D',
-    colloquial_earth_military: 'D-H-D',
+    scholarly_or_native: 'D H D',
+    colloquial_earth_military: 'D H D',
   },
   {
     term: 'GDO',
-    scholarly_or_native: 'G-D-O',
-    colloquial_earth_military: 'G-D-O',
+    scholarly_or_native: 'G D O',
+    colloquial_earth_military: 'G D O',
   },
   {
     term: 'MALP',
@@ -243,8 +252,8 @@ export const PHONETIC_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
   },
   {
     term: 'ROE',
-    scholarly_or_native: 'R-O-E',
-    colloquial_earth_military: 'R-O-E',
+    scholarly_or_native: 'R O E',
+    colloquial_earth_military: 'R O E',
   },
 ] as const;
 

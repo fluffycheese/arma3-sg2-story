@@ -34,6 +34,8 @@ import {
   ELEVENLABS_TEXT_TO_SPEECH_BASE_URL,
   ELEVENLABS_VOICE_DESIGN_URL,
   ELEVENLABS_VOICES_BASE_URL,
+  FORBIDDEN_VOICE_ACTOR_PATTERNS,
+  FORBIDDEN_VOICE_HYGIENE_PATTERNS,
   normalizeGptAudioVoice,
   normalizeOpenAiVoice,
   parseVoiceRenderCliArgs,
@@ -371,11 +373,24 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       'Tom McBeath',
       'Kurt Russell',
       'James Spader',
+      'Erick Avari',
+      'Alexis Cruz',
+      'Vaitiare Bandera',
+      'Jay Acovone',
+      'Tony Amendola',
     ];
     for (const actor of actorExamples) {
       assert.ok(
         checkVoicePromptHygiene(`Perform like ${actor}`) !== null,
         `Expected rejection for actor "${actor}"`,
+      );
+      assert.ok(
+        FORBIDDEN_VOICE_ACTOR_PATTERNS.some((pattern) => pattern.test(actor)),
+        `Expected FORBIDDEN_VOICE_ACTOR_PATTERNS match for "${actor}"`,
+      );
+      assert.ok(
+        FORBIDDEN_VOICE_HYGIENE_PATTERNS.some((pattern) => pattern.test(actor)),
+        `Expected FORBIDDEN_VOICE_HYGIENE_PATTERNS match for "${actor}"`,
       );
     }
 
@@ -499,19 +514,19 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     assert.match(scholarlyHint, /^Pronunciation \(scholarly_or_native\): /);
     for (const expectedFragment of [
       'Chappa\'ai = "chah-pah-EYE"',
-      'Goa\'uld = "go-ah-OOLD"',
+      'Goa\'uld = "go ah OOLD"',
       'Naquadah = "nah-KWAH-dah"',
       'Khnum = "kuh-NOOM"',
       'Bak\'en = "bahk-EN"',
       'Ha\'tak = "hah-TAHK"',
       'Pel\'kesh = "pel-KESH"',
-      'Abydos = "ah-BYE-dohs"',
+      'Abydos = "ah-BYE-doss"',
       'Ma\'tok = "mah-TOHK"',
-      'DHD = "D-H-D"',
-      'GDO = "G-D-O"',
+      'DHD = "D H D"',
+      'GDO = "G D O"',
       'MALP = "malp"',
       'CSAR = "see-sar"',
-      'ROE = "R-O-E"',
+      'ROE = "R O E"',
     ]) {
       assert.ok(scholarlyHint.includes(expectedFragment), `Missing ${expectedFragment}`);
     }
@@ -524,7 +539,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     assert.match(colloquialAll, /Ha'tak = "HAH-tak"/);
     assert.match(colloquialAll, /Pel'kesh = "PEL-kesh"/);
     assert.match(colloquialAll, /Naquadah = "nuh-KWAH-duh"/);
-    assert.match(colloquialAll, /Abydos = "uh-BYE-duhs"/);
+    assert.match(colloquialAll, /Abydos = "ah-BYE-doss"/);
     assert.match(colloquialAll, /Ma'tok = "MAH-tok"/);
 
     // Apostrophe-safe boundary checks & no-match empty string
@@ -572,7 +587,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       (JSON.parse(scholarlyReq.body) as Record<string, unknown>).input,
       "Scan the D H D near Kuh-noom's gate.",
     );
-    assert.match(scholarlyReq.phoneticHint, /Khnum = "kuh-NOOM"; DHD = "D-H-D"/);
+    assert.match(scholarlyReq.phoneticHint, /Khnum = "kuh-NOOM"; DHD = "D H D"/);
     assert.equal(scholarlyReq.instructions.includes('Pronunciation ('), false);
 
     // Avoid duplicating dry close-mic rule if actorPrompt already includes close-mic / close-miked / room-neutral / no room echo
