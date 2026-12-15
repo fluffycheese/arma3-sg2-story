@@ -21,8 +21,8 @@
    - `tests/*.test.ts` (Zero-dependency unit tests executed by `npm test`)
    - `example.env` and `.gitignore` **Media Asset Vault** entries (`.sg2-vault/`, `.env`)
 2. **Files You Must NOT Touch**:
-   - Never modify `../arma3-sg2-mod` or `../arma3-sg2-portal`.
    - Never alter `CONTEXT.md`, `docs/adr/*.md`, `docs/CHARACTER-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, `docs/VOICE-BIBLE.md`, or `docs/episodes/epXX-*.md`. If a storyboard gap or flag discrepancy surfaces, stop and report it so Stage 1 updates the spec first.
+   - Global rules (sibling-repo ban, zero em-dashes, zero likeness/copyright prompts, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---
 
@@ -49,4 +49,14 @@
    - **Zero Alien Noun Stacking Rule**: Cap spoken clauses at **at most 1 off-world loanword per clause** (never stack alien proper nouns back-to-back like `"Khnum's Goa'uld"` or `"Goa'uld Naquadah"`), and let military pragmatists (Mercer, Boone) substitute natural shorthand (`"his patrols"`, `"that glowing box"`, `"snakes"`, `"the gate"`) where appropriate.
 6. **Voice Hand-Off & Hygiene**:
    - Copy locked `actorPrompt`, `elevenlabsVoiceId`, and `openaiVoice` verbatim from [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md) into Episode `voiceProfiles`, tag urgent lines with `pacingMode: 'high_octane'`, flag new off-world loanwords for `SPOKEN_INPUT_GLOSSARY`, and hand off to Stage 2b (`VOICE-DIRECTOR`) for final casting, `audioEffect` tags, and delivery polish.
-   - Match unit/zone/trigger IDs and `flag_*`/`unlock_*`/`alliance_*` names 1:1 with `docs/episodes/epXX-*.md`, insert zero em-dashes anywhere, and run `npm run check` (`npm run build && npm run audit:gates && npm test`) before reporting completion.
+   - Match unit/zone/trigger IDs and `flag_*`/`unlock_*`/`alliance_*` names 1:1 with `docs/episodes/epXX-*.md` and run `npm run check` (`npm run build && npm run audit:gates && npm test`) before reporting completion.
+
+---
+
+## Return Format
+
+Return a concise report (`<= 15` lines):
+- **Files Changed**: Modified `.ts` / `.mjs` / `dist/` / `tests/` paths.
+- **Check Result**: `npm run check` (`build`, `audit:gates`, `test`) pass/fail summary.
+- **Manifest Summary**: Node/line/flag counts or schema changes.
+- **Open Issues / Handoff**: Notes for Stage 2b (`VOICE-DIRECTOR`) or Stage 3.

@@ -14,9 +14,9 @@
    - `docs/voice/*.json` (Multi-provider voice audition plans for `npm run voice:render`)
    - Voice-direction fields inside `src/episodes/epXX-*.ts` (`voiceProfiles`, `toneInstruction`, `audioEffect`), plus recompiling `dist/episodes/epXX-manifest.json` via `npm run build`
 2. **Files You Must NOT Touch**:
-   - Never modify `../arma3-sg2-mod` or `../arma3-sg2-portal`.
    - `VOICE-DIRECTOR` owns `docs/VOICE-BIBLE.md` and dialogue `audioEffect` DSP; never modify [`docs/MUSIC-BIBLE.md`](../MUSIC-BIBLE.md), [`docs/ART-BIBLE.md`](../ART-BIBLE.md), or musical **Score Cues** (owned by Stage 2d `MUSIC-DIRECTOR`).
-   - Never alter narrative plot choices, branch logic, flags, or entity IDs in `docs/episodes/epXX-*.md` or `src/episodes/epXX-*.ts`; report any narrative voice mismatch to Stage 1 / Stage 2a.
+   - Never alter narrative plot choices, branch logic, flags, or entity IDs in `docs/episodes/epXX-*.md` or `src/episodes/epXX-*.ts`; report narrative mismatches to Stage 1 / Stage 2a.
+   - Global rules (sibling-repo ban, zero likeness/mimicry prompts, zero em-dashes, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---
 
@@ -34,24 +34,19 @@
 
 ## 3. Actor-Agnostic Acoustic Prompts & Audio FX Discipline
 
-1. **Zero Likeness / Zero Actor Names (Mandatory)**:
-   - Deconstruct canon SG-1 voices into pure acoustic traits (`ageRange`, `gender`, `timbre`, `accent`, `cadence`, `deliveryTraits`) and compile `actorPrompt` using the 5-axis rubric (`Affect`, `Accent`, `Cadence`, `Diction`, `Studio`).
-   - **NEVER** include real-world actor names or phrases like `"sounds like"` / `"impersonate"` in `actorPrompt`, `persona`, `defaultTone`, or `toneInstruction`.
-2. **Provider-Agnostic Specs & Unique Hint Allocation**:
-   - Author complete structured fields so any prompt-driven voice generator produces consistent actors across Months/Seasons, and assign non-colliding optional `elevenlabsVoiceId` / `openaiVoice` hints across Tier 1 regulars.
-3. **Scene Audio Effects (`audioEffect`), Two-Register Phonetics & Scene-Context Pacing**:
+1. **5-Axis Acoustic Rubric & Provider-Agnostic Hints**:
+   - Deconstruct voices into pure acoustic traits (`ageRange`, `gender`, `timbre`, `accent`, `cadence`, `deliveryTraits`) and compile `actorPrompt` using the 5-axis rubric (`Affect`, `Accent`, `Cadence`, `Diction`, `Studio`). Assign non-colliding `elevenlabsVoiceId` / `openaiVoice` hints across Tier 1 regulars.
+2. **Scene Audio Effects (`audioEffect`), Two-Register Phonetics & Scene-Context Pacing**:
    - Tag lines with `none` (default), `goauld_symbiote` (dual-voice reverb), `radio_comms` (tactical field/Gate radio), or `sgc_intercom` (base PA), and use the 3 Scene-Context Pacing Modes (`high_octane` -> `[tense] [rushed]`, `standard_banter` -> crisp baseline, `reflective` -> `[quietly]` + max 1 `[short pause]`) for spoken-only cues without polluting `DialogueLineSpec.text`.
-   - Enforce speaker-aware two-register phonetic pronunciation (`scholarly_or_native` vs. `colloquial_earth_military`) for Stargate vocabulary (`Chappa'ai`, `Naquadah`, `Goa'uld`, `Khnum`, etc.) per `docs/VOICE-BIBLE.md` without altering `DialogueLineSpec.text`, insert zero em-dashes, and run `npm run check` before reporting completion.
+   - Enforce speaker-aware two-register phonetic pronunciation (`scholarly_or_native` vs. `colloquial_earth_military`) for Stargate vocabulary per `docs/VOICE-BIBLE.md` without altering `DialogueLineSpec.text`, and run `npm run check` before reporting completion.
 
 ---
 
-## 4. Studio Master, Pilot & Draft Hygiene (Ported Art Director Guardrails)
+## 4. Studio Master, Pilot & Draft Hygiene
 
 1. **Dry Studio Master & Condenser Mic Hygiene Rule**:
-   - `actorPrompt` and `toneInstruction` must specify dry, close-miked, pristine studio condenser mic speech with an alert `~195-210 WPM` base Voice Design tempo and zero baked cavern reverb, radio static, crowd ambience, background music, or lo-fi channel grain (avoid `"1990s/smoky/rough"` in `voice_description`) so downstream `audioEffect` DSP (`goauld_symbiote`, `radio_comms`, `sgc_intercom`) and Arma 3 3D spatial audio apply cleanly without double-reverb.
-2. **Extended Zero-Likeness & Franchise-Mimicry Hygiene**:
-   - **NEVER** include real-world actor names, franchised likeness targets, or mimicry cues (`"sounds like"`, `"impersonate"`, `"in the style of"`) anywhere in voice specs or line directions.
-3. **2-Pass Audition Lock, WPM QA & Cost-Control Pilot Discipline**:
+   - `actorPrompt` and `toneInstruction` must specify dry, close-miked, pristine studio condenser mic speech with an alert `~195-210 WPM` base Voice Design tempo and zero baked cavern reverb, radio static, crowd ambience, background music, or lo-fi channel grain (avoid `"1990s/smoky/rough"` in `voice_description`) so downstream `audioEffect` DSP and Arma 3 3D spatial audio apply cleanly.
+2. **2-Pass Audition Lock, WPM QA & Cost-Control Pilot Discipline**:
    - Before batch-voicing an Episode, pilot 1-2 signature audition lines per new Tier 1/2 voice via `npm run voice:render` into gitignored `.sg2-vault/drafts/` (always `--dry-run` first; explicit user confirmation required before any `--live` paid render).
    - Never commit binary audio files to Git; present listening review drafts with clickable `file://` links.
 
@@ -83,3 +78,13 @@
 5. **Mandatory Ear-Check + `voice:inspect` & Dry `--episode` Batches**:
    - Run `$0` `npm run voice:inspect` AND directly listen/inspect rendered `.wav` drafts (`read_file` audio review + clickable `file://` links) to catch accent/pronunciation misses before `--episode` batching or `assets:push`.
    - `renderEpisodeManifestVoices` keeps R2 `voice/<epId>/<lineId>.wav` masters 100% dry with `audioEffect` stripped for runtime DSP.
+
+---
+
+## Return Format
+
+Return a concise report (`<= 15` lines):
+- **Files Changed**: Updated `VOICE-BIBLE.md`, `docs/voice/`, or Episode voice fields.
+- **Check & QA**: `npm run check` and `voice:inspect` / ear-check results + `file://` draft paths.
+- **Voice Slots**: Current `X/10` Voice Lab slot status (if changed).
+- **Open Issues / Handoff**: Notes for user review or Stage 3.

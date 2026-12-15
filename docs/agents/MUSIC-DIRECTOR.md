@@ -14,8 +14,8 @@
    - `docs/music/*.plan.json` (plain-text multi-section `composition_plan` files for ElevenLabs Music; zero binary audio in Git)
    - Optional `kind: 'music_track'` `assetLock` hash registration in `src/episodes/epXX-*.ts` (only after the user uploads approved audio masters to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
 2. **Files You Must NOT Touch**:
-   - Never modify `../arma3-sg2-mod` or `../arma3-sg2-portal`, and never commit binary audio files into Git.
-   - Never modify [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), [`docs/ART-BIBLE.md`](../ART-BIBLE.md), **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report story/music discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
+   - Never commit binary audio files into Git, and never modify [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), [`docs/ART-BIBLE.md`](../ART-BIBLE.md), **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report story/music discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
+   - Global rules (sibling-repo ban, zero composer/franchise/mimicry prompts, zero em-dashes, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---
 
@@ -39,9 +39,8 @@
    - **Layer 1 (House 1997 Acoustic Palette + Culture Music Guide)**: Core late-1990s military sci-fi live symphony anchor combined with the target `music_*` cultural mode and palette.
    - **Layer 2 (Leitmotif & Instrumentation Mix)**: Active `motif_*` interplay and 85/15 orchestration balance across brass, strings, woodwinds, and cultural acoustic color.
    - **Layer 3 (Cue Architecture & Negative Rules)**: Explicit BPM, musical key, timestamped pacing beats, `one_shot` vs `loopable` structure, and strict instrumental-only negative rules (no vocals/lyrics unless wordless choir is specified, no dialogue, no SFX).
-2. **Zero-Copyright, Zero-Composer & Hygiene Discipline (Mandatory)**:
-   - **NEVER** include real-world composer names, franchised show or film titles, copyrighted reference audio files, mimicry phrasing (`"sounds like"`, `"in the style of"`, `"cover of"`, `"copy of"`), or em-dashes (U+2014 or HTML entity) in any prompt or bible section.
-   - Run `npm run check` before reporting completion.
+2. **Hygiene & Validation**:
+   - Enforce global zero-copyright, zero-composer, zero-mimicry, and zero-em-dash rules per [`AGENTS.md`](../../AGENTS.md), and run `npm run check` before reporting completion.
 
 ---
 
@@ -56,3 +55,13 @@
    - Run `$0` local QA `npm run music:inspect -- .sg2-vault/drafts/<file>` after every live render to check sample rate, channels, duration, peak/RMS loudness, and clipping before user listening review or `npm run assets:push -- --kind music_track`.
    - Present listening drafts to the user with clickable `file://` links, and split large Episode scoring batches cleanly across sequential sub-agent turns.
    - Use repo-local `.env` (`OPENROUTER_API_KEY`, `OPENROUTER_MUSIC_PILOT_MODEL`, `OPENROUTER_MUSIC_MASTER_MODEL`, `ELEVENLABS_API_KEY`, `ELEVENLABS_MUSIC_MODEL=music_v2_5`) only; never read or touch sibling `.env` files.
+
+---
+
+## Return Format
+
+Return a concise report (`<= 15` lines):
+- **Files Changed**: Updated `MUSIC-BIBLE.md`, `docs/music/*.plan.json`, or `assetLock` entries.
+- **Check & QA**: `npm run check` and `music:inspect` metrics + `file://` draft links.
+- **Render Tier**: `--dry-run` / `--tier pilot` / `--tier master` status.
+- **Open Issues / Handoff**: Notes for user listening review or Stage 3.
