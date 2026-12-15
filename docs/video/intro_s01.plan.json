@@ -258,9 +258,9 @@
     },
     {
       "id": "S01_INTRO_07",
-      "description": "Stage-padded 16.60s ease-out vertical ascent across obsidian-and-gold pharaoh bust from collar glyphs to ram-horn crown with molten forehead chevron bloom at 51.55-53.35s.",
+      "description": "Stage-padded 16.30s ease-out vertical ascent across obsidian-and-gold pharaoh bust from collar glyphs to ram-horn crown with molten forehead chevron bloom at 51.25-53.05s.",
       "startSec": 36.75,
-      "endSec": 53.35,
+      "endSec": 53.05,
       "transitionIn": "dissolve",
       "dissolveSec": 0.60,
       "image": "backdrops/intro/intro_s01_khnum_pharaoh_bust_05.png",
@@ -298,21 +298,21 @@
         "palette": "molten_chevron",
         "originX": 0.501,
         "originY": 0.176,
-        "startSec": 51.55,
-        "endSec": 53.35,
+        "startSec": 51.25,
+        "endSec": 53.05,
         "startDiameterNorm": 0.016,
         "endDiameterNorm": 1.70,
         "growthPower": 3,
         "peakOpacity": 1.0,
         "washColor": "#e85d0c",
-        "washStartSec": 53.05
+        "washStartSec": 52.75
       }
     },
     {
       "id": "S01_INTRO_08",
       "description": "Abydos sandstone pyramid arrival vista with molten-chevron flash-in decay, exposure normalization, and dark vignette.",
-      "startSec": 53.35,
-      "endSec": 54.00,
+      "startSec": 53.05,
+      "endSec": 53.45,
       "transitionIn": "cut",
       "image": "backdrops/scenes/ep01_abydos_pyramid.png",
       "sourceWidth": 1536,
@@ -334,7 +334,7 @@
         "vignetteColor": "#0b0f14"
       },
       "flashIn": {
-        "durationSec": 0.18,
+        "durationSec": 0.14,
         "color": "#e85d0c",
         "startOpacity": 0.92
       }
@@ -342,8 +342,8 @@
     {
       "id": "S01_INTRO_09",
       "description": "Temperate pine forest quarry mine vista with brisk push-in and subtle dark vignette.",
-      "startSec": 54.00,
-      "endSec": 54.65,
+      "startSec": 53.45,
+      "endSec": 53.85,
       "transitionIn": "cut",
       "image": "backdrops/scenes/ep02_forest_mine.png",
       "sourceWidth": 1536,
@@ -367,6 +367,58 @@
     },
     {
       "id": "S01_INTRO_10",
+      "description": "Misty swamp and hovering alien destroyer vista with brisk push-in and dark vignette.",
+      "startSec": 53.85,
+      "endSec": 54.25,
+      "transitionIn": "cut",
+      "image": "backdrops/scenes/ep04_misty_swamp.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 864,
+      "camera": {
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.50,
+        "endY": 0.48,
+        "startZoom": 1.00,
+        "endZoom": 1.035
+      },
+      "grade": {
+        "brightness": -0.04,
+        "contrast": 1.06,
+        "gamma": 0.90,
+        "saturation": 0.98,
+        "vignetteAngle": 0.52,
+        "vignetteColor": "#0b0f14"
+      }
+    },
+    {
+      "id": "S01_INTRO_11",
+      "description": "Arid highland valley and Mayan-Egyptian gold-trimmed temple-palace vista with brisk push-in and dark vignette.",
+      "startSec": 54.25,
+      "endSec": 54.65,
+      "transitionIn": "cut",
+      "image": "backdrops/scenes/ep07_hathor_palace.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 864,
+      "camera": {
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.50,
+        "endY": 0.48,
+        "startZoom": 1.00,
+        "endZoom": 1.035
+      },
+      "grade": {
+        "brightness": -0.08,
+        "contrast": 1.06,
+        "gamma": 0.82,
+        "saturation": 1.04,
+        "vignetteAngle": 0.52,
+        "vignetteColor": "#0b0f14"
+      }
+    },
+    {
+      "id": "S01_INTRO_12",
       "description": "Slam 1: Arctic glacial cavern and grounded mothership vista with exposure normalization.",
       "startSec": 54.65,
       "endSec": 55.25,
@@ -392,7 +444,7 @@
       }
     },
     {
-      "id": "S01_INTRO_11",
+      "id": "S01_INTRO_13",
       "description": "Slam 2: Volcanic fleet-relay dockyard vista with punchy push-in and dark vignette.",
       "startSec": 55.25,
       "endSec": 55.85,
@@ -418,7 +470,7 @@
       }
     },
     {
-      "id": "S01_INTRO_12",
+      "id": "S01_INTRO_14",
       "description": "Slam 3 + hall decay + fade-out: SGC gate room hero centerpiece with outer vignette and cyan Event Horizon shockwave bloom.",
       "startSec": 55.85,
       "endSec": 60.024,

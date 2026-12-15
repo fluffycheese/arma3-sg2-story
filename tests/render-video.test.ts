@@ -88,7 +88,7 @@ describe('intro_s01.plan.json validation, hygiene, and zero-drift frame timing m
     assert.equal(plan.fadeInSec, 0.8);
     assert.equal(plan.fadeOutStartSec, 58.4);
     assert.equal(plan.fadeOutDurationSec, 1.2);
-    assert.equal(plan.shots.length, 12);
+    assert.equal(plan.shots.length, 14);
     assert.equal(plan.variants.sterling.finalImage, 'backdrops/scenes/sgc_gate_hero_sterling.png');
     assert.equal(plan.variants.talia.finalImage, 'backdrops/scenes/sgc_gate_hero_talia.png');
 
@@ -110,21 +110,21 @@ describe('intro_s01.plan.json validation, hygiene, and zero-drift frame timing m
     assert.equal(plan.shots[6].radialBloom?.palette, 'molten_chevron');
     assert.equal(plan.shots[6].radialBloom?.washColor, '#e85d0c');
     assert.equal(plan.shots[7].flashIn?.color, '#e85d0c');
-    assert.equal(plan.shots[11].grade?.vignetteAngle, 0.48);
-    assert.equal(plan.shots[11].radialBloom?.palette, 'cyan_horizon');
+    assert.equal(plan.shots[13].grade?.vignetteAngle, 0.48);
+    assert.equal(plan.shots[13].radialBloom?.palette, 'cyan_horizon');
 
     // 30fps exactness check
     const timing30 = computeShotTimingPlan(plan, 30);
     assert.equal(timing30.totalFrames, Math.round(60.024 * 30));
     assert.equal(timing30.totalFrames, 1801);
-    assert.equal(timing30.segments.length, 6);
+    assert.equal(timing30.segments.length, 8);
 
-    // Phase 1+2 (S01_INTRO_01..07) dissolved chain terminates at exact Math.round(53.35 * 30) = 1601 frames
+    // Phase 1+2 (S01_INTRO_01..07) dissolved chain terminates at exact Math.round(53.05 * 30) = 1592 frames
     const phase12Seg = timing30.segments[0];
     assert.deepEqual(phase12Seg.shotIndices, [0, 1, 2, 3, 4, 5, 6]);
     assert.equal(phase12Seg.startFrame, 0);
-    assert.equal(phase12Seg.endFrame, Math.round(53.35 * 30));
-    assert.equal(phase12Seg.frameCount, 1601);
+    assert.equal(phase12Seg.endFrame, Math.round(53.05 * 30));
+    assert.equal(phase12Seg.frameCount, 1592);
 
     // Outgoing dissolved clips extend by +0.60s (+18 frames at 30fps) and xfade offsets align to nextShot.startFrame/fps
     assert.equal(timing30.shots[0].outgoingDissolveFrames, 18);
@@ -137,30 +137,36 @@ describe('intro_s01.plan.json validation, hygiene, and zero-drift frame timing m
     assert.equal(timing30.shots[6].xfadeOffsetSec, Math.round(36.75 * 30) / 30);
     assert.equal(timing30.shots[6].outgoingDissolveFrames, 0);
 
-    // Hard-cut shots S01_INTRO_08..12 exact start/end frame boundaries (53.35, 54.00, 54.65, 55.25, 55.85, 60.024)
-    assert.equal(timing30.shots[7].startFrame, Math.round(53.35 * 30));
-    assert.equal(timing30.shots[7].endFrame, Math.round(54.00 * 30));
-    assert.equal(timing30.shots[8].startFrame, Math.round(54.00 * 30));
-    assert.equal(timing30.shots[8].endFrame, Math.round(54.65 * 30));
-    assert.equal(timing30.shots[9].startFrame, Math.round(54.65 * 30));
-    assert.equal(timing30.shots[9].endFrame, Math.round(55.25 * 30));
-    assert.equal(timing30.shots[10].startFrame, Math.round(55.25 * 30));
-    assert.equal(timing30.shots[10].endFrame, Math.round(55.85 * 30));
-    assert.equal(timing30.shots[11].startFrame, Math.round(55.85 * 30));
-    assert.equal(timing30.shots[11].endFrame, Math.round(60.024 * 30));
+    // Hard-cut shots S01_INTRO_08..14 exact start/end frame boundaries (53.05, 53.45, 53.85, 54.25, 54.65, 55.25, 55.85, 60.024)
+    assert.equal(timing30.shots[7].startFrame, Math.round(53.05 * 30));
+    assert.equal(timing30.shots[7].endFrame, Math.round(53.45 * 30));
+    assert.equal(timing30.shots[8].startFrame, Math.round(53.45 * 30));
+    assert.equal(timing30.shots[8].endFrame, Math.round(53.85 * 30));
+    assert.equal(timing30.shots[9].startFrame, Math.round(53.85 * 30));
+    assert.equal(timing30.shots[9].endFrame, Math.round(54.25 * 30));
+    assert.equal(timing30.shots[10].startFrame, Math.round(54.25 * 30));
+    assert.equal(timing30.shots[10].endFrame, Math.round(54.65 * 30));
+    assert.equal(timing30.shots[11].startFrame, Math.round(54.65 * 30));
+    assert.equal(timing30.shots[11].endFrame, Math.round(55.25 * 30));
+    assert.equal(timing30.shots[12].startFrame, Math.round(55.25 * 30));
+    assert.equal(timing30.shots[12].endFrame, Math.round(55.85 * 30));
+    assert.equal(timing30.shots[13].startFrame, Math.round(55.85 * 30));
+    assert.equal(timing30.shots[13].endFrame, Math.round(60.024 * 30));
 
     const sumSegmentFrames30 = timing30.segments.reduce((acc, seg) => acc + seg.frameCount, 0);
     assert.equal(sumSegmentFrames30, timing30.totalFrames);
 
-    // 60fps exactness check (53.35 * 60 = 3201.0 exact)
+    // 60fps exactness check (53.05 * 60 = 3183.0 exact)
     const timing60 = computeShotTimingPlan(plan, 60);
-    assert.equal(timing60.segments[0].endFrame, 3201);
-    assert.equal(timing60.segments[0].endFrame / 60, 53.35);
-    assert.equal(timing60.shots[7].startFrame, Math.round(53.35 * 60));
-    assert.equal(timing60.shots[8].startFrame, Math.round(54.00 * 60));
-    assert.equal(timing60.shots[9].startFrame, Math.round(54.65 * 60));
-    assert.equal(timing60.shots[10].startFrame, Math.round(55.25 * 60));
-    assert.equal(timing60.shots[11].startFrame, Math.round(55.85 * 60));
+    assert.equal(timing60.segments[0].endFrame, 3183);
+    assert.equal(timing60.segments[0].endFrame / 60, 53.05);
+    assert.equal(timing60.shots[7].startFrame, Math.round(53.05 * 60));
+    assert.equal(timing60.shots[8].startFrame, Math.round(53.45 * 60));
+    assert.equal(timing60.shots[9].startFrame, Math.round(53.85 * 60));
+    assert.equal(timing60.shots[10].startFrame, Math.round(54.25 * 60));
+    assert.equal(timing60.shots[11].startFrame, Math.round(54.65 * 60));
+    assert.equal(timing60.shots[12].startFrame, Math.round(55.25 * 60));
+    assert.equal(timing60.shots[13].startFrame, Math.round(55.85 * 60));
     const sumSegmentFrames60 = timing60.segments.reduce((acc, seg) => acc + seg.frameCount, 0);
     assert.equal(sumSegmentFrames60, timing60.totalFrames);
   });
@@ -409,10 +415,10 @@ describe('resolveVaultOrDraftAssetPath, discoverFfmpegBinary, spotlight PNG, and
       edgeFeatherMaskPath: '/tmp/mock/_edge_feather_mask.png',
     });
 
-    assert.equal(built.inputs.length, 15); // 12 shots + 1 spotlight + 1 edgeFeather + 1 audio
-    assert.equal(built.inputs[12].kind, 'spotlight');
-    assert.equal(built.inputs[13].kind, 'edgeFeather');
-    assert.equal(built.audioInputIndex, 14);
+    assert.equal(built.inputs.length, 17); // 14 shots + 1 spotlight + 1 edgeFeather + 1 audio
+    assert.equal(built.inputs[14].kind, 'spotlight');
+    assert.equal(built.inputs[15].kind, 'edgeFeather');
+    assert.equal(built.audioInputIndex, 16);
     assert.match(built.filterComplex, /scale=iw\*4:ih\*4:flags=lanczos/);
     assert.match(built.filterComplex, /scale=iw\*2:ih\*2:flags=lanczos/);
     // Unified zoompan replaces legacy loop+crop+scale(eval=frame)
@@ -423,38 +429,38 @@ describe('resolveVaultOrDraftAssetPath, discoverFfmpegBinary, spotlight PNG, and
     assert.match(built.filterComplex, /\*1\.185221':x='569\+max\(0,6144-iw\/zoom\)/);
     assert.match(built.filterComplex, /alphamerge/);
     assert.match(built.filterComplex, /xfade=transition=fade:duration=0\.6:offset=6/);
-    assert.match(built.filterComplex, /concat=n=6:v=1:a=0/);
+    assert.match(built.filterComplex, /concat=n=8:v=1:a=0/);
     assert.match(built.filterComplex, /fade=t=in:st=0:d=0\.8:color=black/);
     assert.match(built.filterComplex, /fade=t=out:st=58\.4:d=1\.2:color=black/);
 
     // Single-frame stagePad with edge feathering runs BEFORE zoompan for S01_INTRO_07 (index 6)
     assert.match(
       built.filterComplex,
-      /color=c=#04080c:s=3072x1728:r=30:d=0\.04,trim=end_frame=1,format=rgb24\[pad_bg_6\];\[6:v\]trim=end_frame=1,format=rgba\[pad_fg_6\];\[13:v\]scale=1024:1536:flags=bilinear\[pad_feather_6\];\[pad_fg_6\]\[pad_feather_6\]alphamerge\[pad_feathered_6\];\[pad_bg_6\]\[pad_feathered_6\]overlay=x=1024:y=64:format=rgb\[pad_comp_6\];\[pad_comp_6\]format=rgb24,scale=iw\*2:ih\*2:flags=lanczos,zoompan=/,
+      /color=c=#04080c:s=3072x1728:r=30:d=0\.04,trim=end_frame=1,format=rgb24\[pad_bg_6\];\[6:v\]trim=end_frame=1,format=rgba\[pad_fg_6\];\[15:v\]scale=1024:1536:flags=bilinear\[pad_feather_6\];\[pad_fg_6\]\[pad_feather_6\]alphamerge\[pad_feathered_6\];\[pad_bg_6\]\[pad_feathered_6\]overlay=x=1024:y=64:format=rgb\[pad_comp_6\];\[pad_comp_6\]format=rgb24,scale=iw\*2:ih\*2:flags=lanczos,zoompan=/,
     );
 
-    // S01_INTRO_07 uses center anchorMode, ease_out panY (16.60 - 1.75 = 14.85s), and zoomStartFrac=0.44 smoothstep
+    // S01_INTRO_07 uses center anchorMode, ease_out panY (16.30 - 1.75 = 14.55s), and zoomStartFrac=0.44 smoothstep
     assert.match(built.filterComplex, /x='iw\*\(0\.5\)-\(iw\/zoom\)\/2'/);
-    assert.match(built.filterComplex, /\(1-\(1-min\(1,\(on\/30\)\/14\.85\)\)\*\(1-min\(1,\(on\/30\)\/14\.85\)\)\)/);
-    assert.match(built.filterComplex, /clip\(\(min\(1,\(on\/30\)\/14\.85\)-0\.44\)\/0\.56,0,1\)/);
+    assert.match(built.filterComplex, /\(1-\(1-min\(1,\(on\/30\)\/14\.55\)\)\*\(1-min\(1,\(on\/30\)\/14\.55\)\)\)/);
+    assert.match(built.filterComplex, /clip\(\(min\(1,\(on\/30\)\/14\.55\)-0\.44\)\/0\.56,0,1\)/);
 
     // S01_INTRO_07 removes movingLuminance and composites molten_chevron radialBloom with washColor after vignette
     assert.doesNotMatch(built.filterComplex, /shot_dark_6/);
     assert.match(
       built.filterComplex,
-      /color=c=black:s=640x360:r=30:d=1\.8,format=rgba,geq=.*scale=1920:1080:flags=bicubic,settb=expr=1\/30,setpts=PTS\+14\.8\/TB\[shot_bloom_src_6\];\[shot_vig_6\]\[shot_bloom_src_6\]overlay=0:0:eof_action=pass:enable='between\(t,14\.8,16\.6\)':format=rgb\[shot_bloom_6\]/,
+      /color=c=black:s=640x360:r=30:d=1\.8,format=rgba,geq=.*scale=1920:1080:flags=bicubic,settb=expr=1\/30,setpts=PTS\+14\.5\/TB\[shot_bloom_src_6\];\[shot_vig_6\]\[shot_bloom_src_6\]overlay=0:0:eof_action=pass:enable='between\(t,14\.5,16\.3\)':format=rgb\[shot_bloom_6\]/,
     );
 
-    // S01_INTRO_08 uses flashIn 64x64 stream scaled with fast_bilinear and lte(t,0.18)
+    // S01_INTRO_08 uses flashIn 64x64 stream scaled with fast_bilinear and lte(t,0.14)
     assert.match(
       built.filterComplex,
-      /color=c=#e85d0c:s=64x64:r=30:d=0\.18,format=rgba,geq=r='r\(X,Y\)':g='g\(X,Y\)':b='b\(X,Y\)':a='255\*0\.92\*max\(0,1-\(T\/0\.18\)\)',scale=1920:1080:flags=fast_bilinear,settb=expr=1\/30\[shot_flash_src_7\];\[shot_vig_7\]\[shot_flash_src_7\]overlay=0:0:eof_action=pass:enable='lte\(t,0\.18\)':format=rgb\[shot_flash_7\]/,
+      /color=c=#e85d0c:s=64x64:r=30:d=0\.14,format=rgba,geq=r='r\(X,Y\)':g='g\(X,Y\)':b='b\(X,Y\)':a='255\*0\.92\*max\(0,1-\(T\/0\.14\)\)',scale=1920:1080:flags=fast_bilinear,settb=expr=1\/30\[shot_flash_src_7\];\[shot_vig_7\]\[shot_flash_src_7\]overlay=0:0:eof_action=pass:enable='lte\(t,0\.14\)':format=rgb\[shot_flash_7\]/,
     );
 
-    // S01_INTRO_12 uses cyan_horizon radialBloom with fadeOut after vignette
+    // S01_INTRO_14 uses cyan_horizon radialBloom with fadeOut after vignette
     assert.match(
       built.filterComplex,
-      /color=c=black:s=640x360:r=30:d=0\.4,format=rgba,geq=.*setpts=PTS\+0\/TB\[shot_bloom_src_11\];\[shot_vig_11\]\[shot_bloom_src_11\]overlay=0:0:eof_action=pass:enable='between\(t,0,0\.4\)':format=rgb\[shot_bloom_11\]/,
+      /color=c=black:s=640x360:r=30:d=0\.4,format=rgba,geq=.*setpts=PTS\+0\/TB\[shot_bloom_src_13\];\[shot_vig_13\]\[shot_bloom_src_13\]overlay=0:0:eof_action=pass:enable='between\(t,0,0\.4\)':format=rgb\[shot_bloom_13\]/,
     );
   });
 
@@ -486,7 +492,7 @@ describe('resolveVaultOrDraftAssetPath, discoverFfmpegBinary, spotlight PNG, and
 
     // No edgeFeather input when edgeFeatherPx is 0
     assert.equal(built.inputs.some((inp) => inp.kind === 'edgeFeather'), false);
-    assert.equal(built.inputs.length, 14);
+    assert.equal(built.inputs.length, 16); // 14 shots + 1 spotlight + 1 audio
     // Linear holdEndSec uses min(1,(on/30)/5) without ease_out square
     assert.match(built.filterComplex, /0\.04\+0\.92\*\(min\(1,\(on\/30\)\/5\)\)/);
     // stagePad width < 2560 uses 4x oversample without alphamerge pad_feather

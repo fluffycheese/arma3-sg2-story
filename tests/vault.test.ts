@@ -460,7 +460,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 14 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, 58 lines, and 58 pinned voice_audio masters (103 assetLock entries)', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 14 SGC backdrops, 9 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, 58 lines, and 58 pinned voice_audio masters (105 assetLock entries)', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -513,6 +513,8 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_scene_sgc_gate_hero_talia',
       'backdrop_scene_ep01_abydos_pyramid',
       'backdrop_scene_ep02_forest_mine',
+      'backdrop_scene_ep04_misty_swamp',
+      'backdrop_scene_ep07_hathor_palace',
       'backdrop_scene_ep08_arctic_hatak',
       'backdrop_scene_ep10_volcanic_shipyard',
       'backdrop_scene_sgc_observation_finale',
@@ -532,10 +534,10 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     ];
 
     assert.equal(expectedSgcBackdropKeys.length, 14);
-    assert.equal(Object.keys(assetLock).length, 103);
+    assert.equal(Object.keys(assetLock).length, 105);
     assert.equal(
       Object.values(assetLock).filter((entry) => entry.kind !== 'voice_audio').length,
-      45,
+      47,
     );
     assert.equal(
       Object.values(assetLock).filter((entry) => entry.kind === 'voice_audio').length,
