@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
+import { assertLiveRenderConfirmed, estimateVideoRenderCost } from './live-guardrail.ts';
 import { checkArtPromptHygiene, resolveDraftOutputPath } from './render-art.ts';
 import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from './render-music.ts';
 import { computeSha256, DEFAULT_VAULT_DIR } from './vault.ts';
@@ -207,6 +208,7 @@ export interface ParsedVideoRenderCliArgs {
   resolution?: string;
   fps?: number;
   live: boolean;
+  confirm?: boolean;
   help: boolean;
 }
 
@@ -217,6 +219,7 @@ export interface RenderVideoPlanOptions {
   resolution?: string;
   fps?: number;
   live?: boolean;
+  confirm?: boolean;
   rootDir?: string;
   vaultDir?: string;
   env?: Record<string, string | undefined>;
@@ -1693,6 +1696,19 @@ export async function renderVideoPlan(
           })();
 
   const live = Boolean(options.live);
+  const timing = computeShotTimingPlan(plan, fps);
+  if (live && options.confirm === false) {
+    assertLiveRenderConfirmed({
+      tool: 'video:render',
+      confirm: false,
+      env,
+      estimate: estimateVideoRenderCost({
+        variantCount: selectedVariants.length,
+        totalDurationSec: timing.totalDurationSec,
+        totalFrames: timing.totalFrames,
+      }),
+    });
+  }
   const ffmpegBin = discoverFfmpegBinary({ env });
   if (live && !ffmpegBin) {
     throw new Error(
@@ -1700,7 +1716,6 @@ export async function renderVideoPlan(
     );
   }
 
-  const timing = computeShotTimingPlan(plan, fps);
   const audioResolved = resolveVaultOrDraftAssetPath(vaultDir, plan.audioTrack);
   const spotlightMaskPath = resolveDraftOutputPath(vaultDir, SPOTLIGHT_MASK_FILENAME);
   const edgeFeatherMaskPath = resolveDraftOutputPath(vaultDir, EDGE_FEATHER_MASK_FILENAME);
@@ -1868,6 +1883,7 @@ export function parseVideoRenderCliArgs(argv: string[]): ParsedVideoRenderCliArg
   let fps: number | undefined;
   let live = false;
   let sawDryRun = false;
+  let confirm = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -1899,6 +1915,8 @@ export function parseVideoRenderCliArgs(argv: string[]): ParsedVideoRenderCliArg
       live = true;
     } else if (arg === '--dry-run') {
       sawDryRun = true;
+    } else if (arg === '--confirm') {
+      confirm = true;
     } else {
       throw new Error(`Unknown video:render argument "${arg}"`);
     }
@@ -1915,6 +1933,7 @@ export function parseVideoRenderCliArgs(argv: string[]): ParsedVideoRenderCliArg
     resolution,
     fps,
     live,
+    ...(confirm ? { confirm: true } : {}),
     help,
   };
 }
@@ -1931,10 +1950,59 @@ function printVideoRenderHelp(): void {
       `  --resolution <WxH>      Output resolution (default: ${DEFAULT_VIDEO_RESOLUTION}, e.g. 1280x720)`,
       `  --fps <30|60>           Output frame rate (default: ${DEFAULT_VIDEO_FPS})`,
       '  --dry-run               Validate timeline, timing math, and asset paths without invoking ffmpeg (default)',
-      '  --live                  Encode MP4 master(s) into .sg2-vault/drafts/ via ffmpeg (requires confirmation)',
+      '  --live                  Encode MP4 master(s) into .sg2-vault/drafts/ via ffmpeg (requires --confirm or SG2_ALLOW_LIVE=1)',
+      '  --confirm               Explicitly authorize --live execution',
       '  --help, -h              Show this help message',
     ].join('\n'),
   );
+}
+
+export async function runVideoRenderCli(
+  argv: string[],
+  env: Record<string, string | undefined> = process.env,
+): Promise<void> {
+  const parsed = parseVideoRenderCliArgs(argv);
+  if (parsed.help) {
+    printVideoRenderHelp();
+    return;
+  }
+
+  const baseOptions: RenderVideoPlanOptions = {
+    planFile: parsed.planFile,
+    variant: parsed.variant,
+    outSuffix: parsed.outSuffix,
+    resolution: parsed.resolution,
+    fps: parsed.fps,
+    env,
+  };
+
+  if (parsed.live) {
+    const dryPreview = await renderVideoPlan({ ...baseOptions, live: false });
+    const firstVariant = dryPreview.variants[0];
+    assertLiveRenderConfirmed({
+      tool: 'video:render',
+      confirm: parsed.confirm,
+      env,
+      estimate: estimateVideoRenderCost({
+        variantCount: dryPreview.variants.length,
+        totalDurationSec: firstVariant ? firstVariant.totalDurationSec : 0,
+        totalFrames: firstVariant ? firstVariant.totalFrames : 0,
+      }),
+    });
+  }
+
+  const result = await renderVideoPlan({
+    ...baseOptions,
+    live: parsed.live,
+    ...(parsed.confirm !== undefined ? { confirm: parsed.confirm } : {}),
+  });
+
+  if (result.mode === 'dry-run') {
+    console.log('[video:render] DRY-RUN (no ffmpeg invocation, no file written)');
+  } else {
+    console.log(`[video:render] LIVE (${result.variants.length} variant(s) rendered)`);
+  }
+  console.log(JSON.stringify(result, null, 2));
 }
 
 const isMainEntry =
@@ -1942,29 +2010,7 @@ const isMainEntry =
   import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href;
 
 if (isMainEntry) {
-  (async () => {
-    const parsed = parseVideoRenderCliArgs(process.argv.slice(2));
-    if (parsed.help) {
-      printVideoRenderHelp();
-      return;
-    }
-
-    const result = await renderVideoPlan({
-      planFile: parsed.planFile,
-      variant: parsed.variant,
-      outSuffix: parsed.outSuffix,
-      resolution: parsed.resolution,
-      fps: parsed.fps,
-      live: parsed.live,
-    });
-
-    if (result.mode === 'dry-run') {
-      console.log('[video:render] DRY-RUN (no ffmpeg invocation, no file written)');
-    } else {
-      console.log(`[video:render] LIVE (${result.variants.length} variant(s) rendered)`);
-    }
-    console.log(JSON.stringify(result, null, 2));
-  })().catch((err) => {
+  runVideoRenderCli(process.argv.slice(2)).catch((err) => {
     const message = err instanceof Error ? err.message : String(err);
     console.error(`[video:render] ERROR: ${message}`);
     process.exit(1);
