@@ -1,0 +1,13 @@
+id: cue_jaffa_covert
+kind: music_track
+mode: loopable
+status: planned
+statusNotes: Planned (Post-Opening Theme)
+targetScopeAndPosture: Off-world Covert infiltration near Jaffa patrols
+cultureMusicIds:
+  - music_jaffa_martial
+  - music_goauld_imperial
+leitmotifIds:
+  - motif_khnum_dockyard
+cultureAndLeitmotifsSummary: music_jaffa_martial (muted) + music_goauld_imperial low drone; fragmented motif_khnum_dockyard
+tempoKeyAndLoopEngineering: 90 BPM, D Aeolian / Phrygian, seamless ticking low-string spiccato and quiet skin-drum pulse engineered for tension without masking radio cues

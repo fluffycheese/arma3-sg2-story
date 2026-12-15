@@ -1,0 +1,5 @@
+id: culture_goauld
+originScope: System Lords & Underlords (Canon Culture)
+defaultPhoneticRegister: scholarly_or_native
+dialectRootAndAccent: Imperious, theatrical, archaic aristocratic cadence
+cadenceFormalityAndSpeechRules: "Slow deliberate arrogance, royal plural/imperial phrasing, always paired with `audioEffect: 'goauld_symbiote'`."

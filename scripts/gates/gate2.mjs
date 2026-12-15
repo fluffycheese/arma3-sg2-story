@@ -5,11 +5,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadArtRegistry } from '../../src/assets/art-registry.ts';
+import { loadMusicRegistry } from '../../src/assets/music-registry.ts';
 import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../../src/assets/render-music.ts';
 import {
   FORBIDDEN_VOICE_ACTOR_PATTERNS,
   FORBIDDEN_VOICE_HYGIENE_PATTERNS,
 } from '../../src/assets/render-voice.ts';
+import { loadVoiceRegistry } from '../../src/assets/voice-registry.ts';
 import {
   deriveAdrNumberingInfo,
   deriveExpectedCanonicalTermCount,
@@ -303,9 +305,167 @@ export function runGate2(ctx) {
     addViolation,
   });
 
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/voice',
+    ext: '.yaml',
+    patterns: FORBIDDEN_VOICE_HYGIENE_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Voice Registry Zero-Likeness & Zero-Mimicry',
+    formatMessage: (match, f) =>
+      `Forbidden likeness, mimicry phrase, or em-dash "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/voice',
+    ext: '.md',
+    patterns: FORBIDDEN_VOICE_ACTOR_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Voice Docs Zero-Likeness',
+    formatMessage: (match, f) => `Forbidden real-world actor name "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  const voiceDirExists = fs.existsSync(path.join(rootDir, 'docs/voice'));
+  let voiceRegistry = null;
+  if (voiceDirExists) {
+    if (!fs.existsSync(path.join(rootDir, 'docs/voice/README.md'))) {
+      addViolation(
+        GATE_NAME,
+        'Voice Registry Schema Docs',
+        'docs/voice/README.md',
+        'Missing schema documentation docs/voice/README.md',
+      );
+    }
+    try {
+      voiceRegistry = loadVoiceRegistry(rootDir);
+      if (voiceRegistry.culturesById.size > 0) {
+        for (const [vpId, entry] of voiceRegistry.profilesById.entries()) {
+          if (!voiceRegistry.culturesById.has(entry.profile.cultureVoiceId)) {
+            addViolation(
+              GATE_NAME,
+              'Voice Registry Culture Reference',
+              entry.filePath,
+              `Voice Profile "${vpId}" references unknown cultureVoiceId "${entry.profile.cultureVoiceId}"`,
+            );
+          }
+        }
+      }
+    } catch (err) {
+      addViolation(
+        GATE_NAME,
+        'Voice Registry YAML Schema',
+        'docs/voice/',
+        err instanceof Error ? err.message : String(err),
+      );
+    }
+  }
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/music',
+    ext: '.yaml',
+    patterns: FORBIDDEN_MUSIC_HYGIENE_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Music Registry Zero-Composer & Zero-Mimicry',
+    formatMessage: (match, f) =>
+      `Forbidden composer, franchise title, or mimicry phrase "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/music',
+    ext: '.md',
+    patterns: FORBIDDEN_MUSIC_HYGIENE_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Music Docs Zero-Composer & Zero-Mimicry',
+    formatMessage: (match, f) =>
+      `Forbidden composer, franchise title, or mimicry phrase "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  const musicDirExists = fs.existsSync(path.join(rootDir, 'docs/music'));
+  let musicRegistry = null;
+  if (musicDirExists) {
+    if (!fs.existsSync(path.join(rootDir, 'docs/music/README.md'))) {
+      addViolation(
+        GATE_NAME,
+        'Music Registry Schema Docs',
+        'docs/music/README.md',
+        'Missing schema documentation docs/music/README.md',
+      );
+    }
+    try {
+      musicRegistry = loadMusicRegistry(rootDir);
+      for (const [cueId, entry] of musicRegistry.cuesById.entries()) {
+        if (
+          entry.cue.planFile &&
+          !fs.existsSync(path.join(rootDir, entry.cue.planFile))
+        ) {
+          addViolation(
+            GATE_NAME,
+            'Music Registry Plan File Parity',
+            entry.filePath,
+            `Score Cue "${cueId}" references missing planFile "${entry.cue.planFile}"`,
+          );
+        }
+        if (musicRegistry.culturesById.size > 0) {
+          for (const cultureId of entry.cue.cultureMusicIds ?? []) {
+            if (!musicRegistry.culturesById.has(cultureId)) {
+              addViolation(
+                GATE_NAME,
+                'Music Registry Culture Reference',
+                entry.filePath,
+                `Score Cue "${cueId}" references unknown cultureMusicId "${cultureId}"`,
+              );
+            }
+          }
+        }
+        if (musicRegistry.leitmotifsById.size > 0) {
+          for (const motifId of entry.cue.leitmotifIds ?? []) {
+            if (!musicRegistry.leitmotifsById.has(motifId)) {
+              addViolation(
+                GATE_NAME,
+                'Music Registry Leitmotif Reference',
+                entry.filePath,
+                `Score Cue "${cueId}" references unknown leitmotifId "${motifId}"`,
+              );
+            }
+          }
+        }
+      }
+    } catch (err) {
+      addViolation(
+        GATE_NAME,
+        'Music Registry YAML Schema',
+        'docs/music/',
+        err instanceof Error ? err.message : String(err),
+      );
+    }
+  }
+
   const ep00DistRel = 'dist/episodes/ep00-manifest.json';
   const ep00Manifest = loadCompiledManifest(ep00DistRel);
   if (!ep00Manifest) return;
+
+  if (!voiceDirExists) {
+    addViolation(
+      GATE_NAME,
+      'Voice Registry Directory',
+      'docs/voice/',
+      'Missing structured voice registry directory docs/voice/',
+    );
+  } else if (voiceRegistry && !voiceRegistry.phonetics) {
+    addViolation(
+      GATE_NAME,
+      'Voice Registry Phonetics Schema',
+      'docs/voice/phonetics.yaml',
+      'Missing structured phonetics registry docs/voice/phonetics.yaml',
+    );
+  }
 
   for (const [vpId, vp] of Object.entries(ep00Manifest.voiceProfiles ?? {})) {
     if (!voiceBibleContent.includes(`\`${vpId}\``)) {
@@ -316,12 +476,62 @@ export function runGate2(ctx) {
         `Voice Profile "${vpId}" from ${ep00DistRel} is not documented in docs/VOICE-BIBLE.md`,
       );
     }
+    const vpEntry = voiceRegistry?.profilesById.get(vpId);
+    if (!vpEntry) {
+      addViolation(
+        GATE_NAME,
+        'Voice Registry Profile Parity',
+        'docs/voice/profiles/',
+        `Voice Profile "${vpId}" from ${ep00DistRel} is missing from docs/voice/profiles/*.yaml`,
+      );
+    } else {
+      if (vpEntry.profile.cultureVoiceId !== vp.cultureVoiceId) {
+        addViolation(
+          GATE_NAME,
+          'Voice Registry Manifest Parity',
+          vpEntry.filePath,
+          `Voice Profile "${vpId}" cultureVoiceId "${vpEntry.profile.cultureVoiceId}" mismatches ${ep00DistRel} ("${vp.cultureVoiceId}")`,
+        );
+      }
+      if (vpEntry.profile.openaiVoice !== vp.openaiVoice) {
+        addViolation(
+          GATE_NAME,
+          'Voice Registry Manifest Parity',
+          vpEntry.filePath,
+          `Voice Profile "${vpId}" openaiVoice "${String(vpEntry.profile.openaiVoice)}" mismatches ${ep00DistRel}`,
+        );
+      }
+      if (vpEntry.profile.elevenlabsVoiceId !== vp.elevenlabsVoiceId) {
+        addViolation(
+          GATE_NAME,
+          'Voice Registry Manifest Parity',
+          vpEntry.filePath,
+          `Voice Profile "${vpId}" elevenlabsVoiceId "${String(vpEntry.profile.elevenlabsVoiceId)}" mismatches ${ep00DistRel}`,
+        );
+      }
+      if (vpEntry.profile.actorPrompt !== vp.actorPrompt) {
+        addViolation(
+          GATE_NAME,
+          'Voice Registry Manifest Parity',
+          vpEntry.filePath,
+          `Voice Profile "${vpId}" actorPrompt mismatches ${ep00DistRel}`,
+        );
+      }
+    }
     if (vp.cultureVoiceId && !voiceBibleContent.includes(`\`${vp.cultureVoiceId}\``)) {
       addViolation(
         GATE_NAME,
         'Voice Bible Culture Guide Parity',
         'docs/VOICE-BIBLE.md',
         `Culture Voice Guide "${vp.cultureVoiceId}" referenced by "${vpId}" is not documented in docs/VOICE-BIBLE.md`,
+      );
+    }
+    if (vp.cultureVoiceId && !voiceRegistry?.culturesById.get(vp.cultureVoiceId)) {
+      addViolation(
+        GATE_NAME,
+        'Voice Registry Culture Guide Parity',
+        'docs/voice/cultures/',
+        `Culture Voice Guide "${vp.cultureVoiceId}" referenced by "${vpId}" is missing from docs/voice/cultures/*.yaml`,
       );
     }
   }
@@ -457,6 +667,15 @@ export function runGate2(ctx) {
     }
   }
 
+  if (!musicDirExists) {
+    addViolation(
+      GATE_NAME,
+      'Music Registry Directory',
+      'docs/music/',
+      'Missing structured music registry directory docs/music/',
+    );
+  }
+
   const referencedMusicTracks = collectIdsByKind(assetLock, 'music_track');
   for (const trackId of [...referencedMusicTracks].sort()) {
     if (!musicBibleContent.includes(`\`${trackId}\``)) {
@@ -466,6 +685,32 @@ export function runGate2(ctx) {
         'docs/MUSIC-BIBLE.md',
         `Music track "${trackId}" from ${ep00DistRel} is not documented in docs/MUSIC-BIBLE.md`,
       );
+    }
+    const cueEntry = musicRegistry?.cuesById.get(trackId);
+    if (!cueEntry) {
+      addViolation(
+        GATE_NAME,
+        'Music Registry Cue Parity',
+        'docs/music/cues/',
+        `Music track "${trackId}" from ${ep00DistRel} is missing from docs/music/cues/*.yaml`,
+      );
+    } else if (assetLock[trackId]) {
+      if (cueEntry.cue.r2Key !== assetLock[trackId].r2Key) {
+        addViolation(
+          GATE_NAME,
+          'Music Registry Asset Lock Parity',
+          cueEntry.filePath,
+          `Music track "${trackId}" r2Key "${String(cueEntry.cue.r2Key)}" mismatches ${ep00DistRel} ("${assetLock[trackId].r2Key}")`,
+        );
+      }
+      if (cueEntry.cue.sha256 !== assetLock[trackId].sha256) {
+        addViolation(
+          GATE_NAME,
+          'Music Registry Asset Lock Parity',
+          cueEntry.filePath,
+          `Music track "${trackId}" sha256 mismatches ${ep00DistRel}`,
+        );
+      }
     }
   }
 

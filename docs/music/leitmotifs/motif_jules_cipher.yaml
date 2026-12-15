@@ -1,0 +1,11 @@
+id: motif_jules_cipher
+narrativeAnchor: Dr. Julian "Jules" Sterling's philology, Cartouche glyph breakthroughs & embedded USAF survival codes
+intervalAndMelodicContour: "Nimble alternating minor-third and sixth puzzle cell (`D4 -> F4 -> E4 -> G4 -> Bb4 -> A4`) cycling between questioning and settled registers"
+orchestrationAndCulturalColor: "Brisk pizzicato violins/violas, concert flute, and warm clarinet in agile `6/8` or crisp staccato `4/4` (`music_alien_mystery` + `music_sgc_military` lightness)"
+cultureMusicIds:
+  - music_alien_mystery
+  - music_sgc_military
+primaryCueAppearances:
+  - Ep 0 Briefing Room glyph translation
+  - Ep 1 cipher clues
+  - Ep 2-10 survival cipher breakthroughs

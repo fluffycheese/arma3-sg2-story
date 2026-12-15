@@ -1,0 +1,11 @@
+id: motif_abydos_talia
+narrativeAnchor: Talia of Abydos, Elder Kasuf's hearth & Talia's blood-oath to rescue Dr. Julian "Jules" Sterling
+intervalAndMelodicContour: "Expressive D Phrygian/Hijaz upward turn and tender descending third (`D5 -> Eb5 -> F#5 -> G5 -> F#5 -> Eb5 -> D5`) answered in full score beds by warm plucked harmonic arpeggios"
+orchestrationAndCulturalColor: "Breathable wooden ney flute (~15% North African color in `0:00-0:20` of `theme_sg2_opening`), joined by subtle frame drum pulse in `0:20-0:40` and delicate plucked oud across Abydos score cues"
+cultureMusicIds:
+  - music_abydos_desert
+primaryCueAppearances:
+  - theme_sg2_opening (`0:00-0:20` 15% ney flute & `0:20-0:40` subtle frame drum)
+  - Ep 1 oath
+  - cue_abydos_explore
+  - Ep 7 Guest Detachment beats

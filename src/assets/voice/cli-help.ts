@@ -73,6 +73,7 @@ export interface RawParsedVoiceFlags {
   outName: string;
   live: boolean;
   confirm: boolean;
+  list: boolean;
   help: boolean;
 }
 
@@ -111,6 +112,26 @@ function hasSingleOrBatchOverrides(f: RawParsedVoiceFlags): boolean {
 
 export function buildModeParsedArgs(f: RawParsedVoiceFlags): ParsedVoiceRenderCliArgs {
   const confirmField = f.confirm ? { confirm: true } : {};
+
+  if (f.list) {
+    if (!f.help) {
+      if (f.mode !== 'single' || hasSingleOrBatchOverrides(f) || f.outName !== '' || f.voiceName !== undefined) {
+        throw new Error('--list cannot be combined with single-line, batch, or voice management flags');
+      }
+    }
+    return {
+      mode: 'single',
+      provider: f.provider,
+      primaryOnly: false,
+      shootout: false,
+      skipExisting: false,
+      outName: '',
+      live: false,
+      ...confirmField,
+      list: true,
+      help: f.help,
+    };
+  }
 
   if (f.mode === 'sync-dictionaries') {
     if (!f.help) {
@@ -479,13 +500,14 @@ export function buildModeParsedArgs(f: RawParsedVoiceFlags): ParsedVoiceRenderCl
       if (
         f.voiceDescription === undefined &&
         f.voiceDescriptionFile === undefined &&
-        f.actorPrompt === undefined
+        f.actorPrompt === undefined &&
+        f.voiceProfileTokens.length === 0
       ) {
         throw new Error(
           'Missing required --voice-description, --voice-description-file, or --actor-prompt for --provider elevenlabs-design',
         );
       }
-    } else if (!f.voice) {
+    } else if (!f.voice && f.voiceProfileTokens.length === 0) {
       throw new Error('Missing required --voice <voiceName>');
     }
 
@@ -547,8 +569,10 @@ export function printVoiceRenderHelp(): void {
       '       npm run voice:render -- --sync-dictionaries [--live]',
       '       npm run voice:render -- --plan <path> [batch options]',
       '       npm run voice:render -- --episode <idOrPath> [episode batch options]',
+      '       npm run voice:render -- --list',
       '',
       'Single-line options:',
+      '  --list                          List registered Voice Profiles & Culture Voice Guides in docs/voice/',
       `  --provider <name>               ${VALID_VOICE_PROVIDERS.join(' | ')} (optional, default: openai)`,
       `  --voice <voiceName>             OpenAI (${VALID_OPENAI_VOICES.join(', ')}), OpenRouter gpt-audio (${VALID_GPT_AUDIO_VOICES.join(', ')}), or ElevenLabs voice ID; optional for elevenlabs-design`,
       '  --text <text>                   Source dialogue transcript (100..1000 chars after phonetic transform for elevenlabs-design)',

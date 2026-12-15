@@ -9,6 +9,7 @@ import { VALID_PACING_MODES } from '../../schema/manifest.ts';
 import { assertLiveRenderConfirmed, estimateVoiceRenderCost } from '../live-guardrail.ts';
 import { resolveDraftOutputPath } from '../render-art.ts';
 import { DEFAULT_VAULT_DIR } from '../vault.ts';
+import { DEFAULT_VOICE_REPO_ROOT, resolveVoiceProfileSpec } from '../voice-registry.ts';
 import { loadAutoDiscoveredElevenLabsDictionaryLocators } from './dictionaries.ts';
 import {
   buildElevenLabsPreviewOutName,
@@ -57,6 +58,51 @@ export async function renderVoiceAsset(
     'provider',
   );
   const rootDir = options.rootDir ?? process.cwd();
+  const registryRoot = fs.existsSync(path.join(rootDir, 'docs', 'voice'))
+    ? rootDir
+    : DEFAULT_VOICE_REPO_ROOT;
+  const resolvedProfile = options.voiceProfileId
+    ? resolveVoiceProfileSpec(options.voiceProfileId, registryRoot)
+    : null;
+  const effectiveCultureVoiceId =
+    options.cultureVoiceId ?? resolvedProfile?.cultureVoiceId;
+  let effectiveVoice = options.voice;
+  let effectiveActorPrompt = options.actorPrompt;
+
+  if (provider !== 'elevenlabs-design' && effectiveVoice === undefined) {
+    if (!options.voiceProfileId) {
+      throw new Error('Missing required --voice <voiceName>');
+    }
+    if (!resolvedProfile) {
+      throw new Error(`Unknown Voice Profile "${options.voiceProfileId}" in docs/voice/profiles/`);
+    }
+    const candidateVoice =
+      provider === 'elevenlabs' ? resolvedProfile.elevenlabsVoiceId : resolvedProfile.openaiVoice;
+    if (!candidateVoice || candidateVoice.trim().length === 0) {
+      throw new Error(
+        `Voice Profile "${resolvedProfile.id}" has no locked voice ID for provider "${provider}"`,
+      );
+    }
+    effectiveVoice = candidateVoice;
+    if (effectiveActorPrompt === undefined && resolvedProfile.actorPrompt) {
+      effectiveActorPrompt = resolvedProfile.actorPrompt;
+    }
+  }
+  if (
+    provider === 'elevenlabs-design' &&
+    options.voiceDescription === undefined &&
+    options.voiceDescriptionFile === undefined &&
+    effectiveActorPrompt === undefined
+  ) {
+    if (resolvedProfile?.actorPrompt) {
+      effectiveActorPrompt = resolvedProfile.actorPrompt;
+    } else if (options.voiceProfileId) {
+      throw new Error(
+        `Voice Profile "${options.voiceProfileId}" has no actorPrompt in docs/voice/profiles/`,
+      );
+    }
+  }
+
   const vaultDir = options.vaultDir
     ? path.resolve(rootDir, options.vaultDir)
     : path.join(rootDir, DEFAULT_VAULT_DIR);
@@ -176,7 +222,7 @@ export async function renderVoiceAsset(
     });
     const req = buildElevenLabsVoiceDesignRequest({
       voiceDescription: resolvedVoiceDescription,
-      actorPrompt: options.actorPrompt,
+      actorPrompt: effectiveActorPrompt,
       text: options.text,
       model: config.model,
       quality: options.quality,
@@ -184,7 +230,7 @@ export async function renderVoiceAsset(
       outputFormat: options.outputFormat,
       phoneticRegister: explicitRegister,
       voiceProfileId: options.voiceProfileId,
-      cultureVoiceId: options.cultureVoiceId,
+      cultureVoiceId: effectiveCultureVoiceId,
     });
 
     const trimmedVoice = options.voice?.trim() || undefined;
@@ -281,7 +327,7 @@ export async function renderVoiceAsset(
 
     const phoneticRegister = resolvePhoneticRegister({
       voiceProfileId: options.voiceProfileId,
-      cultureVoiceId: options.cultureVoiceId,
+      cultureVoiceId: effectiveCultureVoiceId,
       explicitRegister,
     });
     const resolvedLocators =
@@ -305,15 +351,15 @@ export async function renderVoiceAsset(
       live,
     });
     const req = buildElevenLabsVoiceRequest({
-      voice: options.voice as string,
+      voice: effectiveVoice as string,
       text: options.text,
       model: config.model,
       pacingMode,
       outputFormat: options.outputFormat,
       phoneticRegister,
       voiceProfileId: options.voiceProfileId,
-      cultureVoiceId: options.cultureVoiceId,
-      actorPrompt: options.actorPrompt,
+      cultureVoiceId: effectiveCultureVoiceId,
+      actorPrompt: effectiveActorPrompt,
       toneInstruction: options.toneInstruction,
       pronunciationDictionaryLocators: resolvedLocators,
       stability: effectivePacing.stability,
@@ -385,14 +431,14 @@ export async function renderVoiceAsset(
       live,
     });
     const req = buildOpenRouterVoiceRequest({
-      voice: options.voice as string,
+      voice: effectiveVoice as string,
       text: options.text,
       model: config.model,
-      actorPrompt: options.actorPrompt,
+      actorPrompt: effectiveActorPrompt,
       toneInstruction: options.toneInstruction,
       phoneticRegister: explicitRegister,
       voiceProfileId: options.voiceProfileId,
-      cultureVoiceId: options.cultureVoiceId,
+      cultureVoiceId: effectiveCultureVoiceId,
     });
 
     if (!live) {
@@ -449,14 +495,14 @@ export async function renderVoiceAsset(
     live,
   });
   const req = buildOpenAiVoiceRequest({
-    voice: options.voice as string,
+    voice: effectiveVoice as string,
     text: options.text,
     model: config.model,
-    actorPrompt: options.actorPrompt,
+    actorPrompt: effectiveActorPrompt,
     toneInstruction: options.toneInstruction,
     phoneticRegister: explicitRegister,
     voiceProfileId: options.voiceProfileId,
-    cultureVoiceId: options.cultureVoiceId,
+    cultureVoiceId: effectiveCultureVoiceId,
   });
 
   if (!live) {

@@ -398,5 +398,6 @@ export interface ParsedVoiceRenderCliArgs {
   outName: string;
   live: boolean;
   confirm?: boolean;
+  list?: boolean;
   help: boolean;
 }

@@ -7,6 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { assertLiveRenderConfirmed, estimateMusicRenderCost } from './live-guardrail.ts';
+import {
+  listAllMusicCueIds,
+  loadMusicRegistry,
+  resolveMusicCueSpec,
+} from './music-registry.ts';
 import { resolveDraftOutputPath } from './render-art.ts';
 import { computeSha256, DEFAULT_VAULT_DIR, loadRepoEnv } from './vault.ts';
 
@@ -248,6 +253,7 @@ export interface ParsedMusicRenderCliArgs {
   prompt?: string;
   promptFile?: string;
   planFile?: string;
+  cueId?: string;
   outName: string;
   tier: MusicTier;
   model?: string;
@@ -259,6 +265,7 @@ export interface ParsedMusicRenderCliArgs {
   respectSectionsDurations?: boolean;
   live: boolean;
   confirm?: boolean;
+  list?: boolean;
   help: boolean;
 }
 
@@ -1655,6 +1662,7 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
   let prompt: string | undefined;
   let promptFile: string | undefined;
   let planFile: string | undefined;
+  let cueId: string | undefined;
   let outName = '';
   let tierRaw = 'pilot';
   let model: string | undefined;
@@ -1669,12 +1677,15 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
   let live = false;
   let sawDryRun = false;
   let confirm = false;
+  let list = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
       help = true;
+    } else if (arg === '--list') {
+      list = true;
     } else if (arg === '--provider') {
       providerRaw = requireArgValue(argv, i, arg);
       i += 1;
@@ -1686,6 +1697,9 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
       i += 1;
     } else if (arg === '--plan-file') {
       planFile = requireArgValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--cue') {
+      cueId = requireArgValue(argv, i, arg);
       i += 1;
     } else if (arg === '--out') {
       outName = requireArgValue(argv, i, arg);
@@ -1782,7 +1796,7 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
       ? false
       : undefined;
 
-  if (!help) {
+  if (!help && !list) {
     if (provider === 'openrouter') {
       if (planFile !== undefined) {
         throw new Error('--plan-file is supported only for --provider elevenlabs');
@@ -1807,28 +1821,39 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
       throw new Error('--ref visual keyframes are supported only for --provider openrouter');
     }
 
-    if (prompt !== undefined && promptFile !== undefined) {
-      throw new Error('Specify either --prompt or --prompt-file, not both');
+    if (cueId !== undefined && cueId.trim().length === 0) {
+      throw new Error('Invalid --cue: cue ID must be non-empty');
     }
     if (planFile !== undefined && planFile.trim().length === 0) {
       throw new Error('Invalid --plan-file: path must be non-empty');
     }
-    if (planFile !== undefined && (prompt !== undefined || promptFile !== undefined)) {
-      throw new Error('Specify either --plan-file or --prompt/--prompt-file, not both');
+    const sourceCount =
+      Number(prompt !== undefined) +
+      Number(promptFile !== undefined) +
+      Number(planFile !== undefined) +
+      Number(cueId !== undefined);
+    if (sourceCount > 1) {
+      if (prompt !== undefined && promptFile !== undefined && planFile === undefined && cueId === undefined) {
+        throw new Error('Specify either --prompt or --prompt-file, not both');
+      }
+      if (planFile !== undefined && cueId === undefined) {
+        throw new Error('Specify either --plan-file or --prompt/--prompt-file, not both');
+      }
+      throw new Error('Specify only one of --prompt, --prompt-file, --plan-file, or --cue');
     }
     if (planFile !== undefined && lengthMs !== undefined) {
       throw new Error('Specify either --plan-file or --length-ms, not both');
     }
 
     if (provider === 'elevenlabs') {
-      if (prompt === undefined && promptFile === undefined && planFile === undefined) {
-        throw new Error('Missing required --prompt, --prompt-file, or --plan-file');
+      if (sourceCount === 0) {
+        throw new Error('Missing required --prompt, --prompt-file, --plan-file, or --cue');
       }
-    } else if (prompt === undefined && promptFile === undefined) {
-      throw new Error('Missing required --prompt or --prompt-file');
+    } else if (sourceCount === 0) {
+      throw new Error('Missing required --prompt, --prompt-file, or --cue');
     }
 
-    if (!outName) {
+    if (!outName && cueId === undefined) {
       throw new Error('Missing required --out <filename>');
     }
   }
@@ -1838,6 +1863,7 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
     prompt,
     promptFile,
     ...(planFile !== undefined ? { planFile } : {}),
+    ...(cueId !== undefined ? { cueId: cueId.trim() } : {}),
     outName,
     tier,
     model,
@@ -1849,6 +1875,7 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
     ...(respectSectionsDurations !== undefined ? { respectSectionsDurations } : {}),
     live,
     ...(confirm ? { confirm: true } : {}),
+    ...(list ? { list: true } : {}),
     help,
   };
 }
@@ -1856,12 +1883,16 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
 function printMusicRenderHelp(): void {
   console.log(
     [
-      'Usage: npm run music:render -- --prompt <text> --out <filename> [options]',
+      'Usage: npm run music:render -- --cue <id> [options]',
+      '       npm run music:render -- --prompt <text> --out <filename> [options]',
       '       npm run music:render -- --prompt-file <path> --out <filename> [options]',
       '       npm run music:render -- --provider elevenlabs --plan-file <path> --out <filename> [options]',
+      '       npm run music:render -- --list',
       '',
       'Options:',
       `  --provider <name>               ${VALID_MUSIC_PROVIDERS.join(' | ')} (default: openrouter)`,
+      '  --cue <id>                      Resolve planFile or promptFallback from docs/music/cues/*.yaml',
+      '  --list                          List all registered Score Cues in docs/music/cues/*.yaml',
       '  --prompt <text>                 Inline score cue prompt text',
       '  --prompt-file <path>            Read score cue prompt text from file',
       '  --plan-file <path>              Read ElevenLabs composition_plan JSON file (elevenlabs only)',
@@ -1887,6 +1918,7 @@ function printMusicRenderHelp(): void {
 export async function runMusicRenderCli(
   argv: string[],
   env: Record<string, string | undefined> = process.env,
+  rootDir: string = process.cwd(),
 ): Promise<void> {
   const parsed = parseMusicRenderCliArgs(argv);
   if (parsed.help) {
@@ -1894,15 +1926,57 @@ export async function runMusicRenderCli(
     return;
   }
 
-  const promptText = parsed.promptFile
-    ? fs.readFileSync(path.resolve(parsed.promptFile), 'utf8')
+  if (parsed.list) {
+    const registry = loadMusicRegistry(rootDir);
+    const cues = listAllMusicCueIds(rootDir).map((id) => {
+      const entry = registry.cuesById.get(id)!;
+      return {
+        id: entry.cue.id,
+        kind: entry.cue.kind,
+        mode: entry.cue.mode,
+        status: entry.cue.status,
+        r2Key: entry.cue.r2Key,
+        planFile: entry.cue.planFile,
+        hasPromptFallback: Boolean(entry.cue.promptFallback),
+        sourceFile: entry.filePath,
+      };
+    });
+    console.log(JSON.stringify({ count: cues.length, cues }, null, 2));
+    return;
+  }
+
+  let promptText = parsed.promptFile
+    ? fs.readFileSync(path.resolve(rootDir, parsed.promptFile), 'utf8')
     : parsed.prompt;
+  let planFile = parsed.planFile;
+  let outName = parsed.outName;
+
+  if (parsed.cueId !== undefined) {
+    const resolved = resolveMusicCueSpec(parsed.cueId, rootDir);
+    if (!resolved) {
+      throw new Error(`Unknown or unrenderable music cue "${parsed.cueId}" (run with --list)`);
+    }
+    if (parsed.provider === 'elevenlabs' && parsed.lengthMs === undefined && resolved.planFile) {
+      planFile = resolved.planFile;
+    } else if (resolved.promptFallback) {
+      promptText = resolved.promptFallback;
+    } else {
+      throw new Error(
+        `Music cue "${parsed.cueId}" does not define a compatible promptFallback or planFile for --provider ${parsed.provider}`,
+      );
+    }
+    if (!outName) {
+      outName = resolved.r2Key
+        ? path.posix.basename(resolved.r2Key)
+        : `${resolved.id}.${parsed.provider === 'elevenlabs' ? 'mp3' : 'wav'}`;
+    }
+  }
 
   const baseOptions: RenderMusicAssetOptions = {
     provider: parsed.provider,
     prompt: promptText,
-    planFile: parsed.planFile,
-    outName: parsed.outName,
+    planFile,
+    outName,
     tier: parsed.tier,
     model: parsed.model,
     refPaths: parsed.refPaths,
@@ -1911,6 +1985,7 @@ export async function runMusicRenderCli(
     outputFormat: parsed.outputFormat,
     forceInstrumental: parsed.forceInstrumental,
     respectSectionsDurations: parsed.respectSectionsDurations,
+    rootDir,
     env,
   };
 

@@ -1,0 +1,28 @@
+id: vp_sterling
+characterName: 'Dr. Julian "Jules" Sterling'
+unitId: sg2_sterling
+role: Civilian Near-Eastern Philologist (Original SG-2 Slot 4)
+castingTier: regular
+cultureVoiceId: culture_sgc_civilian_academic
+phoneticRegister: scholarly_or_native
+status: locked
+registerGroup: Group 2 Tenors
+ageRange: 35-42
+gender: male
+timbre: warm boyish light tenor
+accent: Northeast American academic
+cadence: fast eager conversational bounce
+deliveryTraits:
+  - precise scholarly diction
+  - exasperated sighs at military slang
+  - quiet resolve under pressure
+actorPrompt: |-
+  Affect: Excited, coffee-fueled 36-year-old field archaeologist and ancient-languages geek talking fast to a friend in a cluttered basement lab with warm boyish light-tenor energy, genuine human enthusiasm, and zero museum-narrator stiffness or pompous stage formality. Accent: Everyday educated Northeast American English with natural relaxed vowels and zero stuffy aristocratic affectation. Cadence: Fast, lively, spontaneous conversational tempo (~200-215 WPM) that tumbles eagerly into discoveries with natural quick breaths. Diction: Casual everyday contractions like don't, I've, that's, and isn't with warm human spontaneity and zero elocution-coach over-enunciation. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
+openaiVoice: fable
+elevenlabsVoiceId: RBMgyiY9qGVegc31DuA0
+persona: |-
+  Warm boyish Northeast American academic light tenor, fast eager conversational bounce, natural contractions, and genuine archaeological enthusiasm.
+defaultTone: Brisk, spontaneous, coffee-fueled archaeologist enthusiasm.
+vaultRef:
+  r2Key: voice/auditions/vp_sterling_ref.wav
+  sha256: 50fa84928708878ab4e3cb42406a1f37333849e0e964c8c96ea9aaf3bd9d9d06

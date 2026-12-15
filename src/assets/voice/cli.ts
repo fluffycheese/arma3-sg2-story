@@ -5,6 +5,12 @@
 import { VALID_PHONETIC_REGISTERS } from '../../cast/phonetics.ts';
 import { VALID_PACING_MODES } from '../../schema/manifest.ts';
 import { assertLiveRenderConfirmed, estimateVoiceRenderCost } from '../live-guardrail.ts';
+import {
+  DEFAULT_VOICE_REPO_ROOT,
+  listVoiceCultureIds,
+  listVoiceProfileIds,
+  loadVoiceRegistry,
+} from '../voice-registry.ts';
 import { renderVoiceAuditionPlan } from './audition-plan.ts';
 import { buildModeParsedArgs, printVoiceRenderHelp } from './cli-help.ts';
 import { syncElevenLabsPronunciationDictionaries } from './dictionaries.ts';
@@ -106,12 +112,15 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
   let live = false;
   let sawDryRun = false;
   let confirm = false;
+  let list = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
       help = true;
+    } else if (arg === '--list') {
+      list = true;
     } else if (arg === '--plan') {
       planFile = requireArgValue(argv, i, arg);
       i += 1;
@@ -344,6 +353,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     outName,
     live,
     confirm,
+    list,
     help,
   });
 }
@@ -351,10 +361,46 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
 export async function runVoiceRenderCli(
   argv: string[],
   env: Record<string, string | undefined> = process.env,
+  rootDir: string = DEFAULT_VOICE_REPO_ROOT,
 ): Promise<void> {
   const parsed = parseVoiceRenderCliArgs(argv);
   if (parsed.help) {
     printVoiceRenderHelp();
+    return;
+  }
+
+  if (parsed.list) {
+    const registry = loadVoiceRegistry(rootDir);
+    const profiles = listVoiceProfileIds(rootDir).map((id) => {
+      const entry = registry.profilesById.get(id)!;
+      return {
+        id: entry.profile.id,
+        characterName: entry.profile.characterName,
+        castingTier: entry.profile.castingTier,
+        cultureVoiceId: entry.profile.cultureVoiceId,
+        phoneticRegister: entry.profile.phoneticRegister,
+        status: entry.profile.status,
+        openaiVoice: entry.profile.openaiVoice,
+        elevenlabsVoiceId: entry.profile.elevenlabsVoiceId,
+        sourceFile: entry.filePath,
+      };
+    });
+    const cultures = listVoiceCultureIds(rootDir).map((id) => {
+      const entry = registry.culturesById.get(id)!;
+      return {
+        id: entry.culture.id,
+        originScope: entry.culture.originScope,
+        defaultPhoneticRegister: entry.culture.defaultPhoneticRegister,
+        sourceFile: entry.filePath,
+      };
+    });
+    console.log(
+      JSON.stringify(
+        { profileCount: profiles.length, cultureCount: cultures.length, profiles, cultures },
+        null,
+        2,
+      ),
+    );
     return;
   }
 

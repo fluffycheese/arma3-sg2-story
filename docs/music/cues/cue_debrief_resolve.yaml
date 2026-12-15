@@ -1,0 +1,14 @@
+id: cue_debrief_resolve
+kind: music_track
+mode: loopable
+modeNotes: with clean one_shot cadence option
+status: planned
+statusNotes: Planned (Post-Opening Theme)
+targetScopeAndPosture: Post-Gate Transit Episode Debrief & Season Dossier commit
+cultureMusicIds:
+  - music_sgc_military
+leitmotifIds:
+  - motif_sg2_heroic
+  - motif_abydos_talia
+cultureAndLeitmotifsSummary: music_sgc_military + faint motif_sg2_heroic and motif_abydos_talia warmth
+tempoKeyAndLoopEngineering: 82 BPM, D minor -> D major, warm resolved strings and muted noble French horn chords built for reflective debrief dialogue

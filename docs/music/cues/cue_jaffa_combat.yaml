@@ -1,0 +1,14 @@
+id: cue_jaffa_combat
+kind: music_track
+mode: loopable
+status: planned
+statusNotes: Planned (Post-Opening Theme)
+targetScopeAndPosture: Garrison Alert & Hostile open-fire engagements
+cultureMusicIds:
+  - music_jaffa_martial
+  - music_sgc_military
+leitmotifIds:
+  - motif_sg2_heroic
+  - motif_khnum_dockyard
+cultureAndLeitmotifsSummary: music_jaffa_martial + music_sgc_military brass punch; motif_sg2_heroic vs. motif_khnum_dockyard
+tempoKeyAndLoopEngineering: 124 BPM, D minor, relentless driving percussion ostinatos and punchy horn/trombone stabs with seamless bar-4/bar-16 loop seams

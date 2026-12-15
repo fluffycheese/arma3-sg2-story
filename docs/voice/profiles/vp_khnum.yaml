@@ -1,0 +1,35 @@
+id: vp_khnum
+characterName: Lord Khnum
+role: Goa'uld System Lord & Master Shipwright (House Khnum)
+castingTier: recurring_guest
+cultureVoiceId: culture_goauld
+phoneticRegister: scholarly_or_native
+targetDebut: ep01 / ep08
+status: locked
+voiceLabSlot: Slot 10/10
+elevenlabsVoiceName: SG2 Lord Khnum
+elevenlabsVoiceNotes: "saved from `khnum_v2_p2` preview `sa16WMvoAogt3p3PSmNn` -> `sa16WMvoAogt3p3PSmNn`, Voice Lab Slot 10/10"
+ageRange: 35-44 (prime male host carrying ancient symbiote)
+gender: male
+timbre: commanding velvet-obsidian dark baritone
+accent: refined archaic-formal transatlantic scholarly cadence
+cadence: crisp razor-sharp imperial precision (~180-195 WPM)
+deliveryTraits:
+  - cold technician-tyrant calculation treating legions and ships as orbital logistics
+  - crisp razor-sharp imperial precision (~180-195 WPM) with zero cartoonish screaming, zero raspy snarling, and zero video-game boss yell
+  - formal uncontracted archaic syntax and immaculate surgical consonants
+  - "100% dry single-voice studio master (zero baked dual-voice flange, chorus, pitch-shift, or cavern reverb); audioEffect: 'goauld_symbiote' is applied strictly downstream at runtime"
+actorPrompt: |-
+  Affect: Prime male host aged 35-44 with a commanding velvet-obsidian dark baritone, impatient cold-blooded intellect, and crisp executive authority, zero cartoonish screaming, zero raspy snarling, and zero video-game boss yell. Accent: Refined transatlantic scholarly inflection with clean crisp vowels and dry understated superiority. Cadence: Brisk, razor-sharp rapid-fire command tempo (~195-210 WPM) with tight uninterrupted clause flow, impatient urgency, and zero theatrical pauses. Diction: Concise uncontracted syntax delivered swiftly and incisively with sharp consonants, like an impatient master shipwright issuing brisk tactical orders. Studio: Single-voice natural studio condenser clarity on a dry close-mic recording with zero hiss, no room echo, zero baked dual-voice flange, zero chorus, zero pitch-shift, zero cavern reverb, no radio static, and no background music; speak briskly like one real person in the room, never like a theatrical narrator.
+persona: |-
+  Commanding velvet-obsidian dark baritone Goa'uld shipwright; refined archaic-formal transatlantic scholarly cadence, crisp imperial precision (~180-195 WPM), strictly single-voice dry studio master for runtime goauld_symbiote DSP.
+defaultTone: Cold, razor-sharp patrician precision delivered as strictly single-voice dry close-miked studio speech.
+audioEffectRules:
+  - "'goauld_symbiote' applied strictly downstream at runtime for all Lord Khnum Portrait Dialogue and intercepted dockyard/relay transmissions (ep01, ep08, ep10) so dual-voice Goa'uld resonance never double-modulates the dry single-voice master."
+openaiVoice: verse
+elevenlabsVoiceId: sa16WMvoAogt3p3PSmNn
+vaultRef:
+  r2Key: voice/auditions/vp_khnum_ref.wav
+  sha256: f6dd6d1d6b737e410bd97a838cb4d381d74996c798d1d3985101a0167fed174b
+studioPacingGuidance: |-
+  Raw `eleven_v3` output (`11.12s` / `124.1 WPM`) inserts dramatic clause gaps; render `standard_banter` lines with `--max-pause-sec 0.24 --tempo 1.12` (verified `8.45s` / `163.2 WPM` with 0 QA warnings, preserving dry single-voice dark baritone and crisp `hah-TAHK`).

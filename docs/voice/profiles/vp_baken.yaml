@@ -1,0 +1,35 @@
+id: vp_baken
+characterName: "First Prime Bak'en"
+role: First Prime of House Khnum (Crimson Ram-Guard)
+castingTier: recurring_guest
+cultureVoiceId: culture_jaffa
+phoneticRegister: scholarly_or_native
+targetDebut: ep01
+status: locked
+voiceLabSlot: Slot 8/10
+elevenlabsVoiceName: SG2 First Prime Baken
+elevenlabsVoiceNotes: "saved from `baken_v1_p1` preview `YVZEUdYBt7m9hsnGPzRv` -> `YVZEUdYBt7m9hsnGPzRv`, Voice Lab Slot 8/10"
+ageRange: 44-50
+gender: male
+timbre: smooth cold iron bass-baritone (deep resonant chest weight without gravelly American NCO rasp)
+accent: clipped pan-Mediterranean / Near-Eastern warrior cadence
+cadence: |-
+  crisp, deliberate conversational pace (~185-200 WPM) with austere surgical economy and zero sluggishness; zero Earth contractions, zero theatrical boasting; icy literal composure that fractures into quiet lethal fury only when Shak'l, Chulak, or his stolen honor is touched
+deliveryTraits:
+  - crisp, deliberate conversational pace (~185-200 WPM) with surgical economy and zero sluggishness or theatrical boasting
+  - zero Earth contractions and crisp glottal/consonant stops
+  - icy literal composure toward sarcasm, paired with peer-soldier restraint toward veteran NCOs
+  - quiet, razor-edged lethal fury reserved strictly for Shak'l, Chulak, or stolen honor
+actorPrompt: |-
+  Affect: Middle-aged Jaffa commander aged 44-50 with a smooth, cold-iron bass-baritone carrying deep resonant chest weight and clean vocal-fold closure without American NCO rasp, holding icy tactical composure and zero theatrical boasting. Accent: Clipped pan-Mediterranean and Near-Eastern warrior cadence with grounded open vowels and crisp consonant stops. Cadence: Crisp, deliberate conversational pace (~185-200 WPM) with surgical economy and zero sluggishness. Diction: Formal uncontracted English syntax, zero Earth contractions, and razor-clean consonant endings. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real disciplined soldier in the room, never like a polished voice-over announcer.
+persona: |-
+  Smooth cold-iron bass-baritone Jaffa tactician; crisp deliberate conversational pace (~185-200 WPM) with surgical economy and zero sluggishness, zero contractions or boasting, icy composure broken only over Shak'l, Chulak, or stolen honor.
+defaultTone: Crisp, austere cold-iron composure delivered as dry close-miked studio speech.
+audioEffectRules:
+  - "'none' in face-to-face Portrait Dialogue (ep01, ep06, ep10) so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master."
+  - "'radio_comms' on intercepted tactical and overwatch transmissions (ep05, ep08) where downstream DSP applies field radio bandpass and squelch."
+openaiVoice: ballad
+elevenlabsVoiceId: YVZEUdYBt7m9hsnGPzRv
+vaultRef:
+  r2Key: voice/auditions/vp_baken_ref.wav
+  sha256: 627faf31f9152bf5bda0985bbdab4fa90e0ea86d18ee312d718ac167f747ad96

@@ -1,0 +1,15 @@
+id: cue_abydos_explore
+kind: music_track
+mode: loopable
+status: planned
+statusNotes: Planned (Post-Opening Theme)
+targetScopeAndPosture: Off-world First Contact exploration across Abydos quarry & dunes
+cultureMusicIds:
+  - music_sgc_military
+  - music_abydos_desert
+  - music_alien_mystery
+leitmotifIds:
+  - motif_abydos_talia
+  - motif_jules_cipher
+cultureAndLeitmotifsSummary: music_sgc_military (85%) + music_abydos_desert (15%) + music_alien_mystery; motif_abydos_talia + motif_jules_cipher
+tempoKeyAndLoopEngineering: 84 BPM, D Phrygian / Hijaz, seamless bar-aligned oud pulse and alto/ney woodwind breath leaving space for Portrait Dialogue

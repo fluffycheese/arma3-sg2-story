@@ -1,0 +1,28 @@
+id: vp_boone
+characterName: 'Master Chief Marcus "Mac" Boone'
+unitId: sg2_boone
+role: Heavy Tactical & Recon Specialist (Retired DEVGRU)
+castingTier: regular
+cultureVoiceId: culture_sgc_usaf
+phoneticRegister: colloquial_earth_military
+status: locked
+registerGroup: Group 1 Baritones
+ageRange: 46-52
+gender: male
+timbre: solid low-mid baritone with subtle lived-in texture
+accent: weathered American NCO
+cadence: alert economical tactical cadence
+deliveryTraits:
+  - dry gallows humor
+  - quiet hyper-vigilant intensity
+  - protective NCO edge
+actorPrompt: |-
+  Affect: Late-40s career Navy special-warfare senior NCO with a solid, grounded low-mid baritone, subtle lived-in texture (never exaggerated gravel or throat rasp), watchful protective edge, and dry gallows humor. Accent: Weathered coastal working-class American English. Cadence: Alert, brisk, no-nonsense tactical tempo (~195-210 WPM) with steady composure and zero movie-trailer booming. Diction: Clipped economical NCO phrasing, blunt brevity, and clean natural articulation without shouting. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
+openaiVoice: onyx
+elevenlabsVoiceId: BHRX6SmS1WQBX9ZBq2Gp
+persona: |-
+  Solid, grounded low-mid baritone with subtle lived-in texture, brisk tactical composure, and dry gallows humor that tightens during PTSD trigger moments.
+defaultTone: Grounded senior NCO composure with clipped brevity and dry gallows humor.
+vaultRef:
+  r2Key: voice/auditions/vp_boone_ref.wav
+  sha256: 998af88acd89a5b8491189099b35b137e7e4ec7284763c6e1272590601e063cb

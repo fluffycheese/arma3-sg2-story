@@ -1,0 +1,28 @@
+id: vp_fraiser
+characterName: Dr. Janet Fraiser
+unitId: npc_fraiser
+role: SGC Chief Medical Officer
+castingTier: regular
+cultureVoiceId: culture_sgc_civilian_academic
+phoneticRegister: colloquial_earth_military
+status: locked
+registerGroup: Group 3 Altos
+ageRange: 32-38
+gender: female
+timbre: clear grounded alto
+accent: neutral North American
+cadence: direct, warm clinical poise
+deliveryTraits:
+  - bedside warmth
+  - decisive medical authority
+  - unflinching candor
+actorPrompt: |-
+  Affect: Mid-30s chief physician and emergency trauma doctor with a warm, grounded clear alto, real bedside empathy, and brisk no-nonsense protective authority, zero broadcast narrator stiffness. Accent: Everyday educated North American English with natural relaxed vowels. Cadence: Alert, brisk clinic conversational pace (~195-210 WPM) with direct unhedged turns and crisp natural rhythm. Diction: Plainspoken medical candor, natural everyday contractions, and warm human brevity without gravelly edge or theatrical drama. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
+openaiVoice: nova
+elevenlabsVoiceId: jlqgXVX8dzOYS1eqG0KG
+persona: |-
+  Clear, grounded clinical alto with warm authority, direct bedside candor, unshakeable medical resolve.
+defaultTone: Warm, decisive clinical candor.
+vaultRef:
+  r2Key: voice/auditions/vp_fraiser_ref.wav
+  sha256: 776fd25a4b004145faee5f38763ba25b8bbf91bd5cb27924c570dab7db400ced
