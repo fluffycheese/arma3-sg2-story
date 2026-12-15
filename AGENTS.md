@@ -64,6 +64,7 @@ We operate under six non-negotiable rules:
 3. **Stage 2b: Voice Director ([`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md))**:
    - Owns [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md) (**Culture Voice Guides**, 3-tier casting, phonetic glossary) and voice-direction fields (`voiceProfiles`, `toneInstruction`, `audioEffect`) in `src/episodes/epXX-*.ts`.
    - Uses `Model: "pro"` for new casting, Culture Voice Guides, and studio line-direction passes (`Model: "flash"` for consistency audits).
+   - Pilots Voice Design (`elevenlabs-design`) or ElevenLabs Shared Voice Library (`--add-shared-voice`), syncs 2-register alias dictionaries (`--sync-dictionaries`), and renders dry `eleven_v3` `pcm_24000` `.wav` masters via `npm run voice:render` (`--dry-run` first; `--live` and `10/10` Voice Lab slot mutations require explicit user confirmation), verified via `$0` `npm run voice:inspect` and direct `.wav` listening review.
 4. **Stage 2c: Art Director ([`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md))**:
    - Owns [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md) (House Style, **Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, Episode backdrops, Motion Shot-Lists) and optional `assetLock` hash registration in `src/episodes/epXX-*.ts`.
    - Uses `Model: "pro"` for House Style, Culture Visual Guides, Tier 1-2 Visual Profiles, and Motion Shot-Lists (`Model: "flash"` for prompt audits and `assetLock` updates).

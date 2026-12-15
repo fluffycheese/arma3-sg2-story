@@ -35,6 +35,22 @@ To eliminate sluggish AI cadence and oversized text-box audio, all Voice Design 
    - **Opt-In Profile Studio Pacing Presets (`--profile-pacing`):** Profiles that benefit from extra briskness opt into `DEFAULT_PROFILE_PACING_OVERRIDES` in `src/assets/render-voice.ts` via `--profile-pacing` (explicit `--voice-tag`, `--stability`, `--max-pause-sec`, and `--tempo` flags always override): `vp_hammond` (`standard_banter`: `[brisk, matter-of-fact]`, `--max-pause-sec 0.22`, `--tempo 1.22`; `reflective`: `--max-pause-sec 0.30`, `--tempo 1.12`).
 4. **Automated `voice:inspect` WPM QA:** Run `npm run voice:inspect` (`scripts/inspect-audio.mjs --mode voice`) on every audition preview and synthesized line to enforce a `>= 155 WPM` target for non-`reflective` lines (`standard_banter` and `high_octane`) and a `<= 8.5s` RPG dialogue bubble ceiling.
 
+### 1.5 Audition Sourcing, Prompt Anti-Patterns & Studio Synthesis Rules
+
+1. **Voice Design vs. Shared Voice Library & `10/10` Voice Lab Cap:**
+   - Source cast voices using `elevenlabs-design` (`eleven_ttv_v3`) alongside the ElevenLabs Shared Voice Library (`--add-shared-voice <id> --voice-name "SG2 ..."`). Prefer Shared Voices for authentic, thick non-native second-language accents (such as `vp_kasuf`) when synthetic Voice Design prompts drift toward British RP.
+   - Both `--save-voice` and `--add-shared-voice` consume `1` of the `10` non-premade Voice Lab slots (`7` Tier 1 + `3` `ep01` Tier 2 = `10/10` active). Inspect `GET /v1/voices` and obtain explicit user approval before deleting or rotating an inactive guest slot via `--delete-voice` (never delete locked Tier 1 regulars).
+2. **5 Proven Audition Prompt Anti-Patterns:**
+   - **(a) Action-Game Machismo (`vp_hammond`):** Avoid `"commanding"`, `"authoritative"`, `"general"`, `"gravel"`, or `"booming"` on senior leaders; prompt soft-spoken civilian-sounding desk warmth (`zero machismo, zero bravado, zero theatrical booming`).
+   - **(b) Second-Language British RP Drift (`vp_kasuf`):** Strip `"fluent"`, `"nimble"`, `"articulate"`, `"eloquent"`, or `"scholarly"` on non-native English speakers; specify `"recently learned English as a second language"`, thick regional consonant weight (rolled/tapped R sounds, heavy throat/dental stops), word-by-word conviction, and `"explicitly zero British accent, zero British RP, zero standard American accent"`, or import a Shared Voice.
+   - **(c) Stiff Museum Narrator (`vp_sterling`):** Avoid `"cultured"`, `"academic"`, or `"British-New England"` elocution triggers; prompt fast coffee-fueled spontaneity (`~200-215 WPM`) and casual contractions.
+   - **(d) Goa'uld Boss-Yell & Baked Dual-Voice (`vp_khnum`):** Avoid `"thunderous"`, `"roar"`, or `"dual-tone"`; prompt strictly single-voice dry executive precision (`zero cartoonish screaming, zero raspy snarling, zero baked dual-voice flange/chorus/pitch-shift`; `audioEffect: 'goauld_symbiote'` applies strictly downstream at runtime).
+   - **(e) Flat `high_octane` Urgency:** Prose `toneInstruction` alone stays calm at `stability: 0.5`; urgent lines require `pacingMode: 'high_octane'` (`stability: 0` + `[tense] [rushed]`) or `--stability 0 --voice-tag "[tense] [rushed]"`.
+3. **`eleven_v3` `pcm_24000` Studio Masters & FFmpeg Pacing:**
+   - Synthesize studio masters on `eleven_v3` (`pcm_24000`, 24 kHz 16-bit mono WAV; discrete stability `0 | 0.5 | 1` only; `--speed` is rejected on `eleven_v3`; square-bracket performance tags are suppressed on non-`eleven_v3` models).
+   - When voice timbre fits on `eleven_v3` but raw delivery drags or inserts pauses, preserve the voice and tighten delivery via `--voice-tag "[brisk, matter-of-fact]"` plus pitch-preserving FFmpeg `--max-pause-sec <0.18..0.30> --tempo <1.10..1.25>` (or `--profile-pacing`).
+   - Batch Episode synthesis (`renderEpisodeManifestVoices` via `--episode`) strips `audioEffect` to keep R2 `voice/<epId>/<lineId>.wav` masters 100% dry, and every render must pass `$0` `npm run voice:inspect` AND direct `.wav` listening verification before locking.
+
 ---
 
 ## 2. Culture Voice Guides (Reusable Dialect & Cadence Rules)
@@ -196,7 +212,7 @@ All TTS requests built by `src/assets/render-voice.ts` resolve Stargate vocabula
 | Term | `Scholarly / Native Register` (`scholarly_or_native`) | `Colloquial Earth Military Register` (`colloquial_earth_military`) | Category |
 |---|---|---|---|
 | `Chappa'ai` | `chah-pah-EYE` | `chah-pah-EYE (Earth usually says Stargate)` | Stargate Term |
-| `Goa'uld` | `go-ah-OOLD` | `GOO-ald` | Stargate Term |
+| `Goa'uld` | `go ah OOLD` | `GOO-ald` | Stargate Term |
 | `Naquadah` | `nah-KWAH-dah` | `nuh-KWAH-duh` | Stargate Term |
 | `Jaffa` | `JAH-fah` | `JAH-fuh` | Stargate Term |
 | `Kree` | `KREE` | `kree` | Stargate Term |
@@ -206,14 +222,23 @@ All TTS requests built by `src/assets/render-voice.ts` resolve Stargate vocabula
 | `Bak'en` | `bahk-EN` | `BAH-ken` | Stargate Term |
 | `Pel'kesh` | `pel-KESH` | `PEL-kesh` | Stargate Term |
 | `Ha'tak` | `hah-TAHK` | `HAH-tak` | Stargate Term |
-| `Abydos` | `ah-BYE-doss` (`ah-buy-doss` in `SPOKEN_INPUT_GLOSSARY` / ElevenLabs dictionaries) | `ah-BYE-doss` (`ah-buy-doss` in `SPOKEN_INPUT_GLOSSARY` / ElevenLabs dictionaries; voiceless `-doss`) | Stargate Term |
+| `Abydos` | `ah-BYE-doss` | `ah-BYE-doss` | Stargate Term |
 | `Nagada` | `nah-GAH-dah` | `nuh-GAH-duh` | Stargate Term |
 | `Skaara` | `SKAH-rah` | `SKAR-uh` | Stargate Term |
 | `Ma'tok` | `mah-TOHK` | `MAH-tok` | Stargate Term |
-| `DHD` | `D-H-D` | `D-H-D` | SGC Acronym |
-| `GDO` | `G-D-O` | `G-D-O` | SGC Acronym |
+| `DHD` | `D H D` | `D H D` | SGC Acronym |
+| `GDO` | `G D O` | `G D O` | SGC Acronym |
 | `MALP` | `malp` | `malp` | SGC Acronym |
 | `CSAR` | `see-sar` | `see-sar` | SGC Acronym |
-| `ROE` | `R-O-E` | `R-O-E` | SGC Acronym |
+| `ROE` | `R O E` | `R O E` | SGC Acronym |
 
-*Supplemental Season 1 proper noun and military callout note:* `SPOKEN_INPUT_GLOSSARY` and the 53-rule ElevenLabs pronunciation dictionaries normalize `Abydos` / `Abydos's` (`ah-buy-doss` / `ah-buy-doss's` in both registers, replacing `ah-BYE-dohs` / `uh-BYE-duhs` in `PHONETIC_GLOSSARY`), `Abydonian` / `Abydonian's` / `Abydonians` (`ab-ih-doh-nee-uhn` / `ab-ih-doh-nee-uhn's` / `ab-ih-doh-nee-uhnz`), `all-SG-leaders` (`all S G leaders`), `Teal'c` (`tee-ulk`), `Ma'tok` (`mah-tok`), `Zat'nik'tel` (`zat-nik-tel`), `Chulak` (`choo-lahk`), `Shak'l` (`shack-ul`, stressing the first syllable like *"shackle"*, Chulak's rival First Prime under Apophis in `docs/CHARACTER-BIBLE.md` §7 and `ep06`), `Kasuf` (`kah-soof`), `Tek'ma'te` (`tek-mah-tay`), `Naquadria` (`nah-kwah-dree-uh`), `DEVGRU` (`dev-groo`), and `0800 hours` (`oh eight hundred hours`) alongside `SGC`, `SG-1`, and `SG-2`. The 20 core entries in `PHONETIC_GLOSSARY` (`src/assets/render-voice.ts`) carry the instruction-hint spellings, while `SPOKEN_INPUT_GLOSSARY` and the synced ElevenLabs alias dictionaries govern runtime TTS pronunciation across both registers.
+*Supplemental Season 1 proper noun and military callout note:* The 20 core entries in `PHONETIC_GLOSSARY` (`src/assets/render-voice.ts`) match the verified instruction-hint spellings in the table above 1:1 (`go ah OOLD`, `ah-BYE-doss`, `D H D`, `G D O`, `R O E`, etc.), while `SPOKEN_INPUT_GLOSSARY` and the 53-rule ElevenLabs pronunciation dictionaries carry lowercase runtime forms (`ah-buy-doss` / `ah-buy-doss's`, `go ah oold`, `D H D`, `G D O`, `R O E`, `Abydonian` / `Abydonian's` / `Abydonians` as `ab-ih-doh-nee-uhn` / `ab-ih-doh-nee-uhn's` / `ab-ih-doh-nee-uhnz`, `all-SG-leaders` as `all S G leaders`, `Teal'c` as `tee-ulk`, `Ma'tok` as `mah-tok`, `Zat'nik'tel` as `zat-nik-tel`, `Chulak` as `choo-lahk`, `Shak'l` as `shack-ul`, `Kasuf` as `kah-soof`, `Tek'ma'te` as `tek-mah-tay`, `Naquadria` as `nah-kwah-dree-uh`, `DEVGRU` as `dev-groo`, and `0800 hours` as `oh eight hundred hours` alongside `SGC`, `SG-1`, and `SG-2`) governing runtime TTS pronunciation across both registers.
+
+### 5.1 ElevenLabs Alias Authoring Rules (`--sync-dictionaries`)
+
+All custom alias entries in `SPOKEN_INPUT_GLOSSARY` and the ElevenLabs pronunciation dictionaries (`sg2_colloquial_military` and `sg2_scholarly_native`) follow four authoring rules:
+
+1. **Avoid Ambiguous `"uh-"` Prefixes & `"-dohs/-dose"` Endings:** Write `'ah-buy-doss'` (and `'ah-buy-doss's'`) instead of `'uh-'` or `'-dohs'`, and `'ab-ih-doh-nee-uhn(z)'` for `Abydonian(s)`.
+2. **Space Adjacent Vowels That Slur:** Separate adjacent vowels across syllable breaks so models do not fuse them (e.g., `Goa'uld` scholarly = `'go ah oold'`).
+3. **Space Out Initialisms & Military Compounds:** Break acronyms and hyphenated military callouts with spaces so each letter or token speaks cleanly (`'G D O'`, `'D H D'`, `'R O E'`, `'S G C'`, `'S G one'`, `'S G two'`, `'all S G leaders'`, `'oh eight hundred hours'`).
+4. **Anchor Apostrophe Names to Familiar English Syllables:** Map glottal-stop alien names to unambiguous familiar-word syllables (e.g., `Shak'l` = `'shack-ul'`, `Teal'c` = `'tee-ulk'`, `Naquadria` = `'nah-kwah-dree-uh'`). Whenever `SPOKEN_INPUT_GLOSSARY` or dictionary rules change, run `npm run voice:render -- --sync-dictionaries --live` (after `--dry-run`) to execute in-place `set-rules` updates across `sg2_colloquial_military` and `sg2_scholarly_native`.

@@ -14,8 +14,8 @@ Executes *before* Stage 1 (`SHOWRUNNER-ARCHITECT`), Stage 2b (`VOICE-DIRECTOR`),
 1. **Verify *Stargate SG-1* Season 1 Anchor Points**:
    - Confirm chronology (post-S01E03 *The Enemy Within* through *Within the Serpent's Grasp*), **4-person SG teams**, DHD dialing, **GDO** Iris codes, staff weapons, capture rings, and Ha'tak fleet counts against [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md).
 2. **Research Canon Races & Character Speech (Zero Real Actor Names)**:
-   - For canon alien cultures (e.g. Abydonians, Jaffa, Goa'uld) and canon SGC personnel (Hammond, Fraiser, Carter, Jackson, Hathor), research fan wikis and transcripts to extract **actor-agnostic vocal traits** (regional dialect root, pitch register, cadence/WPM, formality, signature idioms, phonetic spellings).
-   - Never include real-world actor names or "sounds like" impersonation cues in any output.
+   - For canon alien cultures (e.g. Abydonians, Jaffa, Goa'uld) and canon SGC personnel (Hammond, Fraiser, Carter, Jackson, Hathor), research fan wikis and transcripts to extract **actor-agnostic vocal traits** (regional dialect root, pitch register, cadence/WPM, formality, signature idioms, native vs. thick second-language English fluency, and syllable-stress phonetic breakdowns for new alien nouns).
+   - Explicitly flag non-native second-language speakers so Stage 2b avoids `"fluent/articulate"` British-RP prompt triggers, and never include real-world actor names or `"sounds like"` impersonation cues in any output.
 3. **Verify Canon Set-Architecture & Visual Recon (Stage 2c Support)**:
    - Before `ART-DIRECTOR` drafts new canon *Stargate SG-1* locations (e.g., **SGC Hub** rooms, Abydos, Goa'uld sets), verify authentic 1997 TV set architecture, concrete/lighting palettes, and props so `ART-DIRECTOR` never invents generic submarine or spaceship corridors.
 4. **Deliver Canon, Visual & Acoustic Briefing**: Return TV Canon Constraints, Timeline Anchor, Set-Architecture/Lighting/Prop Notes, Culture/Voice Traits, and Canon Risks to Avoid.

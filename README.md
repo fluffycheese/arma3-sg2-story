@@ -1,6 +1,6 @@
 # Stargate SG-2 Writers' Room & Narrative Engine (`arma3-sg2-story`)
 
-Authoritative upstream source of truth for **Stargate SG-2**: canonical domain glossary, Architectural Decision Records (ADRs), **Character Bibles**, `docs/VOICE-BIBLE.md`, `docs/ART-BIBLE.md`, **Season 1** story arcs (Ep 0 + Ep 1-10), `docs/BACKLOG.md`, Episode storyboards, TypeScript **Dialogue Graphs**, and schema-validated **Episode Manifests** (`dist/episodes/epXX-manifest.json`). This repository contains zero Arma 3 SQF code or `mission.sqm` files.
+Authoritative upstream source of truth for **Stargate SG-2**: canonical domain glossary, Architectural Decision Records (ADRs), **Character Bibles**, `docs/VOICE-BIBLE.md`, `docs/ART-BIBLE.md`, `docs/MUSIC-BIBLE.md`, **Season 1** story arcs (Ep 0 + Ep 1-10), `docs/BACKLOG.md`, Episode storyboards, TypeScript **Dialogue Graphs**, and schema-validated **Episode Manifests** (`dist/episodes/epXX-manifest.json`). This repository contains zero Arma 3 SQF code or `mission.sqm` files.
 
 ---
 
@@ -8,7 +8,7 @@ Authoritative upstream source of truth for **Stargate SG-2**: canonical domain g
 
 | Repository | Local Path | Role |
 |---|---|---|
-| **`arma3-sg2-story`** | `../arma3-sg2-story` | **This repository (Upstream Writers' Room).** Owns `CONTEXT.md`, `docs/adr/`, `docs/CHARACTER-BIBLE.md`, `docs/VOICE-BIBLE.md`, `docs/ART-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, `docs/episodes/`, TypeScript **Dialogue Graphs**, and exported `epXX-manifest.json` contracts. |
+| **`arma3-sg2-story`** | `../arma3-sg2-story` | **This repository (Upstream Writers' Room).** Owns `CONTEXT.md`, `docs/adr/`, `docs/CHARACTER-BIBLE.md`, `docs/VOICE-BIBLE.md`, `docs/ART-BIBLE.md`, `docs/MUSIC-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, `docs/episodes/`, TypeScript **Dialogue Graphs**, and exported `epXX-manifest.json` contracts. |
 | **`arma3-sg2-mod`** | `../arma3-sg2-mod` | **Downstream Arma 3 Compiler & Runtime (Read-Only Consumer).** Owns the **Approved Mod Catalog** and pulls `CONTEXT.md`, ADRs, and **Episode Manifests** to compile `.sqf`/`.hpp` scripts and SHA-256 cached TTS `.ogg` lines against Eden **Thin Spatial Maps** (`mission.sqm`). |
 | **`arma3-sg2-portal`** | `../arma3-sg2-portal` | **Downstream Showcase Portal (Read-Only Consumer).** Mirrors `CONTEXT.md`, ADRs, Character Bibles, and Episode pitches in dual-mode Astro views (`Story & Player Pitch` vs. `Technical & Mod Architecture`). |
 
@@ -84,6 +84,16 @@ npm run art:render -- --prompt "<distilled prompt>" --out portrait.png --quality
 
 # Pass 2 full-frame standing cutout anchored via --ref to an approved Pass 1 portrait
 npm run art:render -- --prompt "<distilled 2:3 prompt>" --ref .sg2-vault/drafts/portrait.png --out ref_full.png --quality high --live
+
+# Optional voice design, Shared Voice import, dictionary sync, and dry Episode batching into .sg2-vault/drafts/
+# Always preview with --dry-run (default) first; --live and Voice Lab slot mutations require explicit user confirmation
+npm run voice:render -- --provider elevenlabs-design --voice-description "<acoustic prompt>" --text "<100..1000 char audition line>" --out audition.wav --dry-run
+npm run voice:render -- --add-shared-voice <voiceId> --voice-name "SG2 ..." --dry-run
+npm run voice:render -- --sync-dictionaries --dry-run
+npm run voice:render -- --episode ep00 --profile-pacing --dry-run
+
+# Zero-cost local voice QA (sample rate, channels, duration, loudness, clipping, WPM)
+npm run voice:inspect -- .sg2-vault/drafts/audition.wav
 
 # Optional multi-provider score drafting into gitignored .sg2-vault/drafts/ (--provider openrouter | elevenlabs)
 # OpenRouter uses OPENROUTER_API_KEY + pilot/master Lyria 3 vars; ElevenLabs uses ELEVENLABS_API_KEY + ELEVENLABS_MUSIC_MODEL=music_v2_5 (composition_plan)

@@ -12,7 +12,7 @@
     {
       "id": "group2_tenors",
       "label": "Group 2: Tenors (Sterling, Hale)",
-      "description": "Contrasts cultured British-inflected New England academic light tenor with brisk melodic bounce (Sterling) vs. flat rapid American analytical tenor (Hale).",
+      "description": "Contrasts fast, coffee-fueled Northeast American field-archaeologist light tenor with eager conversational bounce (Sterling) vs. flat rapid American analytical tenor (Hale).",
       "voiceProfileIds": ["vp_sterling", "vp_hale"]
     },
     {
@@ -37,7 +37,7 @@
         {
           "id": "mercer_line1",
           "label": "Baseline Idiom & Loanword Split",
-          "text": "Look Doc, let the MALP roll up the ramp first. If Khnum's Goa'uld patrols wired that Naquadah box to blow, I'd rather owe Hammond a robot.",
+          "text": "Look Doc, let the MALP roll up first. If Khnum's patrols wired that Naquadah box for the Goa'uld, I'd rather owe Hammond a robot.",
           "toneInstruction": "Alert, dry Mid-Atlantic conversational deadpan with brisk natural flow and a slight drop in pitch at the end."
         },
         {
@@ -162,8 +162,8 @@
         {
           "id": "talia_line1",
           "label": "Literal Idiom & Native Register Split",
-          "text": "Come quickly, Major, stay low behind this wall! My father's scouts saw armed patrols moving up the east canyon, and they are heading straight toward the pyramid!",
-          "toneInstruction": "Warm, earnest North African rhythmic English alto with sincere puzzlement on the idiom and natural soft breath."
+          "text": "Come quickly, Major, stay low behind this wall! Kasuf's scouts saw armed patrols moving up the east canyon, and they are heading straight toward the pyramid!",
+          "toneInstruction": "Brisk, urgent Egyptian rhythmic English alto warning from cover with quick nimble phrasing and clean open vowels."
         },
         {
           "id": "talia_line2",
