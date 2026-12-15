@@ -33,9 +33,9 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
 2. **`Scouted -> Verified` Mod Gate**:
    - Rough Season pitches may cite `Scouted` mods, but **NEVER lock** `docs/episodes/epXX-*.md` until all required mods are `Verified` in `../arma3-sg2-mod`.
 3. **Alternate-POV / Guest Detachment Cap**:
-   - Limit Alternate-POV **Guest Detachment** Episodes (e.g. Ep 6 Talia vs. Hathor) to **at most 1 per Season**, keeping core SG-2 members present via `radio_comms` **Portrait Dialogue** check-ins.
+   - Limit Alternate-POV **Guest Detachment** Episodes (e.g. Ep 7 Talia vs. Hathor) to **at most 1 per Season**, keeping core SG-2 members present via `radio_comms` **Portrait Dialogue** check-ins.
 4. **Episodic Pacing, Dual Dialogue & Anti-Clone Strategy ([`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md))**:
-   - Structure standard off-world **Episodes** around **~75 to 90 minutes** with **3 Compulsory Major POIs + up to 3 Optional Tactical Side POIs** (every optional POI must modify main-mission intel, routes, lore, or enemy strength); keep tighter compound episodes (`ep06`, `ep09`) at **~45 to 60 minutes** and `ep00` at **~15 to 20 minutes** non-combat **SGC Hub** onboarding.
+   - Structure standard off-world **Episodes** around **~75 to 90 minutes** with **3 Compulsory Major POIs + up to 3 Optional Tactical Side POIs** (every optional POI must modify main-mission intel, routes, lore, or enemy strength); keep tighter compound episodes (`ep07`, `ep09`) at **~45 to 60 minutes** and `ep00` at **~15 to 20 minutes** non-combat **SGC Hub** onboarding.
    - Enforce **Zero Passive Cutscenes** in **Portrait Dialogue** (including brief waypoint-triggered alternate-speaker vignettes) and use non-blocking **Field Banter** for voiced real-time movement/combat reactivity.
    - Blend all **5 Tactical Pillars** (RPG Dialogue, Stealth/Recon, Medium-Range Maneuver, Interior/Compound CQB, Planet-Specific Environmental/ROE Modifier), rotate across the **5 Structural Archetypes** (`Expedition Trail`, `Hub-and-Spoke Powderkeg`, `Hot Drop / Inverted Posture`, `Forensic / Strict-ROE Thriller`, `Coordinated Multi-Front Raid`), and enforce the **Adjacent-Episode Anti-Clone Rule** (back-to-back Episodes may never repeat the same Archetype, opening Gate state, or ending beat).
 5. **Storyboard Locking Checklist**:

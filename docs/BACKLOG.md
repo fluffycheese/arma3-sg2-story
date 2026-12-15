@@ -36,7 +36,7 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 - **Status**: Parked (Respects max 1 Alternate-POV Episode per Season rule)
 - **Target Slot**: Season 2 Mid-Season Episode
 - **Context & Design**:
-  - Following Ep 6's Talia-led *Hathor* pursuit (`protagonistUnitId: sg2_talia`), reserve Season 2's single Alternate-POV slot for either a Simon Hale SGC R&D/Outpost containment mission or a Mac Boone recon rescue, keeping the rest of SG-2 active over `radio_comms`.
+  - Following Ep 7's Talia-led *Hathor* pursuit (`protagonistUnitId: sg2_talia`), reserve Season 2's single Alternate-POV slot for either a Simon Hale SGC R&D/Outpost containment mission or a Mac Boone recon rescue, keeping the rest of SG-2 active over `radio_comms`.
 
 ---
 
@@ -115,22 +115,31 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 ## 3. Narrative, Antagonist & Schema Production Queue
 
 ### `B-009` · Recurring Tier 2 Antagonist: First Prime Bak'en (`House Khnum` Field Nemesis)
-- **Status**: Queued (Pending Stage 2b & Stage 2c Locks)
+- **Status**: In Progress (Written Specs, Voice & Visual Prompts Locked; Pending Post-`/compact` Live Cutout Renders)
 - **Target Slot**: Pre-`ep01` Voice & Visual Casting Pass
 - **Context & Design**:
-  - Lock **First Prime Bak'en**'s Tier 2 `recurring_guest` **Voice Profile** in `docs/VOICE-BIBLE.md` (Stage 2b `VOICE-DIRECTOR`) and **Visual Profile** + `1:1` portrait / `character_ref` turnaround in `docs/ART-BIBLE.md` (Stage 2c `ART-DIRECTOR`, inheriting `visual_jaffa` / `Ram-Guard` motifs without registering placeholder IDs prematurely).
-  - Detail Bak'en's recurring Season 1 tactical rivalry beats with **Major Cal Mercer** and **Master Chief Mac Boone** from the `ep01` Quarry Mines cave-in and `Pel'kesh` loss through `ep10`.
+  - Locked written **Character Bible** (`docs/CHARACTER-BIBLE.md` §7) and Season 1 arc (`docs/SEASON-1-BIBLE.md`) for `vp_baken` / `vis_baken`: veteran Chulak Serpent Guard Sub-Commander (`44-50`, Mac Boone's peer generation) framed by **`Shak'l`** after *Children of the Gods*, scarred by Apophis, and elevated by **Lord Khnum** with a molten-gold Ram-horn emblem over raw forehead scar tissue as First Prime of the **crimson-red `Ram-Guard`**.
+  - Locked acoustic/tactical doctrine (cold iron bass-baritone, zero Earth contractions, zero gloating; cracks only over `Shak'l`, Chulak, or stolen honor) and **3-Clash + SG-2-POV Shadow Rhythm**: `ep01` Quarry Mines (followed by zero mid-Season playable Jules cutaways), off-field shadow (`ep02` already gone; `ep05` `radio_comms` / `Yielded State` Ram-Guard only), `ep06` ruined off-the-books `Shak'l` trap pre-*Cor-ai* locking `flag_ep6_baken_vendetta_{mercer|boone|hale|talia}`, `ep08` post-*Cor-ai* `radio_comms` pursuit, and `ep10` dockyard showdown + open Season 2 survival.
+  - Written Stage 2b **Voice Profile** (`docs/VOICE-BIBLE.md`) and Stage 2c **Visual Profile** (`docs/ART-BIBLE.md`, `visual_jaffa` / crimson **Ram-Guard** IFF) specs lock ahead of post-`/compact` live `1:1` portrait and `2:3` full-frame cutout renders.
 
 ### `B-010` · Episode 0 Prologue Rewrite (`ep00-prologue.md` + `ep00-prologue.ts`)
 - **Status**: Queued (Stage 1 Storyboard Locked in [`docs/SEASON-1-BIBLE.md`](SEASON-1-BIBLE.md) §4)
 - **Target Slot**: Synchronized Stage 1 -> Stage 2a Overhaul
 - **Context & Design**:
   - Overhaul `docs/episodes/ep00-prologue.md` (Stage 1) and `src/episodes/ep00-prologue.ts` + `dist/episodes/ep00-manifest.json` (Stage 2a) to match the locked non-combat 4-beat structure: Guided SGC Base Tour (Hale MALP telemetry; Boone + Sterling Armory callback) -> Fraiser Infirmary clinical review -> 8-Commander SG Orientation Seminar -> Private Hammond 1-on-1 at the Observation Window cold-opening into `theme_sg2_opening` (`B-006`).
+  - Strictly enforce the **2-to-3-week post-*The Enemy Within* timeline** across all `ep00` briefing/dialogue lines (zero 24-to-72-hour or "immediately after" phrasing) to cover Pentagon vetting, Fraiser's clearances, Boone's captured-gear live-fire range tests and **Teal'c** interview, and Chulak `Shak'l`/Bak'en fallout.
   - Reconcile Section 7 (`Season 1 Consequence Matrix`) and `scripts/audit-gates.mjs` Gate 4 spatial IDs (`Control Room`, `Gate / MALP Bay`, `Armory`, `Infirmary`, `Briefing Room`, `Observation Window`) atomically during the same Stage 1 -> Stage 2a pass.
 
 ### `B-011` · `Field Banter` & Playable Vignette Manifest Schema Extension + Stage 0 `ep01` Mod Verification
 - **Status**: Queued (Required Before Locking `docs/episodes/ep01-*.md`)
 - **Target Slot**: Pre-`ep01` Schema & Stage 0 Mod Gate
 - **Context & Design**:
-  - Extend `src/schema/manifest.ts` and `src/build-manifests.ts` per [`ADR-0011`](adr/0011-field-banter-and-episodic-poi-pacing.md) to support typed `fieldBanter` triggers/exchanges (carrying TTS cache keys and `audioEffect` tags) plus node-level speaker POV overrides (enabling waypoint-triggered playable vignettes such as captive Jules at the Abydos DHD without passive cutscenes).
+  - Extend `src/schema/manifest.ts` and `src/build-manifests.ts` per [`ADR-0011`](adr/0011-field-banter-and-episodic-poi-pacing.md) to support typed `fieldBanter` triggers/exchanges (carrying TTS cache keys and `audioEffect` tags) plus node-level speaker POV overrides (enabling local on-site waypoint-triggered playable vignettes such as captive Jules at the Abydos DHD without passive cutscenes, with zero off-planet mid-Season cutaways afterward).
   - Run Stage 0 (`LORE-MOD-RESEARCHER`) against `../arma3-sg2-mod` to verify the `Stargate ARMA Beta` Death Glider static/`UnitPlay` asset and remaining `Scouted` `ep01` desert civilian, ruins, and weapons Workshop mods before Stage 1 locks `docs/episodes/ep01-*.md`.
+
+### `B-013` · Monthly *SG-1* Watch-Along Companion Metadata (`EpisodeManifest`, `Recap Selector` & `arma3-sg2-portal`)
+- **Status**: Parked
+- **Target Slot**: Season 1 Pre-Launch Polish (`src/schema/manifest.ts`, **Recap Selector** & `arma3-sg2-portal`)
+- **Context & Design**:
+  - Add spoiler-free `"Recommended SG-1 Watch-Along Before Playing"` badges and interval references to `EpisodeManifest`, the SGC Hub **Recap Selector**, and `arma3-sg2-portal` aligned with the official 22-episode Season 1 ledger in [`docs/SEASON-1-BIBLE.md`](SEASON-1-BIBLE.md) §6.1.
+  - Present concurrent *Stargate SG-1* viewing cues before each monthly `ep00`-`ep10` drop strictly without spoiling upcoming SG-2 twists or off-world outcomes.

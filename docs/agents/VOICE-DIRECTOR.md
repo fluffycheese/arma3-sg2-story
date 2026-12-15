@@ -26,7 +26,7 @@
    - **Original Worlds/Races**: Lock a permanent `culture_<world>` guide in `docs/VOICE-BIBLE.md` before casting Episode NPCs so any return visit in later Seasons preserves identical speech patterns.
 2. **Three Casting Tiers**:
    - **Tier 1 (Series Regulars):** SG-2 + core SGC Hub personnel (`vp_mercer`, `vp_sterling`, `vp_talia`, `vp_hale`, `vp_boone`, `vp_hammond`, `vp_fraiser`). Locked permanently; never alter their base `actorPrompt` or acoustic specs in Episode files.
-   - **Tier 2 (Recurring Guests):** Named antagonists, returning SGC personnel, and recurring allies (Lord Khnum, Kasuf, Hathor, Ep 6 female detachment, Rebel Jaffa Warlord). Locked in `docs/VOICE-BIBLE.md` inheriting a **Culture Voice Guide**.
+   - **Tier 2 (Recurring Guests):** Named antagonists, returning SGC personnel, and recurring allies (Lord Khnum, First Prime Bak'en, Kasuf, Hathor, Ep 7 female detachment, Rebel Jaffa Warlord). Locked in `docs/VOICE-BIBLE.md` inheriting a **Culture Voice Guide**.
    - **Tier 3 (One-Off Guests):** Episode-only NPCs. Inherit accent/cadence from a registered **Culture Voice Guide** plus 3 lightweight overrides (`ageRange`, `gender`, vocal texture); promote to Tier 2 if they recur later.
 
 ---

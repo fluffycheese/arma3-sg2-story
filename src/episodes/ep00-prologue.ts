@@ -33,7 +33,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
   episodeId: 'ep00',
   title: 'Prologue: The Second Chance',
   canonAnchor:
-    'Immediately after Stargate SG-1 Season 1 Episode 3 (The Enemy Within); Kawalsky lost, four-person SG team directive active.',
+    'Roughly two to three weeks after Stargate SG-1 Season 1 Episode 3 (The Enemy Within); Kawalsky lost, four-person SG team directive active.',
   destination: 'Abydos',
   protagonistUnitId: 'sg2_mercer',
   modVerificationStatus: 'core_only',
@@ -381,7 +381,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'ep00_l001',
             'vp_hammond',
             'Maj. Gen. Hammond',
-            'At ease, Major Mercer. Twenty-four hours ago, we lost Major Kawalsky inside this mountain. Every four-person SG team on my roster is stretched thin, and SG-2 goes back onto active status today.',
+            'At ease, Major Mercer. Weeks ago, we lost Major Kawalsky inside this mountain. Every four-person SG team on my roster is stretched thin, and SG-2 goes back onto active status today.',
             'Solemn, steady command authority with quiet weight over Kawalsky.',
           ),
           line(
