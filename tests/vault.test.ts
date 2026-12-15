@@ -460,7 +460,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 14 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, 58 lines, and 45 preserved voice_audio masters', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 14 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, 58 lines, and 58 pinned voice_audio masters (103 assetLock entries)', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -532,14 +532,14 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     ];
 
     assert.equal(expectedSgcBackdropKeys.length, 14);
-    assert.equal(Object.keys(assetLock).length, 90);
+    assert.equal(Object.keys(assetLock).length, 103);
     assert.equal(
       Object.values(assetLock).filter((entry) => entry.kind !== 'voice_audio').length,
       45,
     );
     assert.equal(
       Object.values(assetLock).filter((entry) => entry.kind === 'voice_audio').length,
-      45,
+      58,
     );
     assert.equal(Object.keys(manifest.dialogueGraph.nodes).length, 40);
 
@@ -605,7 +605,7 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     assert.match(themeTrack.sha256, /^[a-f0-9]{64}$/);
 
     const deletedLineNumbers = new Set([3, 8, 9, 10, 11, 12, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]);
-    const uncuratedLineNumbers = new Set([48, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]);
+    const uncuratedLineNumbers = new Set<number>();
     const expectedLineIds: string[] = [];
     for (let i = 1; i <= 74; i += 1) {
       if (!deletedLineNumbers.has(i)) {
