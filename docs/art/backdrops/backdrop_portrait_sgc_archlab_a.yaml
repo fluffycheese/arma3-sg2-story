@@ -1,0 +1,21 @@
+id: backdrop_portrait_sgc_archlab_a
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_archlab_a.png
+mimeType: image/png
+sha256: 2f9a018af8ed2bce22fbc6ec94676fe9bf047170841d458f6eeed6976d86ca5a
+zoneId: zone_sgc_archlab
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: |-
+  2 plates -> 4 framings:
+  Right-gazing speakers (`sg2_hale`, `sg2_boone`, `npc_hammond`, `npc_fraiser`) -> `backdrop_portrait_sgc_archlab_a` (`receding rightward`, native match)
+  Left-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_archlab_b` (`receding leftward`, native match); apply `backdropFlip: true` for reverse cuts.
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `archlab_a` or Right-gazing speakers on `archlab_b` so speakers (especially Sterling and Talia) keep open look-room across the archaeology study.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside a 1997 Cheyenne Mountain SGC Sub-Level Archaeology and Linguistics Study with zero people and strictly zero readable modern letters, digits, or spine titles anywhere in frame. Standing/seated eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward across packed industrial shelving in natural two-point perspective (closer shelving upright on left, receding diagonally rightward). Against light-to-mid-grey painted poured-concrete bunker walls with exposed grey steel conduits under cool-white recessed rectangular fluorescent ceiling panels balanced by warm amber tungsten pools (#f59e0b) from green-banker-shaded brass task lamps stand packed heavy industrial grey steel library shelving units extending cleanly past the bottom frame edge, filled with weathered cloth-bound hardcover research books (plain unlettered cloth spines with zero titles), blank archival tan and grey cardboard artifact storage boxes (zero labels or numbers), rolled unlettered cream papyrus and charcoal vellum rubbings, ancient terracotta pottery sherds, and weathered carved sandstone stele fragments bearing purely abstract geometric star-and-horizon relief grooves. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, tactile paper, stone, brass, and concrete grit. Negative: no people, no scholars, no silhouettes, no floor visible, no readable English or Latin text, no book spine titles, no box labels, no digits, no numbers, no signage, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

@@ -5,7 +5,7 @@ voiceProfileId: vp_hale
 castingTier: regular
 cultureVisualId: visual_sgc_usaf
 vaultStatus: |-
-  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_hale.png`, `character_refs/fullbody_hale_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_hale_desert.png`, `character_refs/fullbody_hale_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_hale_arctic.png`, `character_refs/fullbody_hale_arctic.png`)
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_hale.png`, `character_refs/fullbody_hale_temperate.png`, `portraits/portrait_hale_onbase.png`, `character_refs/fullbody_hale_onbase.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_hale_desert.png`, `character_refs/fullbody_hale_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_hale_arctic.png`, `character_refs/fullbody_hale_arctic.png`)
 layer1Identity: |-
   Male, late 20s (`27-32`), lean upright posture, clean-shaven angular face with crisp cleft chin, neatly trimmed **short dark chestnut-brown hair** tapered cleanly at the sides; sharp green-hazel eyes with intently knitted calculating brow and tightly focused straight mouth.
 layer2Overrides: |-
@@ -98,3 +98,35 @@ assets:
     - portrait_hale_arctic.png
     prompt: |-
       Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, short chestnut hair, and alpine parka with hood pushed back from the attached portrait reference. Wearing an insulated white and slate-grey alpine parka under a zip-front matte charcoal-black tactical vest with four strictly symmetrical rectangular C4 chest pouches (two left, two right), closed matte-black utility pouch on black rigger belt, snow-camo overwhite/slate thermal cargo trousers, insulated winter boots, right drop-leg holstered Beretta M9, and black cold-weather/fingerless tactical gloves gripping a full-scale 1997 carry-handle M4A1 carbine across his lower waist at low ready. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no hood up, no helmet, no balaclava, no goggles, no handheld tablet, no cyan glow, no background scenery, no floor shadow, no cropped boots.
+  - id: portrait_hale_onbase
+    kind: portrait
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: portraits/portrait_hale_onbase.png
+    mimeType: image/png
+    sha256: 918c1d5e0d1579ee18cf9763321090db03bd72320ffa9fd8d801e4a9c8e4123c
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portraits/portrait_hale.png
+    refNote: |-
+      Pass `--ref .sg2-vault/portraits/portrait_hale.png` to lock face, right-gaze, cleft chin, and chestnut hair while removing vest, C4 pouches, gloves, and tablet.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero lab wall, zero CRT glow, zero cast shadow). Match the exact facial geometry, right-gazing 3/4 turn, clean-shaven angular jaw with cleft chin, neatly trimmed short dark chestnut-brown hair tapered cleanly at the sides, sharp green-hazel eyes, and intently calculating knitted brow from the attached portrait reference. Strictly hands-free head-and-shoulders bust with ZERO tactical vest, ZERO C4 pouches, ZERO gloves, ZERO handheld tablet, and ZERO cyan glow anywhere; extend the lower torso, chest pockets, and upper arms cleanly all the way down flush to the bottom edge of the square frame (no floating or curved bottom torso cutoff). Wearing an unarmored, crisp solid unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU shirt neatly buttoned cleanly all the way up to the collar in strict symmetry, covered front placket, blank twin chest flap pockets with strictly zero name tapes or lettering, and a subdued circular embroidered geometric winged-sword emblem patch on the right upper sleeve featuring purely geometric shapes with strictly zero letters, zero words, zero acronyms, and zero numbers so horizontal mirroring stays identical. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan or orange environmental casts. Negative: no floating bottom edge, no rounded torso cutoff above bottom frame, no tactical vest, no C4 pouches, no tablet, no handheld props, no cyan glow, no gloves, no headset, no holster, no weapons, no readable letters, no numbers, no name tapes, no background room, no shadow, no HUD text, no watermarks, no photorealism.
+  - id: fullbody_hale_onbase
+    kind: character_ref
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: character_refs/fullbody_hale_onbase.png
+    mimeType: image/png
+    sha256: afe1db975ad5e26d5675f389fe10e45644ad25bbc66914c9891b8b4a94267f0e
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_hale_onbase.png
+    refNote: |-
+      Pass `--ref .sg2-vault/drafts/portrait_hale_onbase.png` in Pass 2 after Pass 1 visual QA.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background with generous clean margins above head and below boots (zero background scenery, zero cast floor shadow). Match the exact facial geometry, right-gazing 3/4 turn, cleft chin, neatly trimmed short dark chestnut hair, sharp green-hazel eyes, calculating brow, and cleanly buttoned flat slate-blue utility BDU shirt from the attached Pass 1 portrait reference. Standing centered with crisp upright military engineer posture and both bare uncovered hands completely empty and relaxed at his sides (strictly zero gloves, zero tablet, zero cyan glow), wearing an unarmored solid unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU shirt neatly buttoned cleanly to the collar with crisp symmetrical buttoned cuffs, blank chest flap pockets with zero name tapes, emblem-only circular geometric sleeve patches with strictly zero letters or numbers, matching flat slate-blue BDU cargo trousers tucked cleanly into matte black lace-up tactical combat boots, and a plain black web belt with simple matte-black buckle (strictly zero tactical vest, zero C4 pouches, zero belt utility pouch, zero drop-leg or hip holster, zero weapons). Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading, balanced neutral studio comic key lighting with zero environmental color casts. Negative: no fingerless gloves, no gloves, no handheld tablet, no cyan glow, no tactical vest, no C4 pouches, no weapons, no holster, no readable letters, no numbers, no name tapes, no background room, no floor shadow, no cropped boots or head, no HUD text, no watermarks, no photorealism.

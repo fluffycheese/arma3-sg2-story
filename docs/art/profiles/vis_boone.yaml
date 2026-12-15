@@ -5,7 +5,7 @@ voiceProfileId: vp_boone
 castingTier: regular
 cultureVisualId: visual_sgc_usaf
 vaultStatus: |-
-  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_boone.png`, `character_refs/fullbody_boone_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_boone_desert.png`, `character_refs/fullbody_boone_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_boone_arctic.png`, `character_refs/fullbody_boone_arctic.png`)
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_boone.png`, `character_refs/fullbody_boone_temperate.png`, `portraits/portrait_boone_onbase.png`, `character_refs/fullbody_boone_onbase.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_boone_desert.png`, `character_refs/fullbody_boone_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_boone_arctic.png`, `character_refs/fullbody_boone_arctic.png`)
 layer1Identity: |-
   Weathered Caucasian male, late 40s (`46-52`), broad powerful shoulders, rugged furrowed brow, **close-cropped steel-grey salt-and-pepper crewcut**, thick **full salt-and-pepper beard and mustache**; **distinct vertical scar slicing down through his right eyebrow and upper cheek**; weary yet hyper-vigilant pale grey-blue eyes.
 layer2Overrides: |-
@@ -98,3 +98,35 @@ assets:
     - portrait_boone_arctic.png
     prompt: |-
       Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, crewcut, beard, and right-eyebrow scar from the attached portrait reference. Wearing an insulated white and slate-grey alpine parka with frost-rimmed hood pushed back behind shoulders/collar under a heavy matte charcoal-black MOLLE plate carrier with waist pouches and diagonal brass linked 5.56mm ammunition bandolier from left shoulder across chest to right hip, snow-camo overwhite/slate thermal cargo trousers, insulated winter boots, right drop-leg holstered Beretta M9, and gripping a belt-fed M249 SAW light machine gun with perforated heat shield and polymer drum box at low ready. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no hood up, no helmet, no balaclava, no goggles, no background scenery, no floor shadow, no cropped boots.
+  - id: portrait_boone_onbase
+    kind: portrait
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: portraits/portrait_boone_onbase.png
+    mimeType: image/png
+    sha256: 0c660840c8f5139ef28f39760922d4484dd0a7807da1ed8299fccab3c5ec5bf3
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portraits/portrait_boone.png
+    refNote: |-
+      Pass `--ref .sg2-vault/portraits/portrait_boone.png` to lock face, right-gaze, crewcut, full beard, and right-eyebrow scar while stripping plate carrier and brass bandolier.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero CRT glow, zero concrete wall, zero cast shadow). Match the exact facial geometry, slight right-gazing 3/4 turn, broad powerful shoulders, close-cropped steel-grey salt-and-pepper crewcut, thick full salt-and-pepper beard and mustache, distinct vertical scar slicing down through right eyebrow and upper cheek, and hyper-vigilant pale grey-blue eyes from the attached portrait reference. Strictly unarmored bust with ZERO MOLLE plate carrier, ZERO chest pouches, and ZERO brass ammunition bandolier. Wearing an unarmored, crisp solid unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU shirt with top collar open over a dark navy crew-neck tee, sleeves rolled cleanly to mid-forearm showing muscular NCO forearms, blank twin chest flap pockets with strictly zero name tapes or lettering, and a subdued circular embroidered geometric emblem patch on the right upper sleeve featuring purely geometric shapes with strictly zero letters, zero words, zero acronyms, and zero numbers so horizontal mirroring stays identical. Bold charcoal-black ink outlines (#0b0f14), heavy cross-hatched shadow grit, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero green or orange environmental casts. Negative: no plate carrier, no tactical vest, no brass ammo bandolier, no ammunition belt, no chest pouches, no holster, no weapons, no readable letters, no numbers, no name tapes, no background room, no shadow, no HUD text, no watermarks, no photorealism.
+  - id: fullbody_boone_onbase
+    kind: character_ref
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: character_refs/fullbody_boone_onbase.png
+    mimeType: image/png
+    sha256: 65cd6b4cdbdf7a5a2dcfaec8c527911a5f7678e94720a38498a92535a7e17876
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_boone_onbase.png
+    refNote: |-
+      Pass `--ref .sg2-vault/drafts/portrait_boone_onbase.png` in Pass 2 after Pass 1 visual QA.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background with generous clean margins above head and below boots (zero background scenery, zero cast floor shadow). Match the exact facial geometry, broad square shoulders, slight right-gazing 3/4 turn, steel-grey salt-and-pepper crewcut, thick full salt-and-pepper beard, right-eyebrow vertical scar, pale grey-blue eyes, and rolled-sleeve unarmored flat slate-blue utility BDU shirt from the attached Pass 1 portrait reference. Standing centered in grounded heavy-built NCO poise with both bare hands completely empty and relaxed at his sides, wearing an unarmored solid unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU shirt with sleeves rolled cleanly to mid-forearm showing heavy bare NCO forearms, open top collar over dark navy crew-neck tee, blank chest pockets with zero name tapes, emblem-only circular geometric sleeve patches with strictly zero letters or numbers, matching flat slate-blue BDU cargo trousers tucked into clean matte black lace-up tactical combat boots, and a plain black web belt with simple matte-black buckle (strictly zero MOLLE plate carrier, zero brass ammo bandolier, zero waist pouches, zero drop-leg or hip holster, zero weapons). Bold charcoal-black ink outlines (#0b0f14), heavy cross-hatched shadow grit, painterly cel-shading, balanced neutral studio comic key lighting with zero environmental casts. Negative: no plate carrier, no vest, no brass ammo bandolier, no weapons, no holster, no gloves, no readable letters, no numbers, no name tapes, no background room, no floor shadow, no cropped boots or head, no HUD text, no watermarks, no photorealism.

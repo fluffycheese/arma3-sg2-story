@@ -66,6 +66,7 @@ export interface EpisodeVoiceLineMeta {
   text: string;
   toneInstruction: string;
   audioEffect: AudioEffect;
+  pacingMode: PacingMode;
   ttsCacheKey: string;
   skippedExisting: boolean;
 }
@@ -123,6 +124,70 @@ function resolveExistingEpisodeLineAudioPath(
     }
   }
   return undefined;
+}
+
+function loadPriorEpisodeVoiceReportLines(reportPath: string): Map<string, Record<string, unknown>> {
+  const byLineId = new Map<string, Record<string, unknown>>();
+  if (!fs.existsSync(reportPath) || !fs.statSync(reportPath).isFile()) {
+    return byLineId;
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(reportPath, 'utf8')) as unknown;
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      Array.isArray(parsed) ||
+      !Array.isArray((parsed as { lines?: unknown }).lines)
+    ) {
+      return byLineId;
+    }
+    for (const rawEntry of (parsed as { lines: unknown[] }).lines) {
+      if (!rawEntry || typeof rawEntry !== 'object' || Array.isArray(rawEntry)) {
+        continue;
+      }
+      const lineId = (rawEntry as { lineId?: unknown }).lineId;
+      if (typeof lineId === 'string' && lineId.length > 0) {
+        byLineId.set(lineId, rawEntry as Record<string, unknown>);
+      }
+    }
+  } catch {
+    return new Map();
+  }
+  return byLineId;
+}
+
+function canSkipExistingEpisodeLine(options: {
+  prior: Record<string, unknown> | undefined;
+  lineTtsCacheKey: string;
+  voice: string;
+  pacingMode: PacingMode;
+  onDiskSha256: string;
+  dryMeta: RenderVoiceDryRunResult;
+}): boolean {
+  const { prior, lineTtsCacheKey, voice, pacingMode, onDiskSha256, dryMeta } = options;
+  if (!prior) {
+    return false;
+  }
+  if (prior.ttsCacheKey !== lineTtsCacheKey) {
+    return false;
+  }
+  if (prior.voice !== voice) {
+    return false;
+  }
+  if (prior.pacingMode !== pacingMode) {
+    return false;
+  }
+  if (typeof prior.sha256 !== 'string' || prior.sha256 !== onDiskSha256) {
+    return false;
+  }
+  if (dryMeta.phoneticHint.trim().length > 0) {
+    const priorLocators = JSON.stringify(prior.pronunciationDictionaryLocators ?? null);
+    const currentLocators = JSON.stringify(dryMeta.pronunciationDictionaryLocators ?? null);
+    if (priorLocators !== currentLocators) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /**
@@ -234,6 +299,8 @@ export async function renderEpisodeManifestVoices(
     throw new Error(`Episode "${manifest.episodeId}" filters matched 0 lines`);
   }
 
+  const priorLinesById =
+    live && skipExisting ? loadPriorEpisodeVoiceReportLines(reportPath) : new Map();
   const results: EpisodeVoiceLineResult[] = [];
   for (const item of targetedLines) {
     const line = item.line;
@@ -326,6 +393,7 @@ export async function renderEpisodeManifestVoices(
       text: line.text,
       toneInstruction: line.toneInstruction,
       audioEffect,
+      pacingMode,
       ttsCacheKey: line.ttsCacheKey,
     };
 
@@ -346,27 +414,41 @@ export async function renderEpisodeManifestVoices(
         throw new Error(`Expected dry-run metadata for skipped line "${line.id}"`);
       }
       const audioBuffer = fs.readFileSync(existingPath);
-      const detectedRaw = detectAudioFormat(audioBuffer);
-      const detectedFormat =
-        detectedRaw === 'wav' || detectedRaw === 'mp3' ? detectedRaw : undefined;
-      const qa = summarizeVoiceQa(audioBuffer, path.basename(existingPath), {
-        wordCount: countSpokenWords(dryMeta.spokenText),
-        pacingMode,
-      });
+      const onDiskSha256 = computeSha256(audioBuffer);
+      const prior = priorLinesById.get(line.id);
 
-      results.push({
-        ...dryMeta,
-        mode: 'live',
-        written: false,
-        ...(detectedFormat ? { detectedFormat } : {}),
-        outputPath: existingPath,
-        sha256: computeSha256(audioBuffer),
-        bytes: audioBuffer.byteLength,
-        qa,
-        ...lineMetaBase,
-        skippedExisting: true,
-      });
-      continue;
+      if (
+        canSkipExistingEpisodeLine({
+          prior,
+          lineTtsCacheKey: line.ttsCacheKey,
+          voice,
+          pacingMode,
+          onDiskSha256,
+          dryMeta,
+        })
+      ) {
+        const detectedRaw = detectAudioFormat(audioBuffer);
+        const detectedFormat =
+          detectedRaw === 'wav' || detectedRaw === 'mp3' ? detectedRaw : undefined;
+        const qa = summarizeVoiceQa(audioBuffer, path.basename(existingPath), {
+          wordCount: countSpokenWords(dryMeta.spokenText),
+          pacingMode,
+        });
+
+        results.push({
+          ...dryMeta,
+          mode: 'live',
+          written: false,
+          ...(detectedFormat ? { detectedFormat } : {}),
+          outputPath: existingPath,
+          sha256: onDiskSha256,
+          bytes: audioBuffer.byteLength,
+          qa,
+          ...lineMetaBase,
+          skippedExisting: true,
+        });
+        continue;
+      }
     }
 
     const rendered = await renderVoiceAsset({ ...renderOptions, live });

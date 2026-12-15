@@ -17,14 +17,14 @@ phoneticGlossary:
     scholarly_or_native: chah-pah-EYE
     colloquial_earth_military: chah-pah-EYE (Earth usually says Stargate)
   - term: "Goa'uld"
-    scholarly_or_native: go ah OOLD
-    colloquial_earth_military: GOO-ald
+    scholarly_or_native: goh-uh-OOLD
+    colloquial_earth_military: GOOLD
   - term: Naquadah
-    scholarly_or_native: nah-KWAH-dah
-    colloquial_earth_military: nuh-KWAH-duh
+    scholarly_or_native: NAH-kwuh-duh
+    colloquial_earth_military: NAH-kwuh-duh
   - term: Jaffa
     scholarly_or_native: JAH-fah
-    colloquial_earth_military: JAH-fuh
+    colloquial_earth_military: JAF-uh
   - term: Kree
     scholarly_or_native: KREE
     colloquial_earth_military: kree
@@ -47,8 +47,8 @@ phoneticGlossary:
     scholarly_or_native: hah-TAHK
     colloquial_earth_military: HAH-tak
   - term: Abydos
-    scholarly_or_native: ah-BYE-doss
-    colloquial_earth_military: ah-BYE-doss
+    scholarly_or_native: AB-ih-doss
+    colloquial_earth_military: AB-ih-doss
   - term: Nagada
     scholarly_or_native: nah-GAH-dah
     colloquial_earth_military: nuh-GAH-duh
@@ -58,6 +58,12 @@ phoneticGlossary:
   - term: "Ma'tok"
     scholarly_or_native: mah-TOHK
     colloquial_earth_military: MAH-tok
+  - term: Apophis
+    scholarly_or_native: uh-PAH-fiss
+    colloquial_earth_military: uh-PAH-fiss
+  - term: "Tau'ri"
+    scholarly_or_native: tao-REE
+    colloquial_earth_military: tao-REE
   - term: DHD
     scholarly_or_native: D H D
     colloquial_earth_military: D H D
@@ -102,14 +108,20 @@ spokenInputGlossary:
     scholarly_or_native: all S G leaders
     colloquial_earth_military: all S G leaders
   - term: "Goa'uld"
-    scholarly_or_native: go ah oold
-    colloquial_earth_military: Gould
+    scholarly_or_native: goh-uh-oold
+    colloquial_earth_military: goold
   - term: Khnum
     scholarly_or_native: Kuh-noom
     colloquial_earth_military: Noom
   - term: Naquadah
-    scholarly_or_native: nah-kwah-duh
-    colloquial_earth_military: nah-kwah-duh
+    scholarly_or_native: nahk-wuh-duh
+    colloquial_earth_military: nahk-wuh-duh
+  - term: Apophis
+    scholarly_or_native: uh-pah-fiss
+    colloquial_earth_military: uh-pah-fiss
+  - term: "Tau'ri"
+    scholarly_or_native: tao-ree
+    colloquial_earth_military: tao-ree
   - term: "Bak'en"
     scholarly_or_native: Bahk-en
     colloquial_earth_military: Bahken
@@ -123,26 +135,26 @@ spokenInputGlossary:
     scholarly_or_native: ab-ih-doh-nee-uhn
     colloquial_earth_military: ab-ih-doh-nee-uhn
   - term: Abydos
-    scholarly_or_native: ah-buy-doss
-    colloquial_earth_military: ah-buy-doss
+    scholarly_or_native: abby-doss
+    colloquial_earth_military: abby-doss
   - term: "Chappa'ai"
     scholarly_or_native: Chah-pah-eye
-    colloquial_earth_military: Chappa-eye
+    colloquial_earth_military: Chah-pah-eye
   - term: "Shol'va"
-    scholarly_or_native: Shohl-vah
-    colloquial_earth_military: Sholvuh
+    scholarly_or_native: shohl-vah
+    colloquial_earth_military: shohl-vuh
   - term: "Sha're"
-    scholarly_or_native: Shah-ray
-    colloquial_earth_military: Shah-ray
+    scholarly_or_native: shah-ray
+    colloquial_earth_military: shah-ray
   - term: Nagada
     scholarly_or_native: Nah-gah-dah
-    colloquial_earth_military: Nagahduh
+    colloquial_earth_military: nuh-gah-duh
   - term: Skaara
-    scholarly_or_native: Skah-rah
-    colloquial_earth_military: Skaruh
+    scholarly_or_native: skah-rah
+    colloquial_earth_military: scar-uh
   - term: Jaffa
-    scholarly_or_native: Jah-fah
-    colloquial_earth_military: Jaffa
+    scholarly_or_native: jah-fah
+    colloquial_earth_military: jaf-uh
   - term: Kree
     scholarly_or_native: Kree
     colloquial_earth_military: kree
@@ -186,6 +198,9 @@ elevenlabsSharedDictionaryRules:
   - string_to_replace: CSAR
     type: alias
     alias: see-sar
+  - string_to_replace: DHDs
+    type: alias
+    alias: "D H D's"
   - string_to_replace: "DHD's"
     type: alias
     alias: "D H D's"
@@ -230,32 +245,53 @@ elevenlabsSharedDictionaryRules:
     alias: oh eight hundred hours
 elevenlabsRegisterAliasEntries:
   - string_to_replace: "Goa'uld's"
-    colloquial_earth_military: "Gould's"
-    scholarly_or_native: "go ah oold's"
+    colloquial_earth_military: "goold's"
+    scholarly_or_native: "goh-uh-oold's"
   - string_to_replace: "Goa'uld"
-    colloquial_earth_military: Gould
-    scholarly_or_native: go ah oold
+    colloquial_earth_military: goold
+    scholarly_or_native: goh-uh-oold
   - string_to_replace: "Khnum's"
     colloquial_earth_military: "Noom's"
     scholarly_or_native: "kuh-noom's"
   - string_to_replace: Khnum
     colloquial_earth_military: Noom
     scholarly_or_native: kuh-noom
+  - string_to_replace: "Naquadah's"
+    colloquial_earth_military: "nahk-wuh-duh's"
+    scholarly_or_native: "nahk-wuh-duh's"
   - string_to_replace: Naquadah
-    colloquial_earth_military: nah-kwah-duh
-    scholarly_or_native: nah-kwah-duh
+    colloquial_earth_military: nahk-wuh-duh
+    scholarly_or_native: nahk-wuh-duh
+  - string_to_replace: "Apophis's"
+    colloquial_earth_military: "uh-pah-fiss's"
+    scholarly_or_native: "uh-pah-fiss's"
+  - string_to_replace: Apophis
+    colloquial_earth_military: uh-pah-fiss
+    scholarly_or_native: uh-pah-fiss
+  - string_to_replace: "Tau'ri's"
+    colloquial_earth_military: "tao-ree's"
+    scholarly_or_native: "tao-ree's"
+  - string_to_replace: "Tau'ri"
+    colloquial_earth_military: tao-ree
+    scholarly_or_native: tao-ree
   - string_to_replace: "Bak'en's"
     colloquial_earth_military: "Bah-ken's"
     scholarly_or_native: "bahk-en's"
   - string_to_replace: "Bak'en"
     colloquial_earth_military: Bah-ken
     scholarly_or_native: bahk-en
+  - string_to_replace: "Pel'kesh's"
+    colloquial_earth_military: "pel-kesh's"
+    scholarly_or_native: "pel-kesh's"
   - string_to_replace: "Pel'kesh"
     colloquial_earth_military: pel-kesh
     scholarly_or_native: pel-kesh
   - string_to_replace: "Ha'taks"
     colloquial_earth_military: hah-tahks
     scholarly_or_native: hah-tahks
+  - string_to_replace: "Ha'tak's"
+    colloquial_earth_military: "hah-tahk's"
+    scholarly_or_native: "hah-tahk's"
   - string_to_replace: "Ha'tak"
     colloquial_earth_military: hah-tahk
     scholarly_or_native: hah-tahk
@@ -269,29 +305,44 @@ elevenlabsRegisterAliasEntries:
     colloquial_earth_military: ab-ih-doh-nee-uhn
     scholarly_or_native: ab-ih-doh-nee-uhn
   - string_to_replace: "Abydos's"
-    colloquial_earth_military: "ah-buy-doss's"
-    scholarly_or_native: "ah-buy-doss's"
+    colloquial_earth_military: "abby-doss's"
+    scholarly_or_native: "abby-doss's"
   - string_to_replace: Abydos
-    colloquial_earth_military: ah-buy-doss
-    scholarly_or_native: ah-buy-doss
+    colloquial_earth_military: abby-doss
+    scholarly_or_native: abby-doss
+  - string_to_replace: "Chappa'ai's"
+    colloquial_earth_military: "chah-pah-eye's"
+    scholarly_or_native: "chah-pah-eye's"
   - string_to_replace: "Chappa'ai"
     colloquial_earth_military: chah-pah-eye
     scholarly_or_native: chah-pah-eye
+  - string_to_replace: "Shol'va's"
+    colloquial_earth_military: "shohl-vuh's"
+    scholarly_or_native: "shohl-vah's"
   - string_to_replace: "Shol'va"
     colloquial_earth_military: shohl-vuh
     scholarly_or_native: shohl-vah
+  - string_to_replace: "Sha're's"
+    colloquial_earth_military: "shah-ray's"
+    scholarly_or_native: "shah-ray's"
   - string_to_replace: "Sha're"
     colloquial_earth_military: shah-ray
     scholarly_or_native: shah-ray
   - string_to_replace: Nagada
     colloquial_earth_military: nuh-gah-duh
     scholarly_or_native: nuh-gah-duh
+  - string_to_replace: "Skaara's"
+    colloquial_earth_military: "scar-uh's"
+    scholarly_or_native: "skah-rah's"
   - string_to_replace: Skaara
-    colloquial_earth_military: skah-ruh
-    scholarly_or_native: skah-ruh
+    colloquial_earth_military: scar-uh
+    scholarly_or_native: skah-rah
+  - string_to_replace: "Jaffa's"
+    colloquial_earth_military: "jaf-uh's"
+    scholarly_or_native: "jah-fah's"
   - string_to_replace: Jaffa
-    colloquial_earth_military: jah-fuh
-    scholarly_or_native: juh-fah
+    colloquial_earth_military: jaf-uh
+    scholarly_or_native: jah-fah
   - string_to_replace: Kree
     colloquial_earth_military: kree
     scholarly_or_native: kree

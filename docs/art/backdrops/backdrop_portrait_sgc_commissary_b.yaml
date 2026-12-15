@@ -1,0 +1,21 @@
+id: backdrop_portrait_sgc_commissary_b
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_commissary_b.png
+mimeType: image/png
+sha256: 4ee6524763df4cbb30fa1900fd7db5f06ed4d7d6c5dbe5e5255f1af8ff7756b1
+zoneId: zone_sgc_commissary
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: |-
+  2 plates -> 4 framings:
+  Right-gazing speakers (`sg2_hale`, `sg2_boone`, `npc_hammond`, `npc_fraiser`) -> `backdrop_portrait_sgc_commissary_a` (`receding rightward`, native match)
+  Left-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_commissary_b` (`receding leftward`, native match); apply `backdropFlip: true` for reverse cuts.
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override for Left-gazing speakers on `commissary_a` or Right-gazing speakers on `commissary_b` so speakers keep open look-room across the mess hall.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the opposite bay of the 1997 Cheyenne Mountain SGC subterranean Commissary mess hall with zero people and strictly zero readable text, letters, numbers, or signage anywhere in frame. Distinct eye-level / seated-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-right shooting diagonally leftward across the opposite concrete bay in natural two-point perspective (closer wall bay on right, receding diagonally leftward). Along the right-to-center light-to-mid-grey painted poured-concrete wall with exposed grey steel conduit pipes sits a recessed stainless-steel coffee and condiment alcove holding plain unmarked brushed-steel coffee urns, unlettered ceramic mugs, and a blank stainless napkin box on a utilitarian 1990s speckled laminate counter (strictly zero brand decals, zero signage), flanked leftward along the concrete wall by two simple dark-framed text-free aviation and mountain-landscape wall prints (pure painted scenery and jet silhouettes with strictly zero captions, titles, or text) above the top edges of utilitarian 1990s laminate dining tables under bright recessed cool-white rectangular fluorescent ceiling panels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered poured concrete and brushed steel grit. Negative: no people, no diners, no silhouettes, no floor visible, no menu boards, no exit signs, no readable letters, no digits, no numbers, no logos, no dark orange submarine lighting, no amber bulkhead cage lamps, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

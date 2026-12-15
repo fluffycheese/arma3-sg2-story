@@ -12,7 +12,7 @@ import { scene1cMalpbayNodes } from './scenes/scene1c-malpbay.ts';
 import { scene2InfirmaryNodes } from './scenes/scene2-infirmary.ts';
 import { scene3BriefingNodes } from './scenes/scene3-briefing.ts';
 import { scene4ObservationNodes } from './scenes/scene4-observation.ts';
-import { ep00VoiceProfiles } from './voice.ts';
+import { ep00VoiceAssetLock, ep00VoiceProfiles } from './voice.ts';
 
 export const ep00PrologueManifest: EpisodeManifest = {
   schemaVersion: '1.0.0',
@@ -73,5 +73,8 @@ export const ep00PrologueManifest: EpisodeManifest = {
       ...scene4ObservationNodes,
     },
   },
-  assetLock: ep00AssetLock,
+  assetLock: {
+    ...ep00AssetLock,
+    ...ep00VoiceAssetLock,
+  },
 };

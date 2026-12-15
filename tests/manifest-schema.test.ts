@@ -62,6 +62,10 @@ describe('validateEpisodeManifest prologue_cold_open and inquiry_hub validation'
       },
     ];
     // Trim orphaned topic nodes so only the inquiry_hub single-choice error fires.
+    delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_q_hale;
+    delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_q_boone;
+    delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_q_sterling;
+    delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_q_defend;
     delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_topic_hale;
     delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_topic_boone;
     delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_topic_sterling;
@@ -94,8 +98,10 @@ describe('validateEpisodeManifest prologue_cold_open and inquiry_hub validation'
     const silentConvergence = cloneEp00Manifest();
     const laneNode = silentConvergence.dialogueGraph.nodes.ep00_armory_mercer_lanes;
     for (const choice of laneNode.choices) {
-      choice.nextNodeId = 'ep00_armory_react_sardonic';
+      choice.nextNodeId = 'ep00_armory_say_sardonic';
     }
+    delete silentConvergence.dialogueGraph.nodes.ep00_armory_say_diplomatic;
+    delete silentConvergence.dialogueGraph.nodes.ep00_armory_say_pragmatic;
     delete silentConvergence.dialogueGraph.nodes.ep00_armory_react_diplomatic;
     delete silentConvergence.dialogueGraph.nodes.ep00_armory_react_pragmatic;
     const silentErrors = validateEpisodeManifest(silentConvergence);
@@ -103,7 +109,7 @@ describe('validateEpisodeManifest prologue_cold_open and inquiry_hub validation'
       silentErrors.some(
         (e) =>
           e.includes('dialogueGraph.nodes["ep00_armory_mercer_lanes"]') &&
-          e.includes('silently converge onto identical nextNodeId "ep00_armory_react_sardonic"'),
+          e.includes('silently converge onto identical nextNodeId "ep00_armory_say_sardonic"'),
       ),
       `Expected silent convergence error, got: ${silentErrors.join('; ')}`,
     );
@@ -134,12 +140,14 @@ describe('validateEpisodeManifest prologue_cold_open and inquiry_hub validation'
     };
     const sameFlagChoices =
       identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_mercer_lanes.choices;
-    sameFlagChoices[0].nextNodeId = 'ep00_armory_react_sardonic';
+    sameFlagChoices[0].nextNodeId = 'ep00_armory_say_sardonic';
     sameFlagChoices[0].setFlags = { flag_test_tone: 'steady', flag_test_checked: true };
-    sameFlagChoices[1].nextNodeId = 'ep00_armory_react_sardonic';
+    sameFlagChoices[1].nextNodeId = 'ep00_armory_say_sardonic';
     sameFlagChoices[1].setFlags = { flag_test_checked: true, flag_test_tone: 'steady' };
-    sameFlagChoices[2].nextNodeId = 'ep00_armory_react_sardonic';
+    sameFlagChoices[2].nextNodeId = 'ep00_armory_say_sardonic';
     sameFlagChoices[2].setFlags = { flag_test_tone: 'steady', flag_test_checked: true };
+    delete identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_say_diplomatic;
+    delete identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_say_pragmatic;
     delete identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_react_diplomatic;
     delete identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_react_pragmatic;
     const identicalFlagErrors = validateEpisodeManifest(identicalFlagsConvergence);
@@ -147,7 +155,7 @@ describe('validateEpisodeManifest prologue_cold_open and inquiry_hub validation'
       identicalFlagErrors.some(
         (e) =>
           e.includes('dialogueGraph.nodes["ep00_armory_mercer_lanes"]') &&
-          e.includes('silently converge onto identical nextNodeId "ep00_armory_react_sardonic"'),
+          e.includes('silently converge onto identical nextNodeId "ep00_armory_say_sardonic"'),
       ),
       `Expected canonicalized identical setFlags convergence error, got: ${identicalFlagErrors.join('; ')}`,
     );

@@ -62,11 +62,11 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
     const registry = loadArtRegistry(process.cwd());
 
     assert.equal(registry.profilesById.size, 13);
-    assert.equal(registry.profileAssetsById.size, 37);
-    assert.equal(registry.backdropsById.size, 42);
+    assert.equal(registry.profileAssetsById.size, 47);
+    assert.equal(registry.backdropsById.size, 48);
     assert.equal(registry.shotlistsById.size, 2);
     assert.equal(registry.videoMastersById.size, 2);
-    assert.equal(registry.renderableAssetsById.size, 75);
+    assert.equal(registry.renderableAssetsById.size, 91);
 
     const resolvedMercer = resolveArtAssetSpec('portrait_mercer', process.cwd());
     assert.ok(resolvedMercer);
@@ -82,7 +82,7 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
     assert.equal(resolvedHero.background, 'opaque');
 
     const ids = listRenderableArtAssetIds(process.cwd());
-    assert.equal(ids.length, 75);
+    assert.equal(ids.length, 91);
     assert.ok(ids.includes('intro_s01_khnum_pharaoh_bust_05'));
 
     // Verify 100% of ep00 assetLock visual/video assets resolve in docs/art/

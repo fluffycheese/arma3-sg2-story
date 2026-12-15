@@ -12,7 +12,7 @@ export const scene1cMalpbayNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_malpbay',
     kind: 'narrative',
     speaker: 'vp_hale',
-    portraitId: 'portrait_hale',
+    portraitId: 'portrait_hale_onbase',
     backdropId: 'backdrop_portrait_sgc_malpbay',
     lines: [
       ep00Line(
@@ -45,7 +45,7 @@ export const scene1cMalpbayNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_malpbay',
     kind: 'player_lanes',
     speaker: 'vp_mercer',
-    portraitId: 'portrait_mercer',
+    portraitId: 'portrait_mercer_onbase',
     backdropId: 'backdrop_portrait_sgc_malpbay',
     backdropFlip: true,
     lines: [
@@ -62,18 +62,99 @@ export const scene1cMalpbayNodes: Record<string, DialogueNodeSpec> = {
         id: 'ep00_c_malp_sardonic',
         label: 'Sardonic: "Tell the elevator operator, Simon. Just don\'t bring the rover into Dr. Fraiser\'s clinic."',
         lane: 'sardonic',
-        nextNodeId: 'ep00_malpbay_react_sardonic',
+        nextNodeId: 'ep00_malpbay_say_sardonic',
       },
       {
         id: 'ep00_c_malp_diplomatic',
         label: 'Diplomatic: "Precision is why I picked you, Captain. Keep calling those numbers straight."',
         lane: 'diplomatic',
-        nextNodeId: 'ep00_malpbay_react_diplomatic',
+        nextNodeId: 'ep00_malpbay_say_diplomatic',
       },
       {
         id: 'ep00_c_malp_pragmatic',
         label: 'Pragmatic: "Button up that housing and sync all four GDO beacons before briefing."',
         lane: 'pragmatic',
+        nextNodeId: 'ep00_malpbay_say_pragmatic',
+      },
+    ],
+  },
+
+  ep00_malpbay_say_sardonic: {
+    id: 'ep00_malpbay_say_sardonic',
+    sceneId: 'scene_1c_malpbay',
+    zoneId: 'zone_sgc_malpbay',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_malpbay',
+    backdropFlip: true,
+    lines: [
+      ep00Line(
+        'ep00_l081',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        "Tell the elevator operator, Simon. Just don't bring the rover into Dr. Fraiser's clinic.",
+        'Dry deadpan quip nodding toward the rover bench.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_malp_say_sardonic_to_react',
+        label: "Hear Capt. Hale's reply",
+        nextNodeId: 'ep00_malpbay_react_sardonic',
+      },
+    ],
+  },
+
+  ep00_malpbay_say_diplomatic: {
+    id: 'ep00_malpbay_say_diplomatic',
+    sceneId: 'scene_1c_malpbay',
+    zoneId: 'zone_sgc_malpbay',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_malpbay',
+    backdropFlip: true,
+    lines: [
+      ep00Line(
+        'ep00_l082',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        'Precision is why I picked you, Captain. Keep calling those numbers straight.',
+        'Steady, respectful command confidence.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_malp_say_diplomatic_to_react',
+        label: "Hear Capt. Hale's reply",
+        nextNodeId: 'ep00_malpbay_react_diplomatic',
+      },
+    ],
+  },
+
+  ep00_malpbay_say_pragmatic: {
+    id: 'ep00_malpbay_say_pragmatic',
+    sceneId: 'scene_1c_malpbay',
+    zoneId: 'zone_sgc_malpbay',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_malpbay',
+    backdropFlip: true,
+    lines: [
+      ep00Line(
+        'ep00_l083',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        'Button up that housing and sync all four GDO beacons before briefing.',
+        'Brisk, practical engineering check.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_malp_say_pragmatic_to_react',
+        label: "Hear Capt. Hale's reply",
         nextNodeId: 'ep00_malpbay_react_pragmatic',
       },
     ],
@@ -85,7 +166,7 @@ export const scene1cMalpbayNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_malpbay',
     kind: 'narrative',
     speaker: 'vp_hale',
-    portraitId: 'portrait_hale',
+    portraitId: 'portrait_hale_onbase',
     backdropId: 'backdrop_portrait_sgc_malpbay',
     lines: [
       ep00Line(
@@ -111,7 +192,7 @@ export const scene1cMalpbayNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_malpbay',
     kind: 'narrative',
     speaker: 'vp_hale',
-    portraitId: 'portrait_hale',
+    portraitId: 'portrait_hale_onbase',
     backdropId: 'backdrop_portrait_sgc_malpbay',
     lines: [
       ep00Line(
@@ -137,7 +218,7 @@ export const scene1cMalpbayNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_malpbay',
     kind: 'narrative',
     speaker: 'vp_hale',
-    portraitId: 'portrait_hale',
+    portraitId: 'portrait_hale_onbase',
     backdropId: 'backdrop_portrait_sgc_malpbay',
     lines: [
       ep00Line(

@@ -40,10 +40,10 @@ describe('loadVoiceRegistry, phonetics single source of truth, and ep00 parity',
     assert.equal(registry.culturesById.size, 5);
     assert.equal(registry.profilesById.size, 12);
     assert.ok(registry.phonetics);
-    assert.equal(registry.phonetics.phoneticGlossary.length, 20);
-    assert.equal(registry.phonetics.spokenInputGlossary.length, 34);
-    assert.equal(registry.phonetics.elevenlabsSharedDictionaryRules.length, 17);
-    assert.equal(registry.phonetics.elevenlabsRegisterAliasEntries.length, 37);
+    assert.equal(registry.phonetics.phoneticGlossary.length, 22);
+    assert.equal(registry.phonetics.spokenInputGlossary.length, 36);
+    assert.equal(registry.phonetics.elevenlabsSharedDictionaryRules.length, 18);
+    assert.equal(registry.phonetics.elevenlabsRegisterAliasEntries.length, 49);
 
     // Single source of truth parity with src/cast/phonetics.ts
     assert.deepEqual(PHONETIC_GLOSSARY, registry.phonetics.phoneticGlossary);

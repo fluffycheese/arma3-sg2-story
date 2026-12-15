@@ -460,7 +460,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 14 SGC backdrops, 9 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, 58 lines, and 58 pinned voice_audio masters (105 assetLock entries)', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 12 portraits, 12 character refs, 20 SGC backdrops, 9 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, 122 lines, and 122 pinned voice_audio masters (185 assetLock entries)', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -482,6 +482,11 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'portrait_hammond',
       'portrait_sterling',
       'portrait_talia',
+      'portrait_mercer_onbase',
+      'portrait_hale_onbase',
+      'portrait_boone_onbase',
+      'portrait_sterling_onbase',
+      'portrait_talia_onbase',
     ];
     const expectedFullbodyKeys = [
       'fullbody_mercer_temperate',
@@ -491,6 +496,11 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'fullbody_boone_temperate',
       'fullbody_hammond_onbase',
       'fullbody_fraiser_onbase',
+      'fullbody_mercer_onbase',
+      'fullbody_hale_onbase',
+      'fullbody_boone_onbase',
+      'fullbody_sterling_onbase',
+      'fullbody_talia_onbase',
     ];
     const expectedSgcBackdropKeys = [
       'backdrop_portrait_sgc_briefing_head',
@@ -507,6 +517,12 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_portrait_sgc_controlroom',
       'backdrop_portrait_sgc_controlroom_idle',
       'backdrop_portrait_sgc_malpbay',
+      'backdrop_portrait_sgc_commissary_a',
+      'backdrop_portrait_sgc_commissary_b',
+      'backdrop_portrait_sgc_sciencelab_a',
+      'backdrop_portrait_sgc_sciencelab_b',
+      'backdrop_portrait_sgc_archlab_a',
+      'backdrop_portrait_sgc_archlab_b',
     ];
     const expectedSceneBackdropKeys = [
       'backdrop_scene_sgc_gate_hero_sterling',
@@ -533,17 +549,17 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'intro_s01_talia',
     ];
 
-    assert.equal(expectedSgcBackdropKeys.length, 14);
-    assert.equal(Object.keys(assetLock).length, 105);
+    assert.equal(expectedSgcBackdropKeys.length, 20);
+    assert.equal(Object.keys(assetLock).length, 185);
     assert.equal(
       Object.values(assetLock).filter((entry) => entry.kind !== 'voice_audio').length,
-      47,
+      63,
     );
     assert.equal(
       Object.values(assetLock).filter((entry) => entry.kind === 'voice_audio').length,
-      58,
+      122,
     );
-    assert.equal(Object.keys(manifest.dialogueGraph.nodes).length, 40);
+    assert.equal(Object.keys(manifest.dialogueGraph.nodes).length, 92);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -609,20 +625,20 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     const deletedLineNumbers = new Set([3, 8, 9, 10, 11, 12, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]);
     const uncuratedLineNumbers = new Set<number>();
     const expectedLineIds: string[] = [];
-    for (let i = 1; i <= 74; i += 1) {
+    for (let i = 1; i <= 138; i += 1) {
       if (!deletedLineNumbers.has(i)) {
         expectedLineIds.push(`ep00_l${String(i).padStart(3, '0')}`);
       }
     }
 
     const allLines = Object.values(manifest.dialogueGraph.nodes).flatMap((node) => node.lines);
-    assert.equal(allLines.length, 58);
+    assert.equal(allLines.length, 122);
     assert.deepEqual(
       allLines.map((l) => l.id).sort(),
       [...expectedLineIds].sort(),
     );
 
-    for (let i = 1; i <= 74; i += 1) {
+    for (let i = 1; i <= 138; i += 1) {
       const lineId = `ep00_l${String(i).padStart(3, '0')}`;
       const voiceKey = `voice_${lineId}`;
       const matchedLine = allLines.find((l) => l.id === lineId);
@@ -672,16 +688,24 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       true,
     );
     assert.equal(
-      manifest.dialogueGraph.nodes.ep00_briefing_topic_physics.backdropId,
+      manifest.dialogueGraph.nodes.ep00_briefing_hale_intro.backdropId,
       'backdrop_portrait_sgc_briefing_podium',
     );
     assert.equal(
-      manifest.dialogueGraph.nodes.ep00_briefing_topic_jaffa.backdropId,
+      manifest.dialogueGraph.nodes.ep00_briefing_boone_intro.backdropId,
       'backdrop_portrait_sgc_briefing_podium',
     );
     assert.equal(
-      manifest.dialogueGraph.nodes.ep00_briefing_topic_goauld.backdropId,
+      manifest.dialogueGraph.nodes.ep00_briefing_sterling_intro.backdropId,
       'backdrop_portrait_sgc_briefing_podium',
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_briefing_hammond_intro.backdropId,
+      'backdrop_portrait_sgc_briefing_head',
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_briefing_hale_handoff.backdropId,
+      'backdrop_portrait_sgc_briefing_window',
     );
     assert.equal(
       manifest.dialogueGraph.nodes.ep00_observation_finale_commit.backdropId,

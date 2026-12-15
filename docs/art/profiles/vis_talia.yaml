@@ -5,7 +5,7 @@ voiceProfileId: vp_talia
 castingTier: regular
 cultureVisualId: visual_abydonian
 vaultStatus: |-
-  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_talia.png`, `character_refs/fullbody_talia_temperate.png`); Wave 2 `talia_abydos` + Desert Recon pre-staged (`portraits/portrait_talia_abydos.png`, `character_refs/fullbody_talia_abydos.png`, `portraits/portrait_talia_desert.png`, `character_refs/fullbody_talia_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_talia_arctic.png`, `character_refs/fullbody_talia_arctic.png`)
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_talia.png`, `character_refs/fullbody_talia_temperate.png`, `portraits/portrait_talia_onbase.png`, `character_refs/fullbody_talia_onbase.png`); Wave 2 `talia_abydos` + Desert Recon pre-staged (`portraits/portrait_talia_abydos.png`, `character_refs/fullbody_talia_abydos.png`, `portraits/portrait_talia_desert.png`, `character_refs/fullbody_talia_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_talia_arctic.png`, `character_refs/fullbody_talia_arctic.png`)
 layer1Identity: |-
   Middle Eastern / North African female, early 20s (`21-26`), graceful resilient posture, warm golden-olive complexion, expressive dark almond-shaped brown eyes, sculpted dark arched eyebrows, calm resolute mouth; **dark brunette hair** center-parted and **pulled back into a low nape bun** with soft loose curling strands framing her temples.
 layer2Overrides: |-
@@ -126,3 +126,35 @@ assets:
     - portrait_talia_arctic.png
     prompt: |-
       Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, nape bun, scarf, and alpine parka with hood pushed down behind collar from the attached portrait reference. Wearing an insulated white and slate-grey alpine parka over her woven earth-brown Abydonian scarf and clean matte charcoal-black SGC tactical chest-and-belt harness (strictly zero center-chest SGC patch), snow-camo overwhite/slate thermal cargo trousers, insulated winter boots, compact crossbody field translation satchel at left hip, right thigh drop-leg holstered Beretta M9, and BOTH hands completely empty and relaxed at her sides. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no hood up, no helmet, no balaclava, no goggles, no sandstone tablet, no handheld props, no slung rifle, no center-chest SGC patch, no background scenery, no floor shadow, no cropped boots.
+  - id: portrait_talia_onbase
+    kind: portrait
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: portraits/portrait_talia_onbase.png
+    mimeType: image/png
+    sha256: 063c96cdea50e162bcf7313e170ecce796a0a1e832a8c363d373f83c846f1577
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portraits/portrait_talia_desert.png
+    refNote: |-
+      CRITICAL: Pass `--ref .sg2-vault/portraits/portrait_talia_desert.png` (transparent cutout, NOT opaque portrait_talia.png) to lock face, left-gaze, almond eyes, and nape bun cleanly on alpha background while stripping scarf, camo jacket, harness, and strap.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero bunker bulkhead, zero cast shadow). Match the exact facial geometry, left-gazing 3/4 turn, warm golden-olive complexion, expressive dark brown almond-shaped eyes, sculpted dark arched eyebrows, center-parted dark brunette hair pulled back into a low nape bun with loose curling temple strands, and earnest poised expression from the attached transparent portrait reference. Strictly uncovered neck and collarbones with ZERO scarf, ZERO tactical vest or harness, ZERO crossbody satchel strap, and ZERO sandstone tablet. Wearing a weathered, faded, slightly oversized 1994 olive-drab cotton field jacket (cuffed sleeves, scuffed pocket flaps, visible stitched rectangular cloth repair patch on upper left shoulder, plain blank faded olive cloth strip above chest pocket with strictly zero readable text, and subtle faded geometric emblem-only sleeve patches with zero letters or numbers) worn open over a grounded 1997 plain white ribbed cotton crew-to-scoop-neck tank top. Bold charcoal-black ink outlines (#0b0f14), crisp textile cross-hatching, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT or amber environmental casts. Negative: no scarf, no neck wrap, no tactical harness, no vest, no satchel strap, no sandstone tablet, no handheld props, no camouflage print, no readable letters, no numbers, no name tapes, no background wall, no shadow, no HUD text, no watermarks, no photorealism.
+  - id: fullbody_talia_onbase
+    kind: character_ref
+    status: locked
+    wave: Wave 4
+    kit: kit_on_base_blue
+    r2Key: character_refs/fullbody_talia_onbase.png
+    mimeType: image/png
+    sha256: 11d50d91c492322d29a1209be93c3bc26c2fb7bca66fc47859c06aca84ae20e9
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_talia_onbase.png
+    refNote: |-
+      Pass `--ref .sg2-vault/drafts/portrait_talia_onbase.png` in Pass 2 after Pass 1 visual QA.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background with generous clean margins above head and below boots (zero background scenery, zero cast floor shadow). Match the exact facial geometry, left-gazing 3/4 turn, warm golden-olive skin, expressive dark brown almond eyes, center-parted dark brunette hair in a low nape bun with loose curling temple strands, uncovered bare neck without any scarf, and open weathered 1994 olive-drab field jacket over plain white ribbed cotton tank top from the attached Pass 1 portrait reference. Standing centered in steady, grounded posture with both bare hands completely empty and relaxed naturally at her sides, wearing her weathered, faded, cuffed oversized 1994 olive-drab expedition field jacket (stitched rectangular cloth repair patch on upper left shoulder, blank olive chest strip with strictly zero readable text, faded geometric emblem-only sleeve patches with zero letters or numbers) worn open over a grounded 1997 plain white ribbed cotton crew-to-scoop-neck tank top tucked neatly into unpatterned flat slate-blue (#3b4d63) cotton-ripstop utility BDU cargo trousers bloused into clean matte black lace-up tactical combat boots, with a plain black web belt and simple matte-black buckle (strictly zero neck scarf, zero tactical vest or harness, zero crossbody satchel, zero drop-leg or hip holster, zero weapons, zero sandstone tablet). Bold charcoal-black ink outlines (#0b0f14), crisp textile cross-hatching, painterly cel-shading, balanced neutral studio comic key lighting with zero environmental casts. Negative: no scarf, no neck wrap, no tactical vest, no chest harness, no satchel, no drop-leg holster, no weapons, no sandstone tablet, no handheld props, no camouflage print, no readable letters, no numbers, no name tapes, no background room, no floor shadow, no cropped boots or head, no HUD text, no watermarks, no photorealism.

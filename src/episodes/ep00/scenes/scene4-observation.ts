@@ -85,7 +85,7 @@ export const scene4ObservationNodes: Record<string, DialogueNodeSpec> = {
     zoneId: 'zone_sgc_briefing',
     kind: 'player_lanes',
     speaker: 'vp_mercer',
-    portraitId: 'portrait_mercer',
+    portraitId: 'portrait_mercer_onbase',
     backdropId: 'backdrop_portrait_sgc_briefing_window',
     lines: [
       ep00Line(
@@ -101,18 +101,96 @@ export const scene4ObservationNodes: Record<string, DialogueNodeSpec> = {
         id: 'ep00_c_obs_sardonic',
         label: 'Sardonic: "At least the view beats staring at Sub-Level 19 elevator doors, General."',
         lane: 'sardonic',
-        nextNodeId: 'ep00_observation_react_sardonic',
+        nextNodeId: 'ep00_observation_say_sardonic',
       },
       {
         id: 'ep00_c_obs_diplomatic',
         label: 'Diplomatic: "Thank you for the second chance, sir. I won\'t leave anyone behind out there."',
         lane: 'diplomatic',
-        nextNodeId: 'ep00_observation_react_diplomatic',
+        nextNodeId: 'ep00_observation_say_diplomatic',
       },
       {
         id: 'ep00_c_obs_pragmatic',
         label: 'Pragmatic: "Four out, four back, General. SG-2 will be ready when that light turns blue."',
         lane: 'pragmatic',
+        nextNodeId: 'ep00_observation_say_pragmatic',
+      },
+    ],
+  },
+
+  ep00_observation_say_sardonic: {
+    id: 'ep00_observation_say_sardonic',
+    sceneId: 'scene_4_observation_finale',
+    zoneId: 'zone_sgc_briefing',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_briefing_window',
+    lines: [
+      ep00Line(
+        'ep00_l136',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        'At least the view beats staring at Sub-Level 19 elevator doors, General.',
+        'Dry deadpan quip watching the Gate below.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_obs_say_sardonic_to_react',
+        label: "Hear General Hammond's reply",
+        nextNodeId: 'ep00_observation_react_sardonic',
+      },
+    ],
+  },
+
+  ep00_observation_say_diplomatic: {
+    id: 'ep00_observation_say_diplomatic',
+    sceneId: 'scene_4_observation_finale',
+    zoneId: 'zone_sgc_briefing',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_briefing_window',
+    lines: [
+      ep00Line(
+        'ep00_l137',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        "Thank you for the second chance, sir. I won't leave anyone behind out there.",
+        'Quiet, steady CSAR oath beside the observation glass.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_obs_say_diplomatic_to_react',
+        label: "Hear General Hammond's reply",
+        nextNodeId: 'ep00_observation_react_diplomatic',
+      },
+    ],
+  },
+
+  ep00_observation_say_pragmatic: {
+    id: 'ep00_observation_say_pragmatic',
+    sceneId: 'scene_4_observation_finale',
+    zoneId: 'zone_sgc_briefing',
+    kind: 'narrative',
+    speaker: 'vp_mercer',
+    portraitId: 'portrait_mercer_onbase',
+    backdropId: 'backdrop_portrait_sgc_briefing_window',
+    lines: [
+      ep00Line(
+        'ep00_l138',
+        'vp_mercer',
+        'Maj. Cal Mercer',
+        'Four out, four back, General. SG-2 will be ready when that light turns blue.',
+        'Crisp, resolute operational pledge.',
+      ),
+    ],
+    choices: [
+      {
+        id: 'ep00_c_obs_say_pragmatic_to_react',
+        label: "Hear General Hammond's reply",
         nextNodeId: 'ep00_observation_react_pragmatic',
       },
     ],
@@ -203,7 +281,7 @@ export const scene4ObservationNodes: Record<string, DialogueNodeSpec> = {
     triggerId: 'trig_ep00_observation_finale',
     kind: 'terminal',
     speaker: 'vp_mercer',
-    portraitId: 'portrait_mercer',
+    portraitId: 'portrait_mercer_onbase',
     backdropId: 'backdrop_scene_sgc_observation_finale',
     isTerminal: true,
     commitsSeasonDossier: true,

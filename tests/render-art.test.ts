@@ -429,7 +429,7 @@ describe('parseRenderCliArgs', () => {
     try {
       await runArtRenderCli(['--list'], {}, process.cwd());
       const listed = JSON.parse(logs[0]) as { count: number; assets: Array<{ id: string }> };
-      assert.equal(listed.count, 75);
+      assert.equal(listed.count, 91);
       assert.ok(listed.assets.some((a) => a.id === 'portrait_mercer'));
       assert.ok(listed.assets.some((a) => a.id === 'backdrop_scene_sgc_gate_hero_sterling'));
 
