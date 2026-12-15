@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ep00PrologueManifest } from './episodes/ep00-prologue.ts';
+import { ep00PrologueManifest } from './episodes/ep00/index.ts';
 import {
   computeTtsCacheKey,
   validateEpisodeManifest,

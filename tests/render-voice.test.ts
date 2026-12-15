@@ -64,7 +64,7 @@ import {
 } from '../src/assets/render-music.ts';
 import { discoverFfmpegBinary } from '../src/assets/render-video.ts';
 import { computeSha256 } from '../src/assets/vault.ts';
-import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
+import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
 import {
   computeTtsCacheKey,
   VALID_PACING_MODES,

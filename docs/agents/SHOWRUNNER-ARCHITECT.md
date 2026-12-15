@@ -42,7 +42,7 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
 5. **Storyboard Locking Checklist**:
    - Every `docs/episodes/epXX-*.md` MUST lock: Canon Timeline Anchor, `Verified` modlist status (**Season Core Modpack** + **Episode Add-On Modpack**), `protagonistUnitId` + **Thin Spatial Map** IDs (`Units`, `Zones`, `Triggers`), 3-lane beats + **Specialist Interjections** + **Brute-Force Fallbacks** (or consequence-free `inquiry_hub` loops with zero flags/bottlenecks for non-combat `ep00`), Mermaid `flowchart TD` diagram (quoted labels, zero HTML tags), and **World State Flag** Payoff Table (empty for `ep00`) matching [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md).
 6. **Glossary, ADR & Hygiene**:
-   - Keep all 36 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` within budget (`<= 10,240` bytes; `<= 140`-line cap pending Stage 2a script change per [`ADR-0012`](../adr/0012-structured-registries-and-owner-split-episode-files.md)).
+   - Keep all 36 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` within budget (`<= 10,240` bytes per [`ADR-0012`](../adr/0012-structured-registries-and-owner-split-episode-files.md)).
 
 ---
 
