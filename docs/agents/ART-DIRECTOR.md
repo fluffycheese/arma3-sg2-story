@@ -11,7 +11,8 @@
 
 1. **Files You Own (Stage 2c Scope)**:
    - [`docs/ART-BIBLE.md`](../ART-BIBLE.md) (House Style anchor, **Culture Visual Guides**, 7 Armory Kit definitions, 3-tier **Visual Profiles**, Episode backdrop specs, and Motion Shot-Lists)
-   - Optional `assetLock` hash registration in `src/episodes/epXX-*.ts` (only after the user uploads approved renders to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
+   - `docs/video/*.plan.json` (plain-text deterministic assembly timelines for `npm run video:render` over locked Vault stills and score tracks; zero binary video in Git)
+   - Optional `assetLock` hash registration (including `kind: 'video_clip'`) in `src/episodes/epXX-*.ts` (only after the user uploads approved renders to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
 2. **Files You Must NOT Touch**:
    - Never modify `../arma3-sg2-mod` or `../arma3-sg2-portal`, and never commit binary image/video files into Git.
    - Never alter [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), narrative plot choices, **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report visual/story discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
@@ -60,3 +61,6 @@
    - **Cost-Control Pilot Workflow**: Always draft at `--quality low` (never `medium`/`high`), **pilot 2-3 anchor plates** first for any new zone set, and verify scale and eyelines locally via `npm run art:composite -- [--flip-bg] <bg.png> <fg.png> <out.png>` (`$0` API cost) and `read_file` in `.sg2-vault/drafts/` before batch-rendering remaining angles or `--quality high` finals; split large `--quality high` batches (10+ plates) into sequential sub-agent runs (terminating idle sub-agents between batches) to preserve visual QA accuracy.
    - **Review Artifact Embed Hygiene**: Place `![caption](/abs/path)` embeds on standalone block lines (never inside Markdown table cells, which break viewer previews as `"Preview unavailable"`), and mirror user-facing previews into `.sg2-vault/drafts/` with clickable `file://` links.
    - Use repo-local `.env` (`OPENAI_API_KEY`, `OPENAI_IMAGE_MODEL`) only; never read or touch sibling `.env` files.
+3. **`npm run video:render` Pilot-to-Master Assembly Discipline**:
+   - Coordinate deterministic video assembly from plain-text timelines (`docs/video/*.plan.json`) over locked Vault stills and score tracks into `.sg2-vault/drafts/` (`video/*.mp4` / `video/*.ogv`).
+   - Run `--dry-run` first to verify timeline pacing, asset references, and zero-text hygiene, pilot at low-res (`--tier pilot`) before full master renders (`--tier master`), and **NEVER** invoke `--live` without explicit user confirmation.

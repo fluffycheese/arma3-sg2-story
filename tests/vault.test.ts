@@ -455,7 +455,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 11 SGC backdrops, and locked theme_sg2_opening track', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 11 SGC backdrops, 6 wide hero backdrops, 7 intro plates, 2 intro videos, and locked theme_sg2_opening track', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -508,8 +508,21 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_scene_ep08_arctic_hatak',
       'backdrop_scene_ep10_volcanic_shipyard',
     ];
+    const expectedIntroPlateKeys = [
+      'intro_s01_gate_glyphs_01',
+      'intro_s01_gate_glyphs_02',
+      'intro_s01_gate_glyphs_03',
+      'intro_s01_gate_origin_03',
+      'intro_s01_gate_glyphs_05',
+      'intro_s01_gate_chevron_04',
+      'intro_s01_khnum_pharaoh_bust_05',
+    ];
+    const expectedIntroVideoKeys = [
+      'intro_s01_sterling',
+      'intro_s01_talia',
+    ];
 
-    assert.equal(Object.keys(assetLock).length, 32);
+    assert.equal(Object.keys(assetLock).length, 41);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -544,6 +557,24 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       assert.equal(entry.kind, 'backdrop');
       assert.equal(entry.r2Key, `backdrops/scenes/${key.replace('backdrop_scene_', '')}.png`);
       assert.equal(entry.mimeType, 'image/png');
+      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    }
+
+    for (const key of expectedIntroPlateKeys) {
+      const entry = assetLock[key];
+      assert.ok(entry, `Expected required intro plate key "${key}" in assetLock`);
+      assert.equal(entry.kind, 'backdrop');
+      assert.equal(entry.r2Key, `backdrops/intro/${key}.png`);
+      assert.equal(entry.mimeType, 'image/png');
+      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    }
+
+    for (const key of expectedIntroVideoKeys) {
+      const entry = assetLock[key];
+      assert.ok(entry, `Expected required intro video key "${key}" in assetLock`);
+      assert.equal(entry.kind, 'video_clip');
+      assert.equal(entry.r2Key, `video/${key}.mp4`);
+      assert.equal(entry.mimeType, 'video/mp4');
       assert.match(entry.sha256, /^[a-f0-9]{64}$/);
     }
 
@@ -739,17 +770,17 @@ describe('music_track media asset kind, MIME inference, and invalid kind rejecti
           rootDir: tmpDir,
           dryRun: true,
         }),
-        /expected portrait, backdrop, character_ref, voice_audio, or music_track/,
+        /expected portrait, backdrop, character_ref, voice_audio, music_track, or video_clip/,
       );
 
       assert.throws(
         () => parseCliArgs(['push', '--file', dummyFile, '--key', 'music/cue.ogg', '--kind', 'bogus_kind']),
-        /Invalid --kind "bogus_kind": expected portrait, backdrop, character_ref, voice_audio, or music_track/,
+        /Invalid --kind "bogus_kind": expected portrait, backdrop, character_ref, voice_audio, music_track, or video_clip/,
       );
 
       assert.throws(
         () => parseCliArgs(['push', '--file', dummyFile, '--key', 'music/cue.ogg']),
-        /--kind <portrait\|backdrop\|character_ref\|voice_audio\|music_track>/,
+        /--kind <portrait\|backdrop\|character_ref\|voice_audio\|music_track\|video_clip>/,
       );
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -855,6 +886,68 @@ describe('music_track media asset kind, MIME inference, and invalid kind rejecti
       });
       assert.equal(livePush.uploaded, true);
       assert.equal(uploadedContentType, 'audio/wav');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('video_clip media asset kind, MIME inference, and manifest validation', () => {
+  it('supports video_clip in schema validation and infers MIME types across .mp4, .ogv, .webm, and fallback', async () => {
+    assert.ok(VALID_MEDIA_ASSET_KINDS.includes('video_clip'));
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-vault-video-mime-'));
+    try {
+      const vaultDir = path.join(tmpDir, '.sg2-vault');
+      const cases = [
+        { ext: '.mp4', expectedMime: 'video/mp4', payload: Buffer.from('ftypmp42-mp4-payload', 'utf8') },
+        { ext: '.ogv', expectedMime: 'video/ogg', payload: Buffer.from('OggS-theora-payload', 'utf8') },
+        { ext: '.webm', expectedMime: 'video/webm', payload: Buffer.from('webm-ebml-payload', 'utf8') },
+        { ext: '.bin', expectedMime: 'video/mp4', payload: Buffer.from('raw-video-fallback', 'utf8') },
+      ];
+
+      const assetLock: NonNullable<EpisodeManifest['assetLock']> = {};
+      for (const [idx, item] of cases.entries()) {
+        const srcPath = path.join(tmpDir, `clip_${idx}${item.ext}`);
+        const r2Key = `video/clip_${idx}${item.ext}`;
+        fs.writeFileSync(srcPath, item.payload);
+
+        const pushRes = await pushLocalVaultAsset({
+          localFilePath: srcPath,
+          r2Key,
+          kind: 'video_clip',
+          rootDir: tmpDir,
+          vaultDir,
+          dryRun: true,
+        });
+        assert.equal(pushRes.entry.kind, 'video_clip');
+        assert.equal(pushRes.entry.mimeType, item.expectedMime);
+        assert.equal(pushRes.entry.sha256, computeSha256(item.payload));
+        assetLock[`video_intro_${idx}`] = pushRes.entry;
+      }
+
+      const validatedVideoManifest = cloneEp00Manifest({
+        assetLock: {
+          ...(ep00PrologueManifest.assetLock ?? {}),
+          ...assetLock,
+        },
+      });
+      assert.deepEqual(validateEpisodeManifest(validatedVideoManifest), []);
+
+      const parsedPush = parseCliArgs([
+        'push',
+        '--file',
+        path.join(tmpDir, 'clip_0.mp4'),
+        '--key',
+        'video/intro_s01_sterling.mp4',
+        '--kind',
+        'video_clip',
+        '--dry-run',
+      ]);
+      assert.equal(parsedPush.command, 'push');
+      if (parsedPush.command === 'push') {
+        assert.equal(parsedPush.kind, 'video_clip');
+      }
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
