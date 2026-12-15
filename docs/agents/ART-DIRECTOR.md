@@ -14,8 +14,8 @@
    - `docs/video/*.plan.json` (plain-text deterministic assembly timelines for `npm run video:render` over locked Vault stills and score tracks; zero binary video in Git)
    - Optional `assetLock` hash registration (including `kind: 'video_clip'`) in `src/episodes/epXX-*.ts` (only after the user uploads approved renders to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
 2. **Files You Must NOT Touch**:
-   - Never modify `../arma3-sg2-mod` or `../arma3-sg2-portal`, and never commit binary image/video files into Git.
-   - Never alter [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), narrative plot choices, **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report visual/story discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
+   - Never commit binary image/video files into Git, and never alter [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), narrative plot choices, **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report visual/story discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
+   - Global rules (sibling-repo ban, zero likeness/artist/mimicry prompts, zero em-dashes, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---
 
@@ -42,8 +42,8 @@
    - **Layer 1 (Immutable Identity)**: Structural facial geometry, age markers, hair, scars, and signature silhouette (such as Talia's 1994 Daniel Jackson olive-drab field jacket).
    - **Layer 2 (7 Canonical Armory Deployment Kits)**: Select one kit matching `arma3-sg2-mod` (`On-Base Blue`, `Temperate Dark Flat Green`, `Desert Recon`, `Arctic Cold-Weather`, `Black Ops Stealth`, `Service Dress & Civilian Formal`, `Off-Duty Casual`) plus accurate SG-1 Weapons Palette props.
    - **Layer 3 (Scene / Lighting / Framing)**: Camera angle, expression, environment lighting, and aspect ratio.
-2. **Zero-Likeness, Zero-Living-Artist & Hygiene Discipline (Mandatory)**:
-   - **NEVER** include real-world actor names, `"sounds like"` / `"looks like"` / `"in the style of"` phrasing, living-artist names, baked HUD/UI text overlays, or em-dashes (U+2014 or HTML entity).
+2. **Baked-Text & Safety-Filter Hygiene**:
+   - Never allow baked HUD/UI text overlays on stills/plates (global zero-likeness and zero-living-artist rules apply per [`AGENTS.md`](../../AGENTS.md)).
    - **OpenAI Image Safety-Filter Hygiene**: Avoid real-world firearm model acronyms (`MP5`, `P90`, `M4`) combined with `weapon cages` or `serial codes` in armory background prompts (which triggers HTTP 400 `safety_violations=[illicit]`); describe clean tactical sci-fi prop silhouettes inside diamond-mesh storage cages instead.
    - Keep `portrait_*` IDs aligned 1:1 with Episode files and run `npm run check` before reporting completion.
 
@@ -64,3 +64,13 @@
 3. **`npm run video:render` Pilot-to-Master Assembly Discipline**:
    - Coordinate deterministic video assembly from plain-text timelines (`docs/video/*.plan.json`) over locked Vault stills and score tracks into `.sg2-vault/drafts/` (`video/*.mp4` / `video/*.ogv`).
    - Run `--dry-run` first to verify timeline pacing, asset references, and zero-text hygiene, pilot at low-res (`--tier pilot`) before full master renders (`--tier master`), and **NEVER** invoke `--live` without explicit user confirmation.
+
+---
+
+## Return Format
+
+Return a concise report (`<= 15` lines):
+- **Files Changed**: Updated `ART-BIBLE.md`, `docs/video/`, or `assetLock` entries.
+- **Check & Previews**: `npm run check` status, `art:composite` / draft `file://` links.
+- **Pass Status**: Pass 1 (`1:1`) vs Pass 2 (`2:3`) / `--tier` status.
+- **Open Issues / Handoff**: User approval needed or notes for Stage 3.

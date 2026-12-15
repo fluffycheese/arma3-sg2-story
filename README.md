@@ -14,31 +14,10 @@ Authoritative upstream source of truth for **Stargate SG-2**: canonical domain g
 
 ---
 
-## 7-Specialist Creative Pipeline
+## Agent Guidelines & Key Documents
 
-0. **Stage 0 (`LORE-MOD-RESEARCHER`)**: Cross-references *Stargate SG-1* Season 1 lore, researches actor-agnostic vocal traits, reads `../arma3-sg2-mod`'s **Approved Mod Catalog** / scouts Steam Workshop candidates, and runs cross-repo drift audits ([`docs/agents/LORE-MOD-RESEARCHER.md`](docs/agents/LORE-MOD-RESEARCHER.md)).
-1. **Stage 1 (`SHOWRUNNER-ARCHITECT`)**: Runs Writers' Room **Pitch Cards**, maintains `CONTEXT.md`, `docs/adr/`, `docs/CHARACTER-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, and locks `docs/episodes/epXX-*.md` storyboards once mods are `Verified` ([`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md)).
-2. **Stage 2a (`DIALOGUE-WRITER`)**: Authors TypeScript **Dialogue Graphs** (`src/episodes/epXX-*.ts`) and compiles schema-validated `dist/episodes/epXX-manifest.json` outputs ([`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md)).
-3. **Stage 2b (`VOICE-DIRECTOR`)**: Maintains `docs/VOICE-BIBLE.md` (**Culture Voice Guides**, 3-tier casting, phonetics) and performs studio direction and `audioEffect` tagging before final manifest build ([`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md)).
-4. **Stage 2c (`ART-DIRECTOR`)**: Maintains `docs/ART-BIBLE.md` (**Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, Episode backdrops, and Motion Shot-Lists) and registers approved `assetLock` hashes ([`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md)).
-5. **Stage 2d (`MUSIC-DIRECTOR`)**: Maintains `docs/MUSIC-BIBLE.md` (House Sonic Identity, **Culture Music Guides**, Season Leitmotifs, **Score Cues**), pilots and inspects score renders, and registers approved `music_track` `assetLock` hashes ([`docs/agents/MUSIC-DIRECTOR.md`](docs/agents/MUSIC-DIRECTOR.md)).
-6. **Stage 3 (`LORE-VALIDATOR`)**: Enforces build, schema, voice, visual, and musical fidelity, zero-likeness and zero-copyright hygiene, 100% **Brute-Force Fallback** coverage, `Verified` mod status, and zero orphan flags across Gates 1-4 ([`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md)).
-
----
-
-## Key Documents
-
-- [`CONTEXT.md`](CONTEXT.md): Canonical 36-term ubiquitous language glossary and `_Avoid_` synonyms.
-- [`AGENTS.md`](AGENTS.md): Showrunner persona, core rules, 7-specialist pipeline, coordinator hygiene, and git workflow (`CLAUDE.md` and `GEMINI.md` symlink here).
-- [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md): SG-2 and SGC Hub personalities, speech idioms, and Season 1 arcs.
-- [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md): **Culture Voice Guides**, 3-tier casting, likeness-safe acoustic prompts, phonetic glossary, and `audioEffect` rules.
-- [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md): House Style, **Culture Visual Guides**, 7 Armory Kits, 3-tier **Visual Profiles**, Episode backdrops, and Motion Shot-Lists.
-- [`docs/MUSIC-BIBLE.md`](docs/MUSIC-BIBLE.md): House Sonic Identity, **Culture Music Guides**, Season Leitmotifs, **Score Cues**, and zero-copyright musical rules.
-- [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md): Season 1 timeline anchor, Lord Khnum 4-to-2 Ha'tak Finale arc, Ep 0 + Ep 1-10 roadmap, and Consequence Matrix.
-- [`docs/BACKLOG.md`](docs/BACKLOG.md): Deferred Episode pitches, crossover seeds, and brainstorm parking lot.
-- [`docs/episodes/ep00-prologue.md`](docs/episodes/ep00-prologue.md): Episode 0 ("Prologue: The Second Chance") storyboard, `mission.sqm` entity IDs, Mermaid decision graph, and flag payoff table.
-- Agent Guides: [`docs/agents/LORE-MOD-RESEARCHER.md`](docs/agents/LORE-MOD-RESEARCHER.md), [`docs/agents/SHOWRUNNER-ARCHITECT.md`](docs/agents/SHOWRUNNER-ARCHITECT.md), [`docs/agents/DIALOGUE-WRITER.md`](docs/agents/DIALOGUE-WRITER.md), [`docs/agents/VOICE-DIRECTOR.md`](docs/agents/VOICE-DIRECTOR.md), [`docs/agents/ART-DIRECTOR.md`](docs/agents/ART-DIRECTOR.md), [`docs/agents/MUSIC-DIRECTOR.md`](docs/agents/MUSIC-DIRECTOR.md), [`docs/agents/LORE-VALIDATOR.md`](docs/agents/LORE-VALIDATOR.md).
-- Architectural Decision Records ([`docs/adr/`](docs/adr/)):
+- **Workflow, Pipeline & Ownership Rules**: See [`AGENTS.md`](AGENTS.md) (`CLAUDE.md` and `GEMINI.md` symlink there) for the 7-specialist routing table, core rules, and domain artifact ownership map, and [`docs/agents/COORDINATOR.md`](docs/agents/COORDINATOR.md) for multi-stage orchestration.
+- **Architectural Decision Records ([`docs/adr/`](docs/adr/))**:
   - [`0001-arma-3-engine-with-2d-portrait-dialogue.md`](docs/adr/0001-arma-3-engine-with-2d-portrait-dialogue.md)
   - [`0002-embedded-3d-sgc-via-workshop-dependency.md`](docs/adr/0002-embedded-3d-sgc-via-workshop-dependency.md)
   - [`0003-staged-episode-state-and-debrief-commit.md`](docs/adr/0003-staged-episode-state-and-debrief-commit.md)
@@ -50,6 +29,7 @@ Authoritative upstream source of truth for **Stargate SG-2**: canonical domain g
   - [`0009-provider-agnostic-visual-direction-and-art-bible.md`](docs/adr/0009-provider-agnostic-visual-direction-and-art-bible.md)
   - [`0010-provider-agnostic-musical-direction-and-music-bible.md`](docs/adr/0010-provider-agnostic-musical-direction-and-music-bible.md)
   - [`0011-field-banter-and-episodic-poi-pacing.md`](docs/adr/0011-field-banter-and-episodic-poi-pacing.md)
+  - [`0012-structured-registries-and-owner-split-episode-files.md`](docs/adr/0012-structured-registries-and-owner-split-episode-files.md)
 
 ---
 

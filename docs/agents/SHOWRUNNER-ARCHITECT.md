@@ -11,13 +11,13 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
 
 1. **Files You Own (Stage 1 Scope)**:
    - [`CONTEXT.md`](../../CONTEXT.md) (36 canonical domain terms and `_Avoid_` synonyms)
-   - [`docs/adr/*.md`](../adr/) (`0001..0011-*.md` and future Architectural Decision Records)
+   - [`docs/adr/*.md`](../adr/) (`0001..0012+` Architectural Decision Records)
    - [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md), and [`docs/BACKLOG.md`](../BACKLOG.md)
    - `docs/episodes/epXX-*.md` (Per-Episode Storyboard, **Thin Spatial Map** entity IDs, Mermaid graph, and flag payoff table)
    - [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md), and `docs/agents/*.md`
 2. **Files You Must NOT Touch**:
-   - Never modify, write to, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`.
-   - Leave `docs/VOICE-BIBLE.md` to Stage 2b (`VOICE-DIRECTOR`), `docs/ART-BIBLE.md` to Stage 2c (`ART-DIRECTOR`), and `src/` / `dist/` / `scripts/` to Stage 2a (`DIALOGUE-WRITER`) + Stage 2b.
+   - Leave `docs/VOICE-BIBLE.md` to Stage 2b (`VOICE-DIRECTOR`), `docs/ART-BIBLE.md` to Stage 2c (`ART-DIRECTOR`), `docs/MUSIC-BIBLE.md` to Stage 2d (`MUSIC-DIRECTOR`), and `src/` / `dist/` / `scripts/` to Stage 2a (`DIALOGUE-WRITER`).
+   - Global rules (sibling-repo ban, zero em-dashes, zero likeness/copyright prompts, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---
 
@@ -42,4 +42,14 @@ When acting as the `SHOWRUNNER-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you se
 5. **Storyboard Locking Checklist**:
    - Every `docs/episodes/epXX-*.md` MUST lock: Canon Timeline Anchor, `Verified` modlist status (**Season Core Modpack** + **Episode Add-On Modpack**), `protagonistUnitId` + **Thin Spatial Map** IDs (`Units`, `Zones`, `Triggers`), 3-lane beats + **Specialist Interjections** + **Brute-Force Fallbacks** (or consequence-free `inquiry_hub` loops with zero flags/bottlenecks for non-combat `ep00`), Mermaid `flowchart TD` diagram (quoted labels, zero HTML tags), and **World State Flag** Payoff Table (empty for `ep00`) matching [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md).
 6. **Glossary, ADR & Hygiene**:
-   - Keep all 36 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` strictly `<= 140` lines and `<= 10,240` bytes; use `.yaml` only; insert zero em-dashes anywhere.
+   - Keep all 36 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` within budget (`<= 10,240` bytes; `<= 140`-line cap pending Stage 2a script change per [`ADR-0012`](../adr/0012-structured-registries-and-owner-split-episode-files.md)).
+
+---
+
+## Return Format
+
+Return a concise report (`<= 15` lines):
+- **Files Changed**: Paths modified/created (and byte deltas where relevant).
+- **Decisions / Locks**: ADRs added, storyboards locked, or Pitch Cards presented.
+- **Check Result**: `npm run check` status (if run).
+- **Open Issues / Handoff**: Any Stage 2a/2b/2c/2d prerequisites or blockers.

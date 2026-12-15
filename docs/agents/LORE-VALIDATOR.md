@@ -1,6 +1,6 @@
 # Lore Validator Agent Guidelines (`LORE-VALIDATOR.md` - Stage 3 QA Sign-Off)
 
-The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygiene, mod-gate, and schema quality gate for `arma3-sg2-story`. No milestone on `dev`, `staging`, or `main` is complete until `LORE-VALIDATOR` (`Model: "flash"`) passes all **4 Quality Gates** and emits the Universal Sign-Off Table.
+The `LORE-VALIDATOR` Sub-Agent provides subjective narrative, voice-hygiene, mod-gate, and schema QA for `arma3-sg2-story` (`Model: "flash"`). Per [`ADR-0012`](../adr/0012-structured-registries-and-owner-split-episode-files.md), invoke Stage 3 for Episode and storyboard changes; for docs, meta, and tooling changes, the Coordinator runs `npm run check` directly. Global rules apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---
 
@@ -27,7 +27,7 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 
 ## Gate 2: Canon, Glossary, Mod Gate, Voice, Visual & Musical Fidelity
 
-- [ ] All 36 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0011+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
+- [ ] All 36 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0012+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
 - [ ] Storyboards and manifests conform to [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) without contradicting *Stargate SG-1* Season 1 canon, and any locked Episode (`ep01+`) confirms `Verified` mod status in `../arma3-sg2-mod`.
 - [ ] All `vp_*` profiles and `cultureVoiceId` references align with [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md) and [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), Episode `voiceProfiles` preserve locked `elevenlabsVoiceId` / `openaiVoice` parity with `docs/VOICE-BIBLE.md` (with unique Tier 1 `openaiVoice` hints), and zero real-world actor names or impersonation cues appear in prompts.
 - [ ] [`docs/ART-BIBLE.md`](../ART-BIBLE.md) preserves Zero-Likeness, Zero-Living-Artist, and Zero-Baked-HUD-Text hygiene, and all `portrait_*`, `backdrop_*` (`kind: 'backdrop'`), and `video_clip` (`kind: 'video_clip'`) IDs match 1:1 across `docs/ART-BIBLE.md`, compiled manifests, and `assetLock` entries.
@@ -52,13 +52,13 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 
 ---
 
-## Remediation Protocol & Universal Sign-Off Table
+## Return Format
 
-If any gate fails: return a structured failure report naming the failing gate, responsible stage (`LORE-MOD-RESEARCHER`, `SHOWRUNNER-ARCHITECT`, `DIALOGUE-WRITER`, `VOICE-DIRECTOR`, `ART-DIRECTOR`, or `MUSIC-DIRECTOR`), exact `file:line`, violation, and required fix. Escalate to the Coordinator/user if the same gate fails twice consecutively.
-
+Return the 4-gate sign-off table plus any failures (`<= 15` lines total):
 | Audit Gate | Status | Notes |
 |---|---|---|
-| Gate 1: Build, Manifests, Symlinks & Hygiene | PASS / FAIL | `npm run check`, symlinks, 7 agent guide budgets, zero em-dashes |
-| Gate 2: Canon, Mod Gate, Voice, Visual & Musical Fidelity | PASS / FAIL | `CONTEXT.md` 36 terms, ADRs, `VOICE-BIBLE.md`, `ART-BIBLE.md`, `MUSIC-BIBLE.md`, zero-likeness/zero-composer, `Verified` mods |
-| Gate 3: Choice Integrity & Fallbacks | PASS / FAIL | 3 lanes, `protagonistUnitId`, Specialist Interjections, 100% Brute-Force Fallbacks |
-| Gate 4: Zero Orphan Flags & Spatial Parity | PASS / FAIL | Season Consequence Matrix coverage, `mission.sqm` entity ID parity, clean sibling repos |
+| Gate 1: Build, Manifests, Symlinks & Hygiene | PASS / FAIL | `npm run check`, symlinks, agent guide budgets, global hygiene |
+| Gate 2: Canon, Mod Gate, Voice, Visual & Musical Fidelity | PASS / FAIL | `CONTEXT.md`, ADRs, Bibles, zero-likeness/composer, `Verified` mods |
+| Gate 3: Choice Integrity & Fallbacks | PASS / FAIL | 3 lanes, `protagonistUnitId`, Specialist Interjections, Fallbacks |
+| Gate 4: Zero Orphan Flags & Spatial Parity | PASS / FAIL | Season Consequence Matrix, `mission.sqm` ID parity, clean siblings |
+- **Failures (if any)**: `[Gate | Stage] file:line -> violation and fix`. Escalate if same gate fails twice.
