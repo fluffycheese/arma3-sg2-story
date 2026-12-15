@@ -2,6 +2,10 @@
  * Gate 4: Zero Orphan Flags, Spatial Contract & Storyboard Mermaid Diagram.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadConsequenceRegistry } from '../../src/assets/consequence-registry.ts';
+
 export const GATE_NUMBER = 4;
 export const GATE_NAME = 'Gate 4';
 
@@ -26,11 +30,32 @@ const REQUIRED_EP00_ZONES = [
 const REQUIRED_EP00_TRIGGERS = ['trig_ep00_observation_finale'];
 
 export function runGate4(ctx) {
-  const { addViolation, readText, loadCompiledManifest } = ctx;
+  const { rootDir, addViolation, readText, loadCompiledManifest } = ctx;
   const ep00DistRel = 'dist/episodes/ep00-manifest.json';
   const ep00DocRel = 'docs/episodes/ep00-prologue.md';
 
-  const seasonBibleContent = readText('docs/SEASON-1-BIBLE.md');
+  const seasonDirExists = fs.existsSync(path.join(rootDir, 'docs/season-1'));
+  if (seasonDirExists && !fs.existsSync(path.join(rootDir, 'docs/season-1/README.md'))) {
+    addViolation(
+      GATE_NAME,
+      'Season Consequence Schema Docs',
+      'docs/season-1/README.md',
+      'Missing schema documentation docs/season-1/README.md',
+    );
+  }
+
+  let consequenceRegistry = null;
+  try {
+    consequenceRegistry = loadConsequenceRegistry(rootDir);
+  } catch (err) {
+    addViolation(
+      GATE_NAME,
+      'Season Consequence Matrix Schema',
+      'docs/season-1/consequences.yaml',
+      err instanceof Error ? err.message : String(err),
+    );
+  }
+
   const ep00DocContent = readText(ep00DocRel);
   const ep00Manifest = loadCompiledManifest(ep00DistRel);
 
@@ -44,13 +69,20 @@ export function runGate4(ctx) {
           `Flag "${flagId}" is missing a downstreamPayoff`,
         );
       }
-      const seasonRowRe = new RegExp(`\\|\\s*\`${flagId}\`\\s*\\|[^\\n]+\\|[^\\n]+\\|[^\\n]+\\|`);
-      if (!seasonRowRe.test(seasonBibleContent)) {
+      const consequenceEntry = consequenceRegistry?.entriesById.get(flagId);
+      if (consequenceRegistry && !consequenceEntry) {
         addViolation(
           GATE_NAME,
           'Season Consequence Matrix Parity',
-          'docs/SEASON-1-BIBLE.md',
-          `Flag "${flagId}" is missing from Season 1 Consequence Matrix table in docs/SEASON-1-BIBLE.md`,
+          'docs/season-1/consequences.yaml',
+          `Flag "${flagId}" is missing from Season 1 Consequence Matrix in docs/season-1/consequences.yaml`,
+        );
+      } else if (consequenceEntry && flagSpec.kind && consequenceEntry.kind !== flagSpec.kind) {
+        addViolation(
+          GATE_NAME,
+          'Season Consequence Matrix Kind Parity',
+          'docs/season-1/consequences.yaml',
+          `Flag "${flagId}" kind "${flagSpec.kind}" mismatches docs/season-1/consequences.yaml ("${consequenceEntry.kind}")`,
         );
       }
       const epDocRowRe = new RegExp(`\\|\\s*\`${flagId}\`\\s*\\|[^\\n]+\\|[^\\n]+\\|[^\\n]+\\|`);

@@ -246,6 +246,147 @@ describe('audit-gates runner, --gate filtering, and --json output', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('validates Season 1 Consequence Matrix YAML and zero-orphan flag parity in Gate 4', () => {
+    const tmpDir = createMinimalValidFixtureRoot();
+    try {
+      // Missing docs/season-1/consequences.yaml must fail Gate 4
+      const missingRes = runAuditGates({
+        rootDir: tmpDir,
+        gates: [4],
+        skipSiblingCheck: true,
+      });
+      assert.equal(missingRes.passed, false);
+      assert.ok(missingRes.violations.some((v) => v.rule === 'Season Consequence Matrix Schema'));
+
+      // Add consequences.yaml without docs/season-1/README.md -> catches missing schema README
+      const seasonDir = path.join(tmpDir, 'docs/season-1');
+      fs.mkdirSync(seasonDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(seasonDir, 'consequences.yaml'),
+        [
+          'id: consequences',
+          'season: season-1',
+          'entries:',
+          '  - id: flag_ep1_test',
+          '    kind: world_state_flag',
+          '    type: World State Flag',
+          '    sourceEpisode: ep01',
+          '    emittedIn: "Ep 1 (Test POI #1)"',
+          '    payoffEpisodes:',
+          '      - ep10',
+          '    downstreamPayoff: "Test payoff in Ep 10."',
+        ].join('\n'),
+        'utf8',
+      );
+      const noReadmeRes = runAuditGates({
+        rootDir: tmpDir,
+        gates: [4],
+        skipSiblingCheck: true,
+      });
+      assert.equal(noReadmeRes.passed, false);
+      assert.ok(noReadmeRes.violations.some((v) => v.rule === 'Season Consequence Schema Docs'));
+
+      fs.writeFileSync(path.join(seasonDir, 'README.md'), '# Consequence Registry\n', 'utf8');
+
+      // Write a compiled manifest fixture containing an orphan flag + kind mismatch + registered flag
+      fs.mkdirSync(path.join(tmpDir, 'dist/episodes'), { recursive: true });
+      const baseManifest = {
+        spatialEntities: {
+          units: ['sg2_mercer', 'sg2_sterling', 'sg2_hale', 'sg2_boone', 'npc_hammond', 'npc_fraiser'],
+          zones: [
+            'zone_sgc_elevator',
+            'zone_sgc_armory',
+            'zone_sgc_controlroom',
+            'zone_sgc_malpbay',
+            'zone_sgc_infirmary',
+            'zone_sgc_briefing',
+          ],
+          triggers: ['trig_ep00_observation_finale'],
+        },
+        worldStateFlags: {
+          flag_ep1_test: {
+            id: 'flag_ep1_test',
+            kind: 'world_state_flag',
+            downstreamPayoff: 'Test payoff in Ep 10.',
+          },
+          flag_ep1_orphan: {
+            id: 'flag_ep1_orphan',
+            kind: 'world_state_flag',
+            downstreamPayoff: 'Unregistered flag.',
+          },
+        },
+      };
+      fs.writeFileSync(
+        path.join(tmpDir, 'dist/episodes/ep00-manifest.json'),
+        JSON.stringify(baseManifest, null, 2),
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/episodes/ep00-prologue.md'),
+        [
+          '# Ep00',
+          '`sg2_mercer` `sg2_sterling` `sg2_hale` `sg2_boone` `npc_hammond` `npc_fraiser`',
+          '`zone_sgc_elevator` `zone_sgc_armory` `zone_sgc_controlroom` `zone_sgc_malpbay` `zone_sgc_infirmary` `zone_sgc_briefing`',
+          '`trig_ep00_observation_finale`',
+          '| `flag_ep1_test` | World State Flag | Ep 1 | Test payoff in Ep 10. |',
+          '| `flag_ep1_orphan` | World State Flag | Ep 1 | Unregistered flag. |',
+          '```mermaid',
+          'flowchart TD',
+          '  A --> B',
+          '```',
+        ].join('\n'),
+        'utf8',
+      );
+
+      const orphanRes = runAuditGates({
+        rootDir: tmpDir,
+        gates: [4],
+        skipSiblingCheck: true,
+      });
+      assert.equal(orphanRes.passed, false);
+      assert.deepEqual(
+        orphanRes.violations.map((v) => v.rule),
+        ['Season Consequence Matrix Parity'],
+      );
+
+      // Kind mismatch against consequences.yaml -> catches Season Consequence Matrix Kind Parity
+      delete baseManifest.worldStateFlags.flag_ep1_orphan;
+      baseManifest.worldStateFlags.flag_ep1_test.kind = 'sgc_research_unlock';
+      fs.writeFileSync(
+        path.join(tmpDir, 'dist/episodes/ep00-manifest.json'),
+        JSON.stringify(baseManifest, null, 2),
+        'utf8',
+      );
+      const kindMismatchRes = runAuditGates({
+        rootDir: tmpDir,
+        gates: [4],
+        skipSiblingCheck: true,
+      });
+      assert.equal(kindMismatchRes.passed, false);
+      assert.deepEqual(
+        kindMismatchRes.violations.map((v) => v.rule),
+        ['Season Consequence Matrix Kind Parity'],
+      );
+
+      // Restore matching kind -> Gate 4 passes via YAML without any markdown table in SEASON-1-BIBLE.md
+      baseManifest.worldStateFlags.flag_ep1_test.kind = 'world_state_flag';
+      fs.writeFileSync(
+        path.join(tmpDir, 'dist/episodes/ep00-manifest.json'),
+        JSON.stringify(baseManifest, null, 2),
+        'utf8',
+      );
+      const cleanGate4 = runAuditGates({
+        rootDir: tmpDir,
+        gates: [4],
+        skipSiblingCheck: true,
+      });
+      assert.equal(cleanGate4.passed, true);
+      assert.deepEqual(cleanGate4.violations, []);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('precommit Gate 1 subset checks', () => {
