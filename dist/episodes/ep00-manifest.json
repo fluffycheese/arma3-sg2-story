@@ -203,7 +203,7 @@
             "ttsCacheKey": "e56409d8b99357407ce3316b0abc3396b6ddf6190af3e46f5c5c398490c1d623",
             "audioEffect": "sgc_intercom",
             "backdropId": "backdrop_portrait_sgc_controlroom_idle",
-            "curatedAudioSha256": "86a7e0611d27f120c685b00d43d9dd727f818dcb91d29adacd4d3867b71fd8db"
+            "curatedAudioSha256": "e40b0878f51894fe90dd0385e3b4d02b52f03a047d37b4d2bb2625f6eac217da"
           },
           {
             "id": "ep00_l002",
@@ -214,7 +214,7 @@
             "ttsCacheKey": "a11c75707eac2089bb9fa714bc1fdd39aabca00087d43d7b9e20eee6948ceb75",
             "audioEffect": "sgc_intercom",
             "backdropId": "backdrop_portrait_sgc_controlroom_idle",
-            "curatedAudioSha256": "ccc83f88c94ba1ec5896bee1b8d5709ecde764b6539f8c64382e0ab559ed3507"
+            "curatedAudioSha256": "d9fa1a37590782ae3c9ad8020b9a2dcd4d52452bcc6ffe5d0087f53cf80df1cd"
           }
         ],
         "choices": [
@@ -326,7 +326,8 @@
             "speakerName": "Master Chief Mac Boone",
             "text": "Gold nibs won't stop a plasma bolt, Major, though I did tape two spare magazines inside his map satchel.",
             "toneInstruction": "Dry NCO gallows humor sliding a spare magazine onto the bench.",
-            "ttsCacheKey": "8b8a5b5bd7b3f4b5108fad58ad547755ca445586485c19f806ab90f0c8a1e2ae"
+            "ttsCacheKey": "8b8a5b5bd7b3f4b5108fad58ad547755ca445586485c19f806ab90f0c8a1e2ae",
+            "curatedAudioSha256": "6a961f9d3bb253415cca4c2f7152e87319635e72d0a2736b56096937205efbc6"
           }
         ],
         "choices": [
@@ -352,7 +353,8 @@
             "speakerName": "Master Chief Mac Boone",
             "text": "He stays two paces off my left shoulder until our carbines clear the ridge. Nobody drops a scholar on my watch.",
             "toneInstruction": "Steady, protective NCO resolve locking down the rifle rack.",
-            "ttsCacheKey": "87e7e5b9f4c612c38e4a2c332d5b4f3278025013a79e87b871b96d2024a29292"
+            "ttsCacheKey": "87e7e5b9f4c612c38e4a2c332d5b4f3278025013a79e87b871b96d2024a29292",
+            "curatedAudioSha256": "de4fa0fc629b8bc2be93aaa0231039abc444da9b0c549f961cb5efae79d8f92d"
           }
         ],
         "choices": [
@@ -378,7 +380,8 @@
             "speakerName": "Master Chief Mac Boone",
             "text": "Already pulled the brass paperweight out of his pack, Major. Wait until you see him try keeping up in tweed.",
             "toneInstruction": "Brisk, practical NCO brevity closing the armory checklist.",
-            "ttsCacheKey": "237de1c57c9e67e1fda4679a53080a058f34643e456e623c8fca91d4170e8805"
+            "ttsCacheKey": "237de1c57c9e67e1fda4679a53080a058f34643e456e623c8fca91d4170e8805",
+            "curatedAudioSha256": "dc336962d5242856484306fb762da94fb228425503978732a95b4f6abd07a1e3"
           }
         ],
         "choices": [
@@ -405,7 +408,7 @@
             "text": "Thirty-nine constellation glyphs on that dormant ring, Major, and every stroke matches Dr. Jackson's Abydos Cartouche rubbings.",
             "toneInstruction": "Animated scholarly fascination peering through the Control Room blast glass.",
             "ttsCacheKey": "bbd2cf6b7fcde11a84f68899a37a6de7fb5422af95f1d699ab683c61e661e232",
-            "curatedAudioSha256": "ed50be40eed31b218c10e2c884253caaa6e9f921c677cdc5e34c895627fd1910"
+            "curatedAudioSha256": "508c4375ed5079507148a8a37c712d6ba040489c55e86cc6cfb98df2fb20c5f5"
           },
           {
             "id": "ep00_l014",
@@ -489,7 +492,8 @@
             "speakerName": "Dr. Jules Sterling",
             "text": "I wouldn't ruin an ancient stone tablet with ink, Major. That's why I packed archival graphite pencils inside my vest.",
             "toneInstruction": "Quick, defensive-playful archaeologist banter with a boyish grin.",
-            "ttsCacheKey": "f94384a627fd5749b38d68e23d58e69bf3475ca9d896b03c564864ef39e50f77"
+            "ttsCacheKey": "f94384a627fd5749b38d68e23d58e69bf3475ca9d896b03c564864ef39e50f77",
+            "curatedAudioSha256": "bf99b814e816600f6643ac22c5f94502e16a633f2eb18411d74256618900c409"
           }
         ],
         "choices": [
@@ -515,7 +519,8 @@
             "speakerName": "Dr. Jules Sterling",
             "text": "Simon's brilliant once you get past the stern glare. Half the margin equations on that Cartouche only clicked because he checked my math.",
             "toneInstruction": "Warm, enthusiastic collegial energy glancing toward the Gate floor.",
-            "ttsCacheKey": "f965ae1784ad436cb759929498433c1c9fd6004d8c0a3810d7f61189ad9a1d15"
+            "ttsCacheKey": "f965ae1784ad436cb759929498433c1c9fd6004d8c0a3810d7f61189ad9a1d15",
+            "curatedAudioSha256": "22cdcb803070524495fc0103d3d2a901522c380762927610328fea315b9e8d3a"
           }
         ],
         "choices": [
@@ -541,7 +546,8 @@
             "speakerName": "Dr. Jules Sterling",
             "text": "I've already sketched all thirty-nine constellation symbols twice, Major, and my spare fountain pen is tucked right behind my radio.",
             "toneInstruction": "Eager, fast-talking academic readiness tapping his vest pocket.",
-            "ttsCacheKey": "7ded28a852493a2f0b89745ba99cc306c2278998f1b2e4963ccac7a0e51d5ec6"
+            "ttsCacheKey": "7ded28a852493a2f0b89745ba99cc306c2278998f1b2e4963ccac7a0e51d5ec6",
+            "curatedAudioSha256": "272f60e164359acdc5e1520d77cde8a048084ceed2da873c1e9f17e67e01ed3f"
           }
         ],
         "choices": [
@@ -644,7 +650,8 @@
             "speakerName": "Capt. Simon Hale",
             "text": "That six-wheeled chassis is forty-two inches wide, Major. Dr. Fraiser's clinic doorframe clears thirty-six inches, so I couldn't fit it inside anyway.",
             "toneInstruction": "Flat, literal analytical clarification checking the rover track width without blinking.",
-            "ttsCacheKey": "f27728dcd880f660ef6d2c2bb26e409db45b71b362de876a7a72368e329c99d4"
+            "ttsCacheKey": "f27728dcd880f660ef6d2c2bb26e409db45b71b362de876a7a72368e329c99d4",
+            "curatedAudioSha256": "c1efaff2547c2ef95c548f6173665642453d5b643622ee88dc296ca7ffe508a5"
           }
         ],
         "choices": [
@@ -670,7 +677,8 @@
             "speakerName": "Capt. Simon Hale",
             "text": "Sloppy math breaks hardware on alien terrain, Major. Jules respects clean numbers too, which makes this squad easier to tolerate.",
             "toneInstruction": "Clipped, matter-of-fact candor with a brief nod of dry respect.",
-            "ttsCacheKey": "824351218de44100988024df68a56cd55d884c14a58dfb2d41cbcc994c537c3b"
+            "ttsCacheKey": "824351218de44100988024df68a56cd55d884c14a58dfb2d41cbcc994c537c3b",
+            "curatedAudioSha256": "4f59ede9ad31ac8aebd2f76ecc1dfa6bff99d35b1638812d0c23dfe3d9756bbc"
           }
         ],
         "choices": [
@@ -696,7 +704,8 @@
             "speakerName": "Capt. Simon Hale",
             "text": "Mounting bolts are torqued to spec and all four GDO codes match the mainframe. I'll meet you upstairs in eighty-eight seconds.",
             "toneInstruction": "Rapid, precise engineering sign-off snapping the diagnostic case shut.",
-            "ttsCacheKey": "1a4321336d8ea32d378291449e17e7ba57109bed2104e5227d8f2f48b532f973"
+            "ttsCacheKey": "1a4321336d8ea32d378291449e17e7ba57109bed2104e5227d8f2f48b532f973",
+            "curatedAudioSha256": "c671ea9d82948eb1ac8703bdcd8ac0e59793d58591efa976bd990120a7d03b2f"
           }
         ],
         "choices": [
@@ -1033,7 +1042,7 @@
             "text": "Take your seats, commanders. Under the Presidential directive, nine four-person SG teams stand active on our roster today.",
             "toneInstruction": "Measured institutional authority addressing the packed Briefing Room table.",
             "ttsCacheKey": "5276b8a5b947cbd261323bb928aae05fc2be6f7ce2def388495428d6cc8e4aa3",
-            "curatedAudioSha256": "4e1ff25b5330c2434693dae760198ccb253fb031840fdc62a998b2cd1588d719"
+            "curatedAudioSha256": "d613a11c9948988b0c81944d16ab238d2dca8284f0c788dc9d506016f2542b54"
           },
           {
             "id": "ep00_l044",
@@ -1042,7 +1051,7 @@
             "text": "SG-1 is off-world. Before I assign initial deployments, SG-2's specialists will brief our shared operational baseline.",
             "toneInstruction": "Crisp, purposeful briefing cadence.",
             "ttsCacheKey": "a7e5f70647790f710205ba7a7534343500fb105ace9a12063fb85610d87bb312",
-            "curatedAudioSha256": "ab1232f1832774b0147bfcb846bcf7cde8c098b139f500fc1e7cc7d41bc11b39"
+            "curatedAudioSha256": "386b93b6e52b8fd903e63339cbf8586c795fdc4c17fe926b0c74bbd24c94d843"
           }
         ],
         "choices": [
@@ -1069,7 +1078,7 @@
             "text": "Select any topic around the table, commanders, or signal when your units are ready for deployment orders.",
             "toneInstruction": "Firm, hospitable seminar moderation.",
             "ttsCacheKey": "7d0b0370ec34a26603dfbfa595af00d14fa5ac10e6556bd32b2fbb5740b72d97",
-            "curatedAudioSha256": "0b2d169eb9e34e78a9fe7cdbfd1db41cb7370423d9a1b89076381fbf61fdbfe4"
+            "curatedAudioSha256": "e405255898950f145a1f07739186e7ac0948be3e969da9b14544b0502a77a7f8"
           }
         ],
         "choices": [
@@ -1151,7 +1160,8 @@
             "speakerName": "Master Chief Mac Boone",
             "text": "Ma'tok staffs blast craters for terror, not aim, while Jaffa stun grenades blind whole rooms. Scale armor cracks under carbine bursts.",
             "toneInstruction": "Brisk, no-nonsense tactical doctrine briefing.",
-            "ttsCacheKey": "13b02c652ed3fbfbcf18f8dfb922afe2b9655ad0544f6656a356f718a7d06e63"
+            "ttsCacheKey": "13b02c652ed3fbfbcf18f8dfb922afe2b9655ad0544f6656a356f718a7d06e63",
+            "curatedAudioSha256": "d5e24e7b464a0e7c98121caddcc567d903ed8e38a2a0f4da1dab99c6dc4895a1"
           },
           {
             "id": "ep00_l049",
@@ -1187,7 +1197,7 @@
             "text": "System Lords are parasitic snakes ruling scattered human worlds as living gods. Ra fell above Abydos last year.",
             "toneInstruction": "Crisp, articulate academic overview.",
             "ttsCacheKey": "1e6b8dc36834ea041f19b13b16887d1082b36e84aad8980ca8a5c3133a71514e",
-            "curatedAudioSha256": "0c5271666eb1e9874e40fbc111d0e9df70f5c9b94daf23cc1f2da674388041f1"
+            "curatedAudioSha256": "81d326f9ab232e158bdbebf6d4dbde88fe9ca7855c6ec9fe59d02aa1fcf6ff26"
           },
           {
             "id": "ep00_l051",
@@ -1224,7 +1234,7 @@
             "toneInstruction": "Quiet, solemn command gravity honoring a fallen officer.",
             "ttsCacheKey": "18b47e89019532da57b9b51e7761782c85acd03926224f516bc2d986a1737cab",
             "pacingMode": "reflective",
-            "curatedAudioSha256": "c924c4633ed862ae1f95e20b1ec47b46877251c60bcd589dab5bdcc60b3ac263"
+            "curatedAudioSha256": "97be7165e652c155cbf8e452a86d3325f55e4354af4db3de10420884fdce4799"
           },
           {
             "id": "ep00_l053",
@@ -1233,7 +1243,7 @@
             "text": "That is why our Iris stays sealed and Dr. Fraiser's quarantine orders hold absolute force across every team.",
             "toneInstruction": "Firm, non-negotiable institutional rule.",
             "ttsCacheKey": "a0fcbc6ed874003271650cdd248d636d8b0ca749d0765447ee02ed73ef59b86b",
-            "curatedAudioSha256": "934cfb9d4dec23b85108d07e1778809808d1eb5d404830ed9dd70d4ff1af0c88"
+            "curatedAudioSha256": "e4b7ec1d6bc98ce73d1973669d345d98b45c045ec81cf58038cdf1bb105eaef8"
           }
         ],
         "choices": [
@@ -1260,7 +1270,7 @@
             "text": "SG-1's scouting reports list Abydos under friendly local stewardship. Routine off-world orientation begins there, and SG-2 deploys first.",
             "toneInstruction": "Decisive, encouraging command dispatch.",
             "ttsCacheKey": "d138b09e6b8804c3a3a5da1a0e583517c9b5c0f0f9bdd93d24a83f2ce212b6cb",
-            "curatedAudioSha256": "34f83b353989ac0ca7c6b66a3f0962a71c02f0cffdc7b508be89db79cf758d57"
+            "curatedAudioSha256": "ccd805d1b2cef3b92314ccc321e54789d4348b6ef164af3418e48ade752809e5"
           }
         ],
         "choices": [
@@ -1314,7 +1324,7 @@
             "text": "Team leaders, dismissed. Major Mercer, hold up a minute while the rest of SG-2 clears the stairwell.",
             "toneInstruction": "Measured authority clearing the Briefing Room.",
             "ttsCacheKey": "64058bb0bdaa9e44e52341fa648fbf357e6b84de671cb335d3d853f55e140099",
-            "curatedAudioSha256": "d496a307c841486e0d778b623613c5560fcc93c73ed06361752bf67b4b319217"
+            "curatedAudioSha256": "cced8a71947805308f4d170441c5cfb7e55fff4b27690761c13d196cc7796c3a"
           },
           {
             "id": "ep00_l057",
@@ -1323,7 +1333,7 @@
             "text": "After we lost Kawalsky, I disbanded his SG-2 and pulled your red-flagged Khafji file from base security.",
             "toneInstruction": "Direct, candid private appraisal.",
             "ttsCacheKey": "a95c05d581544e7b2fa0c8ed2761b1665a2afa8fc20e6685449a508a93cf8792",
-            "curatedAudioSha256": "8cd9b0a897e0a4392e11f8b0523e64a19454b0d1dfd1a743433613536724d63a"
+            "curatedAudioSha256": "fb54f12aef398c1f5b94557d7ffd5112603478b98f2d352e490f392389884ba4"
           },
           {
             "id": "ep00_l058",
@@ -1333,7 +1343,7 @@
             "toneInstruction": "Quiet fatherly gravity emphasizing why Mercer was chosen.",
             "ttsCacheKey": "8dfd402aeb76e3845423046cdc6dee99d26d5c76da22ba51b0213cdfc5942ac7",
             "pacingMode": "reflective",
-            "curatedAudioSha256": "2c5264d54e242890cab599f5904be7daaa13e803835ed387253c7b52ddba1dc0"
+            "curatedAudioSha256": "96c2818c600e79a2e4bc184a01c9b7c18f894371875d20dad37172ff98e365d7"
           },
           {
             "id": "ep00_l059",
@@ -1342,7 +1352,7 @@
             "text": "Pentagon oversight keeps a tight lens on this room, yet Fraiser signed your squad green. Don't waste it.",
             "toneInstruction": "Exacting institutional candor.",
             "ttsCacheKey": "5a139834588a9354b04bf813dfc5199fe4e6d228bea263d68db57a4fa62c988e",
-            "curatedAudioSha256": "31f5d315e3f3cf9ee0c01a5bd6f3cd7e139113cf8731d23836cb92111fb08f66"
+            "curatedAudioSha256": "1cbe582c3951e82c55f880a6ec77cb14c6dbbf3e4cf46bbd456429d1cc6a87c5"
           }
         ],
         "choices": [
@@ -1436,7 +1446,8 @@
             "speakerName": "Maj. Gen. Hammond",
             "text": "I figured you'd had enough concrete hallways for one tour, Major. Just promise me you'll keep your humor when things get strange.",
             "toneInstruction": "Gentle, soft-spoken East Texas warmth with an unforced quiet smile.",
-            "ttsCacheKey": "45e1bf206db4c7afc51d9185571ce035d198dc2892cf285c4b8dc328c412e728"
+            "ttsCacheKey": "45e1bf206db4c7afc51d9185571ce035d198dc2892cf285c4b8dc328c412e728",
+            "curatedAudioSha256": "387440ab46a87f181c9aece7c099a0697c000b91277c4477f2aa89533ae7d963"
           }
         ],
         "choices": [
@@ -1462,7 +1473,8 @@
             "speakerName": "Maj. Gen. Hammond",
             "text": "That creed is exactly why your name went on SG-2's orders, Cal. Bring every last one of your people home safe.",
             "toneInstruction": "Warm, quiet grandfatherly sincerity looking out over the Gate Room.",
-            "ttsCacheKey": "8eac017603023c08f3fcfdb7fa8445f2341d1714c330835df5ecfc1f7b88512a"
+            "ttsCacheKey": "8eac017603023c08f3fcfdb7fa8445f2341d1714c330835df5ecfc1f7b88512a",
+            "curatedAudioSha256": "ff249d2fd60cfece3bed65e71417c8e32ceab1679a0e30ca99ad2003ed75900c"
           }
         ],
         "choices": [
@@ -1488,7 +1500,8 @@
             "speakerName": "Maj. Gen. Hammond",
             "text": "Glad to hear it, Major. Grab a good night's sleep upstairs, because tomorrow morning that Gate opens for SG-2.",
             "toneInstruction": "Calm, encouraging desk warmth as the chevrons lock below.",
-            "ttsCacheKey": "cde6c98316c03165b15f33cff05d340fadc2d5cb6ba358002a8e4afa26316ed5"
+            "ttsCacheKey": "cde6c98316c03165b15f33cff05d340fadc2d5cb6ba358002a8e4afa26316ed5",
+            "curatedAudioSha256": "25f993452876f7d861871fad7260706e4775d33ed63276836489e110f50a4edd"
           }
         ],
         "choices": [
@@ -1798,13 +1811,13 @@
       "mimeType": "video/mp4"
     },
     "voice_ep00_l001": {
-      "sha256": "86a7e0611d27f120c685b00d43d9dd727f818dcb91d29adacd4d3867b71fd8db",
+      "sha256": "e40b0878f51894fe90dd0385e3b4d02b52f03a047d37b4d2bb2625f6eac217da",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l001.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l002": {
-      "sha256": "ccc83f88c94ba1ec5896bee1b8d5709ecde764b6539f8c64382e0ab559ed3507",
+      "sha256": "d9fa1a37590782ae3c9ad8020b9a2dcd4d52452bcc6ffe5d0087f53cf80df1cd",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l002.wav",
       "mimeType": "audio/wav"
@@ -1834,7 +1847,7 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l013": {
-      "sha256": "ed50be40eed31b218c10e2c884253caaa6e9f921c677cdc5e34c895627fd1910",
+      "sha256": "508c4375ed5079507148a8a37c712d6ba040489c55e86cc6cfb98df2fb20c5f5",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l013.wav",
       "mimeType": "audio/wav"
@@ -1954,19 +1967,19 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l043": {
-      "sha256": "4e1ff25b5330c2434693dae760198ccb253fb031840fdc62a998b2cd1588d719",
+      "sha256": "d613a11c9948988b0c81944d16ab238d2dca8284f0c788dc9d506016f2542b54",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l043.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l044": {
-      "sha256": "ab1232f1832774b0147bfcb846bcf7cde8c098b139f500fc1e7cc7d41bc11b39",
+      "sha256": "386b93b6e52b8fd903e63339cbf8586c795fdc4c17fe926b0c74bbd24c94d843",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l044.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l045": {
-      "sha256": "0b2d169eb9e34e78a9fe7cdbfd1db41cb7370423d9a1b89076381fbf61fdbfe4",
+      "sha256": "e405255898950f145a1f07739186e7ac0948be3e969da9b14544b0502a77a7f8",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l045.wav",
       "mimeType": "audio/wav"
@@ -1983,6 +1996,12 @@
       "r2Key": "voice/ep00/ep00_l047.wav",
       "mimeType": "audio/wav"
     },
+    "voice_ep00_l048": {
+      "sha256": "d5e24e7b464a0e7c98121caddcc567d903ed8e38a2a0f4da1dab99c6dc4895a1",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l048.wav",
+      "mimeType": "audio/wav"
+    },
     "voice_ep00_l049": {
       "sha256": "e79151d82dddd632c0f6d81910e352bfc95d8353eebe6b40fc9d13adcb403aef",
       "kind": "voice_audio",
@@ -1990,7 +2009,7 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l050": {
-      "sha256": "0c5271666eb1e9874e40fbc111d0e9df70f5c9b94daf23cc1f2da674388041f1",
+      "sha256": "81d326f9ab232e158bdbebf6d4dbde88fe9ca7855c6ec9fe59d02aa1fcf6ff26",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l050.wav",
       "mimeType": "audio/wav"
@@ -2002,19 +2021,19 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l052": {
-      "sha256": "c924c4633ed862ae1f95e20b1ec47b46877251c60bcd589dab5bdcc60b3ac263",
+      "sha256": "97be7165e652c155cbf8e452a86d3325f55e4354af4db3de10420884fdce4799",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l052.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l053": {
-      "sha256": "934cfb9d4dec23b85108d07e1778809808d1eb5d404830ed9dd70d4ff1af0c88",
+      "sha256": "e4b7ec1d6bc98ce73d1973669d345d98b45c045ec81cf58038cdf1bb105eaef8",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l053.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l054": {
-      "sha256": "34f83b353989ac0ca7c6b66a3f0962a71c02f0cffdc7b508be89db79cf758d57",
+      "sha256": "ccd805d1b2cef3b92314ccc321e54789d4348b6ef164af3418e48ade752809e5",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l054.wav",
       "mimeType": "audio/wav"
@@ -2026,25 +2045,25 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l056": {
-      "sha256": "d496a307c841486e0d778b623613c5560fcc93c73ed06361752bf67b4b319217",
+      "sha256": "cced8a71947805308f4d170441c5cfb7e55fff4b27690761c13d196cc7796c3a",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l056.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l057": {
-      "sha256": "8cd9b0a897e0a4392e11f8b0523e64a19454b0d1dfd1a743433613536724d63a",
+      "sha256": "fb54f12aef398c1f5b94557d7ffd5112603478b98f2d352e490f392389884ba4",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l057.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l058": {
-      "sha256": "2c5264d54e242890cab599f5904be7daaa13e803835ed387253c7b52ddba1dc0",
+      "sha256": "96c2818c600e79a2e4bc184a01c9b7c18f894371875d20dad37172ff98e365d7",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l058.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l059": {
-      "sha256": "31f5d315e3f3cf9ee0c01a5bd6f3cd7e139113cf8731d23836cb92111fb08f66",
+      "sha256": "1cbe582c3951e82c55f880a6ec77cb14c6dbbf3e4cf46bbd456429d1cc6a87c5",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l059.wav",
       "mimeType": "audio/wav"
@@ -2065,6 +2084,78 @@
       "sha256": "60db56e834c6de17ca102e472018239b3ece60cc836eb723849b2c86d8106a8f",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l062.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l063": {
+      "sha256": "6a961f9d3bb253415cca4c2f7152e87319635e72d0a2736b56096937205efbc6",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l063.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l064": {
+      "sha256": "de4fa0fc629b8bc2be93aaa0231039abc444da9b0c549f961cb5efae79d8f92d",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l064.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l065": {
+      "sha256": "dc336962d5242856484306fb762da94fb228425503978732a95b4f6abd07a1e3",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l065.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l066": {
+      "sha256": "bf99b814e816600f6643ac22c5f94502e16a633f2eb18411d74256618900c409",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l066.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l067": {
+      "sha256": "22cdcb803070524495fc0103d3d2a901522c380762927610328fea315b9e8d3a",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l067.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l068": {
+      "sha256": "272f60e164359acdc5e1520d77cde8a048084ceed2da873c1e9f17e67e01ed3f",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l068.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l069": {
+      "sha256": "c1efaff2547c2ef95c548f6173665642453d5b643622ee88dc296ca7ffe508a5",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l069.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l070": {
+      "sha256": "4f59ede9ad31ac8aebd2f76ecc1dfa6bff99d35b1638812d0c23dfe3d9756bbc",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l070.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l071": {
+      "sha256": "c671ea9d82948eb1ac8703bdcd8ac0e59793d58591efa976bd990120a7d03b2f",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l071.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l072": {
+      "sha256": "387440ab46a87f181c9aece7c099a0697c000b91277c4477f2aa89533ae7d963",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l072.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l073": {
+      "sha256": "ff249d2fd60cfece3bed65e71417c8e32ceab1679a0e30ca99ad2003ed75900c",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l073.wav",
+      "mimeType": "audio/wav"
+    },
+    "voice_ep00_l074": {
+      "sha256": "25f993452876f7d861871fad7260706e4775d33ed63276836489e110f50a4edd",
+      "kind": "voice_audio",
+      "r2Key": "voice/ep00/ep00_l074.wav",
       "mimeType": "audio/wav"
     }
   }
