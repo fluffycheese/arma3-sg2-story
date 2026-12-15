@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { assertLiveRenderConfirmed, estimateArtRenderCost } from './live-guardrail.ts';
 import {
   computeSha256,
   DEFAULT_VAULT_DIR,
@@ -57,6 +58,7 @@ export interface RenderArtAssetOptions {
   background?: string;
   outputFormat?: string;
   live?: boolean;
+  confirm?: boolean;
   rootDir?: string;
   vaultDir?: string;
   env?: Record<string, string | undefined>;
@@ -106,6 +108,7 @@ export interface ParsedRenderCliArgs {
   background: string;
   outputFormat: string;
   live: boolean;
+  confirm?: boolean;
   help: boolean;
 }
 
@@ -393,6 +396,21 @@ export async function renderArtAsset(
     };
   }
 
+  if (options.confirm === false) {
+    assertLiveRenderConfirmed({
+      tool: 'art:render',
+      confirm: false,
+      env: options.env ?? process.env,
+      estimate: estimateArtRenderCost({
+        model: config.model,
+        size,
+        quality,
+        refCount: refPaths.length,
+        promptChars: options.prompt.length,
+      }),
+    });
+  }
+
   const apiKey = config.apiKey;
   if (!apiKey) {
     throw new Error('Missing OPENAI_API_KEY in .env or environment for --live rendering');
@@ -481,6 +499,7 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
   let outputFormat = 'png';
   let live = false;
   let sawDryRun = false;
+  let confirm = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -518,6 +537,8 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
       live = true;
     } else if (arg === '--dry-run') {
       sawDryRun = true;
+    } else if (arg === '--confirm') {
+      confirm = true;
     } else {
       throw new Error(`Unknown art:render argument "${arg}"`);
     }
@@ -550,6 +571,7 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
     background,
     outputFormat,
     live,
+    ...(confirm ? { confirm: true } : {}),
     help,
   };
 }
@@ -571,43 +593,71 @@ function printRenderHelp(): void {
       `  --background <mode>     ${VALID_IMAGE_BACKGROUNDS.join(' | ')} (default: transparent)`,
       `  --format <ext>          ${VALID_IMAGE_FORMATS.join(' | ')} (default: png)`,
       '  --dry-run               Preview request without API call or file write (default)',
-      '  --live                  Call OpenAI Images API and write file (requires confirmation)',
+      '  --live                  Call OpenAI Images API and write file (requires --confirm or SG2_ALLOW_LIVE=1)',
+      '  --confirm               Explicitly authorize --live paid API execution',
       '  --help, -h              Show this help message',
     ].join('\n'),
   );
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  (async () => {
-    const parsed = parseRenderCliArgs(process.argv.slice(2));
-    if (parsed.help) {
-      printRenderHelp();
-      return;
-    }
+export async function runArtRenderCli(
+  argv: string[],
+  env: Record<string, string | undefined> = process.env,
+): Promise<void> {
+  const parsed = parseRenderCliArgs(argv);
+  if (parsed.help) {
+    printRenderHelp();
+    return;
+  }
 
-    const promptText = parsed.promptFile
-      ? fs.readFileSync(path.resolve(parsed.promptFile), 'utf8')
-      : parsed.prompt ?? '';
+  const promptText = parsed.promptFile
+    ? fs.readFileSync(path.resolve(parsed.promptFile), 'utf8')
+    : parsed.prompt ?? '';
 
-    const result = await renderArtAsset({
-      prompt: promptText,
-      outName: parsed.outName,
-      refPaths: parsed.refPaths,
-      model: parsed.model,
-      size: parsed.size,
-      quality: parsed.quality,
-      background: parsed.background,
-      outputFormat: parsed.outputFormat,
-      live: parsed.live,
+  const baseOptions: RenderArtAssetOptions = {
+    prompt: promptText,
+    outName: parsed.outName,
+    refPaths: parsed.refPaths,
+    model: parsed.model,
+    size: parsed.size,
+    quality: parsed.quality,
+    background: parsed.background,
+    outputFormat: parsed.outputFormat,
+    env,
+  };
+
+  if (parsed.live) {
+    const dryPreview = await renderArtAsset({ ...baseOptions, live: false });
+    assertLiveRenderConfirmed({
+      tool: 'art:render',
+      confirm: parsed.confirm,
+      env,
+      estimate: estimateArtRenderCost({
+        model: dryPreview.model,
+        size: dryPreview.size,
+        quality: dryPreview.quality,
+        refCount: dryPreview.refPaths.length,
+        promptChars: dryPreview.promptChars,
+      }),
     });
+  }
 
-    if (result.mode === 'dry-run') {
-      console.log('[art:render] DRY-RUN (no API call, no file written)');
-    } else {
-      console.log(`[art:render] LIVE -> ${result.outputPath}`);
-    }
-    console.log(JSON.stringify(result, null, 2));
-  })().catch((err) => {
+  const result = await renderArtAsset({
+    ...baseOptions,
+    live: parsed.live,
+    ...(parsed.confirm !== undefined ? { confirm: parsed.confirm } : {}),
+  });
+
+  if (result.mode === 'dry-run') {
+    console.log('[art:render] DRY-RUN (no API call, no file written)');
+  } else {
+    console.log(`[art:render] LIVE -> ${result.outputPath}`);
+  }
+  console.log(JSON.stringify(result, null, 2));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  runArtRenderCli(process.argv.slice(2)).catch((err) => {
     const message = err instanceof Error ? err.message : String(err);
     console.error(`[art:render] ERROR: ${message}`);
     process.exit(1);

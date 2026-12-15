@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { assertLiveRenderConfirmed, estimateMusicRenderCost } from './live-guardrail.ts';
 import { resolveDraftOutputPath } from './render-art.ts';
 import { computeSha256, DEFAULT_VAULT_DIR, loadRepoEnv } from './vault.ts';
 
@@ -191,6 +192,7 @@ export interface RenderMusicAssetOptions {
   forceInstrumental?: boolean;
   respectSectionsDurations?: boolean;
   live?: boolean;
+  confirm?: boolean;
   rootDir?: string;
   vaultDir?: string;
   env?: Record<string, string | undefined>;
@@ -256,6 +258,7 @@ export interface ParsedMusicRenderCliArgs {
   forceInstrumental?: boolean;
   respectSectionsDurations?: boolean;
   live: boolean;
+  confirm?: boolean;
   help: boolean;
 }
 
@@ -1610,6 +1613,27 @@ export async function renderMusicAsset(
     refPaths,
   };
 
+  if (live && options.confirm === false) {
+    const dryCtx: RenderProviderContext = { ...ctx, live: false };
+    const dryPreview =
+      provider === 'elevenlabs'
+        ? await renderElevenLabsMusicAsset(options, dryCtx)
+        : await renderOpenRouterMusicAsset(options, dryCtx);
+    assertLiveRenderConfirmed({
+      tool: 'music:render',
+      confirm: false,
+      env: options.env ?? process.env,
+      estimate: estimateMusicRenderCost({
+        provider: dryPreview.provider,
+        model: dryPreview.model,
+        tier: dryPreview.tier,
+        promptChars: dryPreview.promptChars,
+        durationMs: dryPreview.totalDurationMs ?? dryPreview.lengthMs,
+        sectionCount: dryPreview.sectionCount,
+      }),
+    });
+  }
+
   if (provider === 'elevenlabs') {
     return renderElevenLabsMusicAsset(options, ctx);
   }
@@ -1644,6 +1668,7 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
   let sawNoRespectSectionsDurations = false;
   let live = false;
   let sawDryRun = false;
+  let confirm = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -1725,6 +1750,8 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
       live = true;
     } else if (arg === '--dry-run') {
       sawDryRun = true;
+    } else if (arg === '--confirm') {
+      confirm = true;
     } else {
       throw new Error(`Unknown music:render argument "${arg}"`);
     }
@@ -1821,6 +1848,7 @@ export function parseMusicRenderCliArgs(argv: string[]): ParsedMusicRenderCliArg
     ...(forceInstrumental !== undefined ? { forceInstrumental } : {}),
     ...(respectSectionsDurations !== undefined ? { respectSectionsDurations } : {}),
     live,
+    ...(confirm ? { confirm: true } : {}),
     help,
   };
 }
@@ -1849,10 +1877,72 @@ function printMusicRenderHelp(): void {
       '  --respect-sections-durations    Preserve exact section durations in elevenlabs plan mode (default)',
       '  --no-respect-sections-durations Allow ElevenLabs flexibility around section durations',
       '  --dry-run                       Preview request without API call or file write (default)',
-      '  --live                          Call provider API and write file (requires confirmation)',
+      '  --live                          Call provider API and write file (requires --confirm or SG2_ALLOW_LIVE=1)',
+      '  --confirm                       Explicitly authorize --live paid API execution',
       '  --help, -h                      Show this help message',
     ].join('\n'),
   );
+}
+
+export async function runMusicRenderCli(
+  argv: string[],
+  env: Record<string, string | undefined> = process.env,
+): Promise<void> {
+  const parsed = parseMusicRenderCliArgs(argv);
+  if (parsed.help) {
+    printMusicRenderHelp();
+    return;
+  }
+
+  const promptText = parsed.promptFile
+    ? fs.readFileSync(path.resolve(parsed.promptFile), 'utf8')
+    : parsed.prompt;
+
+  const baseOptions: RenderMusicAssetOptions = {
+    provider: parsed.provider,
+    prompt: promptText,
+    planFile: parsed.planFile,
+    outName: parsed.outName,
+    tier: parsed.tier,
+    model: parsed.model,
+    refPaths: parsed.refPaths,
+    seed: parsed.seed,
+    lengthMs: parsed.lengthMs,
+    outputFormat: parsed.outputFormat,
+    forceInstrumental: parsed.forceInstrumental,
+    respectSectionsDurations: parsed.respectSectionsDurations,
+    env,
+  };
+
+  if (parsed.live) {
+    const dryPreview = await renderMusicAsset({ ...baseOptions, live: false });
+    assertLiveRenderConfirmed({
+      tool: 'music:render',
+      confirm: parsed.confirm,
+      env,
+      estimate: estimateMusicRenderCost({
+        provider: dryPreview.provider,
+        model: dryPreview.model,
+        tier: dryPreview.tier,
+        promptChars: dryPreview.promptChars,
+        durationMs: dryPreview.totalDurationMs ?? dryPreview.lengthMs,
+        sectionCount: dryPreview.sectionCount,
+      }),
+    });
+  }
+
+  const result = await renderMusicAsset({
+    ...baseOptions,
+    live: parsed.live,
+    ...(parsed.confirm !== undefined ? { confirm: parsed.confirm } : {}),
+  });
+
+  if (result.mode === 'dry-run') {
+    console.log('[music:render] DRY-RUN (no API call, no file written)');
+  } else {
+    console.log(`[music:render] LIVE -> ${result.outputPath}`);
+  }
+  console.log(JSON.stringify(result, null, 2));
 }
 
 const isMainEntry =
@@ -1860,40 +1950,7 @@ const isMainEntry =
   import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href;
 
 if (isMainEntry) {
-  (async () => {
-    const parsed = parseMusicRenderCliArgs(process.argv.slice(2));
-    if (parsed.help) {
-      printMusicRenderHelp();
-      return;
-    }
-
-    const promptText = parsed.promptFile
-      ? fs.readFileSync(path.resolve(parsed.promptFile), 'utf8')
-      : parsed.prompt;
-
-    const result = await renderMusicAsset({
-      provider: parsed.provider,
-      prompt: promptText,
-      planFile: parsed.planFile,
-      outName: parsed.outName,
-      tier: parsed.tier,
-      model: parsed.model,
-      refPaths: parsed.refPaths,
-      seed: parsed.seed,
-      lengthMs: parsed.lengthMs,
-      outputFormat: parsed.outputFormat,
-      forceInstrumental: parsed.forceInstrumental,
-      respectSectionsDurations: parsed.respectSectionsDurations,
-      live: parsed.live,
-    });
-
-    if (result.mode === 'dry-run') {
-      console.log('[music:render] DRY-RUN (no API call, no file written)');
-    } else {
-      console.log(`[music:render] LIVE -> ${result.outputPath}`);
-    }
-    console.log(JSON.stringify(result, null, 2));
-  })().catch((err) => {
+  runMusicRenderCli(process.argv.slice(2)).catch((err) => {
     const message = err instanceof Error ? err.message : String(err);
     console.error(`[music:render] ERROR: ${message}`);
     process.exit(1);
