@@ -40,43 +40,44 @@ describe('validateEpisodeManifest prologue_cold_open and inquiry_hub validation'
 
   it('requires at least 2 outgoing choices on inquiry_hub nodes and handles cyclic topic loops during BFS reachability', () => {
     const hubManifest = cloneEp00Manifest();
-    // ep00PrologueManifest already exercises multi-node inquiry_hub loops across Armory, Control Room, MALP Bay, Infirmary, and Briefing Room.
+    // ep00PrologueManifest exercises multi-node inquiry_hub loops across Infirmary and Briefing Room.
     assert.deepEqual(validateEpisodeManifest(hubManifest), []);
 
     // Also verify a self-looping inquiry_hub passes BFS reachability cleanly.
     const selfLoopManifest = cloneEp00Manifest();
-    selfLoopManifest.dialogueGraph.nodes.ep00_armory_hub.choices.unshift({
+    selfLoopManifest.dialogueGraph.nodes.ep00_infirmary_hub.choices.unshift({
       id: 'ep00_c_self_loop',
-      label: 'Re-read Armory briefing',
-      nextNodeId: 'ep00_armory_hub',
+      label: 'Re-read Infirmary folders',
+      nextNodeId: 'ep00_infirmary_hub',
     });
     assert.deepEqual(validateEpisodeManifest(selfLoopManifest), []);
 
     // Reject an inquiry_hub with only 1 outgoing choice (missing optional topic + advance separation).
     const singleChoiceHub = cloneEp00Manifest();
-    singleChoiceHub.dialogueGraph.nodes.ep00_armory_hub.choices = [
+    singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_hub.choices = [
       {
-        id: 'ep00_c_armory_only_exit',
+        id: 'ep00_c_inf_only_exit',
         label: 'Proceed',
-        nextNodeId: 'ep00_controlroom_sterling',
+        nextNodeId: 'ep00_infirmary_defense',
       },
     ];
     // Trim orphaned topic nodes so only the inquiry_hub single-choice error fires.
-    delete singleChoiceHub.dialogueGraph.nodes.ep00_armory_topic_jaffa;
-    delete singleChoiceHub.dialogueGraph.nodes.ep00_armory_topic_retirement;
+    delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_topic_hale;
+    delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_topic_boone;
+    delete singleChoiceHub.dialogueGraph.nodes.ep00_infirmary_topic_sterling;
     const singleChoiceErrors = validateEpisodeManifest(singleChoiceHub);
     assert.deepEqual(singleChoiceErrors, [
-      'dialogueGraph.nodes["ep00_armory_hub"]: inquiry_hub node must have at least 2 outgoing choices (at least one optional lore topic plus an advance/exit choice)',
+      'dialogueGraph.nodes["ep00_infirmary_hub"]: inquiry_hub node must have at least 2 outgoing choices (at least one optional lore topic plus an advance/exit choice)',
     ]);
 
     // Ensure BFS still catches unreachable nodes even when inquiry_hub topic loops exist.
     const unreachableManifest = cloneEp00Manifest();
     unreachableManifest.dialogueGraph.nodes.ep00_orphan_node = {
-      ...unreachableManifest.dialogueGraph.nodes.ep00_armory_topic_jaffa,
+      ...unreachableManifest.dialogueGraph.nodes.ep00_infirmary_topic_hale,
       id: 'ep00_orphan_node',
       lines: [
         {
-          ...unreachableManifest.dialogueGraph.nodes.ep00_armory_topic_jaffa.lines[0],
+          ...unreachableManifest.dialogueGraph.nodes.ep00_infirmary_topic_hale.lines[0],
           id: 'ep00_l_orphan',
         },
       ],
@@ -86,6 +87,74 @@ describe('validateEpisodeManifest prologue_cold_open and inquiry_hub validation'
       unreachableErrors.some((e) => e.includes('node "ep00_orphan_node" is unreachable')),
       `Expected unreachable node error, got: ${unreachableErrors.join('; ')}`,
     );
+  });
+
+  it('rejects silent non-reactive player_lanes convergence and accepts branch or flag divergence', () => {
+    // 1. All 3 player_lanes choices pointing to identical nextNodeId with empty/undefined setFlags
+    const silentConvergence = cloneEp00Manifest();
+    const laneNode = silentConvergence.dialogueGraph.nodes.ep00_armory_mercer_lanes;
+    for (const choice of laneNode.choices) {
+      choice.nextNodeId = 'ep00_armory_react_sardonic';
+    }
+    delete silentConvergence.dialogueGraph.nodes.ep00_armory_react_diplomatic;
+    delete silentConvergence.dialogueGraph.nodes.ep00_armory_react_pragmatic;
+    const silentErrors = validateEpisodeManifest(silentConvergence);
+    assert.ok(
+      silentErrors.some(
+        (e) =>
+          e.includes('dialogueGraph.nodes["ep00_armory_mercer_lanes"]') &&
+          e.includes('silently converge onto identical nextNodeId "ep00_armory_react_sardonic"'),
+      ),
+      `Expected silent convergence error, got: ${silentErrors.join('; ')}`,
+    );
+
+    // 2. Identical nextNodeId with identical canonicalized setFlags (different key insertion order) is still rejected
+    const identicalFlagsConvergence = cloneEp00Manifest();
+    identicalFlagsConvergence.worldStateFlags = {
+      flag_test_tone: {
+        id: 'flag_test_tone',
+        kind: 'world_state_flag',
+        valueType: 'string',
+        defaultValue: 'neutral',
+        stagingNamespace: 'missionNamespace',
+        commitTarget: 'profileNamespace',
+        description: 'Test flag',
+        downstreamPayoff: 'Test payoff',
+      },
+      flag_test_checked: {
+        id: 'flag_test_checked',
+        kind: 'world_state_flag',
+        valueType: 'boolean',
+        defaultValue: false,
+        stagingNamespace: 'missionNamespace',
+        commitTarget: 'profileNamespace',
+        description: 'Test bool flag',
+        downstreamPayoff: 'Test payoff',
+      },
+    };
+    const sameFlagChoices =
+      identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_mercer_lanes.choices;
+    sameFlagChoices[0].nextNodeId = 'ep00_armory_react_sardonic';
+    sameFlagChoices[0].setFlags = { flag_test_tone: 'steady', flag_test_checked: true };
+    sameFlagChoices[1].nextNodeId = 'ep00_armory_react_sardonic';
+    sameFlagChoices[1].setFlags = { flag_test_checked: true, flag_test_tone: 'steady' };
+    sameFlagChoices[2].nextNodeId = 'ep00_armory_react_sardonic';
+    sameFlagChoices[2].setFlags = { flag_test_tone: 'steady', flag_test_checked: true };
+    delete identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_react_diplomatic;
+    delete identicalFlagsConvergence.dialogueGraph.nodes.ep00_armory_react_pragmatic;
+    const identicalFlagErrors = validateEpisodeManifest(identicalFlagsConvergence);
+    assert.ok(
+      identicalFlagErrors.some(
+        (e) =>
+          e.includes('dialogueGraph.nodes["ep00_armory_mercer_lanes"]') &&
+          e.includes('silently converge onto identical nextNodeId "ep00_armory_react_sardonic"'),
+      ),
+      `Expected canonicalized identical setFlags convergence error, got: ${identicalFlagErrors.join('; ')}`,
+    );
+
+    // 3. Same nextNodeId with >= 2 distinct setFlags mutations is accepted cleanly
+    sameFlagChoices[1].setFlags = { flag_test_checked: false, flag_test_tone: 'diplomatic' };
+    assert.deepEqual(validateEpisodeManifest(identicalFlagsConvergence), []);
   });
 });
 

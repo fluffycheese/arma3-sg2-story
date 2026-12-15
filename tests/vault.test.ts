@@ -460,7 +460,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 13 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, and 62 voice_audio masters', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 14 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, 58 lines, and 45 preserved voice_audio masters', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -496,6 +496,7 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_portrait_sgc_briefing_head',
       'backdrop_portrait_sgc_briefing_window',
       'backdrop_portrait_sgc_briefing_stairs',
+      'backdrop_portrait_sgc_briefing_podium',
       'backdrop_portrait_sgc_infirmary_a',
       'backdrop_portrait_sgc_infirmary_b',
       'backdrop_portrait_sgc_infirmary_c',
@@ -530,7 +531,17 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'intro_s01_talia',
     ];
 
-    assert.equal(Object.keys(assetLock).length, 106);
+    assert.equal(expectedSgcBackdropKeys.length, 14);
+    assert.equal(Object.keys(assetLock).length, 90);
+    assert.equal(
+      Object.values(assetLock).filter((entry) => entry.kind !== 'voice_audio').length,
+      45,
+    );
+    assert.equal(
+      Object.values(assetLock).filter((entry) => entry.kind === 'voice_audio').length,
+      45,
+    );
+    assert.equal(Object.keys(manifest.dialogueGraph.nodes).length, 40);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -593,20 +604,53 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     assert.equal(themeTrack.mimeType, 'audio/mpeg');
     assert.match(themeTrack.sha256, /^[a-f0-9]{64}$/);
 
+    const deletedLineNumbers = new Set([3, 8, 9, 10, 11, 12, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]);
+    const uncuratedLineNumbers = new Set([48, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]);
+    const expectedLineIds: string[] = [];
+    for (let i = 1; i <= 74; i += 1) {
+      if (!deletedLineNumbers.has(i)) {
+        expectedLineIds.push(`ep00_l${String(i).padStart(3, '0')}`);
+      }
+    }
+
     const allLines = Object.values(manifest.dialogueGraph.nodes).flatMap((node) => node.lines);
-    assert.equal(allLines.length, 62);
-    for (let i = 1; i <= 62; i += 1) {
+    assert.equal(allLines.length, 58);
+    assert.deepEqual(
+      allLines.map((l) => l.id).sort(),
+      [...expectedLineIds].sort(),
+    );
+
+    for (let i = 1; i <= 74; i += 1) {
       const lineId = `ep00_l${String(i).padStart(3, '0')}`;
       const voiceKey = `voice_${lineId}`;
-      const entry = assetLock[voiceKey];
-      assert.ok(entry, `Expected required voice_audio key "${voiceKey}" in assetLock`);
-      assert.equal(entry.kind, 'voice_audio');
-      assert.equal(entry.r2Key, `voice/ep00/${lineId}.wav`);
-      assert.equal(entry.mimeType, 'audio/wav');
-      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
       const matchedLine = allLines.find((l) => l.id === lineId);
+      if (deletedLineNumbers.has(i)) {
+        assert.equal(matchedLine, undefined, `Deleted line "${lineId}" should not exist`);
+        assert.equal(assetLock[voiceKey], undefined, `Deleted voice assetLock "${voiceKey}" should not exist`);
+        continue;
+      }
+
       assert.ok(matchedLine, `Expected dialogue line "${lineId}" in ep00 manifest`);
-      assert.equal(matchedLine.curatedAudioSha256, entry.sha256);
+      if (uncuratedLineNumbers.has(i)) {
+        assert.equal(matchedLine.curatedAudioSha256, undefined, `Uncurated line "${lineId}" must omit curatedAudioSha256`);
+        assert.equal(assetLock[voiceKey], undefined, `Uncurated line "${lineId}" should not have stale voice_audio entry`);
+      } else {
+        const entry = assetLock[voiceKey];
+        assert.ok(entry, `Expected required voice_audio key "${voiceKey}" in assetLock`);
+        assert.equal(entry.kind, 'voice_audio');
+        assert.equal(entry.r2Key, `voice/ep00/${lineId}.wav`);
+        assert.equal(entry.mimeType, 'audio/wav');
+        assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+        assert.equal(matchedLine.curatedAudioSha256, entry.sha256);
+      }
+    }
+
+    for (const line of allLines) {
+      if (line.curatedAudioSha256 !== undefined) {
+        const entry = assetLock[`voice_${line.id}`];
+        assert.ok(entry, `Expected assetLock["voice_${line.id}"] for curated line`);
+        assert.equal(line.curatedAudioSha256, entry.sha256);
+      }
     }
 
     assert.equal(
@@ -624,6 +668,18 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     assert.equal(
       manifest.dialogueGraph.nodes.ep00_malpbay_mercer_lanes.backdropFlip,
       true,
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_briefing_topic_physics.backdropId,
+      'backdrop_portrait_sgc_briefing_podium',
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_briefing_topic_jaffa.backdropId,
+      'backdrop_portrait_sgc_briefing_podium',
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_briefing_topic_goauld.backdropId,
+      'backdrop_portrait_sgc_briefing_podium',
     );
     assert.equal(
       manifest.dialogueGraph.nodes.ep00_observation_finale_commit.backdropId,

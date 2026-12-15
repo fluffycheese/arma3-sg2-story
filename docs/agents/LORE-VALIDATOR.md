@@ -38,6 +38,7 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 ## Gate 3: Choice Integrity, Specialist Balance & Brute-Force Fallbacks
 
 - [ ] Major **Portrait Dialogue** encounters preserve 3-lane agency (`sardonic`, `diplomatic`, `pragmatic`) tuned to `protagonistUnitId` (supporting looping `inquiry_hub` lore menus and consequence-free story beats; Alternate-POV **Guest Detachment** Episodes remain `<= 1` per Season).
+- [ ] Enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md)'s **Anti-Menu-Bloat, Single-Owner Exposition & `player_lanes` Voiced Reactivity** check: every `player_lanes` choice yields distinct voiced NPC reactivity or state divergence (zero silent convergence), with zero solo traversal menus, zero duplicate lore across multiple `inquiry_hub`s, and zero stacked same-speaker `player_lanes` in one scene.
 - [ ] **Specialist Interjections** specify `requiresConsciousNearby` units declared in `spatialEntities.units`.
 - [ ] 100% of off-world specialist bottlenecks (`ep01`-`ep10`) provide a verified **Brute-Force Fallback** when a specialist is **Incapacitated** or absent, emitting a distinct **World State Flag** (zero soft-locks; non-combat **SGC Hub** Prologue `ep00` with `commitTrigger: 'prologue_cold_open'` carries zero artificial `specialist_bottleneck` / **Brute-Force Fallbacks**).
 

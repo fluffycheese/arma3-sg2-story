@@ -12,7 +12,7 @@
     {
       "id": "group_abydonian",
       "label": "Abydos Elders (Elder Kasuf)",
-      "description": "Warm weathered paternal baritone for Nagada's elder patriarch with gentle North African/Egyptian rhythmic English, alert conversational warmth, and uncontracted syntax.",
+      "description": "Warm weathered baritone for Nagada's 58-64 year old desert village patriarch speaking second-language English with a thick non-native Egyptian Arabic accent, rolled/tapped R sounds, heavy throat and dental consonants, and earnest word-by-word conviction.",
       "voiceProfileIds": ["vp_kasuf"]
     },
     {
@@ -54,7 +54,7 @@
       "groupId": "group_abydonian",
       "cultureVoiceId": "culture_abydonian",
       "phoneticRegister": "scholarly_or_native",
-      "actorPrompt": "Affect: Alert, animated 58-year-old Abydonian community leader and protective father with a warm, weathered paternal baritone, earnest urgency, and lively human warmth, never delicate or melodramatic. Accent: Natural Egyptian and North African rhythmic English with warm open vowels and nimble inflection, free of caricature. Cadence: Alert, brisk everyday conversational warmth (~195-210 WPM) with quick forward momentum, tight clause transitions, and zero drawn-out pauses. Diction: Fluent uncontracted English syntax spoken swiftly and naturally with clean crisp consonants, never trailing off. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "actorPrompt": "Affect: 58-64 year old native Egyptian and Middle Eastern desert village patriarch who recently learned English as a second language, carrying a warm weathered baritone, earnest word-by-word conviction, and protective gravity. Accent: Thick, unmistakable non-native Egyptian Arabic accent with rolled and tapped R sounds, heavy throat and dental consonants, and non-native vowel coloring; explicitly zero British accent, zero British RP, zero standard American accent, and zero polished Western theater elocution. Cadence: Steady earnest momentum (~160-185 WPM), moving forward cleanly without dragging or trailing off. Diction: Direct uncontracted second-language English spoken earnestly word by word with solid Arabic consonant weight. Studio: Dry close-mic recording on a pristine studio condenser microphone with full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real elder in the room, never like a polished voice-over announcer.",
       "candidates": {
         "openai": ["sage", "ash", "cedar"]
       },
@@ -62,14 +62,14 @@
         {
           "id": "kasuf_line1",
           "label": "Nagada Warning & Protective Plea",
-          "text": "Step inside from the heat of Nagada, Major. Raiders took Talia to the quarry, and after Sha're I will not fail someone under my protection.",
-          "toneInstruction": "Warm, alert paternal earnestness in gentle North African rhythmic English with steady protective urgency."
+          "text": "Come inside from the sun of Nagada, Major. Armed men took Talia toward the stone quarry. After Sha're, I cannot lose another child of my village.",
+          "toneInstruction": "Earnest word-by-word urgency in a thick non-native Egyptian Arabic accent with protective fatherly weight."
         },
         {
           "id": "kasuf_line2",
           "label": "Chappa'ai Watch & Abydos Resolve",
           "text": "I gave my son Skaara to the sky in sorrow, and my people watch the Chappa'ai every night. Bring our scribes home to Nagada, and we shall stand beside you.",
-          "toneInstruction": "Quiet dignified resolve and grounded human warmth in uncontracted Abydonian English without melodrama."
+          "toneInstruction": "Quiet dignified resolve and earnest word-by-word gravity in uncontracted second-language Egyptian English."
         }
       ]
     },

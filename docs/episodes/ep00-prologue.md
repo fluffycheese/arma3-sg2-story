@@ -41,42 +41,44 @@ All entity identifiers below MUST exist verbatim in the Episode 0 **Thin Spatial
 
 ## 3. Scene-by-Scene Narrative Breakdown
 
+Streamlined **`5 Reactive Lanes + 2 Distinct Hubs`** pacing architecture ([`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md)): every `player_lanes` choice triggers distinct voiced NPC reactivity (zero silent convergence), solo traversal menus and Beat 1 mini-`inquiry_hub`s are eliminated, and each lore topic has one primary `inquiry_hub` owner.
+
 ### Spawn: Level 28 Elevator (`zone_sgc_elevator`) - Unescorted Morning PA Summons
 - **Participants:** `sg2_mercer` (`vp_mercer`), `npc_hammond` (`vp_hammond`, `audioEffect: 'sgc_intercom'`).
-- **Beat:** As a former Cheyenne Mountain security officer, Major Mercer needs no NCO escort. Stepping off the Level 28 elevator, he hears General Hammond over the `sgc_intercom` PA ordering SG-2's final morning readiness check-ins ahead of the 0800 All-SG-Leaders Briefing.
+- **Beat:** As a former Cheyenne Mountain security officer, Major Mercer needs no NCO escort. Stepping off the Level 28 elevator, he hears General Hammond deliver a 2-line `sgc_intercom` PA summons ordering SG-2's final morning readiness check-ins ahead of the 0800 All-SG-Leaders Briefing, followed by an immediate 1-click exit to walk to the Armory (zero solo self-talk `player_lanes` menu).
 
 ### Beat 1A: Armory (`zone_sgc_armory`) - Master Chief Mac Boone
 - **Participants:** `sg2_mercer` (`vp_mercer`), `sg2_boone` (`vp_boone`).
-- **Beat:** Boone strips and inspects captured Chulak Jaffa staff weapons and armor following two weeks of live-fire range tests and his personal **Teal'c** doctrine interview. With dry gallows humor, he warns Mercer that their civilian linguist showed up wearing an SGC tactical vest over tweed and packing three Waterman fountain pens like field hardware. Player responds across 3 consequence-free roleplay lanes (`sardonic`, `diplomatic`, `pragmatic`).
+- **Beat:** Brisk ~35-second habitat check-in. Boone strips and inspects captured Chulak Jaffa staff weapons and armor following two weeks of live-fire range tests and his personal **Teal'c** doctrine interview, warning Mercer with dry gallows humor that their civilian linguist showed up wearing an SGC tactical vest over tweed and packing three Waterman fountain pens like field hardware (2-3 line intro -> 1 consequence-free 3-lane `player_lanes` choice [`sardonic`, `diplomatic`, `pragmatic`] -> 1 distinct voiced in-character Boone reaction -> 1-click cross-zone walk to `zone_sgc_controlroom`; zero mini-`inquiry_hub`).
 
 ### Beat 1B: Control Room (`zone_sgc_controlroom`) - Dr. Julian "Jules" Sterling
 - **Participants:** `sg2_mercer` (`vp_mercer`), `sg2_sterling` (`vp_sterling`).
-- **Beat:** Overlooking the dormant Stargate through the glass, Sterling matches Daniel Jackson's Abydos Cartouche rubbings against the Stargate's 39 glyphs while nursing a bent Waterman fountain pen nib. Planted naturally in banter: his warm Tuesday lunch friendship with **Capt. Simon Hale** and the dry *"leave breadcrumbs we can read"* callback. Player responds across 3 consequence-free lanes (`sardonic`, `diplomatic`, `pragmatic`).
+- **Beat:** Brisk ~35-second habitat check-in overlooking the dormant Stargate. Sterling matches Daniel Jackson's Abydos Cartouche rubbings against the Stargate's 39 glyphs while nursing a bent Waterman fountain pen nib, planting his warm Tuesday lunch friendship with **Capt. Simon Hale** and the dry *"leave breadcrumbs we can read"* callback (2-3 line intro -> 1 consequence-free 3-lane `player_lanes` choice [`sardonic`, `diplomatic`, `pragmatic`] -> 1 distinct voiced in-character Sterling reaction -> 1-click cross-zone walk through the 3D `Gate Room` to `zone_sgc_malpbay`; zero mini-`inquiry_hub`).
 
 ### Beat 1C: 3D `Gate Room` Walkthrough -> MALP Maintenance Bay (`zone_sgc_malpbay`) - Capt. Simon Hale
 - **Participants:** `sg2_mercer` (`vp_mercer`), `sg2_hale` (`vp_hale`).
-- **Beat:** Mercer walks unescorted across the 3D `Gate Room` floor into the MALP Maintenance Bay, finding Hale zeroing a 12-Hertz MALP sensor asymmetry and correcting Mercer's rough estimate to *"one hundred and fourteen seconds"*. Includes an optional consequence-free `MALP` / `GDO` primer for franchise newcomers plus 3-lane roleplay reactivity (`sardonic`, `diplomatic`, `pragmatic`).
+- **Beat:** Mercer walks unescorted across the 3D `Gate Room` floor into the MALP Maintenance Bay for a brisk ~35-second habitat check-in, finding Hale zeroing a 12-Hertz MALP sensor asymmetry and correcting Mercer's rough estimate to *"one hundred and fourteen seconds"* (2-3 line intro -> 1 consequence-free 3-lane `player_lanes` choice [`sardonic`, `diplomatic`, `pragmatic`] -> 1 distinct voiced in-character Hale reaction -> 1-click cross-zone walk to `zone_sgc_infirmary`; zero mini-`inquiry_hub`). Hale's optional **MALP** and **GDO** Iris lore moves cleanly into the single Seminar `inquiry_hub` in Beat 3 so zero exposition is duplicated.
 
 ### Beat 2: Infirmary (`zone_sgc_infirmary`) - Dr. Janet Fraiser
 - **Participants:** `sg2_mercer` (`vp_mercer`), `npc_fraiser` (`vp_fraiser`).
-- **Beat:** Closed-door pre-deployment medical and psychological review. Dr. Fraiser challenges Mercer on all three hand-picked teammates:
+- **Beat:** Closed-door pre-deployment medical and psychological review. Dr. Fraiser challenges Mercer on all three hand-picked teammates across a **3-file clinical/psych `inquiry_hub`** (looping cleanly):
   - **Hale:** acute symmetry OCD and sensory-overload risk under chaotic gunfire.
   - **Boone:** bereavement insomnia and captive-pen / endangered-youth PTSD triggers.
   - **Sterling:** unhardened civilian conditioning and zero combat instincts.
-- Player can inspect any combination of the three clinical file inquiry branches (looping cleanly) before delivering Mercer's 3-lane defense (`sardonic`, `diplomatic`, `pragmatic`). Zero flags emitted.
+- Exiting the files leads to Mercer's reactive 3-lane Roster Defense (`player_lanes`: `sardonic`, `diplomatic`, `pragmatic`) -> 1 distinct voiced Fraiser reaction per lane -> 1-click cross-zone walk to `zone_sgc_briefing`. Zero flags emitted.
 
 ### Beat 3: Briefing Room (`zone_sgc_briefing`) - All-SG-Leaders Orientation Seminar (8 of 9 SG Leaders)
 - **Participants:** `sg2_mercer`, `sg2_hale`, `sg2_boone`, `sg2_sterling`, `npc_hammond` (plus 7 silent ambient SG team leaders).
-- **Beat:** With SG-1 off-world, SG-2 sits together as a four-man squad for the first time alongside 7 other silent SG leaders. Features a consequence-free **4-Topic Looping `inquiry_hub`** (skippable immediately by returning *SG-1* fans with zero penalty):
+- **Beat:** With SG-1 off-world, SG-2 sits together as a four-man squad for the first time alongside 7 other silent SG leaders. Features the Episode's **single 4-topic franchise-lore `inquiry_hub`** (with Hale, Boone, and Sterling presenting from the opposite Briefing Room presentation screen & spiral-staircase end `backdrop_portrait_sgc_briefing_podium`, skippable immediately in 1 click by returning *SG-1* fans with zero penalty):
   1. **Hale (`sg2_hale`):** Wormhole physics, the 38-minute open window, **MALP** telemetry, and **GDO** Iris authentication.
-  2. **Boone (`sg2_boone`):** Jaffa staff weapons, Zat/armor live-fire findings, larval symbiote pouches, and **Teal'c** tactical doctrine.
+  2. **Boone (`sg2_boone`):** Early-Season-1 Chulak arsenal (`Ma'tok` staff weapons, Jaffa stun/shock grenades, scale armor live-fire findings), larval symbiote pouches, and **Teal'c** tactical doctrine.
   3. **Sterling (`sg2_sterling`):** System Lords, Ra's fall on Abydos, and Daniel Jackson's Abydos Cartouche.
   4. **Hammond (`npc_hammond`):** Major Kawalsky's loss after *The Enemy Within* and symbiote containment protocols.
-- Hammond closes the seminar by announcing routine off-world orientation on **Abydos** with **SG-2** deploying first (3-lane Mercer response: `sardonic`, `diplomatic`, `pragmatic`; zero Abydos threat spoilers).
+- Hammond closes the seminar by announcing routine off-world orientation on **Abydos** with **SG-2** deploying first -> crisp 1-click voiced Mercer acknowledgment (`narrative`, no duplicate 3-lane menu in the same scene; zero Abydos threat spoilers).
 
 ### Beat 4: Continuous 2D Private Hammond 1-on-1 & Observation Window Cold-Open (`zone_sgc_briefing` -> `trig_ep00_observation_finale`)
 - **Participants:** `sg2_mercer` (`vp_mercer`), `npc_hammond` (`vp_hammond`).
-- **Beat:** Flowing seamlessly in 2D inside `zone_sgc_briefing` without an Arma 3 walk gap, Hammond dismisses the other 7 team leaders and SG-2's specialists to speak privately with Mercer. He addresses disbanding Kawalsky's former SG-2, Mercer's Khafji CSAR extraction reprimand, watching Washington oversight, and Fraiser's quiet sign-off. Stepping to the Observation Window as the Stargate spins up below for a scheduled check-in/probe test, they trade a final 3-lane dry quip (`sardonic`, `diplomatic`, `pragmatic`).
+- **Beat:** Flowing seamlessly in 2D inside `zone_sgc_briefing` without an Arma 3 walk gap (same `zoneId`), Hammond dismisses the other 7 team leaders and SG-2's specialists to speak privately with Mercer. He addresses disbanding Kawalsky's former SG-2, Mercer's Khafji CSAR extraction reprimand, watching Washington oversight, and Fraiser's quiet sign-off. Stepping to the Observation Window as the Stargate spins up below for a scheduled check-in/probe test, they trade a final reactive 3-lane quip (`sardonic`, `diplomatic`, `pragmatic`) + 1 distinct voiced Hammond reply line per lane.
 - **Cold-Open Commit:** Terminal node `ep00_observation_finale_commit` triggers `trig_ep00_observation_finale` (`commitTrigger: 'prologue_cold_open'`), transitioning directly into the `16:9` 2D Observation Window zoom (`backdrop_scene_sgc_observation_finale`) and launching `intro_s01_sterling.mp4` (`B-006` shippable stand-in for `B-014`).
 
 ---
@@ -85,24 +87,40 @@ All entity identifiers below MUST exist verbatim in the Episode 0 **Thin Spatial
 
 ```mermaid
 flowchart TD
-    START["Spawn: zone_sgc_elevator (Hammond sgc_intercom Summons)"] --> ARMORY["Beat 1A: zone_sgc_armory (Boone 3-Lane Roleplay)"]
-    ARMORY --> CTRL["Beat 1B: zone_sgc_controlroom (Sterling Cartouche & 3-Lane Roleplay)"]
-    CTRL --> WALK["3D Gate Room Walkthrough (Dormant Stargate Floor)"]
-    WALK --> MALP["Beat 1C: zone_sgc_malpbay (Hale 12Hz MALP & Optional Primer)"]
-    MALP --> INF["Beat 2: zone_sgc_infirmary (Fraiser Review & Optional File Inquiries)"]
-    INF --> INF_DEF{"Mercer 3-Lane Roster Defense"}
-    INF_DEF -->|"sardonic / diplomatic / pragmatic"| BRIEF["Beat 3: zone_sgc_briefing (8-Leader Seminar)"]
-    BRIEF --> HUB{"Consequence-Free 4-Topic inquiry_hub"}
-    HUB -->|"Topic 1: Hale (Physics / MALP / GDO)"| HUB
-    HUB -->|"Topic 2: Boone (Jaffa / Teal'c Doctrine)"| HUB
+    START["Spawn: zone_sgc_elevator (Hammond 2-Line sgc_intercom PA, 1-Click Exit)"] -->|"Cross-Zone Walk to Armory"| ARMORY["Beat 1A: zone_sgc_armory (Boone 3-Line Range & Tweed Intro)"]
+    ARMORY --> ARMORY_LANES{"Mercer 3-Lane Roleplay (Boone)"}
+    ARMORY_LANES -->|"sardonic / diplomatic / pragmatic"| ARMORY_REACT["Boone Voiced In-Character Reaction (1 Line per Lane)"]
+    ARMORY_REACT -->|"Cross-Zone Walk to Control Room"| CTRL["Beat 1B: zone_sgc_controlroom (Sterling Cartouche & Nib Intro)"]
+    CTRL --> CTRL_LANES{"Mercer 3-Lane Roleplay (Sterling)"}
+    CTRL_LANES -->|"sardonic / diplomatic / pragmatic"| CTRL_REACT["Sterling Voiced In-Character Reaction (1 Line per Lane)"]
+    CTRL_REACT -->|"Cross-Zone 3D Gate Room Walk"| MALP["Beat 1C: zone_sgc_malpbay (Hale 12Hz MALP Intro)"]
+    MALP --> MALP_LANES{"Mercer 3-Lane Roleplay (Hale)"}
+    MALP_LANES -->|"sardonic / diplomatic / pragmatic"| MALP_REACT["Hale Voiced In-Character Reaction (1 Line per Lane)"]
+    MALP_REACT -->|"Cross-Zone Walk to Infirmary"| INF["Beat 2: zone_sgc_infirmary (Fraiser Closed-Door Review)"]
+    INF --> INF_HUB{"3-File Clinical/Psych inquiry_hub"}
+    INF_HUB -->|"File 1: Hale (Symmetry / Overload)"| INF_HUB
+    INF_HUB -->|"File 2: Boone (Insomnia / Triggers)"| INF_HUB
+    INF_HUB -->|"File 3: Sterling (Civilian Readiness)"| INF_HUB
+    INF_HUB -->|"Defend Roster"| INF_DEF{"Mercer 3-Lane Roster Defense"}
+    INF_DEF -->|"sardonic / diplomatic / pragmatic"| INF_REACT["Fraiser Voiced Reaction (1 Line per Lane)"]
+    INF_REACT -->|"Cross-Zone Walk to Briefing Room"| BRIEF["Beat 3: zone_sgc_briefing (8-Leader Seminar)"]
+    BRIEF --> HUB{"Single 4-Topic Franchise-Lore inquiry_hub (Podium View, 1-Click Skip)"}
+    HUB -->|"Topic 1: Hale (Wormhole / MALP / GDO)"| HUB
+    HUB -->|"Topic 2: Boone (Ma'tok / Shock Grenades / Teal'c)"| HUB
     HUB -->|"Topic 3: Sterling (System Lords / Cartouche)"| HUB
     HUB -->|"Topic 4: Hammond (Kawalsky / Symbiotes)"| HUB
-    HUB -->|"Skip or Proceed to Orders"| ORDERS["Hammond Announces Abydos Orientation (3-Lane Response)"]
-    ORDERS --> PRIV["Beat 4: Continuous 2D Private Hammond 1-on-1 (Khafji & Oversight)"]
-    PRIV --> OBS["Observation Window: Stargate Spins Up Below (Final 3-Lane Quip)"]
-    OBS --> COMMIT["ep00_observation_finale_commit -> trig_ep00_observation_finale"]
+    HUB -->|"Proceed to Orders"| ORDERS["Hammond Abydos Orders -> 1-Click Voiced Mercer Ack (narrative)"]
+    ORDERS -->|"Continuous 2D (Same zoneId)"| PRIV["Beat 4: zone_sgc_briefing Private Hammond 1-on-1 (Khafji & Oversight)"]
+    PRIV -->|"Continuous 2D"| OBS["Observation Window: Stargate Spins Up Below"]
+    OBS --> OBS_LANES{"Mercer Final 3-Lane Quip"}
+    OBS_LANES -->|"sardonic / diplomatic / pragmatic"| OBS_REPLY["Hammond Voiced 1-Line Reply per Lane"]
+    OBS_REPLY --> COMMIT["ep00_observation_finale_commit -> trig_ep00_observation_finale"]
     COMMIT --> VIDEO["prologue_cold_open: backdrop_scene_sgc_observation_finale -> intro_s01_sterling.mp4"]
 ```
+
+### Multi-Line Playback & Cross-Zone Walk Boundary Contract (`ADR-0011`)
+- **Multi-Line Sequential Playback:** Multi-line `DialogueNodeSpec.lines[0..n-1]` play/step sequentially in order (honoring per-line `ttsCacheKey`, `audioEffect`, `pacingMode`, and optional `backdropId`/`backdropFlip`) before `choices[]` activate.
+- **Cross-Zone 3D Walk Boundary (`currentNode.zoneId !== nextNode.zoneId`):** Any choice edge crossing zones (`zone_sgc_elevator` -> `zone_sgc_armory` -> `zone_sgc_controlroom` -> 3D `Gate Room` walk -> `zone_sgc_malpbay` -> `zone_sgc_infirmary` -> `zone_sgc_briefing`) closes 2D **Portrait Dialogue** and sets the 3D HUD objective waypoint to `nextNode.zoneId`. Same-`zoneId` edges (including all `inquiry_hub` loops, `player_lanes` reactions, and the Beat 3 -> Beat 4 handoff inside `zone_sgc_briefing`) continue seamlessly in 2D.
 
 ---
 
