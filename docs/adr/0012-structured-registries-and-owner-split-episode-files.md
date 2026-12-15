@@ -20,8 +20,8 @@ Extending [`ADR-0004`](0004-typescript-dialogue-compiler-and-cached-openai-tts.m
 4. **Guardrails Enforced in Code:**
    - Add a pre-commit hook running a fast Gate 1 subset (zero em-dashes, `.yaml` extension enforcement, zero hardcoded home paths, clean sibling repos, zero committed secrets).
    - Require `--confirm` or `SG2_ALLOW_LIVE=1` (printing a cost estimate first) before executing any live paid render (`--live`).
-5. **Agent-Guide Size Budget (Pending Stage 2a Script Change):**
-   - Replace the dual `140`-line / `10,240`-byte ceiling on agent guides with a `10,240`-byte cap only, dropping the `140`-line cap (**pending Stage 2a script change** in `scripts/audit-gates.mjs` / `scripts/gates/gate1.mjs`).
+5. **Agent-Guide Size Budget (Implemented):**
+   - Replaced the dual `140`-line / `10,240`-byte ceiling on agent guides with a `10,240`-byte cap only, dropping the `140`-line cap (enforced in `scripts/gates/gate1.mjs`).
 6. **Conditional Parallelism for Stages 2b, 2c, and 2d:**
    - `VOICE-DIRECTOR` (Stage 2b), `ART-DIRECTOR` (Stage 2c), and `MUSIC-DIRECTOR` (Stage 2d) may run in parallel only after an Episode has been migrated to the owner-split `src/episodes/epXX/` layout. Until then, the one-sub-agent-at-a-time rule stays in effect.
 7. **Conditional Stage 3 LLM Validation:**

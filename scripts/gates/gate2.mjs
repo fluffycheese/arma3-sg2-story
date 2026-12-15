@@ -1,0 +1,350 @@
+/**
+ * Gate 2: Glossary, ADRs, Voice, Art & Music Bibles, Zero-Likeness/Composer Hygiene & Asset Parity.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { FORBIDDEN_MUSIC_HYGIENE_PATTERNS } from '../../src/assets/render-music.ts';
+import {
+  FORBIDDEN_VOICE_ACTOR_PATTERNS,
+  FORBIDDEN_VOICE_HYGIENE_PATTERNS,
+} from '../../src/assets/render-voice.ts';
+import {
+  deriveAdrNumberingInfo,
+  deriveExpectedCanonicalTermCount,
+  scanDirectoryFilesForPatterns,
+  scanLinesForPatterns,
+} from './lib.mjs';
+
+export const GATE_NUMBER = 2;
+export const GATE_NAME = 'Gate 2';
+
+const FORBIDDEN_ART_LIKENESS_PATTERNS = [
+  ...FORBIDDEN_VOICE_ACTOR_PATTERNS,
+  /\bsounds\s+like\b/i,
+  /\bimpersonate\b/i,
+];
+
+const VOICE_MIMICRY_PATTERNS = [
+  /\bsounds\s+like\b/i,
+  /\bimpersonate\b/i,
+  /\bin\s+the\s+style\s+of\b/i,
+  /\bvoice\s+of\b/i,
+];
+
+const VOICE_BIBLE_PROMPT_LINE_RE =
+  /^\|\s*`vp_|^>\s*`?Affect:|^\s*-\s*\*\*`(?:actorPrompt|persona|defaultTone)`:\*\*/i;
+
+const REQUIRED_GOVERNANCE_DOCS = [
+  'docs/VOICE-BIBLE.md',
+  'docs/ART-BIBLE.md',
+  'docs/MUSIC-BIBLE.md',
+  'docs/BACKLOG.md',
+];
+
+function collectIdsByKind(assetLock, kind) {
+  const ids = new Set();
+  for (const [assetKey, entry] of Object.entries(assetLock ?? {})) {
+    if (entry?.kind === kind) {
+      ids.add(assetKey);
+    }
+  }
+  return ids;
+}
+
+export function runGate2(ctx) {
+  const { rootDir, addViolation, readText, loadCompiledManifest } = ctx;
+
+  const agentsContent = readText('AGENTS.md');
+  const expectedTermCount = deriveExpectedCanonicalTermCount(agentsContent);
+  const contextContent = readText('CONTEXT.md');
+  const contextTermMatches = [...contextContent.matchAll(/^\*\*([^*]+)\*\*:/gm)].map((m) =>
+    m[1].trim(),
+  );
+
+  if (expectedTermCount === null) {
+    addViolation(
+      GATE_NAME,
+      'Canonical Glossary Completeness',
+      'AGENTS.md',
+      'Could not derive expected canonical term count from AGENTS.md',
+    );
+  } else if (contextTermMatches.length !== expectedTermCount) {
+    addViolation(
+      GATE_NAME,
+      'Canonical Glossary Completeness',
+      'CONTEXT.md',
+      `Expected ${expectedTermCount} canonical term headings (**Term**:) per AGENTS.md, found ${contextTermMatches.length}`,
+    );
+  }
+
+  const adrDir = path.join(rootDir, 'docs/adr');
+  const adrFiles = fs.existsSync(adrDir)
+    ? fs.readdirSync(adrDir).filter((f) => f.endsWith('.md')).sort()
+    : [];
+
+  const { parsed: parsedAdrs, invalid: invalidAdrs } = deriveAdrNumberingInfo(adrFiles);
+  for (const badAdr of invalidAdrs) {
+    addViolation(
+      GATE_NAME,
+      'Required ADRs',
+      `docs/adr/${badAdr}`,
+      `ADR filename "${badAdr}" must match NNNN-<slug>.md`,
+    );
+  }
+  if (parsedAdrs.length === 0) {
+    addViolation(GATE_NAME, 'Required ADRs', 'docs/adr/', 'No ADR files found in docs/adr/');
+  } else {
+    const byNum = new Map();
+    for (const entry of parsedAdrs) {
+      if (byNum.has(entry.num)) {
+        addViolation(
+          GATE_NAME,
+          'Required ADRs',
+          `docs/adr/${entry.file}`,
+          `Duplicate ADR number ${entry.prefix.slice(0, 4)}`,
+        );
+      } else {
+        byNum.set(entry.num, entry.file);
+      }
+    }
+    const maxAdrNum = Math.max(...parsedAdrs.map((e) => e.num));
+    for (let num = 1; num <= maxAdrNum; num += 1) {
+      if (!byNum.has(num)) {
+        const prefix = String(num).padStart(4, '0');
+        addViolation(
+          GATE_NAME,
+          'Required ADRs',
+          'docs/adr/',
+          `Missing ADR file starting with "${prefix}-" in contiguous range 0001..${String(maxAdrNum).padStart(4, '0')}`,
+        );
+      }
+    }
+  }
+
+  const readmePath = path.join(rootDir, 'README.md');
+  if (!fs.existsSync(readmePath)) {
+    addViolation(GATE_NAME, 'README ADR Index', 'README.md', 'Missing README.md at repository root');
+  } else {
+    const readmeContent = readText('README.md');
+    for (const adr of adrFiles) {
+      if (!readmeContent.includes(adr)) {
+        addViolation(
+          GATE_NAME,
+          'README ADR Index',
+          'README.md',
+          `ADR file "${adr}" is not listed in README.md`,
+        );
+      }
+    }
+  }
+
+  for (const reqDoc of REQUIRED_GOVERNANCE_DOCS) {
+    if (!fs.existsSync(path.join(rootDir, reqDoc))) {
+      addViolation(
+        GATE_NAME,
+        'Required Story Governance Docs',
+        reqDoc,
+        `Missing required file ${reqDoc}`,
+      );
+    }
+  }
+
+  const voiceBibleContent = readText('docs/VOICE-BIBLE.md');
+  const artBibleContent = readText('docs/ART-BIBLE.md');
+  const musicBibleContent = readText('docs/MUSIC-BIBLE.md');
+
+  if (voiceBibleContent) {
+    scanLinesForPatterns({
+      content: voiceBibleContent,
+      relFile: 'docs/VOICE-BIBLE.md',
+      patterns: FORBIDDEN_VOICE_ACTOR_PATTERNS,
+      gate: GATE_NAME,
+      rule: 'Voice Bible Zero-Likeness',
+      formatMessage: (match, f) => `Forbidden real-world actor name "${match}" found in ${f}`,
+      addViolation,
+    });
+    voiceBibleContent.split('\n').forEach((lineText, idx) => {
+      if (!VOICE_BIBLE_PROMPT_LINE_RE.test(lineText)) return;
+      for (const pattern of VOICE_MIMICRY_PATTERNS) {
+        const match = lineText.match(pattern);
+        if (match) {
+          addViolation(
+            GATE_NAME,
+            'Voice Bible Zero-Mimicry',
+            'docs/VOICE-BIBLE.md',
+            `Forbidden mimicry phrase "${match[0]}" found in docs/VOICE-BIBLE.md prompt spec`,
+            idx + 1,
+          );
+        }
+      }
+    });
+  }
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'src/episodes',
+    ext: '.ts',
+    patterns: FORBIDDEN_VOICE_HYGIENE_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Episode Source Zero-Likeness & Zero-Mimicry',
+    formatMessage: (match, f) =>
+      `Forbidden likeness, mimicry phrase, or em-dash "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  if (artBibleContent) {
+    scanLinesForPatterns({
+      content: artBibleContent,
+      relFile: 'docs/ART-BIBLE.md',
+      patterns: FORBIDDEN_ART_LIKENESS_PATTERNS,
+      gate: GATE_NAME,
+      rule: 'Art Bible Zero-Likeness',
+      formatMessage: (match, f) =>
+        `Forbidden likeness or impersonation phrase "${match}" found in ${f}`,
+      addViolation,
+    });
+  }
+
+  if (musicBibleContent) {
+    scanLinesForPatterns({
+      content: musicBibleContent,
+      relFile: 'docs/MUSIC-BIBLE.md',
+      patterns: FORBIDDEN_MUSIC_HYGIENE_PATTERNS,
+      gate: GATE_NAME,
+      rule: 'Music Bible Zero-Composer & Zero-Mimicry',
+      formatMessage: (match, f) =>
+        `Forbidden composer, franchise title, or mimicry phrase "${match}" found in ${f}`,
+      addViolation,
+    });
+  }
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/music',
+    ext: '.json',
+    patterns: FORBIDDEN_MUSIC_HYGIENE_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Music Plan Zero-Composer & Zero-Mimicry',
+    formatMessage: (match, f) =>
+      `Forbidden composer, franchise title, or mimicry phrase "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/video',
+    ext: '.json',
+    patterns: FORBIDDEN_ART_LIKENESS_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Video Plan Zero-Likeness',
+    formatMessage: (match, f) =>
+      `Forbidden likeness or impersonation phrase "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/video',
+    ext: '.json',
+    patterns: FORBIDDEN_MUSIC_HYGIENE_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Video Plan Zero-Composer & Zero-Mimicry',
+    formatMessage: (match, f) =>
+      `Forbidden composer, franchise title, or mimicry phrase "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  scanDirectoryFilesForPatterns({
+    rootDir,
+    dirRel: 'docs/voice',
+    ext: '.json',
+    patterns: FORBIDDEN_VOICE_HYGIENE_PATTERNS,
+    gate: GATE_NAME,
+    rule: 'Voice Plan Zero-Likeness & Zero-Mimicry',
+    formatMessage: (match, f) =>
+      `Forbidden likeness, mimicry phrase, or em-dash "${match}" found in ${f}`,
+    addViolation,
+  });
+
+  const ep00DistRel = 'dist/episodes/ep00-manifest.json';
+  const ep00Manifest = loadCompiledManifest(ep00DistRel);
+  if (!ep00Manifest) return;
+
+  for (const [vpId, vp] of Object.entries(ep00Manifest.voiceProfiles ?? {})) {
+    if (!voiceBibleContent.includes(`\`${vpId}\``)) {
+      addViolation(
+        GATE_NAME,
+        'Voice Bible Profile Parity',
+        'docs/VOICE-BIBLE.md',
+        `Voice Profile "${vpId}" from ${ep00DistRel} is not documented in docs/VOICE-BIBLE.md`,
+      );
+    }
+    if (vp.cultureVoiceId && !voiceBibleContent.includes(`\`${vp.cultureVoiceId}\``)) {
+      addViolation(
+        GATE_NAME,
+        'Voice Bible Culture Guide Parity',
+        'docs/VOICE-BIBLE.md',
+        `Culture Voice Guide "${vp.cultureVoiceId}" referenced by "${vpId}" is not documented in docs/VOICE-BIBLE.md`,
+      );
+    }
+  }
+
+  const nodes = Object.values(ep00Manifest.dialogueGraph?.nodes ?? {});
+  const referencedPortraits = collectIdsByKind(ep00Manifest.assetLock, 'portrait');
+  for (const node of nodes) {
+    if (node.portraitId) referencedPortraits.add(node.portraitId);
+  }
+  for (const portraitId of [...referencedPortraits].sort()) {
+    if (!artBibleContent.includes(`\`${portraitId}\``)) {
+      addViolation(
+        GATE_NAME,
+        'Art Bible Portrait Parity',
+        'docs/ART-BIBLE.md',
+        `Portrait "${portraitId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+      );
+    }
+  }
+
+  const referencedBackdrops = collectIdsByKind(ep00Manifest.assetLock, 'backdrop');
+  for (const node of nodes) {
+    if (node.backdropId) referencedBackdrops.add(node.backdropId);
+    for (const line of node.lines ?? []) {
+      if (line.backdropId) referencedBackdrops.add(line.backdropId);
+    }
+  }
+  for (const backdropId of [...referencedBackdrops].sort()) {
+    if (!artBibleContent.includes(`\`${backdropId}\``)) {
+      addViolation(
+        GATE_NAME,
+        'Art Bible Backdrop Parity',
+        'docs/ART-BIBLE.md',
+        `Backdrop "${backdropId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+      );
+    }
+  }
+
+  const referencedMusicTracks = collectIdsByKind(ep00Manifest.assetLock, 'music_track');
+  for (const trackId of [...referencedMusicTracks].sort()) {
+    if (!musicBibleContent.includes(`\`${trackId}\``)) {
+      addViolation(
+        GATE_NAME,
+        'Music Bible Asset Parity',
+        'docs/MUSIC-BIBLE.md',
+        `Music track "${trackId}" from ${ep00DistRel} is not documented in docs/MUSIC-BIBLE.md`,
+      );
+    }
+  }
+
+  const referencedVideoClips = collectIdsByKind(ep00Manifest.assetLock, 'video_clip');
+  for (const videoId of [...referencedVideoClips].sort()) {
+    if (!artBibleContent.includes(`\`${videoId}\``)) {
+      addViolation(
+        GATE_NAME,
+        'Art Bible Video Clip Parity',
+        'docs/ART-BIBLE.md',
+        `Video clip "${videoId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
+      );
+    }
+  }
+}

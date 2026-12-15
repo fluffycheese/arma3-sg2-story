@@ -16,7 +16,7 @@ import {
   signR2Request,
   syncEpisodeVaultAssets,
 } from '../src/assets/vault.ts';
-import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
+import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
 import {
   VALID_MEDIA_ASSET_KINDS,
   validateEpisodeManifest,

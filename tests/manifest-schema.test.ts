@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { describe, it } from 'node:test';
-import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
+import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
 import {
   computeTtsCacheKey,
   validateEpisodeManifest,

@@ -11,7 +11,7 @@ The `LORE-VALIDATOR` Sub-Agent provides subjective narrative, voice-hygiene, mod
    npm run check
    ```
    (`npm run build && npm run audit:gates && npm test`). Whenever `assetLock` entries change, also run `npm run assets:sync -- --offline --strict`.
-2. Verify `docs/agents/*.md` size budgets (`wc -l -c docs/agents/*.md`), root symlinks (`CLAUDE.md`, `GEMINI.md`), zero stale legacy home paths, and zero em-dashes across all text files.
+2. Verify `docs/agents/*.md` size budgets (`wc -c docs/agents/*.md`), root symlinks (`CLAUDE.md`, `GEMINI.md`), zero stale legacy home paths, and zero em-dashes across all text files.
 3. Inspect `git status -s` and `git diff --stat` to confirm no unintended files, `.yml` configs, leftover throwaway handoff files, or sibling repo mutations occurred.
 
 ---
@@ -20,7 +20,7 @@ The `LORE-VALIDATOR` Sub-Agent provides subjective narrative, voice-hygiene, mod
 
 - [ ] `npm run check` (`npm run build && npm run audit:gates && npm test`) exits `0` (`PASS`), and every `dist/episodes/epXX-manifest.json` validates against `src/schema/manifest.ts`.
 - [ ] `CLAUDE.md` and `GEMINI.md` exist at the repository root and symlink directly to `AGENTS.md`.
-- [ ] Exactly the 7 canonical agent guides exist in `docs/agents/` (`LORE-MOD-RESEARCHER.md`, `SHOWRUNNER-ARCHITECT.md`, `DIALOGUE-WRITER.md`, `VOICE-DIRECTOR.md`, `ART-DIRECTOR.md`, `MUSIC-DIRECTOR.md`, `LORE-VALIDATOR.md`), each `<= 140` lines and `<= 10,240` bytes.
+- [ ] Exactly the 8 canonical agent guides exist in `docs/agents/` (`LORE-MOD-RESEARCHER.md`, `SHOWRUNNER-ARCHITECT.md`, `DIALOGUE-WRITER.md`, `VOICE-DIRECTOR.md`, `ART-DIRECTOR.md`, `MUSIC-DIRECTOR.md`, `LORE-VALIDATOR.md`, `COORDINATOR.md`), each `<= 10,240` bytes.
 - [ ] Zero `.yml` files, zero stale home or absolute path references, zero references to throwaway handoff files in permanent docs (`README.md`, `AGENTS.md`, `CONTEXT.md`, ADRs, agent guides, Bibles, storyboards; delete throwaway handoff files once actioned), zero em-dashes (U+2014 or HTML em-dash entity) exist anywhere, and `.gitignore` (`.sg2-vault/`, `.env`) plus `example.env` maintain zero-secret hygiene.
 
 ---
