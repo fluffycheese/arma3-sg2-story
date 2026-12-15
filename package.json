@@ -12,6 +12,7 @@
     "art:composite": "node scripts/composite-preview.mjs",
     "music:render": "node src/assets/render-music.ts",
     "music:inspect": "node scripts/inspect-audio.mjs",
+    "video:render": "node src/assets/render-video.ts",
     "test": "node --test tests/*.test.ts",
     "check": "npm run build && npm run audit:gates && npm test"
   }

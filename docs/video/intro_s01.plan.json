@@ -1,0 +1,465 @@
+{
+  "id": "intro_s01",
+  "title": "Season 1 Opening Title Sequence",
+  "audioTrack": "music/theme_sg2_opening.mp3",
+  "durationSec": 60.024,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "fadeInSec": 0.80,
+  "fadeOutStartSec": 58.40,
+  "fadeOutDurationSec": 1.20,
+  "variants": {
+    "sterling": {
+      "finalImage": "backdrops/scenes/sgc_gate_hero_sterling.png",
+      "defaultOut": "intro_s01_sterling.mp4"
+    },
+    "talia": {
+      "finalImage": "backdrops/scenes/sgc_gate_hero_talia.png",
+      "defaultOut": "intro_s01_talia.mp4"
+    }
+  },
+  "shots": [
+    {
+      "id": "S01_INTRO_01",
+      "description": "Slow horizontal-diagonal pan across outer ring-gate carved glyphs under sweeping chiaroscuro light.",
+      "startSec": 0.0,
+      "endSec": 6.0,
+      "transitionIn": "cut",
+      "image": "backdrops/intro/intro_s01_gate_glyphs_01.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "camera": {
+        "startX": 0.04,
+        "endX": 0.96,
+        "startY": 0.25,
+        "endY": 0.55,
+        "startZoom": 1.12,
+        "endZoom": 1.16
+      },
+      "grade": {
+        "brightness": -0.11,
+        "contrast": 1.18,
+        "gamma": 0.78,
+        "saturation": 0.90,
+        "vignetteAngle": 0.62,
+        "vignetteColor": "#0b0f14"
+      },
+      "movingLuminance": {
+        "startX": 0.12,
+        "endX": 0.88,
+        "startY": 0.44,
+        "endY": 0.52,
+        "radiusNorm": 0.40,
+        "startBrightness": 0.08,
+        "endBrightness": 0.12,
+        "contrast": 1.16,
+        "startGamma": 1.12,
+        "endGamma": 1.18
+      }
+    },
+    {
+      "id": "S01_INTRO_02",
+      "description": "Opposing right-to-left chiaroscuro glyph sweep revealing weathered metallic ring relief.",
+      "startSec": 6.0,
+      "endSec": 12.0,
+      "transitionIn": "dissolve",
+      "dissolveSec": 0.60,
+      "image": "backdrops/intro/intro_s01_gate_glyphs_02.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "camera": {
+        "startX": 0.94,
+        "endX": 0.08,
+        "startY": 0.60,
+        "endY": 0.30,
+        "startZoom": 1.14,
+        "endZoom": 1.10
+      },
+      "grade": {
+        "brightness": -0.11,
+        "contrast": 1.18,
+        "gamma": 0.78,
+        "saturation": 0.90,
+        "vignetteAngle": 0.62,
+        "vignetteColor": "#0b0f14"
+      },
+      "movingLuminance": {
+        "startX": 0.88,
+        "endX": 0.12,
+        "startY": 0.56,
+        "endY": 0.38,
+        "radiusNorm": 0.40,
+        "startBrightness": 0.10,
+        "endBrightness": 0.12,
+        "contrast": 1.16,
+        "startGamma": 1.14,
+        "endGamma": 1.18
+      }
+    },
+    {
+      "id": "S01_INTRO_03",
+      "description": "Vertical-diagonal creep across carved outer ring constellations under grazing chiaroscuro light.",
+      "startSec": 12.0,
+      "endSec": 18.0,
+      "transitionIn": "dissolve",
+      "dissolveSec": 0.60,
+      "image": "backdrops/intro/intro_s01_gate_glyphs_03.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "camera": {
+        "startX": 0.22,
+        "endX": 0.72,
+        "startY": 0.76,
+        "endY": 0.24,
+        "startZoom": 1.10,
+        "endZoom": 1.18
+      },
+      "grade": {
+        "brightness": -0.11,
+        "contrast": 1.18,
+        "gamma": 0.78,
+        "saturation": 0.90,
+        "vignetteAngle": 0.62,
+        "vignetteColor": "#0b0f14"
+      },
+      "movingLuminance": {
+        "startX": 0.24,
+        "endX": 0.74,
+        "startY": 0.74,
+        "endY": 0.28,
+        "radiusNorm": 0.40,
+        "startBrightness": 0.10,
+        "endBrightness": 0.13,
+        "contrast": 1.16,
+        "startGamma": 1.14,
+        "endGamma": 1.20
+      }
+    },
+    {
+      "id": "S01_INTRO_04",
+      "description": "Slow push-and-pan across the Point-of-Origin glyph bridging the 20.50s 118 BPM rhythm entry.",
+      "startSec": 18.0,
+      "endSec": 24.0,
+      "transitionIn": "dissolve",
+      "dissolveSec": 0.60,
+      "image": "backdrops/intro/intro_s01_gate_origin_03.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "camera": {
+        "startX": 0.25,
+        "endX": 0.65,
+        "startY": 0.50,
+        "endY": 0.42,
+        "startZoom": 1.08,
+        "endZoom": 1.18
+      },
+      "grade": {
+        "brightness": -0.10,
+        "contrast": 1.18,
+        "gamma": 0.80,
+        "saturation": 0.94,
+        "vignetteAngle": 0.60,
+        "vignetteColor": "#0b0f14"
+      },
+      "movingLuminance": {
+        "startX": 0.36,
+        "endX": 0.72,
+        "startY": 0.52,
+        "endY": 0.44,
+        "radiusNorm": 0.38,
+        "startBrightness": 0.10,
+        "endBrightness": 0.14,
+        "contrast": 1.18,
+        "startGamma": 1.15,
+        "endGamma": 1.22
+      }
+    },
+    {
+      "id": "S01_INTRO_05",
+      "description": "Low-angle 4-glyph track sweep with moving luminescence peaking on the 26.00s brass swell.",
+      "startSec": 24.0,
+      "endSec": 30.25,
+      "transitionIn": "dissolve",
+      "dissolveSec": 0.60,
+      "image": "backdrops/intro/intro_s01_gate_glyphs_05.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "camera": {
+        "startX": 0.14,
+        "endX": 0.86,
+        "startY": 0.62,
+        "endY": 0.34,
+        "startZoom": 1.10,
+        "endZoom": 1.18
+      },
+      "grade": {
+        "brightness": -0.10,
+        "contrast": 1.20,
+        "gamma": 0.80,
+        "saturation": 0.95,
+        "vignetteAngle": 0.58,
+        "vignetteColor": "#0b0f14"
+      },
+      "movingLuminance": {
+        "startX": 0.18,
+        "endX": 0.84,
+        "startY": 0.60,
+        "endY": 0.34,
+        "radiusNorm": 0.40,
+        "startBrightness": 0.08,
+        "peakAtSec": 26.00,
+        "peakBrightness": 0.18,
+        "endBrightness": 0.14,
+        "contrast": 1.18,
+        "startGamma": 1.12,
+        "peakGamma": 1.28,
+        "endGamma": 1.20
+      }
+    },
+    {
+      "id": "S01_INTRO_06",
+      "description": "Awakening amber V-chevron housing sweep climbing toward the inner ring lock seam.",
+      "startSec": 30.25,
+      "endSec": 36.75,
+      "transitionIn": "dissolve",
+      "dissolveSec": 0.60,
+      "image": "backdrops/intro/intro_s01_gate_chevron_04.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "camera": {
+        "startX": 0.20,
+        "endX": 0.76,
+        "startY": 0.72,
+        "endY": 0.24,
+        "startZoom": 1.10,
+        "endZoom": 1.20
+      },
+      "grade": {
+        "brightness": -0.10,
+        "contrast": 1.20,
+        "gamma": 0.80,
+        "saturation": 0.96,
+        "vignetteAngle": 0.58,
+        "vignetteColor": "#0b0f14"
+      },
+      "movingLuminance": {
+        "startX": 0.22,
+        "endX": 0.76,
+        "startY": 0.74,
+        "endY": 0.26,
+        "radiusNorm": 0.40,
+        "startBrightness": 0.10,
+        "endBrightness": 0.16,
+        "contrast": 1.18,
+        "startGamma": 1.14,
+        "endGamma": 1.24
+      }
+    },
+    {
+      "id": "S01_INTRO_07",
+      "description": "Stage-padded 16.60s ease-out vertical ascent across obsidian-and-gold pharaoh bust from collar glyphs to ram-horn crown with molten forehead chevron bloom at 51.55-53.35s.",
+      "startSec": 36.75,
+      "endSec": 53.35,
+      "transitionIn": "dissolve",
+      "dissolveSec": 0.60,
+      "image": "backdrops/intro/intro_s01_khnum_pharaoh_bust_05.png",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "camera": {
+        "anchorMode": "center",
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.720,
+        "endY": 0.367,
+        "startZoom": 3.20,
+        "endZoom": 1.86,
+        "easing": "ease_out",
+        "zoomStartFrac": 0.44,
+        "holdEndSec": 1.75,
+        "stagePad": {
+          "width": 3072,
+          "height": 1728,
+          "offsetX": 1024,
+          "offsetY": 64,
+          "color": "#04080c",
+          "edgeFeatherPx": 48
+        }
+      },
+      "grade": {
+        "brightness": -0.06,
+        "contrast": 1.18,
+        "gamma": 0.86,
+        "saturation": 1.02,
+        "vignetteAngle": 0.54,
+        "vignetteColor": "#0b0f14"
+      },
+      "radialBloom": {
+        "palette": "molten_chevron",
+        "originX": 0.501,
+        "originY": 0.176,
+        "startSec": 51.55,
+        "endSec": 53.35,
+        "startDiameterNorm": 0.016,
+        "endDiameterNorm": 1.70,
+        "growthPower": 3,
+        "peakOpacity": 1.0,
+        "washColor": "#e85d0c",
+        "washStartSec": 53.05
+      }
+    },
+    {
+      "id": "S01_INTRO_08",
+      "description": "Abydos sandstone pyramid arrival vista with molten-chevron flash-in decay, exposure normalization, and dark vignette.",
+      "startSec": 53.35,
+      "endSec": 54.00,
+      "transitionIn": "cut",
+      "image": "backdrops/scenes/ep01_abydos_pyramid.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 864,
+      "camera": {
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.50,
+        "endY": 0.48,
+        "startZoom": 1.00,
+        "endZoom": 1.035
+      },
+      "grade": {
+        "brightness": -0.10,
+        "contrast": 1.06,
+        "gamma": 0.78,
+        "saturation": 1.05,
+        "vignetteAngle": 0.52,
+        "vignetteColor": "#0b0f14"
+      },
+      "flashIn": {
+        "durationSec": 0.18,
+        "color": "#e85d0c",
+        "startOpacity": 0.92
+      }
+    },
+    {
+      "id": "S01_INTRO_09",
+      "description": "Temperate pine forest quarry mine vista with brisk push-in and subtle dark vignette.",
+      "startSec": 54.00,
+      "endSec": 54.65,
+      "transitionIn": "cut",
+      "image": "backdrops/scenes/ep02_forest_mine.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 864,
+      "camera": {
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.50,
+        "endY": 0.48,
+        "startZoom": 1.00,
+        "endZoom": 1.035
+      },
+      "grade": {
+        "brightness": -0.02,
+        "contrast": 1.04,
+        "gamma": 0.94,
+        "saturation": 1.02,
+        "vignetteAngle": 0.52,
+        "vignetteColor": "#0b0f14"
+      }
+    },
+    {
+      "id": "S01_INTRO_10",
+      "description": "Slam 1: Arctic glacial cavern and grounded mothership vista with exposure normalization.",
+      "startSec": 54.65,
+      "endSec": 55.25,
+      "transitionIn": "cut",
+      "image": "backdrops/scenes/ep08_arctic_hatak.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 864,
+      "camera": {
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.50,
+        "endY": 0.47,
+        "startZoom": 1.00,
+        "endZoom": 1.035
+      },
+      "grade": {
+        "brightness": -0.09,
+        "contrast": 1.08,
+        "gamma": 0.80,
+        "saturation": 1.06,
+        "vignetteAngle": 0.54,
+        "vignetteColor": "#0b0f14"
+      }
+    },
+    {
+      "id": "S01_INTRO_11",
+      "description": "Slam 2: Volcanic fleet-relay dockyard vista with punchy push-in and dark vignette.",
+      "startSec": 55.25,
+      "endSec": 55.85,
+      "transitionIn": "cut",
+      "image": "backdrops/scenes/ep10_volcanic_shipyard.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 864,
+      "camera": {
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.50,
+        "endY": 0.47,
+        "startZoom": 1.00,
+        "endZoom": 1.035
+      },
+      "grade": {
+        "brightness": -0.02,
+        "contrast": 1.06,
+        "gamma": 0.95,
+        "saturation": 1.04,
+        "vignetteAngle": 0.54,
+        "vignetteColor": "#0b0f14"
+      }
+    },
+    {
+      "id": "S01_INTRO_12",
+      "description": "Slam 3 + hall decay + fade-out: SGC gate room hero centerpiece with outer vignette and cyan Event Horizon shockwave bloom.",
+      "startSec": 55.85,
+      "endSec": 60.024,
+      "transitionIn": "cut",
+      "image": "$VARIANT_FINAL_IMAGE",
+      "sourceWidth": 1536,
+      "sourceHeight": 864,
+      "camera": {
+        "startX": 0.50,
+        "endX": 0.50,
+        "startY": 0.50,
+        "endY": 0.50,
+        "startZoom": 1.00,
+        "endZoom": 1.04
+      },
+      "grade": {
+        "brightness": 0.00,
+        "contrast": 1.04,
+        "gamma": 1.00,
+        "saturation": 1.02,
+        "vignetteAngle": 0.48,
+        "vignetteColor": "#0b0f14"
+      },
+      "impactHighlight": {
+        "startSec": 55.85,
+        "endSec": 56.35,
+        "peakBrightness": 0.08,
+        "peakGamma": 1.12
+      },
+      "radialBloom": {
+        "palette": "cyan_horizon",
+        "originX": 0.500,
+        "originY": 0.360,
+        "startSec": 55.85,
+        "endSec": 56.25,
+        "startDiameterNorm": 0.42,
+        "endDiameterNorm": 0.88,
+        "growthPower": 1,
+        "peakOpacity": 0.42,
+        "fadeOut": true
+      }
+    }
+  ]
+}

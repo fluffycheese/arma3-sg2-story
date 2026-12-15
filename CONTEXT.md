@@ -125,7 +125,7 @@ A temporary mission squad led by an alternate playable protagonist (capped at on
 _Avoid_: B-team, cameo squad, temp party
 
 **Media Asset Vault**:
-The external shared store holding approved character design references, portraits, Episode backdrops, pre-recorded voice acting, and musical score tracks addressed by content hash so repositories remain pure text and code.
+The external shared store holding approved character design references, portraits, Episode backdrops, pre-recorded voice acting, musical score tracks, and compiled title or cinematic video sequences addressed by content hash so repositories remain pure text and code.
 _Avoid_: Repo binaries, asset folder, media dump
 
 **Visual Profile**:

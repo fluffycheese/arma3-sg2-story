@@ -71,6 +71,7 @@ const VALID_MEDIA_KINDS: ReadonlySet<MediaAssetKind> = new Set([
   'character_ref',
   'voice_audio',
   'music_track',
+  'video_clip',
 ]);
 
 const ACCOUNT_ID_RE = /^[a-z0-9-]+$/i;
@@ -509,6 +510,10 @@ function inferMimeType(localFilePath: string, r2Key: string, kind: MediaAssetKin
   if (ext === '.wav') return 'audio/wav';
   if (ext === '.mp3') return 'audio/mpeg';
   if (ext === '.flac') return 'audio/flac';
+  if (ext === '.mp4') return 'video/mp4';
+  if (ext === '.ogv') return 'video/ogg';
+  if (ext === '.webm') return 'video/webm';
+  if (kind === 'video_clip') return 'video/mp4';
   return kind === 'voice_audio' || kind === 'music_track' ? 'audio/ogg' : 'image/jpeg';
 }
 
@@ -521,7 +526,7 @@ export async function pushLocalVaultAsset(
 ): Promise<PushVaultAssetResult> {
   if (!VALID_MEDIA_KINDS.has(options.kind)) {
     throw new Error(
-      `Invalid media asset kind "${String(options.kind)}": expected portrait, backdrop, character_ref, voice_audio, or music_track`,
+      `Invalid media asset kind "${String(options.kind)}": expected portrait, backdrop, character_ref, voice_audio, music_track, or video_clip`,
     );
   }
 
@@ -680,12 +685,12 @@ export function parseCliArgs(argv: string[]): CliAction {
 
   if (!localFilePath || !r2Key || !kindRaw) {
     throw new Error(
-      'Usage: node src/assets/vault.ts push --file <path> --key <r2Key> --kind <portrait|backdrop|character_ref|voice_audio|music_track> [--mime <mimeType>] [--dry-run]',
+      'Usage: node src/assets/vault.ts push --file <path> --key <r2Key> --kind <portrait|backdrop|character_ref|voice_audio|music_track|video_clip> [--mime <mimeType>] [--dry-run]',
     );
   }
   if (!VALID_MEDIA_KINDS.has(kindRaw as MediaAssetKind)) {
     throw new Error(
-      `Invalid --kind "${kindRaw}": expected portrait, backdrop, character_ref, voice_audio, or music_track`,
+      `Invalid --kind "${kindRaw}": expected portrait, backdrop, character_ref, voice_audio, music_track, or video_clip`,
     );
   }
 
