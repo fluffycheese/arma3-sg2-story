@@ -1,0 +1,28 @@
+id: vp_hale
+characterName: Captain Simon Hale
+unitId: sg2_hale
+role: Combat Engineer & Applied Naquadah Physicist
+castingTier: regular
+cultureVoiceId: culture_sgc_usaf
+phoneticRegister: scholarly_or_native
+status: locked
+registerGroup: Group 2 Tenors
+ageRange: 27-32
+gender: male
+timbre: crisp rapid tenor
+accent: flat analytical American
+cadence: clipped, hyper-precise
+deliveryTraits:
+  - exact numerical enunciation
+  - literal interpretation of metaphors
+  - audible irritation at asymmetry
+actorPrompt: |-
+  Affect: Late-20s applied physicist and electronics lab engineer with a bright, crisp tenor, dry literal detachment, and mild impatience toward sloppy measurements. Accent: Clean, flat everyday mid-continent American English with zero regional drawl and zero military bravado. Cadence: Fast, alert lab-bench tempo (~200-215 WPM) with quick matter-of-fact delivery and clipped transitions. Diction: Precise rapid numbers, crisp word endings, casual contractions, and blunt literal phrasing like a sleep-deprived grad-lab perfectionist. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
+openaiVoice: echo
+elevenlabsVoiceId: 3v71teRjgz8cDEajHEs7
+persona: |-
+  Crisp, slightly rapid tenor, flatly analytical cadence, clipped precision on numbers and measurements, audible irritation at asymmetrical layouts.
+defaultTone: Rapid, exact, hyper-analytical lab engineer.
+vaultRef:
+  r2Key: voice/auditions/vp_hale_ref.wav
+  sha256: 3833b645fbc9c61afb75c69cd17189f8852ae6fa3c76e3aa4c3b1c5763b26573

@@ -11,6 +11,7 @@ import { inspectAudioBuffer } from '../../../scripts/inspect-audio.mjs';
 import { VALID_PACING_MODES, type PacingMode } from '../../schema/manifest.ts';
 import { discoverFfmpegBinary } from '../render-video.ts';
 import { computeSha256 } from '../vault.ts';
+import { DEFAULT_VOICE_REPO_ROOT, listProfilePacingOverrides } from '../voice-registry.ts';
 import { assertValidOption, checkVoicePromptHygiene } from './shared.ts';
 import {
   VALID_ELEVENLABS_V3_STABILITIES,
@@ -38,19 +39,7 @@ export interface ProfilePacingModePreset {
 export const DEFAULT_PROFILE_PACING_OVERRIDES: Record<
   string,
   Partial<Record<PacingMode, ProfilePacingModePreset>>
-> = {
-  vp_hammond: {
-    standard_banter: {
-      voiceTag: '[brisk, matter-of-fact]',
-      maxPauseSec: 0.22,
-      tempo: 1.22,
-    },
-    reflective: {
-      maxPauseSec: 0.3,
-      tempo: 1.12,
-    },
-  },
-};
+> = listProfilePacingOverrides(DEFAULT_VOICE_REPO_ROOT);
 
 export interface VoiceQaInspectOptions {
   wordCount?: number;

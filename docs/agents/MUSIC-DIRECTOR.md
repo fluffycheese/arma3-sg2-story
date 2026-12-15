@@ -1,6 +1,6 @@
 # Music Director Guidelines (`MUSIC-DIRECTOR.md` - Stage 2d)
 
-> **When to read this**: Whenever Stage 2d (`MUSIC-DIRECTOR`) is invoked to maintain [`docs/MUSIC-BIBLE.md`](../MUSIC-BIBLE.md), author **Culture Music Guides**, lock Season Leitmotifs or **Score Cues**, pilot/render tracks, or register approved `assetLock` hashes.
+> **When to read this**: Whenever Stage 2d (`MUSIC-DIRECTOR`) is invoked to maintain [`docs/MUSIC-BIBLE.md`](../MUSIC-BIBLE.md) and [`docs/music/`](../music/README.md), author **Culture Music Guides**, lock Season Leitmotifs or **Score Cues**, pilot/render tracks, or register approved `assetLock` hashes.
 
 > [!IMPORTANT]
 > **Worker Model & Leaf Discipline**: Provision `MUSIC-DIRECTOR` with `Model: "pro"` for House Sonic Identity passes, **Culture Music Guides**, Season Leitmotifs, and new **Score Cues**; use `Model: "flash"` for prompt-hygiene audits, `music:inspect` QA passes, and `assetLock` hash registration. Execute directly and never spawn sub-agents.
@@ -10,9 +10,9 @@
 ## 1. File Ownership Boundary
 
 1. **Files You Own (Stage 2d Scope)**:
-   - [`docs/MUSIC-BIBLE.md`](../MUSIC-BIBLE.md) (House Sonic Identity, **Culture Music Guides**, Season Leitmotifs, **Score Cues**, and pacing/loop specifications)
-   - `docs/music/*.plan.json` (plain-text multi-section `composition_plan` files for ElevenLabs Music; zero binary audio in Git)
-   - Optional `kind: 'music_track'` `assetLock` hash registration in `src/episodes/epXX-*.ts` (only after the user uploads approved audio masters to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
+   - [`docs/MUSIC-BIBLE.md`](../MUSIC-BIBLE.md) (House Sonic Identity, anti-anachronism & 85/15 guardrails, 3-layer prompt rules, and registry index)
+   - [`docs/music/`](../music/README.md) (`cultures/*.yaml` **Culture Music Guides**, `leitmotifs/*.yaml` Season Leitmotifs, `cues/*.yaml` **Score Cues**, and `*.plan.json` composition plans; zero binary audio in Git)
+   - Optional `kind: 'music_track'` `assetLock` hash registration in `src/episodes/epXX/assets.ts` (only after the user uploads approved audio masters to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
 2. **Files You Must NOT Touch**:
    - Never commit binary audio files into Git, and never modify [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), [`docs/ART-BIBLE.md`](../ART-BIBLE.md), **Dialogue Graph** branches, **World State Flags**, entity IDs, or dialogue text; report story/music discrepancies to Stage 1 (`SHOWRUNNER-ARCHITECT`).
    - Global rules (sibling-repo ban, zero composer/franchise/mimicry prompts, zero em-dashes, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
@@ -22,9 +22,9 @@
 ## 2. Culture Music Guides, Leitmotifs & Cue Modes
 
 1. **Culture Music Guides (`music_*`)**:
-   - Lock reusable `music_<culture>` guides in `docs/MUSIC-BIBLE.md` defining acoustic instrumentation, harmonic modes, rhythmic pulse, and mix guardrails for each canon or original world/faction before scoring Episode cues.
+   - Lock reusable `music_<culture>` guides in `docs/music/cultures/*.yaml` (and index in `docs/MUSIC-BIBLE.md`) defining acoustic instrumentation, harmonic modes, rhythmic pulse, and mix guardrails before scoring Episode cues.
 2. **Season Leitmotifs (`motif_*`)**:
-   - Define concise recurring melodic intervals and rhythmic cells (`motif_sg2_heroic`, `motif_gate_wonder`, `motif_khnum_brass`, etc.) so themes remain recognizable across Episodes and **Engagement Postures**.
+   - Define concise recurring melodic intervals and rhythmic cells in `docs/music/leitmotifs/*.yaml` (`motif_sg2_heroic`, `motif_gate_wonder`, `motif_khnum_brass`, etc.) so themes remain recognizable across Episodes and **Engagement Postures**.
 3. **Cue Modes (`one_shot` vs `loopable`)**:
    - **`one_shot`**: Linear-arc cues with explicit cadence and resolution (Season title themes, Gate transit stingers, Briefing reveals).
    - **`loopable`**: Seamless Arma 3 `CfgMusic` ambient, tension, and combat beds (`First Contact`, `Covert`, `Hostile`) engineered for clean bar boundaries without abrupt tails or fade seams.
@@ -46,8 +46,8 @@
 
 ## 4. Pilot-to-Master Workflow, `music:render` & `music:inspect` CLI
 
-1. **Dry-Run & Explicit Live Gate**:
-   - Always run `npm run music:render -- ... --dry-run` first to inspect the exact distilled payload and hygiene checks; **NEVER** pass `--live` without explicit user confirmation.
+1. **Dry-Run & Explicit Live Gate (`--list` / `--cue <id>`)**:
+   - Always run `npm run music:render -- --cue <id> --dry-run` (or `--list` to inspect `docs/music/cues/*.yaml`) first to verify the resolved payload and hygiene checks; **NEVER** pass `--live` without explicit user confirmation.
 2. **Multi-Provider Pilot-to-Master Discipline (`--provider openrouter` | `elevenlabs`)**:
    - **OpenRouter (`--provider openrouter`, default)**: Pilot 2-3 low-cost 30-second motif clips (`--tier pilot`, `google/lyria-3-clip-preview`) in gitignored `.sg2-vault/drafts/` for 30-second motif and loop tests before rendering full masters (`--tier master`, `google/lyria-3-pro-preview`). Multi-act 60-second main themes may draft directly on `--tier master` (2-3 takes max, explicit user confirmation required). Keep distilled prompts concise (`~950-1,150` chars) with positive percussion phrasing and minimal exclusions. `--ref` accepts **visual keyframes only** (`.png`, `.jpg`, `.jpeg`, `.webp` for `text+image -> text+audio` scoring); **NEVER** pass audio files as references.
    - **ElevenLabs (`--provider elevenlabs`)**: Uses Eleven Music (`ELEVENLABS_MUSIC_MODEL=music_v2_5`) with explicit `force_instrumental`, `--length-ms` (`music_length_ms`), and either a distilled prompt or a plain-text multi-section `composition_plan` JSON via `--plan-file docs/music/<cue>.plan.json`. Keep plan sections free of composer names, copyrighted titles, and mimicry phrasing.
@@ -61,7 +61,7 @@
 ## Return Format
 
 Return a concise report (`<= 15` lines):
-- **Files Changed**: Updated `MUSIC-BIBLE.md`, `docs/music/*.plan.json`, or `assetLock` entries.
+- **Files Changed**: Updated `MUSIC-BIBLE.md`, `docs/music/*.yaml` / `*.plan.json`, or `assetLock` entries.
 - **Check & QA**: `npm run check` and `music:inspect` metrics + `file://` draft links.
 - **Render Tier**: `--dry-run` / `--tier pilot` / `--tier master` status.
 - **Open Issues / Handoff**: Notes for user listening review or Stage 3.

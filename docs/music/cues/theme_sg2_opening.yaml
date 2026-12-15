@@ -1,0 +1,97 @@
+id: theme_sg2_opening
+kind: music_track
+mode: one_shot
+status: locked
+r2Key: music/theme_sg2_opening.mp3
+mimeType: audio/mpeg
+sha256: 553daf33b3817a8f3d62eecd2a04aea0326e1b6deac4c99fc5edf578378866d1
+provider: elevenlabs
+model: music_v2_5
+planFile: docs/music/theme_sg2_opening.plan.json
+backlogRefs:
+  - B-006
+cultureMusicIds:
+  - music_sgc_military
+  - music_abydos_desert
+leitmotifIds:
+  - motif_sg2_heroic
+  - motif_abydos_talia
+masterSpecs:
+  durationSec: 60.024
+  sampleRateHz: 48000
+  channels: stereo
+  bitrateKbps: 192
+  bytes: 1440620
+  format: mp3
+  version: el_v3
+  draftFilename: theme_sg2_opening_el_v3.mp3
+targetDurationMs: 60000
+targetDurationNotes: |-
+  60s (60000ms plan across 4 chunks: 20000ms + 20000ms + 14000ms + 6000ms; actual locked master 60.024s; optional derived ~30s theme_sg2_opening_short cut afterward if needed)
+structuralSplitAndPacingCurve: |-
+  4-Chunk Dark Military Sci-Fi Progression (Chunk 0 [Intro]: 0:00-0:20, 20000ms at 74 BPM, context_adherence: "high" with slow ominous dark low brass and deep cellos over a quiet distant low drum heartbeat, a prominent slow haunting solo French horn lead melody, audible breathable North African ney flute and sparse plucked oud echo at ~10-15% color without busy runs, ending in a rising concert timpani roll leading into Chunk 1 -> Chunk 1 [Main Theme]: 0:20-0:40, 20000ms at 118 BPM, context_adherence: "medium" film-score rhythmic contrast where fast, urgent, driving rhythmic spiccato low strings and punchy foreground orchestral drums including concert timpani, deep orchestral bass drums, and a brisk subtle hand frame drum pulse drive underneath while broad, heavy ominous dark French horns and low brass carry the exact same repeating D minor lead melody over top -> Chunk 2 [Climax]: 0:40-0:54, 14000ms at 128 BPM, context_adherence: "medium" fast accelerating urgent climbing violins, relentless pounding heavy war drums, booming concert timpani rolls, thunderous deep orchestral bass drums, and towering full dark brass soaring with the exact same heroic D minor lead melody at fortissimo -> Chunk 3 [Outro]: 0:54-1:00, 6000ms, context_adherence: "medium" full-volume 3-slam outro with three massive, full-volume, thunderous punctuated staccato bass drum, concert timpani, and low dark brass final slams (fortississimo slam, slam, SLAM) ringing out naturally with heavy dark concert-hall resonance), explicitly avoiding aimless drones, slow/sluggish main-theme pacing, ostinato-only breaks, abrupt genre shifts, cheery brass fanfare, whimsical woodwinds, soft endings, quiet tapers, sustained fading chords, and early fade-outs
+tempoArc: |-
+  74 BPM (0:00-0:20, Chunk 0 [Intro] slow ominous opening with prominent solo horn lead melody and rising timpani roll) -> 118 BPM (0:20-0:40, Chunk 1 [Main Theme] fast driving spiccato low strings and punchy drums under broad heavy ominous dark French horns and low brass) -> 128 BPM (0:40-0:54, Chunk 2 [Climax] fast accelerating fortissimo crescendo) -> 6,000ms full-volume 3-slam outro (0:54-1:00, Chunk 3 [Outro] three massive thunderous punctuated staccato slams ringing out naturally with heavy dark concert-hall resonance)
+keyAndHarmonicArc: |-
+  Locked in dark, serious D minor from start to finish, anchored in dark military sci-fi film score suspense and serious cosmic adventure around one simple, haunting 6-note D minor lead melody with zero cheery major chords or fairy-tale resolution
+instrumentationAndCulturalMix: |-
+  85% late-1990s acoustic symphony orchestra (slow ominous low brass and deep cellos, fast urgent rhythmic spiccato low strings, urgent climbing violins, prominent solo and broad heavy ominous French horns, towering full dark brass, punchy concert timpani, thunderous deep orchestral bass drums, heavy war drums) / 15% audible breathable North African ney flute and sparse plucked oud echo (~10-15% color) in Chunk 0 [Intro] plus brisk subtle hand frame drum pulse in Chunk 1 [Main Theme] (music_abydos_desert), strictly instrumental (zero vocals, zero lyrics, zero choir, zero synthesizers, zero EDM)
+activeLeitmotifsNotes: |-
+  motif_sg2_heroic (prominent dark 6-note D minor lead melody stated slowly by solo French horn in Chunk 0 [Intro], repeated boldly by broad heavy ominous French horns and low brass over fast driving spiccato strings and punchy drums in Chunk 1 [Main Theme], soaring at fortissimo in Chunk 2 [Climax], and punctuated by three massive full-volume timpani, bass drum, and low dark brass slams in Chunk 3 [Outro]) interwoven with motif_abydos_talia (audible breathable North African ney flute and sparse plucked oud echo in Chunk 0 plus brisk subtle hand frame drum pulse in Chunk 1)
+chunks:
+  - index: 0
+    name: Chunk 0 [Intro] - Dark Ancient Mystery & Lead Motif
+    timeWindow: 0:00-0:20
+    durationMs: 20000
+    bpm: 74
+    contextAdherence: high
+    visualBeat: |-
+      Slow macro camera pan sweeping across the cold carved Chappa'ai glyphs and titanium ring in atmospheric shadow, building cosmic suspense toward SGC Gate Room activation.
+    musicalScoring: |-
+      Slow 74 BPM opening with slow ominous dark low brass and deep cellos, a quiet distant low drum heartbeat, a prominent slow haunting solo French horn lead melody establishing a strong memorable recurring leitmotif, audible breathable North African ney flute with sparse plucked oud echo (~10-15% color), and a rising concert timpani roll at the tail leading directly into Chunk 1 (excluding aimless drones, ambient-pad-only openings, no melody, busy runs, ornate flute flourishes, and bright major chords).
+  - index: 1
+    name: Chunk 1 [Main Theme] - Driving Military Sci-Fi Theme
+    timeWindow: 0:20-0:40
+    durationMs: 20000
+    bpm: 118
+    contextAdherence: medium
+    visualBeat: |-
+      SGC Gate Room wormhole surge transitioning directly into wide-frame SG-2 deployment and vast off-world horizon establishing shots.
+    musicalScoring: |-
+      Film-score rhythmic contrast at 118 BPM where fast, urgent, driving rhythmic spiccato low strings and punchy foreground orchestral drums (concert timpani, deep orchestral bass drums, brisk subtle hand frame drum pulse) drive briskly underneath while broad, heavy ominous dark French horns and low brass carry the exact same repeating D minor lead melody boldly over top (excluding slow tempo, sluggish pacing, ostinato-only breaks without melody, abrupt genre shifts, cheery brass fanfare, and transition flourishes).
+  - index: 2
+    name: Chunk 2 [Climax] - Relentless Fortissimo Crescendo
+    timeWindow: 0:40-0:54
+    durationMs: 14000
+    bpm: 128
+    contextAdherence: medium
+    visualBeat: |-
+      Fast-cut 16:9 full-frame wide ensemble action and off-world exploration montage (weaving Talia across wide off-world backdrops as a Season 1 visual Easter egg, avoiding solo portrait freeze-frames), building directly toward the SGC Gate Room ramp hero shot.
+    musicalScoring: |-
+      Fast accelerating crescendo at 128 BPM with urgent climbing violins, relentless pounding heavy war drums, booming concert timpani rolls, thunderous deep orchestral bass drums, and towering full dark brass soaring with the exact same heroic D minor lead melody at fortissimo (excluding slow tempo, early fade-outs, cheery major resolutions, and cymbal-only washes).
+  - index: 3
+    name: Chunk 3 [Outro] - Three Full-Volume Final Slams
+    timeWindow: 0:54-1:00
+    durationMs: 6000
+    contextAdherence: medium
+    visualBeat: |-
+      Low-angle push-in on SG-2 at the SGC Gate Room ramp backlit by the blazing cyan Event Horizon (Version A: Mercer, Hale, Boone, Jules for ep00/ep01; Version B: Mercer, Hale, Boone, Talia for ep02-ep10) locking on the three massive final slams and holding the silhouette across the natural dark concert-hall resonance to black.
+    musicalScoring: |-
+      Three massive, full-volume, thunderous punctuated staccato bass drum, concert timpani, and low dark brass final slams (fortississimo slam, slam, SLAM) ringing out naturally with heavy dark concert-hall resonance (excluding soft endings, quiet tapers, sustained fading chords, gentle resolves, cheery major chords, and early fade-outs).
+optionalDerivedEdit:
+  id: theme_sg2_opening_short
+  notes: |-
+    Placeholder for an optional ~30s trimmed theme_sg2_opening_short edit derived cleanly from the locked 60s master afterward if a compact intro cut is needed.
+iterationLessons:
+  - |-
+    v1 -> v3 Structure & Percussion Takeaways: Explicit D minor lock prevented bright major drift; anchoring around one repeating 6-note motif kept themes cohesive; foreground dry orchestral drums without wash-heavy cymbals kept percussion punchy, and restricting the opening voices yielded a clean beat transition at 0:20.
+  - |-
+    v4 Genre-Anchor Lesson: Dropping dark military sci-fi suspense anchors while pairing orchestral fanfare with North African flute drifted into whimsical animated-musical warmth, and Lyria 3's pop/commercial defaults resisted true menacing sci-fi gravitas. Explicit negative exclusions (cheery, upbeat, bright major key, whimsical, cartoon, family animation, marching band, bouncy brass, pop drums) and dark sci-fi film-score framing are mandatory.
+  - |-
+    Provider Pivot (ElevenLabs music_v2_5 Composition Plan): ElevenLabs music_v2_5 uses the v2 chunks composition_plan schema with explicit per-chunk duration_ms (omitting v1's respect_sections_durations), per-chunk positive_styles and negative_styles, and per-chunk context_adherence ("high" on Chunk 0 to lock the motif, "medium" on Chunks 1-3 to allow tempo and energy escalation) in plain text under docs/music/.
+  - |-
+    el_v1 -> el_v2 4-Chunk Refinement (20s + 20s + 14s + 6s = 60,000ms): Promoted strong memorable thematic lead melody, recurring leitmotif, and prominent solo French horn lead melody in Chunk 0 [Intro] alongside explicit exclusions (aimless drone, ambient pad only, no melody); split the 20,000ms finale into a focused 14,000ms fortissimo Chunk 2 [Climax] and a dedicated 6,000ms Chunk 3 [Outro] isolating three punctuated staccato slams.
+  - |-
+    el_v2 -> el_v3 Pacing, Rhythmic Contrast & Full-Volume Finale Refinement (74 -> 118 -> 128 BPM): Elevated audible breathable ney flute and sparse plucked oud echo to ~10-15% color + rising timpani roll in Chunk 0 (74 BPM, high adherence); relaxed adherence to medium and raised Chunk 1 to 118 BPM fast driving spiccato low strings and punchy drums under broad heavy ominous dark French horns and low brass; accelerated Chunk 2 to 128 BPM and replaced soft cutoff/decay wording in Chunk 3 with three massive full-volume staccato slams (fortississimo slam, slam, SLAM) ringing out naturally with heavy dark concert-hall resonance.
+promptFallback: |-
+  Dark military sci-fi film score, serious cosmic suspense and adventure, 1997 acoustic symphony orchestra in D minor, exact duration 60 seconds, built continuously around one strong memorable 6-note D minor lead melody with ominous dark brass, deep cellos, layered French horns, fast spiccato strings, and heavy punchy orchestral drums. 0:00-0:20 slow 74 BPM intro: slow ominous low brass and deep cellos, quiet distant low drum heartbeat, prominent slow haunting solo French horn lead melody, audible breathable North African ney flute with sparse plucked oud echo, and a rising concert timpani roll into the main theme. 0:20-0:40 urgent 118 BPM main theme: fast driving rhythmic spiccato low strings and punchy foreground concert timpani, deep orchestral bass drums, and brisk subtle hand frame drum pulse underneath while broad, heavy ominous dark French horns and low brass carry the exact same repeating D minor lead melody boldly over top. 0:40-0:54 fast accelerating crescendo at 128 BPM: urgent climbing violins, relentless pounding heavy war drums, booming concert timpani rolls, thunderous deep orchestral bass drums, and towering full dark brass soaring with the exact same heroic D minor lead melody at fortissimo. 0:54-1:00 three massive full-volume thunderous punctuated staccato bass drum, concert timpani, and low dark brass final slams (fortississimo slam, slam, SLAM) ringing out naturally with heavy dark concert-hall resonance. Strictly instrumental, no vocals, no lyrics, no choir, no synthesizers, no slow sluggish main theme, no cheery major fanfare, no whimsical animation warmth, no soft ending or quiet taper, no EDM.

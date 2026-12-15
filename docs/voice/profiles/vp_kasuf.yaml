@@ -1,0 +1,35 @@
+id: vp_kasuf
+characterName: Elder Kasuf
+role: Elder Leader of Nagada (Abydos) - Nagada's elder patriarch, father of Sha're and Skaara, and adoptive family guardian to orphaned Talia (not Talia's biological father)
+castingTier: recurring_guest
+cultureVoiceId: culture_abydonian
+phoneticRegister: scholarly_or_native
+targetDebut: ep01
+status: locked
+voiceLabSlot: Slot 9/10
+elevenlabsVoiceName: SG2 Elder Kasuf
+elevenlabsVoiceNotes: "imported from ElevenLabs Shared Voice Library `public_owner_id: fad0c8e7d8a0a0bd5c38dfaa532887fadd0b45819f69bcc63cc4b37bb67ea750`, Voice Lab Slot 9/10; custom `kasuf_v3_p2` `UcveyqHgwFWc3CPq9h6l` deleted"
+ageRange: 58-64
+gender: male
+timbre: warm weathered baritone
+accent: thick, unmistakable non-native Egyptian Arabic second-language English (rolled/tapped R sounds, heavy throat and dental consonants, non-native vowel coloring; zero British/RP or American accent)
+cadence: steady earnest momentum (~160-185 WPM) with word-by-word conviction, avoiding trailing-off
+deliveryTraits:
+  - warm, protective hospitality as Nagada's elder patriarch and adoptive family guardian to Talia
+  - steady earnest momentum (~160-185 WPM) with word-by-word conviction, avoiding trailing-off or theatrical weeping
+  - simple direct uncontracted second-language English spoken with heavy Arabic consonant weight
+  - quiet steel beneath gentle bearing when pleading for captured scholars and kin
+actorPrompt: |-
+  Affect: 58-64 year old native Egyptian and Middle Eastern desert village patriarch who recently learned English as a second language, carrying a warm weathered baritone, earnest word-by-word conviction, and protective gravity. Accent: Thick, unmistakable non-native Egyptian Arabic accent with rolled and tapped R sounds, heavy throat and dental consonants, and non-native vowel coloring; explicitly zero British accent, zero British RP, zero standard American accent, and zero polished Western theater elocution. Cadence: Steady earnest momentum (~160-185 WPM), moving forward cleanly without dragging or trailing off. Diction: Direct uncontracted second-language English spoken earnestly word by word with solid Arabic consonant weight. Studio: Dry close-mic recording on a pristine studio condenser microphone with full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real elder in the room, never like a polished voice-over announcer.
+persona: |-
+  Warm weathered baritone; Nagada's 58-64 year old desert village patriarch (father of Sha're and Skaara, adoptive family guardian to Talia) speaking direct second-language English (~160-185 WPM) with a thick non-native Egyptian Arabic accent, rolled/tapped R sounds, heavy throat and dental consonants, and earnest word-by-word conviction.
+defaultTone: Earnest word-by-word urgency in a thick non-native Egyptian Arabic accent delivered as dry close-miked studio speech.
+audioEffectRules:
+  - "'none' across face-to-face Portrait Dialogue in Nagada (ep01) and return Abydos dispatches so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master."
+openaiVoice: sage
+elevenlabsVoiceId: KmfXvKGCgN7Lk3Xy5xZt
+vaultRef:
+  r2Key: voice/auditions/vp_kasuf_ref.wav
+  sha256: f7731b21a1fb3e80dceda554c3f5b7bbc940094ef797223851fa49dc7495450a
+studioPacingGuidance: |-
+  `KmfXvKGCgN7Lk3Xy5xZt` speaks naturally on `eleven_v3` (`10.56s` / `147.7 WPM` on 26 words) with no `--profile-pacing` tempo override required.

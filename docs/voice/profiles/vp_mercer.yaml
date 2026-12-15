@@ -1,0 +1,28 @@
+id: vp_mercer
+characterName: 'Major Callum "Cal" Mercer'
+unitId: sg2_mercer
+role: SG-2 Commanding Officer (USAF Special Tactics / CSAR)
+castingTier: regular
+cultureVoiceId: culture_sgc_usaf
+phoneticRegister: colloquial_earth_military
+status: locked
+registerGroup: Group 1 Baritones
+ageRange: 38-44
+gender: male
+timbre: measured dry baritone
+accent: Mid-Atlantic / Western American
+cadence: alert dry deadpan
+deliveryTraits:
+  - dry understatement
+  - calm tactical poise
+  - anti-bureaucratic irony
+actorPrompt: |-
+  Affect: Late-30s American special-operations commander with a clear, dry mid-baritone, quick-witted understated wry humor, and zero narrator polish. Accent: Everyday Mid-Atlantic to Western American English with natural relaxed vowels. Cadence: Alert, brisk everyday conversational tempo (~195-210 WPM) with crisp natural flow, zero sluggishness, and a natural pitch drop at sentence ends. Diction: Casual contractions like don't, let's, and I'd with natural conversational phrasing and zero announcer stiffness. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
+openaiVoice: cedar
+elevenlabsVoiceId: nNStecqvSG4ppEeXtuVl
+persona: |-
+  Measured dry mid-baritone, Mid-Atlantic/Western American cadence, alert conversational deadpan inflection, calm under tactical pressure.
+defaultTone: Dry, grounded CSAR commander with deadpan understatement.
+vaultRef:
+  r2Key: voice/auditions/vp_mercer_ref.wav
+  sha256: b5817b2e312f185835a7b8c051ae9f98baab363e13a0438d5ba8a0b2db1b3ea8

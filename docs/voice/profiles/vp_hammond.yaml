@@ -1,0 +1,36 @@
+id: vp_hammond
+characterName: Major General George S. Hammond
+unitId: npc_hammond
+role: Stargate Command (SGC) Commander
+castingTier: regular
+cultureVoiceId: culture_sgc_usaf
+phoneticRegister: colloquial_earth_military
+status: locked
+registerGroup: Group 1 Baritones
+ageRange: 58-64
+gender: male
+timbre: gentle soft-spoken older baritone
+accent: refined East Texas American
+cadence: calm unpretentious desk warmth
+deliveryTraits:
+  - polite institutional authority
+  - measured diplomatic poise
+  - exacting expectations
+actorPrompt: |-
+  Affect: Kind, soft-spoken 60-year-old civilian-sounding grandfatherly administrator talking quietly across a wooden office desk with understated human warmth, calm fatherly care, and zero machismo, zero bravado, and zero theatrical booming. Accent: Gentle, polite everyday East Texas vowel warmth with natural conversational ease, never a heavy drawl or gruff military bark. Cadence: Alert, natural everyday office conversation (~195-210 WPM) with relaxed breathing and unforced sincerity. Diction: Plainspoken conversational English, natural contractions, soft clean consonants, and zero gravelly rasp or announcer projection. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
+openaiVoice: ash
+elevenlabsVoiceId: quJbpUH5igRtUztttjLt
+persona: |-
+  Authoritative Texas command baritone, steady diplomatic gravity, crisp operational authority.
+defaultTone: Firm, fatherly yet exacting Air Force general.
+vaultRef:
+  r2Key: voice/auditions/vp_hammond_ref.wav
+  sha256: acfeb863b16e69b52025c04913eda6b8e3387e8551bedda7704ad7da348f1ee6
+pacingOverrides:
+  standard_banter:
+    voiceTag: "[brisk, matter-of-fact]"
+    maxPauseSec: 0.22
+    tempo: 1.22
+  reflective:
+    maxPauseSec: 0.3
+    tempo: 1.12

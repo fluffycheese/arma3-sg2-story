@@ -1,0 +1,13 @@
+id: cue_sgc_hub_ambient
+kind: music_track
+mode: loopable
+status: planned
+statusNotes: Planned (Post-Opening Theme)
+targetScopeAndPosture: SGC Hub (Briefing Room, Infirmary, Armory & Gate Room standby)
+cultureMusicIds:
+  - music_sgc_military
+leitmotifIds:
+  - motif_sg2_heroic
+  - motif_jules_cipher
+cultureAndLeitmotifsSummary: music_sgc_military + subtle motif_sg2_heroic and motif_jules_cipher undertones
+tempoKeyAndLoopEngineering: 78 BPM, D minor / Dorian, seamless 16-bar loop boundary with subdued low strings, sparse solo horn, and zero abrupt cadences

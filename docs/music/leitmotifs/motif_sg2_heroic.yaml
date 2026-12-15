@@ -1,0 +1,11 @@
+id: motif_sg2_heroic
+narrativeAnchor: SG-2 squad unity, Cheyenne Mountain launch readiness & "No Man Left Behind" resolve
+intervalAndMelodicContour: "Dark, serious `D minor` rising fifth cell distilled in `theme_sg2_opening` as one simple, catchy, memorable 6-note heroic melody (`D4 -> A4 -> Bb4 -> C5 -> D5 -> A4` / sweeping `D4 -> A4 -> Bb4 -> C5 -> D5 -> E5 -> D5` extended arc in score beds), stated slowly in `0:00-0:20` and repeating boldly across `0:20-0:54`"
+orchestrationAndCulturalColor: "Low dark sustained strings, solo French horn, and quiet distant low drum heartbeat pulse in `0:00-0:20`, then unison French horns, dark rhythmic strings, urgent fast violins, full dark brass, and heavy foreground drums (loud driving concert timpani, deep pounding orchestral bass drums, heavy war drums, tam-tam) inside an 85% Western symphony"
+cultureMusicIds:
+  - music_sgc_military
+primaryCueAppearances:
+  - theme_sg2_opening
+  - cue_sgc_hub_ambient
+  - cue_debrief_resolve
+  - Finale triumph

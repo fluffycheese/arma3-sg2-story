@@ -1,0 +1,9 @@
+id: motif_khnum_dockyard
+narrativeAnchor: Lord Khnum's hidden P9X-777 relay dockyard conspiracy & the 4 Motherships -> 2 Motherships Finale stakes
+intervalAndMelodicContour: "Grinding chromatic downward three-note wedge capped by a heavy tritone drop (`D2 -> C#2 -> C2 -> G#1`)"
+orchestrationAndCulturalColor: "Close-voiced low trombones, bass tuba, contrabasses, and hammered bronze/anvil toll (`music_goauld_imperial`)"
+cultureMusicIds:
+  - music_goauld_imperial
+primaryCueAppearances:
+  - Pre-Ra relay reveals (Ep 1, Ep 2, Ep 5, Ep 8)
+  - shipyard assault (ep10)

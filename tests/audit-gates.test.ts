@@ -197,6 +197,55 @@ describe('audit-gates runner, --gate filtering, and --json output', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('catches likeness/composer violations and missing schema README inside docs/voice/ and docs/music/ in Gate 2', () => {
+    const tmpDir = createMinimalValidFixtureRoot();
+    try {
+      const voiceProfilesDir = path.join(tmpDir, 'docs/voice/profiles');
+      const musicCuesDir = path.join(tmpDir, 'docs/music/cues');
+      fs.mkdirSync(voiceProfilesDir, { recursive: true });
+      fs.mkdirSync(musicCuesDir, { recursive: true });
+
+      fs.writeFileSync(
+        path.join(voiceProfilesDir, 'vp_bad.yaml'),
+        [
+          'id: vp_bad',
+          'characterName: Bad Voice',
+          'castingTier: regular',
+          'cultureVoiceId: culture_sgc_usaf',
+          'phoneticRegister: colloquial_earth_military',
+          'status: locked',
+          'actorPrompt: Sounds like Michael Shanks in the studio.',
+        ].join('\n'),
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(musicCuesDir, 'cue_bad.yaml'),
+        [
+          'id: cue_bad',
+          'kind: music_track',
+          'mode: one_shot',
+          'status: planned',
+          'promptFallback: In the style of Joel Goldsmith.',
+        ].join('\n'),
+        'utf8',
+      );
+
+      const failing = runAuditGates({
+        rootDir: tmpDir,
+        gates: [2],
+        skipSiblingCheck: true,
+      });
+      assert.equal(failing.passed, false);
+      const rules = new Set(failing.violations.map((v) => v.rule));
+      assert.ok(rules.has('Voice Registry Zero-Likeness & Zero-Mimicry'));
+      assert.ok(rules.has('Voice Registry Schema Docs'));
+      assert.ok(rules.has('Music Registry Zero-Composer & Zero-Mimicry'));
+      assert.ok(rules.has('Music Registry Schema Docs'));
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('precommit Gate 1 subset checks', () => {
