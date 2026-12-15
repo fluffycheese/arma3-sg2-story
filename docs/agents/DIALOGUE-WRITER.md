@@ -11,13 +11,13 @@
 
 1. **Files You Own (Stage 2a Scope)**:
    - `src/schema/manifest.ts` (TypeScript contracts for Episode Manifests, Dialogue Graphs, Voice Profiles, and Recap Selectors)
-   - `src/episodes/epXX-*.ts` (Per-Episode **Dialogue Graph** source modules)
+   - `src/episodes/epXX/` (Owner-split **Dialogue Graph** source modules: `index.ts`, `scenes/*.ts`, `voice.ts`, `assets.ts`)
    - `src/build-manifests.ts` (Manifest compiler)
    - `src/assets/vault.ts` (Zero-dependency **Media Asset Vault** CLI for `assets:sync` and `assets:push`)
-   - `src/assets/render-voice.ts` (Zero-dependency multi-provider voice audition & synthesis CLI for `voice:render`: `elevenlabs-design`, `elevenlabs`, `openai`, `openrouter`)
+   - `src/assets/render-voice.ts` & `src/assets/voice/*.ts` (Zero-dependency multi-provider voice audition & synthesis CLI for `voice:render`)
    - `src/assets/render-video.ts` (Deterministic local video assembly CLI for `video:render` over locked Vault stills and score tracks)
    - `dist/episodes/epXX-manifest.json` (Validated read-only Episode Manifest outputs consumed by `../arma3-sg2-mod`)
-   - `scripts/audit-gates.mjs` (Deterministic validation script for Gates 1-4)
+   - `scripts/audit-gates.mjs` & `scripts/gates/gate{1..4}.mjs` (Deterministic validation scripts for Gates 1-4; enable the Gate 1 subset pre-commit hook via `npm run hooks:install`)
    - `tests/*.test.ts` (Zero-dependency unit tests executed by `npm test`)
    - `example.env` and `.gitignore` **Media Asset Vault** entries (`.sg2-vault/`, `.env`)
 2. **Files You Must NOT Touch**:
