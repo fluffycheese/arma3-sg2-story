@@ -64,17 +64,17 @@ Organized across three acoustic contrast groups (**Group 1 Baritones**: `vp_merc
 
 ### 3.1 Tier 1 Golden Audition Reference Vault Index
 
-Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference targets for each locked Tier 1 regular (`docs/voice/tier1-auditions.json`, `B-008`):
+Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference masters for each locked Tier 1 regular (`docs/voice/tier1-auditions.json`, `B-008`):
 
-| `VoiceProfile` | Character | Register Group | Primary Candidate (`openaiVoice`) | Target R2 Key | Status |
-|---|---|---|---|---|---|
-| `vp_mercer` | Major Callum "Cal" Mercer | Group 1 Baritones | `cedar` | `voice/auditions/vp_mercer_ref.wav` | Locked (`nNStecqvSG4ppEeXtuVl`) |
-| `vp_boone` | Master Chief Marcus "Mac" Boone | Group 1 Baritones | `onyx` | `voice/auditions/vp_boone_ref.wav` | Locked (`BHRX6SmS1WQBX9ZBq2Gp`) |
-| `vp_hammond` | Maj. Gen. George S. Hammond | Group 1 Baritones | `ash` | `voice/auditions/vp_hammond_ref.wav` | Locked (`quJbpUH5igRtUztttjLt`) |
-| `vp_sterling` | Dr. Julian "Jules" Sterling | Group 2 Tenors | `fable` | `voice/auditions/vp_sterling_ref.wav` | Locked (`RBMgyiY9qGVegc31DuA0`) |
-| `vp_hale` | Captain Simon Hale | Group 2 Tenors | `echo` | `voice/auditions/vp_hale_ref.wav` | Locked (`3v71teRjgz8cDEajHEs7`) |
-| `vp_talia` | Talia of Abydos | Group 3 Altos | `coral` | `voice/auditions/vp_talia_ref.wav` | Locked (`m60eNsrQ2ICn2EnDAkhq`) |
-| `vp_fraiser` | Dr. Janet Fraiser | Group 3 Altos | `nova` | `voice/auditions/vp_fraiser_ref.wav` | Locked (`jlqgXVX8dzOYS1eqG0KG`) |
+| `VoiceProfile` | Character | Register Group | Primary Candidate (`openaiVoice`) | Target R2 Key | Status | `sha256` |
+|---|---|---|---|---|---|---|
+| `vp_mercer` | Major Callum "Cal" Mercer | Group 1 Baritones | `cedar` | `voice/auditions/vp_mercer_ref.wav` | Locked (`nNStecqvSG4ppEeXtuVl`) | `b5817b2e312f185835a7b8c051ae9f98baab363e13a0438d5ba8a0b2db1b3ea8` |
+| `vp_boone` | Master Chief Marcus "Mac" Boone | Group 1 Baritones | `onyx` | `voice/auditions/vp_boone_ref.wav` | Locked (`BHRX6SmS1WQBX9ZBq2Gp`) | `998af88acd89a5b8491189099b35b137e7e4ec7284763c6e1272590601e063cb` |
+| `vp_hammond` | Maj. Gen. George S. Hammond | Group 1 Baritones | `ash` | `voice/auditions/vp_hammond_ref.wav` | Locked (`quJbpUH5igRtUztttjLt`) | `acfeb863b16e69b52025c04913eda6b8e3387e8551bedda7704ad7da348f1ee6` |
+| `vp_sterling` | Dr. Julian "Jules" Sterling | Group 2 Tenors | `fable` | `voice/auditions/vp_sterling_ref.wav` | Locked (`RBMgyiY9qGVegc31DuA0`) | `50fa84928708878ab4e3cb42406a1f37333849e0e964c8c96ea9aaf3bd9d9d06` |
+| `vp_hale` | Captain Simon Hale | Group 2 Tenors | `echo` | `voice/auditions/vp_hale_ref.wav` | Locked (`3v71teRjgz8cDEajHEs7`) | `3833b645fbc9c61afb75c69cd17189f8852ae6fa3c76e3aa4c3b1c5763b26573` |
+| `vp_talia` | Talia of Abydos | Group 3 Altos | `coral` | `voice/auditions/vp_talia_ref.wav` | Locked (`m60eNsrQ2ICn2EnDAkhq`) | `3dafdad5e44509aeb29e1980715a567cfa6290a8d59eea96c19059c2c104d629` |
+| `vp_fraiser` | Dr. Janet Fraiser | Group 3 Altos | `nova` | `voice/auditions/vp_fraiser_ref.wav` | Locked (`jlqgXVX8dzOYS1eqG0KG`) | `776fd25a4b004145faee5f38763ba25b8bbf91bd5cb27924c570dab7db400ced` |
 
 ---
 
@@ -148,4 +148,4 @@ All TTS requests built by `src/assets/render-voice.ts` resolve Stargate vocabula
 | `CSAR` | `see-sar` | `see-sar` | SGC Acronym |
 | `ROE` | `R-O-E` | `R-O-E` | SGC Acronym |
 
-*Supplemental Season 1 proper noun note:* `Shak'l` (`SHAK-ul`, stressing the first syllable like *"shackle"*) refers to Chulak's rival First Prime under Apophis (`docs/CHARACTER-BIBLE.md` §7, `ep06`); the 19 entries in the table above match `PHONETIC_GLOSSARY` in `src/assets/render-voice.ts` 1:1.
+*Supplemental Season 1 proper noun and military callout note:* `SPOKEN_INPUT_GLOSSARY` and ElevenLabs pronunciation dictionaries also normalize `Teal'c` (`tee-ulk`), `Ma'tok` (`mah-tok`), `Zat'nik'tel` (`zat-nik-tel`), `Chulak` (`choo-lahk`), `Shak'l` (`shack-ul`, stressing the first syllable like *"shackle"*, Chulak's rival First Prime under Apophis in `docs/CHARACTER-BIBLE.md` §7 and `ep06`), `Kasuf` (`kah-soof`), `Tek'ma'te` (`tek-mah-tay`), `Naquadria` (`nah-kwah-dree-uh`), `DEVGRU` (`dev-groo`), and `0800 hours` (`oh eight hundred hours`) alongside `SGC`, `SG-1`, and `SG-2`. The 19 core entries in the table above match `PHONETIC_GLOSSARY` in `src/assets/render-voice.ts` 1:1.

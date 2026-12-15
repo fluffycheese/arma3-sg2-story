@@ -60,6 +60,11 @@ describe('validateEpisodeManifest assetLock and validateSafeRelativeR2Key', () =
     assert.deepEqual(validateEpisodeManifest(ep00PrologueManifest), []);
 
     const withoutAssetLock = cloneEp00Manifest();
+    for (const node of Object.values(withoutAssetLock.dialogueGraph.nodes)) {
+      for (const line of node.lines) {
+        delete line.curatedAudioSha256;
+      }
+    }
     delete withoutAssetLock.assetLock;
     assert.deepEqual(validateEpisodeManifest(withoutAssetLock), []);
   });
@@ -455,7 +460,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 13 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, and locked theme_sg2_opening track', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 13 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, locked theme_sg2_opening track, and 62 voice_audio masters', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -525,7 +530,7 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'intro_s01_talia',
     ];
 
-    assert.equal(Object.keys(assetLock).length, 44);
+    assert.equal(Object.keys(assetLock).length, 106);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -587,6 +592,22 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     assert.equal(themeTrack.r2Key, 'music/theme_sg2_opening.mp3');
     assert.equal(themeTrack.mimeType, 'audio/mpeg');
     assert.match(themeTrack.sha256, /^[a-f0-9]{64}$/);
+
+    const allLines = Object.values(manifest.dialogueGraph.nodes).flatMap((node) => node.lines);
+    assert.equal(allLines.length, 62);
+    for (let i = 1; i <= 62; i += 1) {
+      const lineId = `ep00_l${String(i).padStart(3, '0')}`;
+      const voiceKey = `voice_${lineId}`;
+      const entry = assetLock[voiceKey];
+      assert.ok(entry, `Expected required voice_audio key "${voiceKey}" in assetLock`);
+      assert.equal(entry.kind, 'voice_audio');
+      assert.equal(entry.r2Key, `voice/ep00/${lineId}.wav`);
+      assert.equal(entry.mimeType, 'audio/wav');
+      assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+      const matchedLine = allLines.find((l) => l.id === lineId);
+      assert.ok(matchedLine, `Expected dialogue line "${lineId}" in ep00 manifest`);
+      assert.equal(matchedLine.curatedAudioSha256, entry.sha256);
+    }
 
     assert.equal(
       manifest.dialogueGraph.nodes.ep00_elevator_summons.lines[0].backdropId,
@@ -966,5 +987,81 @@ describe('video_clip media asset kind, MIME inference, and manifest validation',
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('validateEpisodeManifest curatedAudioSha256 and voice_audio assetLock checks', () => {
+  it('accepts curatedAudioSha256 backed by voice_audio assetLock and rejects missing, mismatched, or malformed entries', () => {
+    const validSha = 'd'.repeat(64);
+    const validManifest = cloneEp00Manifest();
+    const entryNode = validManifest.dialogueGraph.nodes[validManifest.dialogueGraph.entryNodeId];
+    assert.ok(entryNode && entryNode.lines.length > 0);
+    const targetLine = entryNode.lines[0];
+    targetLine.curatedAudioSha256 = validSha;
+    validManifest.assetLock = {
+      ...(validManifest.assetLock ?? {}),
+      [`voice_${targetLine.id}`]: {
+        sha256: validSha,
+        kind: 'voice_audio',
+        r2Key: `voice/ep00/${targetLine.id}.wav`,
+        mimeType: 'audio/wav',
+      },
+    };
+    assert.deepEqual(validateEpisodeManifest(validManifest), []);
+
+    // Missing assetLock entirely when a line specifies curatedAudioSha256
+    const missingLockManifest = cloneEp00Manifest();
+    const missingLockNode =
+      missingLockManifest.dialogueGraph.nodes[missingLockManifest.dialogueGraph.entryNodeId];
+    missingLockNode.lines[0].curatedAudioSha256 = validSha;
+    delete missingLockManifest.assetLock;
+    const missingLockErrors = validateEpisodeManifest(missingLockManifest);
+    assert.ok(
+      missingLockErrors.some(
+        (e) =>
+          e.includes(`lines["${missingLockNode.lines[0].id}"]`) &&
+          e.includes(`curatedAudioSha256 "${validSha}" has no matching voice_audio entry in manifest.assetLock`),
+      ),
+      `Expected missing voice_audio assetLock error when assetLock is absent, got: ${missingLockErrors.join('; ')}`,
+    );
+
+    // Non-voice_audio entry sharing the same sha256 does not satisfy curatedAudioSha256
+    const wrongKindManifest = cloneEp00Manifest();
+    const wrongKindNode =
+      wrongKindManifest.dialogueGraph.nodes[wrongKindManifest.dialogueGraph.entryNodeId];
+    wrongKindNode.lines[0].curatedAudioSha256 = validSha;
+    wrongKindManifest.assetLock = {
+      ...(wrongKindManifest.assetLock ?? {}),
+      not_voice_audio: {
+        sha256: validSha,
+        kind: 'music_track',
+        r2Key: 'music/wrong_kind.mp3',
+        mimeType: 'audio/mpeg',
+      },
+    };
+    const wrongKindErrors = validateEpisodeManifest(wrongKindManifest);
+    assert.ok(
+      wrongKindErrors.some(
+        (e) =>
+          e.includes(`lines["${wrongKindNode.lines[0].id}"]`) &&
+          e.includes(`curatedAudioSha256 "${validSha}" has no matching voice_audio entry in manifest.assetLock`),
+      ),
+      `Expected missing voice_audio assetLock error for non-voice_audio kind, got: ${wrongKindErrors.join('; ')}`,
+    );
+
+    // Malformed curatedAudioSha256 string
+    const badShaManifest = cloneEp00Manifest();
+    const badShaNode =
+      badShaManifest.dialogueGraph.nodes[badShaManifest.dialogueGraph.entryNodeId];
+    badShaNode.lines[0].curatedAudioSha256 = 'NOT-A-VALID-SHA256';
+    const badShaErrors = validateEpisodeManifest(badShaManifest);
+    assert.ok(
+      badShaErrors.some(
+        (e) =>
+          e.includes(`lines["${badShaNode.lines[0].id}"]`) &&
+          e.includes('must be a 64-character lowercase hex string'),
+      ),
+      `Expected malformed curatedAudioSha256 error, got: ${badShaErrors.join('; ')}`,
+    );
   });
 });
