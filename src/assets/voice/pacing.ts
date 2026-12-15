@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { inspectAudioBuffer } from '../../../scripts/inspect-audio.mjs';
 import { VALID_PACING_MODES, type PacingMode } from '../../schema/manifest.ts';
-import { discoverFfmpegBinary } from '../render-video.ts';
+import { discoverFfmpegBinary } from '../video/io.ts';
 import { computeSha256 } from '../vault.ts';
 import { DEFAULT_VOICE_REPO_ROOT, listProfilePacingOverrides } from '../voice-registry.ts';
 import { assertValidOption, checkVoicePromptHygiene } from './shared.ts';
