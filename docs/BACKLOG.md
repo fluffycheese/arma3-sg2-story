@@ -115,12 +115,12 @@ Deferred episode pitches, crossover seeds, and narrative/tooling enhancements ca
 ## 3. Narrative, Antagonist & Schema Production Queue
 
 ### `B-009` · Recurring Tier 2 Antagonist: First Prime Bak'en (`House Khnum` Field Nemesis)
-- **Status**: In Progress (Written Specs, Voice & Visual Prompts Locked; Pending Post-`/compact` Live Cutout Renders)
+- **Status**: Done (Character, Season 1 3-Clash Arc, Voice Profile, and Pass 1/2 Neutral-Lit Transparent Cutouts Locked in R2 Media Asset Vault)
 - **Target Slot**: Pre-`ep01` Voice & Visual Casting Pass
 - **Context & Design**:
   - Locked written **Character Bible** (`docs/CHARACTER-BIBLE.md` §7) and Season 1 arc (`docs/SEASON-1-BIBLE.md`) for `vp_baken` / `vis_baken`: veteran Chulak Serpent Guard Sub-Commander (`44-50`, Mac Boone's peer generation) framed by **`Shak'l`** after *Children of the Gods*, scarred by Apophis, and elevated by **Lord Khnum** with a molten-gold Ram-horn emblem over raw forehead scar tissue as First Prime of the **crimson-red `Ram-Guard`**.
   - Locked acoustic/tactical doctrine (cold iron bass-baritone, zero Earth contractions, zero gloating; cracks only over `Shak'l`, Chulak, or stolen honor) and **3-Clash + SG-2-POV Shadow Rhythm**: `ep01` Quarry Mines (followed by zero mid-Season playable Jules cutaways), off-field shadow (`ep02` already gone; `ep05` `radio_comms` / `Yielded State` Ram-Guard only), `ep06` ruined off-the-books `Shak'l` trap pre-*Cor-ai* locking `flag_ep6_baken_vendetta_{mercer|boone|hale|talia}`, `ep08` post-*Cor-ai* `radio_comms` pursuit, and `ep10` dockyard showdown + open Season 2 survival.
-  - Written Stage 2b **Voice Profile** (`docs/VOICE-BIBLE.md`) and Stage 2c **Visual Profile** (`docs/ART-BIBLE.md`, `visual_jaffa` / crimson **Ram-Guard** IFF) specs lock ahead of post-`/compact` live `1:1` portrait and `2:3` full-frame cutout renders.
+  - Locked Stage 2b **Voice Profile** (`docs/VOICE-BIBLE.md`, `vp_baken`) and Stage 2c **Visual Profile** (`docs/ART-BIBLE.md`, `vis_baken` §3.2 Ma'tok spec + §5.2 cutouts, `visual_jaffa` / crimson **Ram-Guard** IFF), with both neutral-lit transparent cutouts verified and uploaded to Cloudflare R2 (`sg2-media-vault`): `portraits/portrait_baken.png` (`sha256: 67145c72debc31f2c7d34feebab54b864837ed504702b08de0592eb1cc7b32c0`) and `character_refs/fullbody_baken.png` (`sha256: b7ee57cf9a92c76f4bf89212e9eaa7f3dc4b36cb64e7b443cf7e07c55db63439`).
 
 ### `B-010` · Episode 0 Prologue Rewrite (`ep00-prologue.md` + `ep00-prologue.ts`)
 - **Status**: Queued (Stage 1 Storyboard Locked in [`docs/SEASON-1-BIBLE.md`](SEASON-1-BIBLE.md) §4)
