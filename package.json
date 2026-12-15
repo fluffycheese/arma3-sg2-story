@@ -16,6 +16,7 @@
     "music:inspect": "node scripts/inspect-audio.mjs",
     "video:render": "node src/assets/render-video.ts",
     "test": "node --test tests/*.test.ts",
+    "hooks:install": "git config --local core.hooksPath .githooks",
     "check": "npm run build && npm run audit:gates && npm test"
   }
 }
