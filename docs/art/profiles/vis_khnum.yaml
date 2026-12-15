@@ -1,0 +1,30 @@
+id: vis_khnum
+characterName: Lord Khnum
+voiceProfileId: vp_khnum
+castingTier: recurring_guest
+cultureVisualId: visual_goauld
+targetDebut: ep01 / ep08 / ep10
+status: style_locked_pending_portrait
+vaultStatus: |-
+  `Locked via Backdrop Debut` (`khnum_shipyard.png`, `r2Key: backdrops/khnum_shipyard.png`; pending dedicated `1:1` `portraits/portrait_khnum.png` cutout render for `ep01` / `ep08` / `ep10` **Portrait Dialogue** nodes)
+statusNotes: "**Style-Locked** from `khnum_shipyard.png`; pending `1:1` `portraits/portrait_khnum.png` vault asset"
+layer1Identity:
+  - Tall, broad-shouldered imposing armored figure radiating cruel patrician discipline.
+  - |-
+      **Helmet:** Ornate **obsidian-black and antique-gold ram-headed Goa'uld helmet** crowned with a central fluted crest and **heavy sweeping curled ram horns** wrapping behind the jawline, carved snout plates, segmented golden throat-guard rings, and **glowing molten-amber eye slits**.
+armorAndSilhouette:
+  - |-
+      **Armor & Silhouette:** Sculpted **obsidian-black and antique-gold breastplate** bearing a raised ram-head chest medallion, heavy filigree-engraved curved shoulder pauldrons, banded vambraces, articulated geometric faulds over a dark split war-skirt and floor-length black cloak, and plated greaves.
+signatureWeapon: |-
+  **Signature Weapon:** Gripping a tall **ornate black-and-gold Goa'uld staff weapon** with a winged amber-core emitter head.
+composableFormula: |-
+  [vis_khnum Armored Helmeted Identity (or unhelmeted golden-eyed host face for inner-sanctum scenes)] + [Obsidian-Gold Ram Armor + Staff Weapon + Kara Kesh] + [Volcanic Dockyard / Stargate Cavern Lighting]
+assets:
+  - id: portrait_khnum
+    kind: portrait
+    status: pending
+    r2Key: portraits/portrait_khnum.png
+    size: 1024x1024
+    background: opaque
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust, tall imposing Goa'uld System Lord shipwright wearing an ornate obsidian-black and antique-gold ram-headed battle helmet with sweeping curled ram horns, central ridged crest, segmented golden neck guard, and glowing molten-amber eye slits. Dressed in sculpted black-and-gold armored shoulder pauldrons and ram-emblem breastplate with dark heavy cloak, gripping the shaft of an ornate gilded staff weapon. Bold charcoal ink outlines, painterly cel-shading, fierce molten orange-amber volcanic under-lighting contrasting against cold obsidian basalt cavern shadows and distant glowing Naquadah obelisk arcs. Negative: no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.

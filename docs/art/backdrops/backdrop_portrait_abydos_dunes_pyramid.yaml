@@ -1,0 +1,19 @@
+id: backdrop_portrait_abydos_dunes_pyramid
+kind: backdrop
+category: portrait_backdrop
+status: pre_staged
+r2Key: backdrops/portrait/abydos_dunes_pyramid.png
+mimeType: image/png
+sha256: 12dd3ffa4ffefc06cc510d4b291d78b11dd9b9ea70989e3dc644c31a8551c6b2
+zoneId: zone_abydos_dunes
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs:
+  - .sg2-vault/drafts/backdrop_portrait_abydos_dunes_left.png
+defaultBindings: "Generic desert travel pair:\nRight-gazing / camera-left ridge -> `backdrop_portrait_abydos_dunes_left` (`receding rightward`)\nLeft-gazing / camera-right ridge -> `backdrop_portrait_abydos_dunes_right` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropFlip: true` whenever an opposite-gazing speaker uses `_left` or `_right`. Apply `backdropId: 'backdrop_portrait_abydos_dunes_pyramid'` (`--ref` POI variant, base `receding rightward` with Great Pyramid off-center right) for `ep01` Great Pyramid perimeter beats, adding `backdropFlip: true` for Left-gazing speakers so the pyramid stays in front of their look-room.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty exterior Abydos desert POI location plate anchored to the attached reference image, with zero people, zero tents, and strictly zero readable text anywhere in frame. Preserve the exact golden-ochre dune horizon, sand pigment, bright dusty desert sky gradient with pale cyan horizon haze (#38bdf8), standing eye-level 50mm-85mm rightward-receding perspective (NO flat foreground sand floor), and charcoal ink weight (#0b0f14) from the attached reference image, while organically adding the colossal terraced silhouette of the ancient Abydos Great Pyramid rising along the distant right-side dune ridge veiled in warm sunlit blowing sand haze (#f59e0b). Position the Great Pyramid clearly off-center right so a centered character portrait never obscures the monument, keeping central open sky calm and distant sandstone ridge balance on the left. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, seamless horizon mist blending. Negative: no people, no Jaffa, no tents, no vehicles, no silhouettes, no center pyramid behind head, no flat foreground sand floor, no readable text, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

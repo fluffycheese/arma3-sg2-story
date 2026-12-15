@@ -1,6 +1,6 @@
 # Art Director Guidelines (`ART-DIRECTOR.md` - Stage 2c)
 
-> **When to read this**: Whenever Stage 2c (`ART-DIRECTOR`) is invoked to maintain [`docs/ART-BIBLE.md`](../ART-BIBLE.md), author **Culture Visual Guides**, lock **Visual Profiles** or Episode backdrops, draft Motion Shot-Lists, or register approved `assetLock` hashes.
+> **When to read this**: Whenever Stage 2c (`ART-DIRECTOR`) is invoked to maintain [`docs/ART-BIBLE.md`](../ART-BIBLE.md) and [`docs/art/`](../art/README.md), author **Culture Visual Guides**, lock **Visual Profiles** or Episode backdrops, draft Motion Shot-Lists, or register approved `assetLock` hashes.
 
 > [!IMPORTANT]
 > **Worker Model & Leaf Discipline**: Provision `ART-DIRECTOR` with `Model: "pro"` for House Style passes, **Culture Visual Guides**, Tier 1-2 **Visual Profiles**, and Motion / Title-Sequence Shot-Lists; use `Model: "flash"` for targeted prompt-hygiene audits and `assetLock` hash registration. Execute directly and never spawn sub-agents.
@@ -10,7 +10,8 @@
 ## 1. File Ownership Boundary
 
 1. **Files You Own (Stage 2c Scope)**:
-   - [`docs/ART-BIBLE.md`](../ART-BIBLE.md) (House Style anchor, **Culture Visual Guides**, 7 Armory Kit definitions, 3-tier **Visual Profiles**, Episode backdrop specs, and Motion Shot-Lists)
+   - [`docs/ART-BIBLE.md`](../ART-BIBLE.md) (House Style, **Culture Visual Guides**, 7 Armory Kits, Tier 3/eyeline/template rules, and registry index)
+   - [`docs/art/`](../art/README.md) (`profiles/*.yaml` **Visual Profiles**, `backdrops/*.yaml` zone/hero/intro plates, `shotlists/*.yaml` Motion Shot-Lists)
    - `docs/video/*.plan.json` (plain-text deterministic assembly timelines for `npm run video:render` over locked Vault stills and score tracks; zero binary video in Git)
    - Optional `assetLock` hash registration (including `kind: 'video_clip'`) in `src/episodes/epXX-*.ts` (only after the user uploads approved renders to the R2 **Media Asset Vault** and generates SHA-256 entries, followed by `npm run build`)
 2. **Files You Must NOT Touch**:
@@ -55,7 +56,7 @@
    - **Pass 1 (`1:1` Portrait Cutout)**: Author and render/lock the neutral-lit `1:1` portrait cutout first, then pause for user approval.
    - **Pass 2 (`2:3` Full-Frame Standing Cutout)**: Continue the **same** active `ART-DIRECTOR` agent via `send_message` (preserving visual context) to produce the `2:3` full-frame standing cutout anchored via `--ref` to the approved Pass 1 portrait (stored under R2 `character_ref` kind).
 2. **`npm run art:render` Discipline**:
-   - Keep full lore context inside `ART-DIRECTOR`; send only a distilled prompt plus optional `--ref` image paths.
+   - Keep full lore context inside `ART-DIRECTOR`; resolve registered assets from `docs/art/` via `--asset <id>` (or `--list`), or pass a distilled `--prompt` plus optional `--ref` image paths.
    - **`--ref` Allow-List**: **Never** pass `--ref` to clone interchangeable rooms (`_a/_b/_c`), distinct room walls, or opposite interiors (`controlroom` <- `gateroom`); **only** use `--ref` for (a) approved `--quality low` draft -> `--quality high` master re-renders, (b) same-wall reverse angles (`gateroom_right` <- `gateroom_left`), (c) opaque POI overlays (`abydos_dunes_pyramid` <- `abydos_dunes_left`), and (d) Pass 1 Portrait -> Pass 2 Full-Frame / `16:9` environmental relighting.
    - Always run `--dry-run` first; **NEVER** invoke `--live` without explicit user confirmation.
    - **Cost-Control Pilot Workflow**: Always draft at `--quality low` (never `medium`/`high`), **pilot 2-3 anchor plates** first for any new zone set, and verify scale and eyelines locally via `npm run art:composite -- [--flip-bg] <bg.png> <fg.png> <out.png>` (`$0` API cost) and `read_file` in `.sg2-vault/drafts/` before batch-rendering remaining angles or `--quality high` finals; split large `--quality high` batches (10+ plates) into sequential sub-agent runs (terminating idle sub-agents between batches) to preserve visual QA accuracy.
@@ -70,7 +71,7 @@
 ## Return Format
 
 Return a concise report (`<= 15` lines):
-- **Files Changed**: Updated `ART-BIBLE.md`, `docs/video/`, or `assetLock` entries.
+- **Files Changed**: Updated `ART-BIBLE.md`, `docs/art/*.yaml`, `docs/video/`, or `assetLock` entries.
 - **Check & Previews**: `npm run check` status, `art:composite` / draft `file://` links.
 - **Pass Status**: Pass 1 (`1:1`) vs Pass 2 (`2:3`) / `--tier` status.
 - **Open Issues / Handoff**: User approval needed or notes for Stage 3.

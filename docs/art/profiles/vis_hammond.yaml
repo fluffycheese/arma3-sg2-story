@@ -1,0 +1,45 @@
+id: vis_hammond
+characterName: Major General George S. Hammond
+unitId: npc_hammond
+voiceProfileId: vp_hammond
+castingTier: regular
+cultureVisualId: visual_sgc_usaf
+vaultStatus: |-
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_hammond.png`, `character_refs/fullbody_hammond_onbase.png`)
+layer1Identity: |-
+  Caucasian male, late 50s (`55-62`), stout commanding build, **clean bald pate framed by neatly trimmed silver-white hair above the ears**, broad weathered forehead, steady compassionate yet exacting pale blue eyes, firm square jaw, calm fatherly gravitas and unmistakable institutional command.
+layer2Overrides: |-
+  **Dark navy USAF Service Dress jacket** with **two silver major-general stars on each shoulder epaulette**, crisp white dress shirt, dark navy necktie, silver command nameplate on right chest, and multi-row USAF medal ribbon rack on left chest (or **On-Base Blue** collar insignia when walking the base floor).
+composableFormula: |-
+  [vis_hammond Layer 1 Identity] + [kit_service_formal / kit_on_base_blue (USAF Service Dress two-star variant)] + [Neutral-Lit Cutout / Environmental Scene Lighting]
+turnaroundPrompt: |-
+  3:2 horizontal turnaround sheet on a flat neutral bunker-grey (#172130) background in gritty inked graphic-novel illustration style with bold charcoal ink outlines. Left two-thirds: full-body front, three-quarter, and side-profile views of [vis_hammond Layer 1 Identity] in dark navy USAF Service Dress uniform with two-star epaulettes, ribbon rack, and polished black dress shoes. Right third: three expression insets (measured briefing gravity, polite dry warmth, stern Pentagon pushback). Consistent proportions, zero HUD text or watermarks.
+assets:
+  - id: portrait_hammond
+    kind: portrait
+    status: locked
+    wave: Wave 1
+    kit: kit_on_base_blue
+    r2Key: portraits/portrait_hammond.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    refNote: Render directly with `npm run art:render -- --background transparent --size 1024x1024`.
+    promptLabel: "Pass 1: Ready-to-Paste `1:1` Portrait Prompt (`portrait_hammond` | Neutral-Lit Transparent Cutout)"
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero bunker wall, zero cast shadow). Late-50s stout commanding US Air Force two-star general, clean bald pate framed by neatly trimmed silver-white hair above the ears, broad weathered forehead, steady pale blue eyes, firm square jaw, calm fatherly dignity and institutional command presence. Wearing a crisp dark navy USAF Service Dress coat with two silver stars on each shoulder epaulette, crisp white dress shirt, dark navy tie, silver chest nameplate on right breast, and multi-row military ribbon rack on left breast. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading with crisp fabric and skin ink linework, balanced neutral studio comic key lighting from slightly above-front with zero baked cyan CRT rim wash or orange environmental color casts. Negative: no background scenery, no wall, no drop shadow, no baked-in HUD text, no CRT scanlines, no nameplate overlay text, no corner reticles, no watermarks, no photorealism, no flat cartoon vector.
+  - id: fullbody_hammond_onbase
+    kind: character_ref
+    status: locked
+    wave: Wave 1
+    kit: kit_on_base_blue
+    r2Key: character_refs/fullbody_hammond_onbase.png
+    mimeType: image/png
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_hammond.png
+    refNote: |-
+      Pass `--ref` pointing to approved Pass 1 `portrait_hammond` via same `ART-DIRECTOR` `send_message` continuation; render with `--background transparent --size 1024x1536`.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to shoes on a fully transparent alpha background (zero background scenery, zero cast floor shadow). Match the exact facial geometry, clean bald pate with neatly trimmed silver-white side hair, steady pale blue eyes, firm square jaw, and calm institutional command presence from the attached Pass 1 portrait reference. Standing centered in composed, authoritative command posture with hands resting calmly behind his back or at his sides, wearing full USAF Service Dress Blues: crisp dark navy tailored dress coat with two-star silver shoulder boards on both epaulettes, white dress shirt, dark navy necktie, multi-row medal ribbon rack, silver command nameplate, matching crisp dark navy dress trousers with clean creases, and polished black leather dress shoes. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading with tailored wool crease ink linework, balanced neutral studio comic key lighting with zero baked cyan CRT or orange environmental color casts. Negative: no background room, no floor shadow, no cropped head or shoes, no baked-in HUD text, no watermarks, no photorealism, no flat cartoon vector.

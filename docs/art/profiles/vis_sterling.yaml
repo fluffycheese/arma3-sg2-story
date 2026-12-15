@@ -1,0 +1,72 @@
+id: vis_sterling
+characterName: Dr. Julian "Jules" Sterling
+unitId: sg2_sterling
+voiceProfileId: vp_sterling
+castingTier: regular
+cultureVisualId: visual_sgc_civilian_academic
+vaultStatus: |-
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_sterling.png`, `character_refs/fullbody_sterling_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_sterling_desert.png`, `character_refs/fullbody_sterling_desert.png`)
+layer1Identity: |-
+  Male, late 30s (`35-42`), slender academic build, refined sharp cheekbones and angular chin, faint five-o'clock jaw stubble; neat side-parted **warm medium-brown hair** with one loose lock curving across his right brow; thin **dark-rimmed rectangular-rounded wire-frame eyeglasses**; faintly fastidious, skeptical brow and pursed lips.
+layer2Overrides: |-
+  **Brown herringbone tweed jacket** layered over a crisp **powder-blue button-down Oxford shirt** and loose **muted tan-grey necktie**, fitted slightly awkwardly beneath a heavy **matte charcoal-black MOLLE tactical plate carrier vest (`#1C2126`)** with waist pouches; **two gold-capped fountain pens** clipped upright side-by-side inside a black vest chest pocket on his left chest (third spare stowed inside his worn leather field satchel with rolled Cartouche rubbings); paired off-world with **crisp newly issued solid dark flat olive-green (`#3D4A30`) SGC cargo trousers** and clean matte black lace-up tactical combat boots.
+composableFormula: |-
+  [vis_sterling Layer 1 Identity] + [Selected Kit (preserving tweed/Oxford collar and gold fountain pens where applicable) + Leather Field Satchel & Beretta M9] + [Neutral-Lit Cutout / Environmental Scene Lighting]
+turnaroundPrompt: |-
+  3:2 horizontal turnaround sheet on a flat neutral bunker-grey (#172130) background in gritty inked graphic-novel illustration style with bold charcoal ink outlines. Left two-thirds: full-body front, three-quarter, and side-profile views of [vis_sterling Layer 1 Identity] wearing [Selected Kit] with leather field satchel and two gold fountain pens clipped to chest pocket. Right third: three expression insets (fussy scholarly skepticism, excited epigraphic discovery, quiet bruised grit). Consistent height and proportions, zero HUD text or watermarks.
+assets:
+  - id: portrait_sterling
+    kind: portrait
+    status: locked
+    wave: Wave 1
+    kit: kit_temperate_green
+    r2Key: portraits/portrait_sterling.png
+    mimeType: image/png
+    size: 1024x1024
+    background: opaque
+    promptLabel: Ready-to-Paste `1:1` Portrait Prompt (Locked SGC Hub Anchor)
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust, late-30s civilian Near-Eastern philologist, sharp cheekbones, angular jaw with light stubble, neat side-parted warm brown hair with a loose forehead lock, thin dark wire-frame eyeglasses, faintly skeptical scholar expression. Wearing a brown herringbone tweed blazer over a powder-blue button-down Oxford shirt and muted tan necktie, awkwardly layered beneath a matte black MOLLE tactical vest with two gold-capped fountain pens clipped upright in a chest vest pocket. Bold charcoal ink outlines, inked fabric texture, painterly cel-shading, warm amber key light on left cheek balanced by cool cyan-teal CRT monitor rim light from a cracked concrete Cheyenne Mountain bunker corridor with conduit cables and glowing terminal screens behind him. Negative: no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.
+  - id: fullbody_sterling_temperate
+    kind: character_ref
+    status: locked
+    wave: Wave 1
+    kit: kit_temperate_green
+    r2Key: character_refs/fullbody_sterling_temperate.png
+    mimeType: image/png
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_sterling.png
+    refNote: |-
+      Pass `--ref` pointing to approved `portrait_sterling` via same `ART-DIRECTOR` `send_message` continuation; render with `--background transparent --size 1024x1536`.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background (zero background scenery, zero cast floor shadow). Match the exact facial geometry, sharp cheekbones, angular jaw with light stubble, neat side-parted warm brown hair with loose forehead lock, thin dark wire-frame eyeglasses, and faintly skeptical scholar poise from the attached Pass 1 portrait reference. Standing centered with slight scholarly stiffness wearing a tailored brown herringbone tweed jacket over a powder-blue button-down Oxford shirt and muted tan-grey necktie awkwardly fitted beneath a matte charcoal-black MOLLE tactical vest (#1C2126) with matching black waist pouches and two gold-capped fountain pens clipped upright in the left chest vest pocket, crisp newly issued solid unpatterned dark flat olive-green (#3D4A30) SGC BDU cargo trousers tucked into clean matte black lace-up tactical combat boots, black rigger belt, a holstered Beretta M9 on a hip belt holster, and a scuffed brown leather field satchel slung crossbody with rolled paper Cartouche rubbings visible at the flap. Bold charcoal-black ink outlines (#0b0f14), detailed herringbone tweed and leather ink cross-hatching, painterly cel-shading, balanced neutral studio comic key lighting with zero baked cyan CRT or orange environmental color casts. Negative: no camouflage mottling on trousers, no background room, no floor shadow, no cropped head or boots, no baked-in HUD text, no watermarks, no photorealism, no flat cartoon vector.
+  - id: portrait_sterling_desert
+    kind: portrait
+    status: pre_staged
+    wave: Wave 2
+    kit: kit_desert_recon
+    r2Key: portraits/portrait_sterling_desert.png
+    mimeType: image/png
+    sha256: f804ea85d2060bbc9a049661a0a31ba14a459fec2bf5967bc0d723269de4ae35
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portrait_sterling.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated on a fully transparent alpha background (zero background scenery, zero CRT bunker wall, zero cast shadow). Match the exact facial geometry, sharp cheekbones, light jaw stubble, side-parted warm brown hair with loose forehead lock, thin dark wire-frame spectacles, and faintly skeptical scholar expression from the attached portrait reference (face, hair, and spectacles 100% uncovered, zero helmet, zero goggles). Wearing a fine sandstone-dusted brown herringbone tweed jacket over a khaki/light Oxford shirt and muted tan tie beneath a matte charcoal-black MOLLE tactical vest with two gold-capped fountain pens clipped upright in the upper-left chest vest pocket, hands-free bust framing. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading, balanced neutral studio comic key lighting with zero baked cyan or orange casts. Negative: no helmet, no dust goggles over glasses, no mask, no handheld tablet or scroll, no background room, no HUD text, no watermarks.
+  - id: fullbody_sterling_desert
+    kind: character_ref
+    status: pre_staged
+    wave: Wave 2
+    kit: kit_desert_recon
+    r2Key: character_refs/fullbody_sterling_desert.png
+    mimeType: image/png
+    sha256: 25435ce17fffc424b834034bac6407a7f4240f3fe1574fdc840b606a4431124e
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portrait_sterling_desert.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, warm brown hair, and thin wire-frame spectacles from the attached portrait reference. Wearing a tan-dusted brown herringbone tweed jacket over a khaki/light Oxford shirt and muted tan tie under a matte charcoal-black MOLLE tactical vest with two gold fountain pens clipped upright in the left chest vest pocket, 1990s US 3-color Desert Camo (DCU) or khaki tactical cargo trousers tucked into desert tan lace-up combat boots, hip-holstered Beretta M9 on right belt, scuffed brown leather crossbody field satchel with rolled paper rubbings at left hip, and both hands empty/relaxed. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no helmet, no face mask, no handheld props, no background scenery, no floor shadow, no cropped boots, no HUD text.

@@ -1,0 +1,16 @@
+id: backdrop_scene_ep07_hathor_palace
+kind: backdrop
+category: hero_scene
+status: locked
+r2Key: backdrops/scenes/ep07_hathor_palace.png
+mimeType: image/png
+sha256: cd002e24d1b950946988fba7fce07a6a75cfe36b43505a276efaeb0abd898b94
+wave: Wave 1 Wide
+kit: Desert Recon Kit
+size: 1536x864
+renderSize: 1536x1024
+background: opaque
+refSpec: |-
+  None on raw `1536x1024` environment vista pass, followed by Stage (a) `1024x1024` squad-cluster harmonization (`Boone, Hale, Mercer` pixel-locked to `ep01_abydos_pyramid.png`, Slot 4 `Talia` `talia_desert` pixel-locked to `ep02_forest_mine.png` Slot 4) and Stage (b) `1536x864` (`16:9`) lossless export.
+prompt: |-
+  Dark, grounded 1990s military sci-fi concept-art and atmospheric graphic-novel matte-painting illustration, 16:9 widescreen EXTREME WIDE-ANGLE sun-baked arid highland valley panorama, rendered in atmospheric chiaroscuro (~65-70% deep #0b0f14 foreground crag shadow contrasted against warm terracotta-and-rose-amber valley light, fine charcoal ink texture grit without thick cartoon sticker outlines). Composed in 3 clear depth planes: Plane 1 (Shadowed Foreground Crag, x = 10%..43%, y = 44%..85%) is a shadowed warm-limestone and dry-scrub crag (#0b0f14 foreground shadow weight) carrying standard SG-2 in Desert Recon Kit (kit_desert_recon: 1990s US 3-color Desert Camo DCU, 100% uncovered faces and hairlines, loose neck shemaghs only, strictly zero helmets, zero goggles over eyes, zero masks): Boone kneeling flank-left with belt-fed LMG and diagonal brass ammo bandolier, Hale back-left with four symmetrical C4 chest pouches and 1997 carry-handle tactical carbine (zero tablet), and Mercer center-right with salt-and-pepper temples, left-ear comms headset, and compact 9mm tactical SMG pixel-locked to ep01_abydos_pyramid.png; and in Slot 4 front-right Talia of Abydos (talia_desert) wearing crisp 3-color Desert Camo DCU BDU jacket and cargo trousers, woven earth-brown Abydonian neck scarf, clean matte-black SGC tactical harness without center-chest patch, left-hip crossbody translation satchel, right drop-leg holster, tan desert boots, and BOTH hands completely empty (zero sandstone tablet) pixel-locked to Talia's exact Slot 4 position in ep02_forest_mine.png. Plane 2 drops across a sun-baked arid Mediterranean and Yucatan highland valley with dry golden grass, scattered twisted olive and acacia scrub trees, terraced limestone outcrops, and warm sunlit dust and incense haze (distinct from pure sandstorm desert dunes). Plane 3 (Mysterious Far-Background POI, x = 52%..92%) crowns a distant valley plateau beneath a moody late-afternoon terracotta-and-rose-amber sky: a monumental Mayan-Egyptian stepped limestone-and-gold temple-palace complex with terraced Mesoamerican stepped stone pyramid-palace tiers, carved colonnaded galleries, feathered and serpent stone balustrades inlaid with gleaming antique gold trim, and flickering golden braziers trailing subtle rose-amber (#f59e0b and muted #e11d48 tint) incense and pheromone smoke plumes. Negative: no Sterling, no brown tweed jacket, no pure rolling sandstorm dunes, no helmets, no goggles over eyes, no face masks, no large foreground characters, no cropped boots, no handheld tablets, no sandstone tablet, no thick cartoon sticker outlines, no readable text, no HUD overlays, no watermarks, no photorealism.

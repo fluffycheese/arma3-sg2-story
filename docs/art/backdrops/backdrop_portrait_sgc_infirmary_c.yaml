@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_infirmary_c
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_infirmary_c.png
+mimeType: image/png
+sha256: 87de66d61b9242a42514a849fab68d7c6a9a81a4642e12f488526b6854c4eda5
+zoneId: zone_sgc_infirmary
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "3 plates -> 6 framings:\n`npc_fraiser` -> `backdrop_portrait_sgc_infirmary_c` (`receding rightward`, native match for Right-gazing Fraiser)\n`sg2_mercer`, `sg2_sterling`, `sg2_talia` -> `backdrop_portrait_sgc_infirmary_a` (base `receding rightward`; flip via `backdropFlip: true` for Left-gazing speakers)\n`sg2_boone`, `sg2_hale` -> `backdrop_portrait_sgc_infirmary_b` (base `receding leftward`; flip via `backdropFlip: true` for Right-gazing speakers)"
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override whenever a Left-gazing speaker (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) pairs with `receding rightward` `_a`/`_c`, or a Right-gazing speaker (`sg2_boone`, `sg2_hale`, `npc_fraiser`) pairs with `receding leftward` `_b`, and during reverse-angle exam bay cuts.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain SGC Chief Medical Officer bay with zero people and strictly zero readable text, letters, or digits anywhere in frame. Distinct standing eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward (lightboxes closer on left, receding diagonally rightward toward the CMO office alcove in natural two-point perspective). Mounted at natural human eye-to-shoulder height on the off-white and light-grey painted wall sit illuminated cool-white X-ray lightboxes displaying pure abstract rib and bone film silhouettes only (strictly zero words, zero letters, zero digits), receding rightward past white and light-grey steel-framed glass partitions of Dr. Fraiser's bright Chief Medical Officer office (showing an empty clinical desk edge and unmarked steel shelving inside, extending past the bottom frame edge) under bright cool-white rectangular fluorescent ceiling panels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered 1990s military clinic texture. Negative: no people, no medical staff, no silhouettes, no floor visible, no wide-angle room shot, no symmetrical front-on corridor view, no dark orange lighting, no amber bulkhead cage lamps, no readable text, no letters, no digits, no numbers, no signage, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

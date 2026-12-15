@@ -1,0 +1,10 @@
+id: vis_rebel_warlord
+characterName: Rebel Jaffa Warlord
+voiceProfileId: vp_rebel_warlord
+castingTier: recurring_guest
+cultureVisualId: visual_jaffa
+targetDebut: ep09
+status: pending
+statusNotes: |-
+  Pending `ep09` Stage 2c lock (scarred battle-hardened Jaffa commander, stripped house crest, tarnished scale armor, staff weapon)
+assets: []

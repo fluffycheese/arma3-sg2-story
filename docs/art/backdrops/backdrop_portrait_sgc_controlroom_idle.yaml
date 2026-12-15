@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_controlroom_idle
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_controlroom_idle.png
+mimeType: image/png
+sha256: 9128770e655583367d85a52ab8eb2ae30780c27f519c96c237121f6fa71312ed
+zoneId: zone_sgc_controlroom
+flippable: false
+size: 1024x1024
+background: opaque
+refs:
+  - .sg2-vault/backdrops/portrait/sgc_controlroom.png
+defaultBindings: "Dormant-Gate Control Room (`ep00` Beat 1B & standby ops):\nAll speakers (`sg2_sterling`, `sg2_mercer`, `npc_hammond`, `sg2_hale`, `sg2_boone`, `sg2_talia`) -> `backdrop_portrait_sgc_controlroom_idle` (centered slight oblique interior view looking through the blast window at the unlit dormant Stargate)"
+overrideNotes: |-
+  Override to `backdropId: 'backdrop_portrait_sgc_controlroom'` (`flippable: false`) whenever the Stargate is actively dialed or engaged; never set `backdropFlip: true`.
+prompt: |-
+  Seamless dormant-standby state edit on the attached 1997 Cheyenne Mountain SGC Control Room reference image: preserve 100% of the exact Control Room interior pixel-for-pixel in framing, geometry, and detail (exact camera angle, flat light-to-mid-grey poured-concrete ceiling and wall panels, exposed grey steel conduits, recessed cool-white rectangular fluorescent ceiling fixtures, heavy grey steel blast-shutter tracks, inward-slanted steel-mullioned blast window frame, weathered steel desk edge, left-center beige cradle telephone with coiled cord, central angled rocker-switch console, push-buttons and rotary knobs, and all six boxy 1997 beige CRT monitors displaying calm standby amber and cyan waveform traces with strictly zero readable words or digits). Change ONLY the Stargate and Gate Room view visible through the wide rectangular blast window to completely inactive dormant standby: render the circular Naquadah Stargate ring in dark unlit meteoritic grey-slate stone-metal (#1e293b and #334155), turn ALL seven chevrons completely dark and unlit (zero amber chevron glow), remove 100% of the cyan Event Horizon vortex so the open ring center cleanly reveals the empty steel-grating embarkation ramp and the flat light-to-mid-grey poured-concrete Gate Room rear wall beyond under calm cool-white bunker wall lights, and completely remove all cyan wormhole glare, diagonal cyan light streaks, and blue reflections from the blast window glass, concrete, desk edge, and monitor bezels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, neutral-cool military bunker lighting. Negative: no glowing Event Horizon, no lit amber chevrons, no cyan glass glare, no blue reflections on monitors or desk, no people, no silhouettes, no floor visible, no readable words, no letters, no digits, no HUD text, no watermarks, no photorealism.

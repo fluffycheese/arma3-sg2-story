@@ -1,0 +1,19 @@
+id: backdrop_portrait_sgc_malpbay
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_malpbay.png
+mimeType: image/png
+sha256: 5e6f43846f07476a81067cc414e72c178a842454dfaf49bb713ee81e5825ddde
+zoneId: zone_sgc_malpbay
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs:
+  - .sg2-vault/drafts/sgc_malpbay_draft.png
+defaultBindings: "1 plate -> 2 framings:\nRight-gazing speakers (`sg2_hale`, `sg2_boone`, `npc_hammond`, `npc_fraiser`) -> `backdrop_portrait_sgc_malpbay` (`receding rightward`, native match with MALP probe on left cradle & oscilloscope bench receding rightward)\nLeft-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_malpbay` with `backdropFlip: true`"
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override whenever a Left-gazing speaker (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) speaks in `zone_sgc_malpbay`; omit `backdropFlip` for Right-gazing speakers so both sides keep open look-room and face across the bay.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain Level 28 SGC MALP Maintenance Bay with zero people and zero silhouettes anywhere in frame. Upgrade the attached draft reference to crisp high-resolution master detail while strictly preserving its exact standing eye-level 50mm-85mm 3/4 oblique framing, right-receding two-point perspective (camera-left shooting diagonally rightward), zero floor crop (cropped strictly above floor level, subtle shallow depth-of-field background softening), and exact element placement: on the left-to-mid side at waist-to-shoulder service height stands the rugged 6-wheeled metallic olive-grey SGC MALP telemetry probe chassis resting on its heavy brushed-steel maintenance cradle with articulated twin-lens sensor camera mast rising cleanly at upper-left, coiled black umbilical telemetry cables, and an open side electronics access bay with neat circuit boards and wiring harnesses; on the steel bench to the right sits an unmarked boxy 1997 beige diagnostic oscilloscope displaying a pure glowing cyan (#38bdf8) sine-wave trace only across a dark screen (clean blank bevels, rotary knobs, and blank buttons with strictly zero tiny printed labels, dial markings, or micro-text); receding rightward along light-to-mid-grey painted poured-concrete bunker walls with exposed grey steel conduit pipes, an unmarked yellow-and-black diagonal-striped overhead I-beam trolley with hanging steel chain hoist hook, and bright recessed cool-white rectangular fluorescent ceiling panels. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading, weathered painted metal and poured concrete grit. Negative: no people, no technicians, no silhouettes, no floor visible, no readable text, no letters, no digits, no numbers, no dial labels, no pseudo-text markings, no stencils, no dark orange submarine lighting, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

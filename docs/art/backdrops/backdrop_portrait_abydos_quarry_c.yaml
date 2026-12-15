@@ -1,0 +1,18 @@
+id: backdrop_portrait_abydos_quarry_c
+kind: backdrop
+category: portrait_backdrop
+status: pre_staged
+r2Key: backdrops/portrait/abydos_quarry_c.png
+mimeType: image/png
+sha256: e752eb957ae904625fdbbe5acdd5a484c20b2c3c6992f90d6ced01941994e4d8
+zoneId: zone_abydos_quarry
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "3 plates -> 6 framings:\nColumn corridor (`backdrop_portrait_abydos_quarry_a`, base `receding rightward`)\nLintel & dark archway (`backdrop_portrait_abydos_quarry_b`, base `receding leftward`)\nTimber excavation shaft (`backdrop_portrait_abydos_quarry_c`, base `receding rightward`)"
+overrideNotes: |-
+  Incised sandstone hieroglyph columns remain authentic horizontally mirrored; pair Right-gazing speakers natively with `_a`/`_c` and Left-gazing speakers natively with `_b`, or apply `backdropFlip: true` when an opposite-gazing speaker uses any plate across cavern standoffs.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty subterranean location plate looking along an Abydos quarry excavation shaft with zero people and strictly zero Latin text or digits anywhere in frame. Distinct standing eye-level 50mm-85mm 3/4 oblique portrait view cropped cleanly above waist height (strictly NO flat dirt or sandy floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward (weathered timber brace closer on left, receding diagonally rightward across the quarry face in natural two-point perspective). Frames weathered rough-hewn cedar excavation scaffolding timbers, hanging braided hemp rope pulleys at human arm-reach height, and cut sandstone quarry walls incised with Pre-Ra glyphs extending cleanly past the bottom edge of frame, sliced diagonally by dramatic golden desert daylight shafts (#f59e0b) pouring down from an overhead quarry opening against dusty slate shadows (#0b0f14). Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, splintered timber and rough sandstone texture. Negative: no people, no workers, no Jaffa, no silhouettes, no floor visible, no flat sand floor plane, no symmetrical front-on hallway, no Latin text, no numbers, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

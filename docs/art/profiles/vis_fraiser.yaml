@@ -1,0 +1,45 @@
+id: vis_fraiser
+characterName: Dr. Janet Fraiser
+unitId: npc_fraiser
+voiceProfileId: vp_fraiser
+castingTier: regular
+cultureVisualId: visual_sgc_civilian_academic
+vaultStatus: |-
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_fraiser.png`, `character_refs/fullbody_fraiser_onbase.png`)
+layer1Identity: |-
+  Female, mid-30s (`32-38`), petite poised stature, clear balanced oval face, **shoulder-length sleek chestnut-brown hair** parted cleanly off her face, warm yet fiercely resolute dark brown eyes, gentle compassionate smile lines tempered by unflinching clinical candor.
+layer2Overrides: |-
+  **Crisp white medical lab coat** with a small **enamel blue-and-gold caduceus medical badge** pinned on her left chest pocket and a **black stethoscope draped neatly around her neck**, worn open over a **dark olive-green crew-neck utility tee** bearing **silver USAF Captain railroad-track rank bars** on the right collar/chest (or over SGC blue utilities / medical scrubs; wears **USAF Service Dress** in formal inquiry scenes).
+composableFormula: |-
+  [vis_fraiser Layer 1 Identity] + [kit_on_base_blue (White Lab Coat Variant) / kit_service_formal / kit_off_duty] + [Neutral-Lit Cutout / Environmental Scene Lighting]
+turnaroundPrompt: |-
+  3:2 horizontal turnaround sheet on a flat neutral bunker-grey (#172130) background in gritty inked graphic-novel illustration style with bold charcoal ink outlines. Left two-thirds: full-body front, three-quarter, and side-profile views of [vis_fraiser Layer 1 Identity] in crisp white lab coat with stethoscope, caduceus badge, dark olive utility shirt, SGC trousers, and practical low-heeled base shoes. Right third: three expression insets (gentle bedside warmth, focused triage intensity, unwavering command override). Consistent proportions, zero HUD text or watermarks.
+assets:
+  - id: portrait_fraiser
+    kind: portrait
+    status: locked
+    wave: Wave 1
+    kit: kit_on_base_blue
+    r2Key: portraits/portrait_fraiser.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    refNote: Render directly with `npm run art:render -- --background transparent --size 1024x1024`.
+    promptLabel: "Pass 1: Ready-to-Paste `1:1` Portrait Prompt (`portrait_fraiser` | Neutral-Lit Transparent Cutout)"
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero infirmary wall, zero cast shadow). Mid-30s US Air Force chief medical officer, petite composed posture, clear balanced oval face, sleek shoulder-length chestnut-brown hair parted cleanly off her face, expressive warm yet fiercely resolute dark brown eyes, calm clinical poise. Wearing a crisp white medical lab coat with a small blue-and-gold enamel caduceus badge pinned on the left chest pocket and a black stethoscope draped neatly around her neck, worn open over a dark olive-green SGC utility shirt showing silver USAF Captain railroad-track rank bars. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading with crisp cloth folds, balanced neutral studio comic key lighting from slightly above-front with zero baked cyan CRT rim wash or orange environmental color casts. Negative: no background scenery, no wall, no drop shadow, no baked-in HUD text, no CRT scanlines, no nameplate overlay text, no corner reticles, no watermarks, no photorealism, no flat cartoon vector.
+  - id: fullbody_fraiser_onbase
+    kind: character_ref
+    status: locked
+    wave: Wave 1
+    kit: kit_on_base_blue
+    r2Key: character_refs/fullbody_fraiser_onbase.png
+    mimeType: image/png
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_fraiser.png
+    refNote: |-
+      Pass `--ref` pointing to approved Pass 1 `portrait_fraiser` via same `ART-DIRECTOR` `send_message` continuation; render with `--background transparent --size 1024x1536`.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to shoes on a fully transparent alpha background (zero background scenery, zero cast floor shadow). Match the exact facial geometry, clear oval face, sleek shoulder-length chestnut-brown hair parted cleanly, expressive dark brown eyes, and calm resolute medical poise from the attached Pass 1 portrait reference. Standing centered in attentive, poised clinical stance wearing a crisp knee-length white medical lab coat with a small blue-and-gold enamel caduceus badge on the left chest pocket and a black stethoscope draped around her neck, worn open over an olive-green SGC utility shirt (with silver Captain rank bars) and matching olive-slate SGC utility trousers, practical low-heeled black base medical shoes, holding a rugged medical datapad or patient clipboard neatly against her arm. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading with crisp lab-coat fold cross-hatching, balanced neutral studio comic key lighting with zero baked cyan CRT or amber environmental color casts. Negative: no background room, no floor shadow, no cropped head or shoes, no baked-in HUD text, no watermarks, no photorealism, no flat cartoon vector.

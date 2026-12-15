@@ -1,0 +1,18 @@
+id: backdrop_portrait_abydos_dunes_right
+kind: backdrop
+category: portrait_backdrop
+status: pre_staged
+r2Key: backdrops/portrait/abydos_dunes_right.png
+mimeType: image/png
+sha256: a55a1360b46f60b224eb6df89c729a9ef964db4a4e1c1568c1d9abcf79623903
+zoneId: zone_abydos_dunes
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Generic desert travel pair:\nRight-gazing / camera-left ridge -> `backdrop_portrait_abydos_dunes_left` (`receding rightward`)\nLeft-gazing / camera-right ridge -> `backdrop_portrait_abydos_dunes_right` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropFlip: true` whenever an opposite-gazing speaker uses `_left` or `_right`. Apply `backdropId: 'backdrop_portrait_abydos_dunes_pyramid'` (`--ref` POI variant, base `receding rightward` with Great Pyramid off-center right) for `ep01` Great Pyramid perimeter beats, adding `backdropFlip: true` for Left-gazing speakers so the pyramid stays in front of their look-room.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty exterior off-world Abydos desert location plate with zero people, zero pyramids, and strictly zero readable text anywhere in frame. Distinct opposing standing eye-level 50mm-85mm portrait view cropped above flat ground plane (strictly NO flat foreground sand floor visible, subtle shallow depth-of-field background softening), camera positioned opposite on a weathered sandstone ridge shooting diagonally leftward (wind-sculpted ochre sandstone outcrop and sparse dry desert scrub closer on right, receding diagonally leftward across sweeping golden-ochre dunes and distant mesa tiers). Matching bright dusty Abydos desert sky with warm golden sunlight (#f59e0b) and cool pale cyan horizon mist (#38bdf8), layered natural dune ridges carrying past the bottom frame edge. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered sandstone and wind-rippled sand texture. Negative: no people, no silhouettes, no pyramids, no flat foreground dirt or sand floor, no symmetrical centered view, no readable text, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

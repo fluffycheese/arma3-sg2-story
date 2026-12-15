@@ -1,0 +1,100 @@
+id: vis_boone
+characterName: Master Chief Marcus "Mac" Boone
+unitId: sg2_boone
+voiceProfileId: vp_boone
+castingTier: regular
+cultureVisualId: visual_sgc_usaf
+vaultStatus: |-
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_boone.png`, `character_refs/fullbody_boone_temperate.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_boone_desert.png`, `character_refs/fullbody_boone_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_boone_arctic.png`, `character_refs/fullbody_boone_arctic.png`)
+layer1Identity: |-
+  Weathered Caucasian male, late 40s (`46-52`), broad powerful shoulders, rugged furrowed brow, **close-cropped steel-grey salt-and-pepper crewcut**, thick **full salt-and-pepper beard and mustache**; **distinct vertical scar slicing down through his right eyebrow and upper cheek**; weary yet hyper-vigilant pale grey-blue eyes.
+layer2Overrides: |-
+  Crisp, newly issued solid unpatterned **dark flat olive-green (`#3D4A30`) SGC cotton-ripstop BDU jacket and matching cargo trousers** with neat short fold/stand collar over dark olive crewneck tee, covered front placket, twin upper-arm flap pockets, **Left sleeve = subdued circular `SGC` winged-sword patch**, and **Right sleeve = subdued circular `SG-2` unit patch** (zero camouflage print, zero mottled fading, zero mud or soot); worn under a heavy **matte charcoal-black MOLLE plate carrier (`#1C2126`)** loaded with five charcoal-black lower magazine pouches and a matching dual chest pouch; **diagonal brass linked 5.56mm rifle/SAW ammunition belt bandolier** slung from his left shoulder across his chest toward his right hip (paired off-world with `M249 SAW`).
+composableFormula: |-
+  [vis_boone Layer 1 Identity] + [Selected Kit + Diagonal Brass Ammo Bandolier + M249 SAW & Beretta M9] + [Neutral-Lit Cutout / Environmental Scene Lighting]
+turnaroundPrompt: |-
+  3:2 horizontal turnaround sheet on a flat neutral bunker-grey (#172130) background in gritty inked graphic-novel illustration style with bold charcoal ink outlines. Left two-thirds: full-body front, three-quarter, and side-profile views of [vis_boone Layer 1 Identity] wearing [Selected Kit] with diagonal chest brass ammo bandolier and heavy M249 SAW sling. Right third: three expression insets (stoic watchfulness, dry NCO gallows smirk, tight jaw under stress trigger). Consistent proportions, zero HUD text or watermarks.
+assets:
+  - id: portrait_boone
+    kind: portrait
+    status: locked
+    wave: Wave 1
+    kit: kit_temperate_green
+    r2Key: portraits/portrait_boone.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    promptLabel: Ready-to-Paste `1:1` Portrait Prompt (`portrait_boone` | Neutral-Lit Cutout Standard)
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero CRT monitors, zero concrete walls, zero cast shadow). Late-40s weathered retired Navy SEAL Master Chief, broad shoulders, close-cropped steel-grey salt-and-pepper crewcut, thick full salt-and-pepper beard, distinct vertical scar running down through his right eyebrow and cheek, deep forehead lines, hyper-vigilant pale grey-blue eyes. Wearing a crisp newly issued solid unpatterned dark flat olive-green (#3D4A30) SGC BDU field jacket with neat short fold/stand collar over dark olive crewneck tee and twin upper-arm flap pockets under a heavy matte charcoal-black MOLLE plate carrier (#1C2126) with matching black waist pouches, dual black chest pouch, and a diagonal brass linked ammunition bandolier across his chest. Bold charcoal-black ink outlines (#0b0f14), heavy cross-hatched shadow grit, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero green CRT glow or orange environmental casts. Negative: no camouflage print, no mottled wash, no mud or soot stains, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.
+  - id: fullbody_boone_temperate
+    kind: character_ref
+    status: locked
+    wave: Wave 1
+    kit: kit_temperate_green
+    r2Key: character_refs/fullbody_boone_temperate.png
+    mimeType: image/png
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portraits/portrait_boone.png
+    refNote: |-
+      Pass `--ref` pointing to approved `portrait_boone` via same `ART-DIRECTOR` `send_message` continuation; render with `--background transparent --size 1024x1536`.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background (zero background scenery, zero cast floor shadow). Match the exact facial geometry, broad square shoulders, close-cropped steel-grey salt-and-pepper crewcut, thick full salt-and-pepper beard, distinct vertical scar slicing down through right eyebrow and upper cheek, and hyper-vigilant pale grey-blue eyes from the attached Pass 1 portrait reference. Standing centered in grounded heavy-weapons stance wearing crisp newly issued solid unpatterned dark flat olive-green (#3D4A30) SGC temperate BDU jacket and matching solid #3D4A30 cargo trousers with neat short fold/stand collar over dark olive crewneck tee, covered front placket, twin upper-arm flap pockets, Left sleeve = subdued circular SGC winged-sword patch, Right sleeve = subdued circular SG-2 unit patch, bloused trousers tucked into clean matte black lace-up tactical combat boots, black rigger belt, a heavy matte charcoal-black MOLLE plate carrier (#1C2126) with matching black waist pouches and dual left-chest pouch, a diagonal brass linked 5.56mm ammunition bandolier slung from left shoulder across his chest to right hip, a holstered Beretta M9 in a right drop-leg holster, and gripping a belt-fed M249 SAW light machine gun with perforated heat shield and polymer drum box held across his waist at low ready. Bold charcoal-black ink outlines (#0b0f14), heavy cross-hatched shadow grit, painterly cel-shading, balanced neutral studio comic key lighting with zero baked green CRT glow or orange environmental casts. Negative: no camouflage print, no mottled fading, no mud or soot splatters, no background room, no floor shadow, no cropped head or boots, no baked-in HUD text, no watermarks, no photorealism, no flat cartoon vector.
+  - id: portrait_boone_desert
+    kind: portrait
+    status: pre_staged
+    wave: Wave 2
+    kit: kit_desert_recon
+    r2Key: portraits/portrait_boone_desert.png
+    mimeType: image/png
+    sha256: b933e06466a551bb7c334946d0416f606861d8586d61b27e5e2ee5817b88d596
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portrait_boone.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated on a fully transparent alpha background (zero background scenery, zero cast shadow). Match the exact facial geometry, broad shoulders, close-cropped steel-grey salt-and-pepper crewcut, thick full salt-and-pepper beard, distinct vertical scar slicing down through right eyebrow and upper cheek, and pale grey-blue eyes from the attached portrait reference (face, hair, beard, and scar 100% uncovered, zero helmet, zero mask). Wearing a crisp 1990s US 3-color Desert Camo (DCU) BDU jacket (Left sleeve = SGC patch, Right sleeve = SG-2 patch) under a heavy matte charcoal-black/tan MOLLE plate carrier with dual left-chest pouch and a diagonal brass linked 5.56mm ammunition bandolier across his chest, tan shemagh/dust goggles loosely around neck ONLY, hands-free bust framing. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no helmet, no goggles over eyes, no mask, no background room, no HUD text, no watermarks.
+  - id: fullbody_boone_desert
+    kind: character_ref
+    status: pre_staged
+    wave: Wave 2
+    kit: kit_desert_recon
+    r2Key: character_refs/fullbody_boone_desert.png
+    mimeType: image/png
+    sha256: 378dc9ee82b4b1bead906ef50403a4fe0804ab5490da7b6a17d14c103916fbc0
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portrait_boone_desert.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, steel-grey crewcut, full beard, and right-eyebrow vertical scar from the attached portrait reference. Wearing a 1990s US 3-color Desert Camo (DCU) BDU jacket and matching DCU cargo trousers (Left sleeve = SGC patch, Right sleeve = SG-2 patch) tucked into tan desert lace-up combat boots, loose neck shemagh/goggles around collar ONLY, heavy matte charcoal-black/tan MOLLE plate carrier with waist pouches, diagonal brass linked 5.56mm ammo bandolier from left shoulder across chest to right hip, right drop-leg holstered Beretta M9, and gripping a belt-fed M249 SAW light machine gun with perforated heat shield and polymer drum box across his waist at low ready. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no helmet, no face mask, no background scenery, no floor shadow, no cropped boots, no HUD text.
+  - id: portrait_boone_arctic
+    kind: portrait
+    status: pre_staged
+    wave: Wave 3
+    kit: kit_arctic
+    r2Key: portraits/portrait_boone_arctic.png
+    mimeType: image/png
+    sha256: 756215c2c9a052b5ce585ca10f4c3dd002652c6cf9a032cb011e7906c659dc37
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portrait_boone.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square head-and-shoulders bust isolated on a fully transparent alpha background (zero background scenery, zero cast shadow). Match the exact uncovered face, steel-grey crewcut, thick full salt-and-pepper beard, and right-eyebrow vertical scar from the attached portrait reference (zero helmet, zero balaclava, zero goggles). Wearing an insulated white and slate-grey alpine winter parka with frost-rimmed hood pushed cleanly back behind his shoulders/collar under a heavy matte charcoal-black MOLLE plate carrier with dual left-chest pouch and diagonal brass linked 5.56mm ammunition bandolier across his chest, hands-free bust framing. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no hood up, no balaclava, no goggles, no helmet, no background wall, no HUD text.
+  - id: fullbody_boone_arctic
+    kind: character_ref
+    status: pre_staged
+    wave: Wave 3
+    kit: kit_arctic
+    r2Key: character_refs/fullbody_boone_arctic.png
+    mimeType: image/png
+    sha256: 8eda5be6d35c277b6096945c7cf8e006570049e418c96f62acac9029d548234f
+    size: 1024x1536
+    background: transparent
+    refs:
+    - portrait_boone_arctic.png
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical head-to-boots standing cutout on a fully transparent alpha background (zero background, zero floor shadow). Match the exact uncovered face, crewcut, beard, and right-eyebrow scar from the attached portrait reference. Wearing an insulated white and slate-grey alpine parka with frost-rimmed hood pushed back behind shoulders/collar under a heavy matte charcoal-black MOLLE plate carrier with waist pouches and diagonal brass linked 5.56mm ammunition bandolier from left shoulder across chest to right hip, snow-camo overwhite/slate thermal cargo trousers, insulated winter boots, right drop-leg holstered Beretta M9, and gripping a belt-fed M249 SAW light machine gun with perforated heat shield and polymer drum box at low ready. Bold charcoal-black ink outlines (#0b0f14), neutral studio comic key lighting. Negative: no hood up, no helmet, no balaclava, no goggles, no background scenery, no floor shadow, no cropped boots.

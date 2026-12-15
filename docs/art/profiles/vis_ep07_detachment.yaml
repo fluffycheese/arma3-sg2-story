@@ -1,0 +1,9 @@
+id: vis_ep07_detachment
+characterName: Ep 7 Female **Guest Detachment** (3 SGC Specialists)
+castingTier: recurring_guest
+cultureVisualId: visual_sgc_usaf / visual_sgc_civilian_academic
+targetDebut: ep07
+status: pending
+statusNotes: |-
+  Pending `ep07` Stage 1 character lock (uses Season Core female head identities + standard Deployment Kits for 100% Armory compatibility)
+assets: []

@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_gateroom_right
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_gateroom_right.png
+mimeType: image/png
+sha256: f34b032b602a9fdb1fc1a0106ef84052ca4aae873cd3515bdc1e7f3224964f07
+zoneId: zone_sgc_gateroom
+flippable: false
+size: 1024x1024
+background: opaque
+refs:
+  - .sg2-vault/drafts/backdrop_portrait_sgc_gateroom_left.png
+defaultBindings: "Pre-embarkation ramp facing the Gate (camera looking back toward rear wall, Control Room behind SG-2, washed in cyan Event Horizon bounce light):\nRight-gazing speakers (`sg2_hale`, `sg2_boone`) -> `backdrop_portrait_sgc_gateroom_left` (`receding rightward`)\nLeft-gazing speakers (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) -> `backdrop_portrait_sgc_gateroom_right` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropId: 'backdrop_portrait_sgc_controlroom'` (active Gate) or `backdrop_portrait_sgc_controlroom_idle` (dormant Gate, `flippable: false`, centered slight oblique PA view) whenever `npc_hammond` or technicians speak over PA (`sgc_intercom`) from inside the Control Room.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain Level 28 SGC Gate Room with zero people and zero silhouettes anywhere in frame. Preserve ONLY the light-to-mid-grey concrete wall color, stacked Control Room and upper Briefing Room steel-mullioned window architecture, soft cyan-blue bounce lighting palette (#38bdf8), and bold charcoal ink line weight (#0b0f14) from the attached reference image, while moving the camera to the OPPOSITE side of the Gate Room (camera-right) shooting diagonally leftward across the exact same centered Gate Room rear wall. In this opposite camera-right view (50mm-85mm eye-level portrait framing, subtle shallow depth-of-field softening, strictly NO floor and NO embarkation ramp railings visible), the right side of the stacked Control Room window and upper Briefing Room window sits slightly closer to the camera while the left side of the stacked windows and flanking heavy grey steel blast-shutter tracks recedes naturally leftward in two-point perspective toward the left edge. Keep the stacked Control Room window (bright neutral fluorescent and warm interior light with boxy 1997 CRT silhouettes, zero people) and upper Briefing Room window directly above it full-frame as the central focal point, washed gently in soft cool cyan Event Horizon bounce light (#38bdf8) from behind the camera. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered concrete and steel texture. Negative: no people, no technicians inside windows, no guards, no silhouettes, no floor visible, no embarkation ramp, no metal grating, no ramp railings, no visible Stargate ring, no dark orange bulkhead cage lamps, no readable text, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

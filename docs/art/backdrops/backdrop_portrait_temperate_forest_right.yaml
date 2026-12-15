@@ -1,0 +1,18 @@
+id: backdrop_portrait_temperate_forest_right
+kind: backdrop
+category: portrait_backdrop
+status: pre_staged
+r2Key: backdrops/portrait/temperate_forest_right.png
+mimeType: image/png
+sha256: 67bfa3b267c4518053fb704fbf24d2138f2627d39c8ed419efff15472acdf8b7
+zoneId: zone_temperate_forest
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Generic forest travel pair:\nRight-gazing / trail-left -> `backdrop_portrait_temperate_forest_left` (`receding rightward`)\nLeft-gazing / trail-right -> `backdrop_portrait_temperate_forest_right` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropFlip: true` whenever an opposite-gazing speaker uses `_left`, `_right`, or future POI plates. For `ep02` (P3X-412 mining camp), render `backdrop_portrait_temperate_forest_mine` via `--ref` to `_left` or `_right` so weathered timber mine framing emerges from pine mist, and bind via node/line `backdropId` + `backdropFlip`.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty off-world exterior Pacific-Northwest temperate conifer forest plate with zero people, zero buildings, and strictly zero readable text anywhere in frame. Distinct opposing standing eye-level 50mm-85mm portrait view cropped cleanly above ground level (strictly NO flat dirt foreground floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-right shooting diagonally leftward (massive mossy fallen conifer timber trunk and towering dark pine trunks closer on right, receding diagonally leftward into soft misty woodland depth). Dense waist-high green sword-ferns and mossy boulders carry cleanly past the bottom edge of frame at natural human scale beneath overhanging conifer boughs, cool overcast cyan forest mist (#38bdf8), and warm golden sunbeams (#f59e0b) matching the forest ink weight and palette. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered bark and fern cross-hatching. Negative: no people, no soldiers, no locals, no silhouettes, no buildings, no flat foreground dirt floor, no symmetrical front-on view, no readable text, no digits, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

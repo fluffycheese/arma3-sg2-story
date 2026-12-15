@@ -1,0 +1,16 @@
+id: backdrop_scene_ep04_misty_swamp
+kind: backdrop
+category: hero_scene
+status: locked
+r2Key: backdrops/scenes/ep04_misty_swamp.png
+mimeType: image/png
+sha256: 4a127c06153c878841eae8d2901c350d00fa032b2a6e10d0610d28293e07ae26
+wave: Wave 1 Wide
+kit: Temperate Kit
+size: 1536x864
+renderSize: 1536x1024
+background: opaque
+refSpec: |-
+  None on raw `1536x1024` environment vista pass, followed by Stage (a) `1024x1024` squad-cluster harmonization pixel-locked to `ep02_forest_mine.png` (`kit_temperate_green`) and Stage (b) `1536x864` (`16:9`) lossless export.
+prompt: |-
+  Dark, grounded 1990s military sci-fi concept-art and atmospheric graphic-novel matte-painting illustration, 16:9 widescreen EXTREME WIDE-ANGLE deep misty swamp panorama, rendered in dark atmospheric chiaroscuro (~65-70% deep #0b0f14 bog shadow weight and pale grey-green swamp fog #1e2d28 / #263834, desaturated realistic marsh pigments, fine charcoal ink texture grit without thick cartoon sticker outlines). Composed in 3 clear depth planes: Plane 1 (Shadowed Foreground Bank, x = 10%..43%, y = 44%..85%) is a dark waterlogged moss, twisted roots, and bog rock bank in heavy #0b0f14 chiaroscuro shadow carrying standard SG-2 in Temperate Dark Flat Green BDU (kit_temperate_green), 100% uncovered faces and hairlines, pixel-locked in staggered 3/4 forward-angled stances to ep02_forest_mine.png: Boone braced low in a half-kneel flank-left with steel-grey crewcut, full salt-and-pepper beard, diagonal brass ammo bandolier across matte-black plate carrier, gripping a belt-fed LMG; Hale standing back-left with short chestnut hair, four strictly symmetrical olive C4 chest pouches, black fingerless gloves, and 1997 carry-handle tactical carbine at low ready (strictly zero tablet); Mercer center-right with salt-and-pepper temples, left-ear black comms headset with boom mic, and compact 9mm tactical SMG; Talia front-right in weathered cuffed 1994 olive-drab field jacket with left-shoulder repair patch over woven earth-brown Abydonian neck scarf, clean matte-black harness (zero center-chest SGC patch), crossbody translation satchel, and BOTH hands completely empty (zero sandstone tablet). Plane 2 opens across flat stagnant dark reed-choked marsh water, rotted wooden boardwalk pilings, twisted leafless dead swamp trees (strictly distinct from tall mountain pines), and thick low-lying pale grey-green swamp mist (#1e2d28 / #263834). Plane 3 (Mysterious Far-Background POI, x = 52%..92%) hovers menacingly low inside thick marsh fog above the half-sunken decayed huts of an abandoned human swamp village: a colossal, angular, slab-armored non-Goa'uld alien invasion destroyer (Basilisk-class military sci-fi warship silhouette with heavy gunmetal-slate wedge hull, stepped dorsal bridge superstructure, bulky lateral VTOL thruster nacelles, and underslung turret batteries; strictly zero triangular pyramid geometry) projecting cold cyan-white (#38bdf8) and faint eerie amber (#f59e0b) downward searchlight cones through the swirling mist. Negative: no triangular pyramid ship, no tall mountain pine trees, no large foreground characters, no cropped boots, no helmets, no handheld tablets, no sandstone tablet, no thick cartoon sticker outlines, no readable text, no HUD overlays, no watermarks, no photorealism.

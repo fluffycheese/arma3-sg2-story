@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { listRenderableArtAssetIds, loadArtRegistry, resolveArtAssetSpec } from './art-registry.ts';
 import { assertLiveRenderConfirmed, estimateArtRenderCost } from './live-guardrail.ts';
 import {
   computeSha256,
@@ -100,6 +101,7 @@ export type RenderArtAssetResult = RenderArtDryRunResult | RenderArtLiveResult;
 export interface ParsedRenderCliArgs {
   prompt?: string;
   promptFile?: string;
+  assetId?: string;
   outName: string;
   refPaths: string[];
   model?: string;
@@ -107,8 +109,11 @@ export interface ParsedRenderCliArgs {
   quality: string;
   background: string;
   outputFormat: string;
+  explicitSize?: boolean;
+  explicitBackground?: boolean;
   live: boolean;
   confirm?: boolean;
+  list?: boolean;
   help: boolean;
 }
 
@@ -490,6 +495,7 @@ function requireArgValue(args: string[], index: number, flag: string): string {
 export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
   let prompt: string | undefined;
   let promptFile: string | undefined;
+  let assetId: string | undefined;
   let outName = '';
   const refPaths: string[] = [];
   let model: string | undefined;
@@ -497,20 +503,28 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
   let quality = 'medium';
   let background = 'transparent';
   let outputFormat = 'png';
+  let explicitSize = false;
+  let explicitBackground = false;
   let live = false;
   let sawDryRun = false;
   let confirm = false;
+  let list = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
       help = true;
+    } else if (arg === '--list') {
+      list = true;
     } else if (arg === '--prompt') {
       prompt = requireArgValue(argv, i, arg);
       i += 1;
     } else if (arg === '--prompt-file') {
       promptFile = requireArgValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--asset') {
+      assetId = requireArgValue(argv, i, arg);
       i += 1;
     } else if (arg === '--out') {
       outName = requireArgValue(argv, i, arg);
@@ -523,12 +537,14 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
       i += 1;
     } else if (arg === '--size') {
       size = requireArgValue(argv, i, arg);
+      explicitSize = true;
       i += 1;
     } else if (arg === '--quality') {
       quality = requireArgValue(argv, i, arg);
       i += 1;
     } else if (arg === '--background') {
       background = requireArgValue(argv, i, arg);
+      explicitBackground = true;
       i += 1;
     } else if (arg === '--format') {
       outputFormat = requireArgValue(argv, i, arg);
@@ -548,14 +564,19 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
     throw new Error('Specify either --live or --dry-run, not both');
   }
 
-  if (!help) {
-    if (prompt !== undefined && promptFile !== undefined) {
-      throw new Error('Specify either --prompt or --prompt-file, not both');
+  if (!help && !list) {
+    const sourceCount =
+      Number(prompt !== undefined) + Number(promptFile !== undefined) + Number(assetId !== undefined);
+    if (sourceCount > 1) {
+      if (prompt !== undefined && promptFile !== undefined && assetId === undefined) {
+        throw new Error('Specify either --prompt or --prompt-file, not both');
+      }
+      throw new Error('Specify only one of --prompt, --prompt-file, or --asset');
     }
-    if (prompt === undefined && promptFile === undefined) {
-      throw new Error('Missing required --prompt or --prompt-file');
+    if (sourceCount === 0) {
+      throw new Error('Missing required --prompt, --prompt-file, or --asset');
     }
-    if (!outName) {
+    if (!outName && assetId === undefined) {
       throw new Error('Missing required --out <filename>');
     }
   }
@@ -563,6 +584,7 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
   return {
     prompt,
     promptFile,
+    ...(assetId !== undefined ? { assetId } : {}),
     outName,
     refPaths,
     model,
@@ -570,8 +592,11 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
     quality,
     background,
     outputFormat,
+    ...(assetId !== undefined && explicitSize ? { explicitSize: true } : {}),
+    ...(assetId !== undefined && explicitBackground ? { explicitBackground: true } : {}),
     live,
     ...(confirm ? { confirm: true } : {}),
+    ...(list ? { list: true } : {}),
     help,
   };
 }
@@ -579,13 +604,17 @@ export function parseRenderCliArgs(argv: string[]): ParsedRenderCliArgs {
 function printRenderHelp(): void {
   console.log(
     [
-      'Usage: npm run art:render -- --prompt <text> --out <filename> [options]',
+      'Usage: npm run art:render -- --asset <id> [options]',
+      '       npm run art:render -- --prompt <text> --out <filename> [options]',
       '       npm run art:render -- --prompt-file <path> --out <filename> [options]',
+      '       npm run art:render -- --list',
       '',
       'Options:',
+      '  --asset <id>            Resolve prompt/defaults from docs/art/{profiles,backdrops}/*.yaml',
+      '  --list                  List all registered renderable art asset IDs in docs/art/',
       '  --prompt <text>         Inline art prompt text',
       '  --prompt-file <path>    Read art prompt text from file',
-      '  --out <filename>        Relative output path inside .sg2-vault/drafts/',
+      '  --out <filename>        Relative output path inside .sg2-vault/drafts/ (optional with --asset)',
       '  --ref <path>            Reference image path (.png/.jpg/.jpeg/.webp), repeatable',
       `  --model <name>          OpenAI image model (default: ${DEFAULT_OPENAI_IMAGE_MODEL})`,
       `  --size <WxH|auto>       ${VALID_IMAGE_SIZES.join(' | ')} (default: 1024x1024)`,
@@ -603,6 +632,7 @@ function printRenderHelp(): void {
 export async function runArtRenderCli(
   argv: string[],
   env: Record<string, string | undefined> = process.env,
+  rootDir: string = process.cwd(),
 ): Promise<void> {
   const parsed = parseRenderCliArgs(argv);
   if (parsed.help) {
@@ -610,19 +640,66 @@ export async function runArtRenderCli(
     return;
   }
 
-  const promptText = parsed.promptFile
-    ? fs.readFileSync(path.resolve(parsed.promptFile), 'utf8')
-    : parsed.prompt ?? '';
+  if (parsed.list) {
+    const registry = loadArtRegistry(rootDir);
+    const assets = listRenderableArtAssetIds(rootDir).map((id) => {
+      const asset = registry.renderableAssetsById.get(id)!;
+      return {
+        id: asset.id,
+        kind: asset.kind,
+        status: asset.status,
+        r2Key: asset.r2Key,
+        size: asset.renderSize ?? asset.size ?? '1024x1024',
+        background: asset.background ?? 'transparent',
+        sourceFile: asset.sourceFile,
+        promptChars: asset.prompt?.length ?? 0,
+      };
+    });
+    console.log(JSON.stringify({ count: assets.length, assets }, null, 2));
+    return;
+  }
+
+  let promptText = '';
+  let outName = parsed.outName;
+  let size = parsed.size;
+  let background = parsed.background;
+
+  if (parsed.assetId !== undefined) {
+    const resolved = resolveArtAssetSpec(parsed.assetId, rootDir);
+    if (!resolved || !resolved.prompt) {
+      throw new Error(`Unknown or unrenderable art asset "${parsed.assetId}" (run with --list)`);
+    }
+    promptText = resolved.prompt;
+    if (!outName) {
+      outName = path.posix.basename(resolved.r2Key || `${resolved.id}.png`);
+    }
+    if (!parsed.explicitSize) {
+      const candidateSize = resolved.renderSize ?? resolved.size;
+      if (candidateSize && (VALID_IMAGE_SIZES as readonly string[]).includes(candidateSize)) {
+        size = candidateSize;
+      }
+    }
+    if (!parsed.explicitBackground && resolved.background) {
+      if ((VALID_IMAGE_BACKGROUNDS as readonly string[]).includes(resolved.background)) {
+        background = resolved.background;
+      }
+    }
+  } else {
+    promptText = parsed.promptFile
+      ? fs.readFileSync(path.resolve(rootDir, parsed.promptFile), 'utf8')
+      : parsed.prompt ?? '';
+  }
 
   const baseOptions: RenderArtAssetOptions = {
     prompt: promptText,
-    outName: parsed.outName,
+    outName,
     refPaths: parsed.refPaths,
     model: parsed.model,
-    size: parsed.size,
+    size,
     quality: parsed.quality,
-    background: parsed.background,
+    background,
     outputFormat: parsed.outputFormat,
+    rootDir,
     env,
   };
 

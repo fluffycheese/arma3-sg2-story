@@ -1,0 +1,55 @@
+id: vis_baken
+characterName: First Prime Bak'en
+voiceProfileId: vp_baken
+castingTier: recurring_guest
+cultureVisualId: visual_jaffa
+targetDebut: ep01
+status: locked
+vaultStatus: |-
+  `Locked Neutral-Lit Transparent Cutouts (Pre-Staged in R2 Media Asset Vault for ep01+ assetLock)` (`r2Key: portraits/portrait_baken.png`, `character_refs/fullbody_baken.png`)
+statusNotes: |-
+  **Locked in R2 Media Asset Vault** (§5.2: `portraits/portrait_baken.png` & `character_refs/fullbody_baken.png`; crimson **Ram-Guard** 3-clash arc in `ep01`, `ep06`, `ep10`, plus `ep08` `radio_comms`)
+layer1Identity:
+  - |-
+      Bare-headed veteran Jaffa commander (`44-50`, Mac Boone's peer generation; uncovered face contrasting Lord Khnum's closed ram helmet) with a lean, surgical warrior build.
+  - |-
+      Close-shaved dark/iron-grey scalp and austere short jawline stubble framing sharp, weathered Near-Eastern / Mediterranean bone structure and cold, calculating dark eyes.
+  - |-
+      **Signature "Scar of Two Houses" (Center Brow):** A **raised antique-gold House Khnum Ram-horn First Prime emblem poured molten directly over jagged, newly healed dark burn-scar tissue** across the center of his forehead where his Chulak Serpent mark was seared off.
+gazeRule: |-
+  **180-Degree Gaze Orientation:** Framed with a subtle **Right-gazing / near-frontal (`10-15 degree`)** bust orientation (turned slightly toward viewer-right) so he faces naturally against Left-gazing `portrait_mercer`, `portrait_sterling`, and `portrait_talia`.
+layer2Overrides:
+  - |-
+      Functional battle-scuffed **deep crimson / oxblood-red enameled Jaffa scale mail and segmented plate armor** accented with **swept-back tarnished bronze / muted-gold Ram-horn ridges** on the gorget collar and shoulder pauldrons, contrasting sharply against standard steel-grey/gunmetal Serpent and Jackal units.
+  - "**Heavy dark crimson/charcoal First Prime commander cloak** draped cleanly over the shoulders."
+  - |-
+      **Signature Hardware:** Sleek Jaffa **Ma'tok staff weapon** with compact swept-back bronze/gold Ram-horn emitter-neck sleeve, coiled wrist **`zat'nik'tel`** sidearm, and removable **`Pel'kesh`** command seal (carried prior to the `ep01` cave-in).
+composableFormula: |-
+  [vis_baken Layer 1 Identity] + [Crimson Ram-Guard Armor & Cloak + Staff Weapon / Zat'nik'tel] + [Neutral-Lit Cutout / Scene Lighting]
+assets:
+  - id: portrait_baken
+    kind: portrait
+    status: locked
+    r2Key: portraits/portrait_baken.png
+    mimeType: image/png
+    sha256: 67145c72debc31f2c7d34feebab54b864837ed504702b08de0592eb1cc7b32c0
+    size: 1024x1024
+    background: transparent
+    refNote: |-
+      Render directly with `npm run art:render -- --size 1024x1024 --background transparent --out portrait_baken.png --quality low --dry-run` first, then `--quality high --live` after explicit user confirmation.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square chest-up mid-torso bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero stone wall, zero torch backdrop, zero cast shadow). Generous empty transparent headroom (~8-10 percent clear margin above the top of his skull) and full shoulder armor and cloak framed inside the left and right edges without cropping, matching classic chest-up dialogue cutout scale. Bare-headed veteran Jaffa commander aged 44-50, lean surgical warrior build, sharp weathered Near-Eastern / Mediterranean bone structure, close-shaved dark iron-grey scalp, austere short jawline stubble, cold calculating dark eyes, composed unyielding expression, subtle near-frontal three-quarter bust angled 10-15 degrees toward viewer-right (Right-gazing orientation). Centered on his brow sits his Scar of Two Houses: a raised antique-gold Ram-horn First Prime emblem poured molten directly over jagged, newly healed dark burn-scar tissue. Clean hands-free chest-up mid-torso framing wearing battle-scuffed deep crimson and oxblood-red enameled Jaffa scale mail and segmented plate armor accented with swept-back tarnished bronze and muted-gold Ram-horn ridges on the gorget collar and shoulder pauldrons, with a heavy dark crimson and charcoal First Prime commander cloak draped cleanly over both shoulders. Bold charcoal-black ink outlines (#0b0f14), fine ink cross-hatching across weathered skin creases and scuffed armor plates, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT wash, zero torchlight amber glow, and zero lava rim casts. Negative: no cropped head, no skull touching top edge, no cropped shoulders, no tight extreme close-up, no helmet, no headwear, no handheld weapons or props blocking chest, no background scenery, no stone wall, no cast shadow, no baked cyan or orange environmental glow, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.
+  - id: fullbody_baken
+    kind: character_ref
+    status: locked
+    r2Key: character_refs/fullbody_baken.png
+    mimeType: image/png
+    sha256: b7ee57cf9a92c76f4bf89212e9eaa7f3dc4b36cb64e7b443cf7e07c55db63439
+    size: 1024x1536
+    background: transparent
+    refs:
+    - .sg2-vault/drafts/portrait_baken.png
+    refNote: |-
+      Pass `--ref .sg2-vault/drafts/portrait_baken.png` via the same `ART-DIRECTOR` `send_message` continuation; render with `--size 1024x1536 --background transparent --out fullbody_baken.png`.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout from head to boots on a fully transparent alpha background (zero background scenery, zero cast floor shadow, generous 4-5 percent empty transparent margin above the staff emitter tip, below the boot soles and counterweight capsule, and along left and right edges so the entire silhouette sits comfortably inset inside the canvas). Match the exact bare-headed uncovered face, weathered Near-Eastern / Mediterranean bone structure, close-shaved dark iron-grey scalp, austere short jawline stubble, cold calculating dark eyes, subtle 10-15 degree viewer-right poise, and center-brow raised antique-gold Ram-horn First Prime emblem set directly over jagged dark burn-scar tissue from the attached Pass 1 portrait reference. Centered standing commander silhouette from head to boots wearing functional battle-scuffed deep crimson and oxblood-red enameled Jaffa scale mail and segmented plate armor accented with swept-back tarnished bronze and muted-gold Ram-horn ridges on the gorget and shoulder pauldrons, heavy dark crimson and charcoal First Prime commander cloak draped from his shoulders down behind his calves, dark leather kilt-faulds and crimson-trimmed armored greaves over heavy dark armored Jaffa war boots, a coiled brass-and-obsidian zat'nik'tel sidearm strapped at his wrist, and gripping a sleek, narrow 1990s military-sci-fi Jaffa Ma'tok tactical plasma lance held cleanly upright at disciplined ready alongside his body: streamlined four-petal closed almond-pod metallic emitter head (narrow tactical torpedo-bud profile only 1.6x to 2x shaft width, strictly narrower than his forearm, with recessed longitudinal petal seams tapering smoothly to a blunt closed firing tip), a compact tight-fitting swept-back tarnished-bronze and antique-gold Ram-horn collar sleeve hugging the narrow emitter neck directly beneath the almond pod as a subtle First Prime flourish, a slender straight cylindrical dark gunmetal-and-aged-bronze machined shaft passing cleanly through his left fist, and a compact rounded cylindrical liquid-Naquadah power-cell counterweight capsule at the base (~1.5x shaft width, smooth blunt rounded cylinder end near boot-sole level). Bold charcoal-black ink outlines (#0b0f14), cross-hatched scale armor grit and cloak folds, painterly cel-shading, balanced neutral studio comic key lighting with zero baked cyan CRT, torchlight amber, or lava rim casts. Negative: no wizard staff, no magic scepter, no wide bulbous staff head, no onion dome or lantern topper, no fantasy staff orb, no wide flared trident or wings, no sharp medieval spearhead, no helmet, no headwear, no background room, no floor shadow, no cropped head, no cropped staff tip or boots, no element touching canvas edges, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.

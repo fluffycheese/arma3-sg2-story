@@ -11,6 +11,7 @@ import {
   renderArtAsset,
   resolveDraftOutputPath,
   resolveOpenAiImageConfig,
+  runArtRenderCli,
 } from '../src/assets/render-art.ts';
 import { computeSha256 } from '../src/assets/vault.ts';
 
@@ -405,5 +406,51 @@ describe('parseRenderCliArgs', () => {
       () => parseRenderCliArgs(['--prompt', 'a', '--out', 'c.png', '--bogus']),
       /Unknown art:render argument/,
     );
+
+    const listParsed = parseRenderCliArgs(['--list']);
+    assert.equal(listParsed.list, true);
+
+    const assetParsed = parseRenderCliArgs(['--asset', 'portrait_mercer']);
+    assert.equal(assetParsed.assetId, 'portrait_mercer');
+    assert.equal(assetParsed.outName, '');
+
+    assert.throws(
+      () => parseRenderCliArgs(['--prompt', 'a', '--asset', 'portrait_mercer', '--out', 'c.png']),
+      /Specify only one/,
+    );
+  });
+
+  it('resolves --list and --asset dry-run defaults directly from docs/art YAML registries', async () => {
+    const logs: string[] = [];
+    const origLog = console.log;
+    console.log = (...args: unknown[]) => {
+      logs.push(args.map((a) => String(a)).join(' '));
+    };
+    try {
+      await runArtRenderCli(['--list'], {}, process.cwd());
+      const listed = JSON.parse(logs[0]) as { count: number; assets: Array<{ id: string }> };
+      assert.equal(listed.count, 75);
+      assert.ok(listed.assets.some((a) => a.id === 'portrait_mercer'));
+      assert.ok(listed.assets.some((a) => a.id === 'backdrop_scene_sgc_gate_hero_sterling'));
+
+      logs.length = 0;
+      await runArtRenderCli(['--asset', 'backdrop_scene_sgc_gate_hero_sterling', '--dry-run'], {}, process.cwd());
+      const jsonStart = logs.findIndex((l) => l.trim().startsWith('{'));
+      assert.ok(jsonStart >= 0);
+      const dryResult = JSON.parse(logs[jsonStart]) as {
+        mode: string;
+        size: string;
+        background: string;
+        outputPath: string;
+        promptChars: number;
+      };
+      assert.equal(dryResult.mode, 'dry-run');
+      assert.equal(dryResult.size, '1536x1024');
+      assert.equal(dryResult.background, 'opaque');
+      assert.match(dryResult.outputPath, /sgc_gate_hero_sterling\.png$/);
+      assert.ok(dryResult.promptChars > 1000);
+    } finally {
+      console.log = origLog;
+    }
   });
 });

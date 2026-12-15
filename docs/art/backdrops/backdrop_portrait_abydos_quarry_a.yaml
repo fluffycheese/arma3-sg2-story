@@ -1,0 +1,18 @@
+id: backdrop_portrait_abydos_quarry_a
+kind: backdrop
+category: portrait_backdrop
+status: pre_staged
+r2Key: backdrops/portrait/abydos_quarry_a.png
+mimeType: image/png
+sha256: 4b14ec8ab0cf3dff0dab292416c22974cac91e90c681bfa0ffa80d51932c2733
+zoneId: zone_abydos_quarry
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "3 plates -> 6 framings:\nColumn corridor (`backdrop_portrait_abydos_quarry_a`, base `receding rightward`)\nLintel & dark archway (`backdrop_portrait_abydos_quarry_b`, base `receding leftward`)\nTimber excavation shaft (`backdrop_portrait_abydos_quarry_c`, base `receding rightward`)"
+overrideNotes: |-
+  Incised sandstone hieroglyph columns remain authentic horizontally mirrored; pair Right-gazing speakers natively with `_a`/`_c` and Left-gazing speakers natively with `_b`, or apply `backdropFlip: true` when an opposite-gazing speaker uses any plate across cavern standoffs.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty subterranean location plate inside an ancient Abydos sandstone quarry cavern with zero people and strictly zero Latin text or numbers anywhere in frame. Standing eye-level 50mm-85mm 3/4 oblique portrait view cropped cleanly above waist height (strictly NO flat dirt or sandy quarry floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-left shooting diagonally rightward (closer sandstone column edge on left, receding diagonally rightward down the columned corridor in natural two-point perspective). Towering hand-cut warm ochre sandstone columns incised with vertical Pre-Ra hieroglyph reliefs and wall-mounted flickering brass oil torches (#f59e0b) at realistic human head-to-reach height extend cleanly past the bottom edge of frame, casting warm golden-ochre firelight against chiseled sandstone walls and deep dusty slate cavern shadows (#0b0f14). Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, rough chiseled sandstone grit and drifting quarry dust motes. Negative: no people, no Jaffa, no guards, no silhouettes, no floor visible, no flat sand floor plane, no symmetrical front-on hallway, no Latin letters, no English text, no numbers, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

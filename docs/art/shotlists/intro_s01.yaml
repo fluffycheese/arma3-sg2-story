@@ -1,0 +1,161 @@
+id: intro_s01
+kind: shotlist
+title: Locked B-006 Season 1 Opening Sequence Shot-List
+planFile: docs/video/intro_s01.plan.json
+audioTrack: music/theme_sg2_opening.mp3
+duration: 60.024s
+resolution: 1920x1080
+fps: 30
+totalFrames: 1801
+fadeInSec: 0.8
+fadeOutStartSec: 58.4
+fadeOutDurationSec: 1.2
+description: |-
+  Synchronized frame-for-frame at `1920x1080` (`30 fps`, `1801` frames total) to the locked `theme_sg2_opening` master (`music/theme_sg2_opening.mp3`, `60.024s`, `0.80s` opening fade-in from black, `1.20s` fade-to-black over `58.40s-59.60s`):
+shots:
+  - id: S01_INTRO_01
+    window: 0.00s - 6.00s (6.00s)
+    transitionIn: cut (0.80s fade-in)
+    plateR2Key: backdrops/intro/intro_s01_gate_glyphs_01.png
+    sourceSize: 1536x1024
+    camera: "x: 0.04->0.96, y: 0.25->0.55, zoom: 1.12->1.16"
+    notes: |-
+      Chiaroscuro grade (`b=-0.11, c=1.18, g=0.78, s=0.90, vig=0.62`); spotlight (`r=0.40`) sweeps `(0.12,0.44)->(0.88,0.52)` (`b=0.08->0.12, c=1.16, g=1.12->1.18`) across outer ring-gate carved glyphs under solo French horn opening (`74 BPM`).
+  - id: S01_INTRO_02
+    window: 6.00s - 12.00s (6.00s)
+    transitionIn: dissolve (0.60s)
+    plateR2Key: backdrops/intro/intro_s01_gate_glyphs_02.png
+    sourceSize: 1536x1024
+    camera: "x: 0.94->0.08, y: 0.60->0.30, zoom: 1.14->1.10"
+    notes: |-
+      Chiaroscuro grade (`b=-0.11, c=1.18, g=0.78, s=0.90, vig=0.62`); opposing right-to-left spotlight `(0.88,0.56)->(0.12,0.38)` (`r=0.40, b=0.10->0.12, c=1.16, g=1.14->1.18`) across weathered metallic ring relief as *ney* flute and *oud* echo enter.
+  - id: S01_INTRO_03
+    window: 12.00s - 18.00s (6.00s)
+    transitionIn: dissolve (0.60s)
+    plateR2Key: backdrops/intro/intro_s01_gate_glyphs_03.png
+    sourceSize: 1536x1024
+    camera: "x: 0.22->0.72, y: 0.76->0.24, zoom: 1.10->1.18"
+    notes: |-
+      Chiaroscuro grade (`b=-0.11, c=1.18, g=0.78, s=0.90, vig=0.62`); vertical-diagonal spotlight `(0.24,0.74)->(0.74,0.28)` (`r=0.40, b=0.10->0.13, c=1.16, g=1.14->1.20`) creeps across carved outer ring constellations and clamping guides under grazing chiaroscuro light.
+  - id: S01_INTRO_04
+    window: 18.00s - 24.00s (6.00s)
+    transitionIn: dissolve (0.60s)
+    plateR2Key: backdrops/intro/intro_s01_gate_origin_03.png
+    sourceSize: 1536x1024
+    camera: "x: 0.25->0.65, y: 0.50->0.42, zoom: 1.08->1.18"
+    notes: |-
+      Chiaroscuro grade (`b=-0.10, c=1.18, g=0.80, s=0.94, vig=0.60`); push-and-pan spotlight `(0.36,0.52)->(0.72,0.44)` (`r=0.38, b=0.10->0.14, c=1.18, g=1.15->1.22`) grazes the Point-of-Origin glyph bridging the `20.50s` `118 BPM` rhythm entry.
+  - id: S01_INTRO_05
+    window: 24.00s - 30.25s (6.25s)
+    transitionIn: dissolve (0.60s)
+    plateR2Key: backdrops/intro/intro_s01_gate_glyphs_05.png
+    sourceSize: 1536x1024
+    camera: "x: 0.14->0.86, y: 0.62->0.34, zoom: 1.10->1.18"
+    notes: |-
+      Chiaroscuro grade (`b=-0.10, c=1.20, g=0.80, s=0.95, vig=0.58`); low-angle 4-glyph track spotlight `(0.18,0.60)->(0.84,0.34)` (`r=0.40, b=0.08->0.14, c=1.18, g=1.12->1.20`) peaking on the `26.00s` brass swell (`peakB=0.18, peakG=1.28`).
+  - id: S01_INTRO_06
+    window: 30.25s - 36.75s (6.50s)
+    transitionIn: dissolve (0.60s)
+    plateR2Key: backdrops/intro/intro_s01_gate_chevron_04.png
+    sourceSize: 1536x1024
+    camera: "x: 0.20->0.76, y: 0.72->0.24, zoom: 1.10->1.20"
+    notes: |-
+      Chiaroscuro grade (`b=-0.10, c=1.20, g=0.80, s=0.96, vig=0.58`); upward diagonal spotlight `(0.22,0.74)->(0.76,0.26)` (`r=0.40, b=0.10->0.16, c=1.18, g=1.14->1.24`) sweeps the awakening amber V-chevron housing toward the inner ring lock seam.
+  - id: S01_INTRO_07
+    window: 36.75s - 53.05s (16.30s)
+    transitionIn: dissolve (0.60s)
+    plateR2Key: backdrops/intro/intro_s01_khnum_pharaoh_bust_05.png
+    sourceSize: 1024x1536
+    camera: |-
+      anchorMode: "center", x: 0.50->0.50, y: 0.720->0.367, zoom: 3.20->1.86, ease_out, zoomStartFrac: 0.44, holdEndSec: 1.75, stagePad: 3072x1728 @(1024,64) (#04080c, edgeFeatherPx: 48)
+    notes: |-
+      Chiaroscuro grade (`b=-0.06, c=1.18, g=0.86, s=1.02, vig=0.54`, zero white spotlight); two-stage `ease_out` vertical ascent (`zoomStartFrac: 0.44`) from collar glyphs to ram-horn crown, holding full face (`51.30s-53.05s`) with forehead solar-disc `molten_chevron` radial bloom (`origin=(0.501,0.176)`, `51.25s-53.05s`, `d=0.016->1.70`, `power=3`, `#e85d0c` wash from `52.75s`).
+  - id: S01_INTRO_08
+    window: 53.05s - 53.45s (0.40s)
+    transitionIn: cut
+    plateR2Key: backdrops/scenes/ep01_abydos_pyramid.png
+    sourceSize: 1536x864
+    camera: "x: 0.50->0.50, y: 0.50->0.48, zoom: 1.00->1.035"
+    notes: |-
+      Exposure-normalized (`b=-0.10, c=1.06, g=0.78, s=1.05, vig=0.52`) + `0.14s` `#e85d0c` `flashIn` decay (`startOpacity=0.92`); chronological blitz cut 1 (`ep01`) featuring Slot 4 **Sterling** (`ep01` abduction misdirection intact).
+  - id: S01_INTRO_09
+    window: 53.45s - 53.85s (0.40s)
+    transitionIn: cut
+    plateR2Key: backdrops/scenes/ep02_forest_mine.png
+    sourceSize: 1536x864
+    camera: "x: 0.50->0.50, y: 0.50->0.48, zoom: 1.00->1.035"
+    notes: |-
+      Dark vignette (`b=-0.02, c=1.04, g=0.94, s=1.02, vig=0.52`); chronological blitz cut 2 (`ep02`) on P3X-412 temperate pine forest quarry mine (`Talia` in pixel-locked wide vista).
+  - id: S01_INTRO_10
+    window: 53.85s - 54.25s (0.40s)
+    transitionIn: cut
+    plateR2Key: backdrops/scenes/ep04_misty_swamp.png
+    sourceSize: 1536x864
+    camera: "x: 0.50->0.50, y: 0.50->0.48, zoom: 1.00->1.035"
+    notes: |-
+      Mist-balanced chiaroscuro (`b=-0.04, c=1.06, g=0.90, s=0.98, vig=0.52`); chronological blitz cut 3 (`ep04`) revealing misty swamp and hovering *Basilisk*-class alien destroyer (`Talia` pixel-locked).
+  - id: S01_INTRO_11
+    window: 54.25s - 54.65s (0.40s)
+    transitionIn: cut
+    plateR2Key: backdrops/scenes/ep07_hathor_palace.png
+    sourceSize: 1536x864
+    camera: "x: 0.50->0.50, y: 0.50->0.48, zoom: 1.00->1.035"
+    notes: |-
+      Sunlit-valley normalization (`b=-0.08, c=1.06, g=0.82, s=1.04, vig=0.52`); chronological blitz cut 4 (`ep07`) revealing arid scrub highland valley and stepped Mayan-Egyptian gold-trimmed temple-palace (`talia_desert` pixel-locked).
+  - id: S01_INTRO_12
+    window: 54.65s - 55.25s (0.60s)
+    transitionIn: cut (Slam 1)
+    plateR2Key: backdrops/scenes/ep08_arctic_hatak.png
+    sourceSize: 1536x864
+    camera: "x: 0.50->0.50, y: 0.50->0.47, zoom: 1.00->1.035"
+    notes: |-
+      Exposure-normalized (`b=-0.09, c=1.08, g=0.80, s=1.06, vig=0.54`); Slam 1 chronological blitz cut 5 (`ep08`) to the Arctic glacial cavern and grounded Pre-Ra Ha'tak mothership vista.
+  - id: S01_INTRO_13
+    window: 55.25s - 55.85s (0.60s)
+    transitionIn: cut (Slam 2)
+    plateR2Key: backdrops/scenes/ep10_volcanic_shipyard.png
+    sourceSize: 1536x864
+    camera: "x: 0.50->0.50, y: 0.50->0.47, zoom: 1.00->1.035"
+    notes: |-
+      Dark vignette (`b=-0.02, c=1.06, g=0.95, s=1.04, vig=0.54`); Slam 2 chronological blitz cut 6 (`ep10`) to P9X-777's subterranean volcanic fleet-relay dockyard and dual Ha'tak gantries.
+  - id: S01_INTRO_14
+    window: 55.85s - 60.024s (4.174s)
+    transitionIn: cut (Slam 3)
+    plateR2Key: $VARIANT_FINAL_IMAGE
+    sourceSize: sgc_gate_hero_sterling.png or sgc_gate_hero_talia.png, 1536x864
+    camera: "x: 0.50->0.50, y: 0.50->0.50, zoom: 1.00->1.04"
+    notes: |-
+      Outer bunker vignette (`b=0.00, c=1.04, g=1.00, s=1.02, vig=0.48`); `55.85s-56.35s` impact highlight (`peakB=0.08, peakG=1.12`) + `0.40s` `cyan_horizon` Event Horizon surge (`55.85s-56.25s`, `origin=(0.500,0.360)`, `d=0.42->0.88`, `peakOpacity=0.42`, `fadeOut=true`) across hall decay, holding center Event Horizon through `58.40s-59.60s` (`1.20s`) fade-to-black (extends `S01_INTRO_HERO`).
+videoMasters:
+  - id: intro_s01_sterling
+    r2Key: video/intro_s01_sterling.mp4
+    kind: video_clip
+    mimeType: video/mp4
+    sha256: e23df340857db813ade9a98017a3aeaa5f1aa662f7ee947e1464c2d35a8cded3
+    episodeScopeAndNotes: |-
+      Version A (`1920x1080`, `30 fps`, `60.024s`, 14-shot / 6-blitz clean textless master): Slam 3 reveals `backdrop_scene_sgc_gate_hero_sterling` (Slot 4 **Dr. Julian "Jules" Sterling**) for `ep00` / `ep01`.
+  - id: intro_s01_talia
+    r2Key: video/intro_s01_talia.mp4
+    kind: video_clip
+    mimeType: video/mp4
+    sha256: 3113388a6ceacf703054c26ba0abbb581336a5d35c3b2d9a5420626bd8420c93
+    episodeScopeAndNotes: |-
+      Version B (`1920x1080`, `30 fps`, `60.024s`, 14-shot / 6-blitz clean textless master): Slam 3 reveals `backdrop_scene_sgc_gate_hero_talia` (Slot 4 **Talia of Abydos**) for `ep02`-`ep10`.
+creditsSafeZones:
+  - timeWindow: 0:02.00 - 0:35.50
+    shotCoverage: "`S01_INTRO_01` .. `S01_INTRO_06`"
+    creditTierAndSource: |-
+      `"Starring"` **Season Core Modpack** (`manifest.workshopDependencies.seasonCore`) + **SG-2** Cast Billing
+    safeZoneAndContrastGuardrails: |-
+      Lower-left / lower-band negative space (`x = 6%..56%`, `y = 74%..89%`) inside the `~85%` `#0b0f14` dark shadow floor; high-luminance spotlight cores stay centered/upper-mid (`y = 26%..74%`) so crisp bone-white / muted-gold serif titles maintain contrast without baking text into source plates.
+  - timeWindow: 0:37.50 - 0:51.00
+    shotCoverage: "`S01_INTRO_07`"
+    creditTierAndSource: |-
+      `"Guest Starring"` **Episode Add-On Modpack** (`manifest.workshopDependencies.episodeAddon`) + **Episode** Guest Billing
+    safeZoneAndContrastGuardrails: |-
+      Left/outer lower flanks (`x = 6%..34%` or `x = 66%..94%`, `y = 72%..88%`) inside pure `#0b0f14` / `#04080c` black void margins flanking the centered stage-padded Pharaoh bust (`x = 34%..66%`); fades clear prior to the `51.25s` forehead solar-disc ignition (`51.30s-53.05s` full-face hold, `51.25s-53.05s` `molten_chevron` radial bloom) and `53.05s` blitz cut.
+  - timeWindow: 0:55.85 - 0:59.60
+    shotCoverage: "`S01_INTRO_14`"
+    creditTierAndSource: Series Title (`STARGATE SG-2`) + `manifest.title` (**Episode** Title Card)
+    safeZoneAndContrastGuardrails: |-
+      Lower-ramp negative space (`x = 18%..82%`, `y = 78%..90%`) across the empty dark steel-grating embarkation ramp directly beneath **SG-2**'s top-of-ramp formation (`y = 33%..58%`), holding through hall decay (`55.85s-58.40s`) and dissolving out cleanly across the `1.20s` fade-to-black (`58.40s-59.60s`).

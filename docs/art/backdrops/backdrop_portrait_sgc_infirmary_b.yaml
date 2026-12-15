@@ -1,0 +1,18 @@
+id: backdrop_portrait_sgc_infirmary_b
+kind: backdrop
+category: portrait_backdrop
+status: locked
+r2Key: backdrops/portrait/sgc_infirmary_b.png
+mimeType: image/png
+sha256: 8af16068fab973d7fc3572325749cfa53c4e9775d9d25d935d25dcaba573d06d
+zoneId: zone_sgc_infirmary
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "3 plates -> 6 framings:\n`npc_fraiser` -> `backdrop_portrait_sgc_infirmary_c` (`receding rightward`, native match for Right-gazing Fraiser)\n`sg2_mercer`, `sg2_sterling`, `sg2_talia` -> `backdrop_portrait_sgc_infirmary_a` (base `receding rightward`; flip via `backdropFlip: true` for Left-gazing speakers)\n`sg2_boone`, `sg2_hale` -> `backdrop_portrait_sgc_infirmary_b` (base `receding leftward`; flip via `backdropFlip: true` for Right-gazing speakers)"
+overrideNotes: |-
+  Apply `backdropFlip: true` via node/line override whenever a Left-gazing speaker (`sg2_mercer`, `sg2_sterling`, `sg2_talia`) pairs with `receding rightward` `_a`/`_c`, or a Right-gazing speaker (`sg2_boone`, `sg2_hale`, `npc_fraiser`) pairs with `receding leftward` `_b`, and during reverse-angle exam bay cuts.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty architectural location plate inside the 1997 Cheyenne Mountain SGC subterranean Infirmary diagnostic bay with zero people and strictly zero readable text, letters, or digits anywhere in frame. Distinct standing eye-level 50mm-85mm 3/4 oblique view cropped cleanly above waist level (strictly NO floor visible anywhere, subtle shallow depth-of-field background softening), camera positioned camera-right shooting diagonally leftward along a completely different wall (closer diagnostic fixtures on right, receding diagonally leftward in natural two-point perspective). Mounted at realistic human chest-to-eye height along painted off-white and light-grey cinderblock walls stand brushed stainless-steel glass-door medicine cabinets holding neatly spaced unmarked clear and amber glass bottles (zero labels) beside a wall-mounted boxy 1997 beige-grey CRT vitals monitor displaying pure glowing cyan (#38bdf8) pulse-waveform trace lines only (strictly zero digits, zero letters, zero labels), above a clean stainless clinical backsplash extending past the bottom edge of frame under bright cool-white fluorescent ceiling panels. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered stainless steel and cinderblock grit. Negative: no people, no figures, no silhouettes, no floor visible, no wide-angle room shot, no symmetrical front-on hallway view, no dark orange lighting, no amber bulkhead cage lamps, no readable text, no letters, no digits, no numbers, no labels, no charts, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.
