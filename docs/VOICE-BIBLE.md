@@ -32,7 +32,7 @@ To eliminate sluggish AI cadence and oversized text-box audio, all Voice Design 
    - `high_octane`: Prefixes spoken input with `[tense] [rushed]` (with `stability: 0` Creative mode)
    - `standard_banter`: Default crisp baseline (no bracketed prefix tag)
    - `reflective`: Prefixes spoken input with `[quietly]` and at most `1` `[short pause]`
-   - **Opt-In Profile Studio Pacing Presets (`--profile-pacing`):** Profiles that benefit from extra briskness opt into `DEFAULT_PROFILE_PACING_OVERRIDES` in `src/assets/render-voice.ts` via `--profile-pacing` (explicit `--voice-tag`, `--stability`, `--max-pause-sec`, and `--tempo` flags always override): `vp_hammond` (`standard_banter`: `[brisk, matter-of-fact]`, `--max-pause-sec 0.22`, `--tempo 1.22`; `reflective`: `--max-pause-sec 0.30`, `--tempo 1.12`) and `vp_kasuf` (`standard_banter`: `[brisk, urgent]`, `stability: 0`, `--max-pause-sec 0.20`, `--tempo 1.30`; `reflective`: `--max-pause-sec 0.26`, `--tempo 1.20`; `high_octane`: `--max-pause-sec 0.18`, `--tempo 1.22`).
+   - **Opt-In Profile Studio Pacing Presets (`--profile-pacing`):** Profiles that benefit from extra briskness opt into `DEFAULT_PROFILE_PACING_OVERRIDES` in `src/assets/render-voice.ts` via `--profile-pacing` (explicit `--voice-tag`, `--stability`, `--max-pause-sec`, and `--tempo` flags always override): `vp_hammond` (`standard_banter`: `[brisk, matter-of-fact]`, `--max-pause-sec 0.22`, `--tempo 1.22`; `reflective`: `--max-pause-sec 0.30`, `--tempo 1.12`).
 4. **Automated `voice:inspect` WPM QA:** Run `npm run voice:inspect` (`scripts/inspect-audio.mjs --mode voice`) on every audition preview and synthesized line to enforce a `>= 155 WPM` target for non-`reflective` lines (`standard_banter` and `high_octane`) and a `<= 8.5s` RPG dialogue bubble ceiling.
 
 ---
@@ -85,7 +85,7 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
 
 | `VoiceProfile` | Character | Culture ID | Target Debut | Status |
 |---|---|---|---|---|
-| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `ep01` | Locked (`UcveyqHgwFWc3CPq9h6l`, Slot 9/10); R2 ref `voice/auditions/vp_kasuf_ref.wav` (`881dc8f65609a600024a4ae48e724d0b97c3acbef59a4f4c84d6262a53ac0370`) |
+| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `ep01` | Locked (`KmfXvKGCgN7Lk3Xy5xZt`, Shared Voice Library, Slot 9/10); R2 ref `voice/auditions/vp_kasuf_ref.wav` (`f7731b21a1fb3e80dceda554c3f5b7bbc940094ef797223851fa49dc7495450a`) |
 | `vp_baken` | First Prime Bak'en | `culture_jaffa` | `ep01` | Locked (`YVZEUdYBt7m9hsnGPzRv`, Slot 8/10); R2 ref `voice/auditions/vp_baken_ref.wav` (`627faf31f9152bf5bda0985bbdab4fa90e0ea86d18ee312d718ac167f747ad96`) |
 | `vp_khnum` | Lord Khnum | `culture_goauld` | `ep01` / `ep08` | Locked (`sa16WMvoAogt3p3PSmNn`, Slot 10/10); R2 ref `voice/auditions/vp_khnum_ref.wav` (`f6dd6d1d6b737e410bd97a838cb4d381d74996c798d1d3985101a0167fed174b`) |
 | `vp_hathor` | Hathor | `culture_goauld` | `ep07` | Pending Ep 7 Stage 0 acoustic recon |
@@ -98,7 +98,7 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
 | `VoiceProfile` | Character | Culture ID | Primary Candidate (`openaiVoice`) | Target R2 Key | Status (`elevenlabsVoiceId`) | `sha256` |
 |---|---|---|---|---|---|---|
 | `vp_baken` | First Prime Bak'en | `culture_jaffa` | `ballad` | `voice/auditions/vp_baken_ref.wav` | Locked (`YVZEUdYBt7m9hsnGPzRv`, Slot 8/10) | `627faf31f9152bf5bda0985bbdab4fa90e0ea86d18ee312d718ac167f747ad96` |
-| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `sage` | `voice/auditions/vp_kasuf_ref.wav` | Locked (`UcveyqHgwFWc3CPq9h6l`, Slot 9/10) | `881dc8f65609a600024a4ae48e724d0b97c3acbef59a4f4c84d6262a53ac0370` |
+| `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `sage` | `voice/auditions/vp_kasuf_ref.wav` | Locked (`KmfXvKGCgN7Lk3Xy5xZt`, Shared Voice Library, Slot 9/10) | `f7731b21a1fb3e80dceda554c3f5b7bbc940094ef797223851fa49dc7495450a` |
 | `vp_khnum` | Lord Khnum | `culture_goauld` | `verse` | `voice/auditions/vp_khnum_ref.wav` | Locked (`sa16WMvoAogt3p3PSmNn`, Slot 10/10) | `f6dd6d1d6b737e410bd97a838cb4d381d74996c798d1d3985101a0167fed174b` |
 
 ### 4.1 Locked Tier 2 Voice Profiles
@@ -153,9 +153,9 @@ Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference mast
 - **`audioEffect` Usage Rule:**
   - `'none'` across face-to-face **Portrait Dialogue** in Nagada (`ep01`) and return Abydos dispatches so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master.
 - **Optional `openaiVoice` Adapter Hint:** `sage` (non-colliding optional adapter hint; distinct from all Tier 1 regular hints and `vp_baken`'s `ballad`).
-- **Locked ElevenLabs `elevenlabsVoiceId`:** `UcveyqHgwFWc3CPq9h6l` (`SG2 Elder Kasuf`, saved from `kasuf_v3_p2` preview `UcveyqHgwFWc3CPq9h6l` -> `UcveyqHgwFWc3CPq9h6l`, Voice Lab Slot 9/10; temporary Shared Voice slot `Seyfi` `KmfXvKGCgN7Lk3Xy5xZt` reclaimed).
-- **R2 Vault Golden Reference:** `voice/auditions/vp_kasuf_ref.wav` (`sha256`: `881dc8f65609a600024a4ae48e724d0b97c3acbef59a4f4c84d6262a53ac0370`).
-- **Studio Pacing Preset (`--profile-pacing`):** Opt-in `DEFAULT_PROFILE_PACING_OVERRIDES.vp_kasuf` (`src/assets/render-voice.ts`) uses `[brisk, urgent]`, `stability: 0`, `--max-pause-sec 0.20`, `--tempo 1.30` for `standard_banter` (verified `8.69s` / `179.5 WPM`, tightened from `15.68s` / `99.5 WPM` with natural Egyptian patriarch warmth), `--max-pause-sec 0.18`, `--tempo 1.22` for `high_octane` (`4.42s` / `203.6 WPM`), and `--max-pause-sec 0.26`, `--tempo 1.20` for `reflective`.
+- **Locked ElevenLabs `elevenlabsVoiceId`:** `KmfXvKGCgN7Lk3Xy5xZt` (`SG2 Elder Kasuf`, imported from ElevenLabs Shared Voice Library `public_owner_id: fad0c8e7d8a0a0bd5c38dfaa532887fadd0b45819f69bcc63cc4b37bb67ea750`, Voice Lab Slot 9/10; custom `kasuf_v3_p2` `UcveyqHgwFWc3CPq9h6l` deleted).
+- **R2 Vault Golden Reference:** `voice/auditions/vp_kasuf_ref.wav` (`sha256`: `f7731b21a1fb3e80dceda554c3f5b7bbc940094ef797223851fa49dc7495450a`).
+- **Studio Pacing Guidance (`eleven_v3`):** `KmfXvKGCgN7Lk3Xy5xZt` speaks naturally on `eleven_v3` (`10.56s` / `147.7 WPM` on 26 words) with no `--profile-pacing` tempo override required.
 
 #### Lord Khnum (`vp_khnum`)
 

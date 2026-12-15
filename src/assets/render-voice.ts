@@ -1695,22 +1695,6 @@ export const DEFAULT_PROFILE_PACING_OVERRIDES: Record<
       tempo: 1.12,
     },
   },
-  vp_kasuf: {
-    standard_banter: {
-      voiceTag: '[brisk, urgent]',
-      stability: 0,
-      maxPauseSec: 0.2,
-      tempo: 1.3,
-    },
-    reflective: {
-      maxPauseSec: 0.26,
-      tempo: 1.2,
-    },
-    high_octane: {
-      maxPauseSec: 0.18,
-      tempo: 1.22,
-    },
-  },
 };
 
 export function resolveEffectiveVoicePacing(options: {
@@ -5756,7 +5740,7 @@ function printVoiceRenderHelp(): void {
       `  --speed <0.7..1.2>              ElevenLabs voice_settings.speed for non-eleven_v3 models (elevenlabs only; rejected on eleven_v3)`,
       `  --tempo <0.8..1.5>              FFmpeg atempo audio multiplier in --live mode (writes 24kHz mono PCM WAV)`,
       `  --max-pause-sec <0.15..1.5>     FFmpeg silenceremove max internal pause cap in seconds in --live mode (writes 24kHz mono PCM WAV)`,
-      '  --profile-pacing                Opt in to per-profile studio pacing presets (vp_hammond, vp_kasuf)',
+      '  --profile-pacing                Opt in to per-profile studio pacing presets (e.g. vp_hammond)',
       '  --out <filename>                Relative output path inside .sg2-vault/drafts/ (supports subdirs; container extension auto-matched on ElevenLabs live)',
       '',
       'Save Voice options (--save-voice):',
@@ -5803,7 +5787,7 @@ function printVoiceRenderHelp(): void {
       '  --voice-tag <tag>               Optional eleven_v3 square-bracket tag for standard_banter (elevenlabs only)',
       '  --tempo <0.8..1.5>              FFmpeg atempo audio multiplier in --live mode (writes 24kHz mono PCM WAV)',
       '  --max-pause-sec <0.15..1.5>     FFmpeg silenceremove max internal pause cap in seconds in --live mode (writes 24kHz mono PCM WAV)',
-      '  --profile-pacing                Opt in to per-profile studio pacing presets (vp_hammond, vp_kasuf)',
+      '  --profile-pacing                Opt in to per-profile studio pacing presets (e.g. vp_hammond)',
       '',
       'Execution mode:',
       '  --dry-run                       Preview request(s) without API call or file write (default)',
