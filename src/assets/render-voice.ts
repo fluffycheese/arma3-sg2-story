@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { inspectAudioBuffer } from '../../scripts/inspect-audio.mjs';
-import { VALID_PACING_MODES, type PacingMode } from '../schema/manifest.ts';
+import { VALID_PACING_MODES, type AudioEffect, type PacingMode } from '../schema/manifest.ts';
 import { resolveDraftOutputPath } from './render-art.ts';
 import {
   detectAudioFormat,
@@ -16,7 +16,12 @@ import {
   extractAudioFromOpenRouterSseStream,
   OPENROUTER_CHAT_COMPLETIONS_URL,
 } from './render-music.ts';
-import { computeSha256, DEFAULT_VAULT_DIR, loadRepoEnv } from './vault.ts';
+import {
+  computeSha256,
+  DEFAULT_VAULT_DIR,
+  loadLocalEpisodeManifest,
+  loadRepoEnv,
+} from './vault.ts';
 
 export { VALID_PACING_MODES, type PacingMode };
 
@@ -87,6 +92,7 @@ export const VALID_PHONETIC_REGISTERS = [
 
 export const SHOOTOUT_VOICE_PROFILE_IDS = ['vp_mercer', 'vp_boone', 'vp_talia'] as const;
 export const DEFAULT_VOICE_AUDITION_OUT_DIR = 'voice-auditions';
+export const DEFAULT_EPISODE_VOICE_REPORT_FILENAME = 'episode-voice-report.json';
 export const DRY_CLOSE_MIC_RULE =
   'Dry close-mic recording with no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.';
 
@@ -234,7 +240,7 @@ export const SPOKEN_INPUT_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
   { term: 'SGC', scholarly_or_native: 'S G C', colloquial_earth_military: 'S G C' },
   { term: 'SG-2', scholarly_or_native: 'S G two', colloquial_earth_military: 'S G two' },
   { term: 'SG-1', scholarly_or_native: 'S G one', colloquial_earth_military: 'S G one' },
-  { term: "Goa'uld", scholarly_or_native: 'go-uh-oold', colloquial_earth_military: 'Gould' },
+  { term: "Goa'uld", scholarly_or_native: 'go ah oold', colloquial_earth_military: 'Gould' },
   { term: 'Khnum', scholarly_or_native: 'Kuh-noom', colloquial_earth_military: 'Noom' },
   { term: 'Naquadah', scholarly_or_native: 'nah-kwah-duh', colloquial_earth_military: 'nah-kwah-duh' },
   { term: "Bak'en", scholarly_or_native: 'Bahk-en', colloquial_earth_military: 'Bahken' },
@@ -248,6 +254,28 @@ export const SPOKEN_INPUT_GLOSSARY: readonly PhoneticGlossaryEntry[] = [
   { term: 'Skaara', scholarly_or_native: 'Skah-rah', colloquial_earth_military: 'Skaruh' },
   { term: 'Jaffa', scholarly_or_native: 'Jah-fah', colloquial_earth_military: 'Jaffa' },
   { term: 'Kree', scholarly_or_native: 'Kree', colloquial_earth_military: 'kree' },
+  { term: 'DEVGRU', scholarly_or_native: 'dev-groo', colloquial_earth_military: 'dev-groo' },
+  {
+    term: '0800 hours',
+    scholarly_or_native: 'oh eight hundred hours',
+    colloquial_earth_military: 'oh eight hundred hours',
+  },
+  { term: "Teal'c", scholarly_or_native: 'tee-ulk', colloquial_earth_military: 'tee-ulk' },
+  { term: "Ma'tok", scholarly_or_native: 'mah-tok', colloquial_earth_military: 'mah-tok' },
+  {
+    term: "Zat'nik'tel",
+    scholarly_or_native: 'zat-nik-tel',
+    colloquial_earth_military: 'zat-nik-tel',
+  },
+  { term: 'Chulak', scholarly_or_native: 'choo-lahk', colloquial_earth_military: 'choo-lahk' },
+  { term: "Shak'l", scholarly_or_native: 'shack-ul', colloquial_earth_military: 'shack-ul' },
+  { term: 'Kasuf', scholarly_or_native: 'kah-soof', colloquial_earth_military: 'kah-soof' },
+  { term: "Tek'ma'te", scholarly_or_native: 'tek-mah-tay', colloquial_earth_military: 'tek-mah-tay' },
+  {
+    term: 'Naquadria',
+    scholarly_or_native: 'nah-kwah-dree-uh',
+    colloquial_earth_military: 'nah-kwah-dree-uh',
+  },
 ] as const;
 
 export interface OpenAiVoiceConfig {
@@ -701,15 +729,75 @@ export interface RenderVoicePlanResult {
   takes: AuditionTakeResult[];
 }
 
+export interface RenderEpisodeManifestVoicesOptions {
+  episode: string;
+  provider?: string;
+  voiceProfiles?: string[];
+  lines?: string[];
+  outDir?: string;
+  skipExisting?: boolean;
+  model?: string;
+  outputFormat?: string;
+  dictId?: string;
+  dictVersion?: string;
+  noDictionary?: boolean;
+  stability?: number;
+  live?: boolean;
+  rootDir?: string;
+  vaultDir?: string;
+  env?: Record<string, string | undefined>;
+  fetchImpl?: typeof fetch;
+}
+
+export interface EpisodeVoiceLineMeta {
+  episodeId: string;
+  nodeId: string;
+  lineId: string;
+  voiceProfileId: string;
+  speakerName: string;
+  text: string;
+  toneInstruction: string;
+  audioEffect: AudioEffect;
+  ttsCacheKey: string;
+  skippedExisting: boolean;
+}
+
+export type EpisodeVoiceLineResult =
+  | (RenderVoiceDryRunResult & EpisodeVoiceLineMeta)
+  | (Omit<RenderVoiceLiveResult, 'written'> & { written: boolean } & EpisodeVoiceLineMeta);
+
+export interface RenderEpisodeManifestVoicesResult {
+  mode: 'dry-run' | 'live';
+  written: boolean;
+  episodeId: string;
+  episodeTitle: string;
+  schemaVersion: string;
+  provider: VoiceProvider;
+  outDir: string;
+  reportPath: string;
+  skipExisting: boolean;
+  filters: {
+    voiceProfiles?: string[];
+    lines?: string[];
+  };
+  totalLines: number;
+  renderedCount: number;
+  skippedExistingCount: number;
+  qaWarningLineCount: number;
+  lines: EpisodeVoiceLineResult[];
+}
+
 export interface ParsedVoiceRenderCliArgs {
-  mode: 'single' | 'plan' | 'save-voice' | 'delete-voice' | 'sync-dictionaries';
+  mode: 'single' | 'plan' | 'episode' | 'save-voice' | 'delete-voice' | 'sync-dictionaries';
   provider: VoiceProvider;
   planFile?: string;
+  episode?: string;
   group?: string;
   voiceProfiles?: string[];
   lines?: string[];
   primaryOnly: boolean;
   shootout: boolean;
+  skipExisting: boolean;
   outDir?: string;
   voice?: string;
   text?: string;
@@ -1551,6 +1639,8 @@ const ELEVENLABS_SHARED_DICTIONARY_RULES: readonly ElevenLabsDictionaryAliasRule
   { string_to_replace: 'SG-2', type: 'alias', alias: 'S G two' },
   { string_to_replace: "SG-1's", type: 'alias', alias: "S G one's" },
   { string_to_replace: 'SG-1', type: 'alias', alias: 'S G one' },
+  { string_to_replace: 'DEVGRU', type: 'alias', alias: 'dev-groo' },
+  { string_to_replace: '0800 hours', type: 'alias', alias: 'oh eight hundred hours' },
 ];
 
 const ELEVENLABS_REGISTER_ALIAS_ENTRIES: readonly Array<{
@@ -1561,12 +1651,12 @@ const ELEVENLABS_REGISTER_ALIAS_ENTRIES: readonly Array<{
   {
     string_to_replace: "Goa'uld's",
     colloquial_earth_military: "Gould's",
-    scholarly_or_native: "go-uh-oold's",
+    scholarly_or_native: "go ah oold's",
   },
   {
     string_to_replace: "Goa'uld",
     colloquial_earth_military: 'Gould',
-    scholarly_or_native: 'go-uh-oold',
+    scholarly_or_native: 'go ah oold',
   },
   {
     string_to_replace: "Khnum's",
@@ -1647,6 +1737,76 @@ const ELEVENLABS_REGISTER_ALIAS_ENTRIES: readonly Array<{
     string_to_replace: 'Kree',
     colloquial_earth_military: 'kree',
     scholarly_or_native: 'kree',
+  },
+  {
+    string_to_replace: "Teal'c's",
+    colloquial_earth_military: "tee-ulk's",
+    scholarly_or_native: "tee-ulk's",
+  },
+  {
+    string_to_replace: "Teal'c",
+    colloquial_earth_military: 'tee-ulk',
+    scholarly_or_native: 'tee-ulk',
+  },
+  {
+    string_to_replace: "Ma'toks",
+    colloquial_earth_military: 'mah-toks',
+    scholarly_or_native: 'mah-toks',
+  },
+  {
+    string_to_replace: "Ma'tok",
+    colloquial_earth_military: 'mah-tok',
+    scholarly_or_native: 'mah-tok',
+  },
+  {
+    string_to_replace: "Zat'nik'tels",
+    colloquial_earth_military: 'zat-nik-tels',
+    scholarly_or_native: 'zat-nik-tels',
+  },
+  {
+    string_to_replace: "Zat'nik'tel",
+    colloquial_earth_military: 'zat-nik-tel',
+    scholarly_or_native: 'zat-nik-tel',
+  },
+  {
+    string_to_replace: "Chulak's",
+    colloquial_earth_military: "choo-lahk's",
+    scholarly_or_native: "choo-lahk's",
+  },
+  {
+    string_to_replace: 'Chulak',
+    colloquial_earth_military: 'choo-lahk',
+    scholarly_or_native: 'choo-lahk',
+  },
+  {
+    string_to_replace: "Shak'l's",
+    colloquial_earth_military: "shack-ul's",
+    scholarly_or_native: "shack-ul's",
+  },
+  {
+    string_to_replace: "Shak'l",
+    colloquial_earth_military: 'shack-ul',
+    scholarly_or_native: 'shack-ul',
+  },
+  {
+    string_to_replace: "Kasuf's",
+    colloquial_earth_military: "kah-soof's",
+    scholarly_or_native: "kah-soof's",
+  },
+  {
+    string_to_replace: 'Kasuf',
+    colloquial_earth_military: 'kah-soof',
+    scholarly_or_native: 'kah-soof',
+  },
+  {
+    string_to_replace: "Tek'ma'te",
+    colloquial_earth_military: 'tek-mah-tay',
+    scholarly_or_native: 'tek-mah-tay',
+  },
+  {
+    string_to_replace: 'Naquadria',
+    colloquial_earth_military: 'nah-kwah-dree-uh',
+    scholarly_or_native: 'nah-kwah-dree-uh',
   },
 ];
 
@@ -3649,6 +3809,312 @@ export async function renderVoiceAuditionPlan(
   };
 }
 
+function resolveExistingEpisodeLineAudioPath(
+  vaultDir: string,
+  relOutWav: string,
+  provider: VoiceProvider,
+  outputFormat?: string,
+): string | undefined {
+  const wavPath = resolveDraftOutputPath(vaultDir, relOutWav);
+  const mp3Path = resolveDraftOutputPath(
+    vaultDir,
+    normalizeAudioRelPathExtension(relOutWav, 'mp3'),
+  );
+  const candidates: string[] =
+    provider === 'elevenlabs'
+      ? outputFormat && /^mp3_/i.test(outputFormat)
+        ? [mp3Path]
+        : outputFormat && /^pcm_/i.test(outputFormat)
+          ? [wavPath]
+          : [wavPath, mp3Path]
+      : [wavPath];
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+  return undefined;
+}
+
+function validateElevenLabsCliOptions(options: {
+  provider: VoiceProvider;
+  model?: string;
+  outputFormat?: string;
+  dictId?: string;
+  dictVersion?: string;
+  noDictionary?: boolean;
+  stability?: number;
+}): void {
+  const { provider, model, outputFormat, dictId, dictVersion, noDictionary, stability } = options;
+  if (provider !== 'elevenlabs' && provider !== 'elevenlabs-design' && outputFormat !== undefined) {
+    throw new Error(
+      '--output-format is supported only for --provider elevenlabs or elevenlabs-design',
+    );
+  }
+  if (
+    provider !== 'elevenlabs' &&
+    (dictId !== undefined || dictVersion !== undefined || noDictionary)
+  ) {
+    throw new Error(
+      '--dict-id / --dict-version / --no-dictionary are supported only for --provider elevenlabs',
+    );
+  }
+  if (provider !== 'elevenlabs' && stability !== undefined) {
+    throw new Error('--stability is supported only for --provider elevenlabs');
+  }
+  if ((dictId !== undefined) !== (dictVersion !== undefined)) {
+    throw new Error('Specify both --dict-id and --dict-version together');
+  }
+  if (dictId !== undefined && dictId.trim().length === 0) {
+    throw new Error('Invalid --dict-id: must be non-empty');
+  }
+  if (dictVersion !== undefined && dictVersion.trim().length === 0) {
+    throw new Error('Invalid --dict-version: must be non-empty');
+  }
+  if (noDictionary && (dictId !== undefined || dictVersion !== undefined)) {
+    throw new Error('Specify either --no-dictionary or --dict-id/--dict-version, not both');
+  }
+  if (stability !== undefined) {
+    validateElevenLabsVoiceStability(stability, model ?? DEFAULT_ELEVENLABS_TTS_MODEL);
+  }
+}
+
+/**
+ * Validates and optionally synthesizes all targeted dialogue lines from a compiled Episode Manifest
+ * inside .sg2-vault/drafts/<outDir>/ while enforcing the Dry Studio Master Rule (never baking
+ * audioEffect into TTS DSP). Defaults to provider=elevenlabs and live=false.
+ */
+export async function renderEpisodeManifestVoices(
+  options: RenderEpisodeManifestVoicesOptions,
+): Promise<RenderEpisodeManifestVoicesResult> {
+  if (typeof options.episode !== 'string' || options.episode.trim().length === 0) {
+    throw new Error('Episode ID or manifest path (--episode) must be a non-empty string');
+  }
+  const rootDir = options.rootDir ?? process.cwd();
+  const vaultDir = options.vaultDir
+    ? path.resolve(rootDir, options.vaultDir)
+    : path.join(rootDir, DEFAULT_VAULT_DIR);
+  const live = Boolean(options.live);
+  const skipExisting = Boolean(options.skipExisting);
+
+  const provider = assertValidOption(
+    options.provider ?? 'elevenlabs',
+    VALID_VOICE_PROVIDERS,
+    'provider',
+  );
+  if (provider === 'elevenlabs-design') {
+    throw new Error(
+      '--episode manifest batch mode supports --provider elevenlabs, openai, or openrouter only',
+    );
+  }
+  validateElevenLabsCliOptions({
+    provider,
+    model: options.model,
+    outputFormat: options.outputFormat,
+    dictId: options.dictId,
+    dictVersion: options.dictVersion,
+    noDictionary: options.noDictionary,
+    stability: options.stability,
+  });
+
+  const manifest = loadLocalEpisodeManifest(options.episode.trim(), rootDir);
+  const outDir = options.outDir ?? `episodes/${manifest.episodeId}`;
+  resolveDraftOutputPath(vaultDir, outDir);
+  const reportPath = resolveDraftOutputPath(
+    vaultDir,
+    path.posix.join(outDir, DEFAULT_EPISODE_VOICE_REPORT_FILENAME),
+  );
+
+  const profileFilter =
+    options.voiceProfiles && options.voiceProfiles.length > 0
+      ? [...options.voiceProfiles]
+      : undefined;
+  if (profileFilter) {
+    for (const vpId of profileFilter) {
+      if (!Object.prototype.hasOwnProperty.call(manifest.voiceProfiles, vpId)) {
+        throw new Error(
+          `Unknown voiceProfileId "${vpId}" in episode "${manifest.episodeId}" manifest`,
+        );
+      }
+    }
+  }
+  const profileSet = profileFilter ? new Set(profileFilter) : undefined;
+  const lineFilter =
+    options.lines && options.lines.length > 0 ? [...options.lines] : undefined;
+  const lineSet = lineFilter ? new Set(lineFilter) : undefined;
+
+  const allNodes = Object.entries(manifest.dialogueGraph.nodes);
+  const orderedLines = allNodes.flatMap(([nodeId, node]) =>
+    node.lines.map((line) => ({ nodeId, line })),
+  );
+
+  const profileFilteredLines = profileSet
+    ? orderedLines.filter((item) => profileSet.has(item.line.voiceProfile))
+    : orderedLines;
+  if (profileFilteredLines.length === 0) {
+    throw new Error(`Episode "${manifest.episodeId}" filters matched 0 lines`);
+  }
+
+  if (lineSet) {
+    const availableLineIds = new Set(profileFilteredLines.map((item) => item.line.id));
+    for (const reqLineId of lineSet) {
+      if (!availableLineIds.has(reqLineId)) {
+        throw new Error(
+          `Unknown line id "${reqLineId}" for filtered episode "${manifest.episodeId}" lines`,
+        );
+      }
+    }
+  }
+
+  const targetedLines = lineSet
+    ? profileFilteredLines.filter((item) => lineSet.has(item.line.id))
+    : profileFilteredLines;
+  if (targetedLines.length === 0) {
+    throw new Error(`Episode "${manifest.episodeId}" filters matched 0 lines`);
+  }
+
+  const results: EpisodeVoiceLineResult[] = [];
+  for (const item of targetedLines) {
+    const line = item.line;
+    const vp = manifest.voiceProfiles[line.voiceProfile];
+    if (!vp) {
+      throw new Error(
+        `Dialogue line "${line.id}" references missing voiceProfile "${line.voiceProfile}" in episode "${manifest.episodeId}"`,
+      );
+    }
+
+    const voice =
+      provider === 'elevenlabs'
+        ? (vp.elevenlabsVoiceId?.trim() ?? '')
+        : (vp.openaiVoice?.trim() ?? '');
+    if (!voice) {
+      const missingField = provider === 'elevenlabs' ? 'elevenlabsVoiceId' : 'openaiVoice';
+      throw new Error(
+        `VoiceProfile "${vp.id}" in episode "${manifest.episodeId}" is missing ${missingField} for --provider ${provider}`,
+      );
+    }
+
+    const pacingMode: PacingMode = line.pacingMode ?? 'standard_banter';
+    // Dry Studio Master Rule: never forward audioEffect to TTS DSP; preserve only as metadata.
+    const audioEffect: AudioEffect = line.audioEffect ?? 'none';
+    const relOut = path.posix.join(outDir, `${line.id}.wav`);
+    const renderOptions: RenderVoiceAssetOptions = {
+      provider,
+      voice,
+      text: line.text,
+      outName: relOut,
+      voiceProfileId: vp.id,
+      cultureVoiceId: vp.cultureVoiceId,
+      actorPrompt: vp.actorPrompt,
+      toneInstruction: line.toneInstruction,
+      pacingMode,
+      ...(options.model !== undefined ? { model: options.model } : {}),
+      ...(provider === 'elevenlabs' && options.outputFormat !== undefined
+        ? { outputFormat: options.outputFormat }
+        : {}),
+      ...(provider === 'elevenlabs' && options.dictId !== undefined
+        ? { dictId: options.dictId }
+        : {}),
+      ...(provider === 'elevenlabs' && options.dictVersion !== undefined
+        ? { dictVersion: options.dictVersion }
+        : {}),
+      ...(provider === 'elevenlabs' && options.noDictionary === true
+        ? { noDictionary: true }
+        : {}),
+      ...(provider === 'elevenlabs' && options.stability !== undefined
+        ? { stability: options.stability }
+        : {}),
+      rootDir,
+      vaultDir,
+      env: options.env,
+      fetchImpl: options.fetchImpl,
+    };
+
+    const lineMetaBase = {
+      episodeId: manifest.episodeId,
+      nodeId: item.nodeId,
+      lineId: line.id,
+      voiceProfileId: vp.id,
+      speakerName: line.speakerName,
+      text: line.text,
+      toneInstruction: line.toneInstruction,
+      audioEffect,
+      ttsCacheKey: line.ttsCacheKey,
+    };
+
+    const existingPath =
+      live && skipExisting
+        ? resolveExistingEpisodeLineAudioPath(vaultDir, relOut, provider, options.outputFormat)
+        : undefined;
+
+    if (existingPath) {
+      const dryMeta = await renderVoiceAsset({ ...renderOptions, live: false });
+      if (dryMeta.mode !== 'dry-run') {
+        throw new Error(`Expected dry-run metadata for skipped line "${line.id}"`);
+      }
+      const audioBuffer = fs.readFileSync(existingPath);
+      const detectedRaw = detectAudioFormat(audioBuffer);
+      const detectedFormat =
+        detectedRaw === 'wav' || detectedRaw === 'mp3' ? detectedRaw : undefined;
+      const qa = summarizeVoiceQa(audioBuffer, path.basename(existingPath), {
+        wordCount: countSpokenWords(dryMeta.spokenText),
+        pacingMode,
+      });
+
+      results.push({
+        ...dryMeta,
+        mode: 'live',
+        written: false,
+        ...(detectedFormat ? { detectedFormat } : {}),
+        outputPath: existingPath,
+        sha256: computeSha256(audioBuffer),
+        bytes: audioBuffer.byteLength,
+        qa,
+        ...lineMetaBase,
+        skippedExisting: true,
+      });
+      continue;
+    }
+
+    const rendered = await renderVoiceAsset({ ...renderOptions, live });
+    results.push({
+      ...rendered,
+      ...lineMetaBase,
+      skippedExisting: false,
+    });
+  }
+
+  const report: RenderEpisodeManifestVoicesResult = {
+    mode: live ? 'live' : 'dry-run',
+    written: live,
+    episodeId: manifest.episodeId,
+    episodeTitle: manifest.title,
+    schemaVersion: manifest.schemaVersion,
+    provider,
+    outDir,
+    reportPath,
+    skipExisting,
+    filters: {
+      ...(profileFilter !== undefined ? { voiceProfiles: profileFilter } : {}),
+      ...(lineFilter !== undefined ? { lines: lineFilter } : {}),
+    },
+    totalLines: results.length,
+    renderedCount: results.filter((entry) => entry.written).length,
+    skippedExistingCount: results.filter((entry) => entry.skippedExisting).length,
+    qaWarningLineCount: results.filter((entry) => entry.mode === 'live' && entry.qa.warnings.length > 0)
+      .length,
+    lines: results,
+  };
+
+  if (live) {
+    fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+    fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  }
+
+  return report;
+}
+
 function requireArgValue(args: string[], index: number, flag: string): string {
   if (index + 1 >= args.length || args[index + 1].startsWith('--')) {
     throw new Error(`Missing value for CLI flag "${flag}"`);
@@ -3680,16 +4146,18 @@ function parseFiniteCliNumber(rawValue: string, flag: string): number {
 }
 
 /**
- * Parses CLI arguments for src/assets/render-voice.ts across single-line, --plan, --save-voice, --delete-voice, and --sync-dictionaries modes.
+ * Parses CLI arguments for src/assets/render-voice.ts across single-line, --plan, --episode, --save-voice, --delete-voice, and --sync-dictionaries modes.
  */
 export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArgs {
   let planFile: string | undefined;
+  let episode: string | undefined;
   let providerRaw: string | undefined;
   let group: string | undefined;
   const voiceProfileTokens: string[] = [];
   const lineTokens: string[] = [];
   let primaryOnly = false;
   let shootout = false;
+  let skipExisting = false;
   let outDir: string | undefined;
 
   let voice: string | undefined;
@@ -3725,6 +4193,9 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     } else if (arg === '--plan') {
       planFile = requireArgValue(argv, i, arg);
       i += 1;
+    } else if (arg === '--episode') {
+      episode = requireArgValue(argv, i, arg);
+      i += 1;
     } else if (arg === '--provider') {
       providerRaw = requireArgValue(argv, i, arg);
       i += 1;
@@ -3741,6 +4212,8 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       primaryOnly = true;
     } else if (arg === '--shootout') {
       shootout = true;
+    } else if (arg === '--skip-existing') {
+      skipExisting = true;
     } else if (arg === '--out-dir') {
       outDir = requireArgValue(argv, i, arg);
       i += 1;
@@ -3835,12 +4308,13 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     saveVoiceId !== undefined ? '--save-voice' : null,
     deleteVoiceId !== undefined ? '--delete-voice' : null,
     planFile !== undefined ? '--plan' : null,
+    episode !== undefined ? '--episode' : null,
   ].filter((m): m is string => m !== null);
   if (activeModes.length > 1) {
     throw new Error(`Specify only one of ${activeModes.join(', ')}`);
   }
 
-  const mode: 'single' | 'plan' | 'save-voice' | 'delete-voice' | 'sync-dictionaries' =
+  const mode: 'single' | 'plan' | 'episode' | 'save-voice' | 'delete-voice' | 'sync-dictionaries' =
     syncDictionaries
       ? 'sync-dictionaries'
       : saveVoiceId !== undefined
@@ -3849,10 +4323,15 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
           ? 'delete-voice'
           : planFile !== undefined
             ? 'plan'
-            : 'single';
+            : episode !== undefined
+              ? 'episode'
+              : 'single';
   const provider = assertValidOption(
     providerRaw ??
-      (mode === 'save-voice' || mode === 'delete-voice' || mode === 'sync-dictionaries'
+      (mode === 'save-voice' ||
+      mode === 'delete-voice' ||
+      mode === 'sync-dictionaries' ||
+      mode === 'episode'
         ? 'elevenlabs'
         : 'openai'),
     VALID_VOICE_PROVIDERS,
@@ -3895,6 +4374,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         lineTokens.length > 0 ||
         primaryOnly ||
         shootout ||
+        skipExisting ||
         outDir !== undefined ||
         voiceName !== undefined
       ) {
@@ -3909,6 +4389,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       provider: 'elevenlabs',
       primaryOnly: false,
       shootout: false,
+      skipExisting: false,
       outName,
       live,
       help,
@@ -3946,6 +4427,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         lineTokens.length > 0 ||
         primaryOnly ||
         shootout ||
+        skipExisting ||
         outDir !== undefined
       ) {
         throw new Error(
@@ -3965,6 +4447,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       provider: 'elevenlabs',
       primaryOnly: false,
       shootout: false,
+      skipExisting: false,
       saveVoiceId: saveVoiceId?.trim(),
       ...(voiceName !== undefined ? { voiceName } : {}),
       ...(voiceDescription !== undefined ? { voiceDescription } : {}),
@@ -4006,6 +4489,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         lineTokens.length > 0 ||
         primaryOnly ||
         shootout ||
+        skipExisting ||
         outDir !== undefined ||
         voiceName !== undefined
       ) {
@@ -4020,6 +4504,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       provider: 'elevenlabs',
       primaryOnly: false,
       shootout: false,
+      skipExisting: false,
       deleteVoiceId: deleteVoiceId?.trim(),
       outName: '',
       live,
@@ -4041,6 +4526,9 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       }
       if (planFile !== undefined && planFile.trim().length === 0) {
         throw new Error('Invalid --plan: file path must be non-empty');
+      }
+      if (skipExisting) {
+        throw new Error('--skip-existing is supported only with --episode <idOrPath>');
       }
       if (
         voice !== undefined ||
@@ -4083,6 +4571,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       ...(lineTokens.length > 0 ? { lines: lineTokens } : {}),
       primaryOnly: shootout ? true : primaryOnly,
       shootout,
+      skipExisting: false,
       ...(outDir !== undefined ? { outDir } : {}),
       ...(model !== undefined ? { model } : {}),
       outName: '',
@@ -4091,17 +4580,84 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     };
   }
 
+  if (mode === 'episode') {
+    if (!help) {
+      if (provider === 'elevenlabs-design') {
+        throw new Error(
+          '--episode manifest batch mode supports --provider elevenlabs, openai, or openrouter only',
+        );
+      }
+      if (!episode || episode.trim().length === 0) {
+        throw new Error('Invalid --episode: episode ID or manifest path must be non-empty');
+      }
+      if (group !== undefined || primaryOnly || shootout) {
+        throw new Error(
+          'Plan batch flags (--group, --primary-only, --shootout) cannot be combined with --episode',
+        );
+      }
+      if (
+        voice !== undefined ||
+        text !== undefined ||
+        outName !== '' ||
+        actorPrompt !== undefined ||
+        voiceDescription !== undefined ||
+        voiceDescriptionFile !== undefined ||
+        toneInstruction !== undefined ||
+        registerRaw !== undefined ||
+        cultureVoiceId !== undefined ||
+        quality !== undefined ||
+        guidanceScale !== undefined ||
+        pacingRaw !== undefined ||
+        voiceName !== undefined
+      ) {
+        throw new Error(
+          'Single-line flags (--voice, --text, --out, --actor-prompt, --voice-description, --voice-description-file, --tone, --register, --culture, --quality, --guidance-scale, --pacing, --voice-name) cannot be combined with --episode',
+        );
+      }
+      validateElevenLabsCliOptions({
+        provider,
+        model,
+        outputFormat,
+        dictId,
+        dictVersion,
+        noDictionary,
+        stability,
+      });
+    }
+
+    return {
+      mode: 'episode',
+      provider,
+      episode: episode?.trim(),
+      ...(voiceProfileTokens.length > 0 ? { voiceProfiles: voiceProfileTokens } : {}),
+      ...(lineTokens.length > 0 ? { lines: lineTokens } : {}),
+      primaryOnly: false,
+      shootout: false,
+      skipExisting,
+      ...(outDir !== undefined ? { outDir } : {}),
+      ...(model !== undefined ? { model } : {}),
+      ...(outputFormat !== undefined ? { outputFormat } : {}),
+      ...(dictId !== undefined ? { dictId } : {}),
+      ...(dictVersion !== undefined ? { dictVersion } : {}),
+      ...(noDictionary ? { noDictionary: true } : {}),
+      ...(stability !== undefined ? { stability } : {}),
+      outName: '',
+      live,
+      help,
+    };
+  }
+
   if (!help) {
-    if (
-      group !== undefined ||
-      lineTokens.length > 0 ||
-      primaryOnly ||
-      shootout ||
-      outDir !== undefined
-    ) {
+    if (skipExisting) {
+      throw new Error('--skip-existing requires --episode <idOrPath>');
+    }
+    if (group !== undefined || primaryOnly || shootout) {
       throw new Error(
-        'Plan batch flags (--group, --line, --primary-only, --shootout, --out-dir) require --plan <path>',
+        'Plan batch flags (--group, --primary-only, --shootout) require --plan <path>',
       );
+    }
+    if (lineTokens.length > 0 || outDir !== undefined) {
+      throw new Error('Batch flags (--line, --out-dir) require --plan <path> or --episode <idOrPath>');
     }
     if (voiceName !== undefined) {
       throw new Error('--voice-name is supported only with --save-voice');
@@ -4131,41 +4687,15 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         '--quality / --guidance-scale are supported only for --provider elevenlabs-design',
       );
     }
-    if (
-      provider !== 'elevenlabs' &&
-      provider !== 'elevenlabs-design' &&
-      outputFormat !== undefined
-    ) {
-      throw new Error(
-        '--output-format is supported only for --provider elevenlabs or elevenlabs-design',
-      );
-    }
-    if (
-      provider !== 'elevenlabs' &&
-      (dictId !== undefined || dictVersion !== undefined || noDictionary)
-    ) {
-      throw new Error(
-        '--dict-id / --dict-version / --no-dictionary are supported only for --provider elevenlabs',
-      );
-    }
-    if (provider !== 'elevenlabs' && stability !== undefined) {
-      throw new Error('--stability is supported only for --provider elevenlabs');
-    }
-    if ((dictId !== undefined) !== (dictVersion !== undefined)) {
-      throw new Error('Specify both --dict-id and --dict-version together');
-    }
-    if (dictId !== undefined && dictId.trim().length === 0) {
-      throw new Error('Invalid --dict-id: must be non-empty');
-    }
-    if (dictVersion !== undefined && dictVersion.trim().length === 0) {
-      throw new Error('Invalid --dict-version: must be non-empty');
-    }
-    if (noDictionary && (dictId !== undefined || dictVersion !== undefined)) {
-      throw new Error('Specify either --no-dictionary or --dict-id/--dict-version, not both');
-    }
-    if (stability !== undefined) {
-      validateElevenLabsVoiceStability(stability, model ?? DEFAULT_ELEVENLABS_TTS_MODEL);
-    }
+    validateElevenLabsCliOptions({
+      provider,
+      model,
+      outputFormat,
+      dictId,
+      dictVersion,
+      noDictionary,
+      stability,
+    });
 
     if (provider === 'elevenlabs-design') {
       if (
@@ -4194,6 +4724,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     provider,
     primaryOnly: false,
     shootout: false,
+    skipExisting: false,
     ...(voice !== undefined ? { voice } : {}),
     text,
     ...(actorPrompt !== undefined ? { actorPrompt } : {}),
@@ -4228,6 +4759,7 @@ function printVoiceRenderHelp(): void {
       '       npm run voice:render -- --delete-voice <voiceId> [--live]',
       '       npm run voice:render -- --sync-dictionaries [--live]',
       '       npm run voice:render -- --plan <path> [batch options]',
+      '       npm run voice:render -- --episode <idOrPath> [episode batch options]',
       '',
       'Single-line options:',
       `  --provider <name>               ${VALID_VOICE_PROVIDERS.join(' | ')} (optional, default: openai)`,
@@ -4272,6 +4804,20 @@ function printVoiceRenderHelp(): void {
       '  --primary-only                  Render only first candidate voice per character',
       '  --shootout                      Shortcut: vp_mercer,vp_boone,vp_talia + --primary-only',
       `  --out-dir <subdir>              Output folder inside .sg2-vault/drafts/ (default: ${DEFAULT_VOICE_AUDITION_OUT_DIR})`,
+      '',
+      'Episode batch options (--episode):',
+      '  --episode <idOrPath>            Compiled Episode ID (e.g. ep00) or manifest JSON path',
+      '  --provider <name>               elevenlabs | openai | openrouter (optional, default: elevenlabs)',
+      '  --voice-profile <ids>           Comma-separated Voice Profile IDs',
+      '  --line <lineId>                 Filter to specific line ID(s)',
+      '  --out-dir <subdir>              Output folder inside .sg2-vault/drafts/ (default: episodes/<episodeId>)',
+      '  --skip-existing                 In --live mode, skip HTTP for existing .wav/.mp3 and run QA + sha256',
+      '  --model <id>                    Override TTS model',
+      '  --output-format <fmt>           ElevenLabs output_format token (elevenlabs only)',
+      '  --dict-id <id>                  ElevenLabs pronunciation dictionary ID (elevenlabs only; requires --dict-version)',
+      '  --dict-version <ver>            ElevenLabs pronunciation dictionary version ID (elevenlabs only; requires --dict-id)',
+      '  --no-dictionary                 Disable auto-discovery of elevenlabs-dictionaries.json (elevenlabs only)',
+      `  --stability <0|0.5|1>           ElevenLabs eleven_v3 discrete stability (${VALID_ELEVENLABS_V3_STABILITIES.join(' | ')}; elevenlabs only)`,
       '',
       'Execution mode:',
       '  --dry-run                       Preview request(s) without API call or file write (default)',
@@ -4361,6 +4907,36 @@ if (isMainEntry) {
         );
       } else {
         console.log(`[voice:render] LIVE plan -> ${result.totalTakes} take(s) written`);
+      }
+      console.log(JSON.stringify(result, null, 2));
+      return;
+    }
+
+    if (parsed.mode === 'episode') {
+      const result = await renderEpisodeManifestVoices({
+        episode: parsed.episode as string,
+        provider: parsed.provider,
+        voiceProfiles: parsed.voiceProfiles,
+        lines: parsed.lines,
+        outDir: parsed.outDir,
+        skipExisting: parsed.skipExisting,
+        model: parsed.model,
+        outputFormat: parsed.outputFormat,
+        dictId: parsed.dictId,
+        dictVersion: parsed.dictVersion,
+        noDictionary: parsed.noDictionary,
+        stability: parsed.stability,
+        live: parsed.live,
+      });
+
+      if (result.mode === 'dry-run') {
+        console.log(
+          `[voice:render] DRY-RUN episode ${result.episodeId} (${result.totalLines} line(s), no API call, no file written)`,
+        );
+      } else {
+        console.log(
+          `[voice:render] LIVE episode ${result.episodeId} -> ${result.renderedCount} rendered, ${result.skippedExistingCount} skipped-existing (report: ${result.reportPath})`,
+        );
       }
       console.log(JSON.stringify(result, null, 2));
       return;

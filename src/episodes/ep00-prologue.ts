@@ -15,7 +15,10 @@ function line(
   speakerName: string,
   text: string,
   toneInstruction: string,
-  overrides?: Pick<DialogueLineSpec, 'backdropId' | 'backdropFlip' | 'audioEffect' | 'pacingMode'>,
+  overrides?: Pick<
+    DialogueLineSpec,
+    'backdropId' | 'backdropFlip' | 'audioEffect' | 'pacingMode' | 'curatedAudioSha256'
+  >,
 ): DialogueLineSpec {
   return {
     id,
@@ -223,6 +226,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             {
               audioEffect: 'sgc_intercom',
               backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+              curatedAudioSha256: '86a7e0611d27f120c685b00d43d9dd727f818dcb91d29adacd4d3867b71fd8db',
             },
           ),
           line(
@@ -234,6 +238,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             {
               audioEffect: 'sgc_intercom',
               backdropId: 'backdrop_portrait_sgc_controlroom_idle',
+              curatedAudioSha256: 'ccc83f88c94ba1ec5896bee1b8d5709ecde764b6539f8c64382e0ab559ed3507',
             },
           ),
         ],
@@ -261,6 +266,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             'Two years guarding mountain elevators, and my first morning in command starts with four errands before second coffee.',
             'Dry, alert mid-Atlantic deadpan wit.',
+            { curatedAudioSha256: '343b4fe2dad1ceb1568594f54e1799983d470f689c3d7c69a0ee1d9b39a9701b' },
           ),
         ],
         choices: [
@@ -300,6 +306,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             'Two weeks on the sub-level range, and that Chulak scale vest finally cracked under steel-core armor-piercing rounds.',
             'Brisk, weathered senior NCO report inspecting captured armor.',
+            { curatedAudioSha256: '526d3f0798a0225e975370a015072473f1aaa2743bde1af9820b0e62c3045215' },
           ),
           line(
             'ep00_l005',
@@ -307,6 +314,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             "Teal'c spent an hour walking me through their flanking habits. Those Ma'tok staffs hit hard, never fast.",
             'Alert, matter-of-fact tactical assessment.',
+            { curatedAudioSha256: 'd4c23d40dc02e2e92cae2f1f3988d789bea17ed7fda6df0e5861ac018f980b24' },
           ),
           line(
             'ep00_l006',
@@ -314,6 +322,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             'By the way, your new Smithsonian linguist strapped Kevlar over Harris tweed with three gold fountain pens.',
             'Dry NCO gallows humor, shaking his head at the armory rack.',
+            { curatedAudioSha256: 'f419c061c0a714cddeddeeb422a041544d8955a1ce4db42f40cc438f41b0045d' },
           ),
         ],
         choices: [
@@ -341,6 +350,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             "Nobody told Dr. Sterling this unit runs tactical vests instead of faculty blazers? Let's hope he shoots straight.",
             'Dry, amused understatement leaning against the locker frame.',
+            { curatedAudioSha256: '8f30f66fa7d48466e7321555aadb785274b6032d3b7e3e52056fcb0c55d1ebbc' },
           ),
         ],
         choices: [
@@ -380,6 +390,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             'Got five minutes before you walk the floor, Major. Want the range notes or just my honest opinion?',
             'Economical NCO brevity checking his watch.',
+            { curatedAudioSha256: 'e17ba9b7490123fbb655316b611212e837a317bfc397060e0df698da7c50384e' },
           ),
         ],
         choices: [
@@ -416,6 +427,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             "Teal'c says their helmets blind their flanks. Hit them low at close range with tight controlled bursts.",
             'Crisp, practical combat doctrine.',
+            { curatedAudioSha256: '77efc8883d584aa0f588a659d146a6085641b2485e51bd03f42e4d145f700cd1' },
           ),
           line(
             'ep00_l010',
@@ -423,6 +435,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             'Long staff poles throw loud plasma flashes, sure, yet our carbines beat them on aim and reloads.',
             'Grounded soldier-to-soldier confidence.',
+            { curatedAudioSha256: 'a0292494132f2fedba08358ebc41309c6b5026988e30e5c3a9b6c31e2b1cdcd4' },
           ),
         ],
         choices: [
@@ -449,7 +462,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             'Quiet boatyards get loud at three in the morning, Major. Better pulling duty here than staring at ceiling paint.',
             'Guarded, quiet candor beneath dry composure.',
-            { pacingMode: 'reflective' },
+            { pacingMode: 'reflective', curatedAudioSha256: '541f04e4fef7a373e1c656b52058bb25e794d4c23a94fcb3959db97ddc9b1476' },
           ),
           line(
             'ep00_l012',
@@ -457,6 +470,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             "Just don't ask me to polish brass, and I'll watch your three youngsters when those doors spin open.",
             'Steady protective NCO resolve.',
+            { curatedAudioSha256: '2f7a0c2742310e616af9a87ffbf6d6636d009540ad9d698d10ee22e2e539e3a2' },
           ),
         ],
         choices: [
@@ -483,6 +497,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             "Thirty-nine constellation glyphs on that dormant ring, Major, and every stroke matches Dr. Jackson's Abydos Cartouche rubbings.",
             'Animated scholarly fascination peering through the Control Room blast glass.',
+            { curatedAudioSha256: 'ed50be40eed31b218c10e2c884253caaa6e9f921c677cdc5e34c895627fd1910' },
           ),
           line(
             'ep00_l014',
@@ -490,6 +505,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             'Sadly, Quartermaster Davis strapped Kevlar straight across my tweed pocket and bent my best Waterman gold nib.',
             'Fussy, faintly indignant academic complaint.',
+            { curatedAudioSha256: '32a9cd02dca2492098507c8c92516dffd52fb2907674a5ec0ac0ea91c4bcf376' },
           ),
           line(
             'ep00_l015',
@@ -497,6 +513,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             'At least Captain Hale sat through my base-eight harmonics sketch over Tuesday lunch, even when my pudding went cold.',
             'Warm, appreciative collegial aside.',
+            { curatedAudioSha256: '16c2850bafe0a7ca8735b8c49472e40cef52745aff06ae9f9ad06171ee0e5204' },
           ),
         ],
         choices: [
@@ -523,6 +540,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             'Promise me one thing, Doc. If you ever get turned around out there, leave breadcrumbs we can read.',
             'Dry, playful command banter masking genuine CSAR instinct.',
+            { curatedAudioSha256: 'f6deff001f81b6a303987dd2d25c9d6b5e5531ec83a474d4d6a5f79223d896e5' },
           ),
         ],
         choices: [
@@ -562,6 +580,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             "Care to inspect Dr. Jackson's Cartouche index before crossing the floor, Major, or head straight to the MALP Bay?",
             'Crisp, polite academic inquiry.',
+            { curatedAudioSha256: '56a58afb49ed888821e2386e694424d4b5147a15522343d1ab5ebe853e47073b' },
           ),
         ],
         choices: [
@@ -598,6 +617,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             'Each seven-symbol address pairs six constellation points with one home origin. The Cartouche records hundreds of lost worlds.',
             'Crisp, excited philological clarity.',
+            { curatedAudioSha256: '40afbcf66e9eed496dbdfe3c27a6457239b87c96c2390f438e4a707bd5391be4' },
           ),
           line(
             'ep00_l019',
@@ -605,6 +625,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             'Most symbols follow Old Kingdom phonetic roots, though several outer margin notes shift into older Akkadian dialects.',
             'Thoughtful scholarly detail adjusting his glasses.',
+            { curatedAudioSha256: '67a6e46fba327f653c1d653384483e81200084f44fa81d0214cb1ae61ceac530' },
           ),
         ],
         choices: [
@@ -631,6 +652,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             'Pentagon brass flagged my work on pre-dynastic trade dialects and pulled my Smithsonian loan overnight without asking.',
             'Brisk, mildly indignant academic candor.',
+            { curatedAudioSha256: '9dd1c65c0b3b053a36403900b40b79b617be736a8fb26aa2e3019adc5b98ee8f' },
           ),
           line(
             'ep00_l021',
@@ -638,6 +660,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             'Once they walked me onto a floor holding a working star bridge, declining felt remarkably unscientific.',
             'Wry, earnest scholarly conviction.',
+            { curatedAudioSha256: 'f7d8e2767bc6f72ef01e272d44af1ebb87f6f3747fde7e689622f62d8e268e7b' },
           ),
         ],
         choices: [
@@ -664,6 +687,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'This MALP sensor housing carries a twelve-Hertz radial asymmetry. Whoever machined these mounts ignored basic radial balance.',
             'Rapid, clipped analytical frustration adjusting diagnostic probes.',
+            { curatedAudioSha256: 'f95434b345a9ecd4b1cda9b0a11d702131f08caef8a35b14a98704d3a88cffb9' },
           ),
           line(
             'ep00_l023',
@@ -671,6 +695,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'General Hammond wants us upstairs in two minutes. Technically one hundred and fourteen seconds accounting for elevator transit.',
             'Flat, literal timing precision without glancing up from the oscilloscope.',
+            { curatedAudioSha256: '7938f896f8eb980f31d3f6d959030ea98593aebd60a755adcc973a6f1335c269' },
           ),
         ],
         choices: [
@@ -698,6 +723,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             'One hundred and fourteen seconds. Nice knowing somebody on this squad runs a calibrated stopwatch inside his skull.',
             'Dry, appreciative half-smirk.',
+            { curatedAudioSha256: '6a34b06c7a154ede723fa297f688cc8d65fbc2311b029749790d2a13bf0ff39d' },
           ),
         ],
         choices: [
@@ -737,6 +763,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'Oscilloscope checks take thirty-four seconds more, Major. Any telemetry questions before we clear Medical downstairs?',
             'Crisp, efficient lab brevity.',
+            { curatedAudioSha256: '4a599cfd93366499e0dd8ba88c29c3e35420f5abd138fc12fdc2f647885552e8' },
           ),
         ],
         choices: [
@@ -773,6 +800,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'The MALP rolls through first to sample air, radiation, and hostiles before any human boots touch alien dirt.',
             'Fast, literal hardware explanation.',
+            { curatedAudioSha256: '82f6b38894427c8352339c9c8d5716f0f7b641b62dc0df34ae8bbd826802ffd3' },
           ),
           line(
             'ep00_l027',
@@ -780,6 +808,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'Your wrist GDO sends encrypted radio codes so Earth opens our titanium Iris instead of flattening your skull.',
             'Blunt, matter-of-fact physics warning.',
+            { curatedAudioSha256: 'e895990be83a382ce5d1e4e9b9f2ef73adeb9b41cf4b035eb65f29d1d281d438' },
           ),
         ],
         choices: [
@@ -806,6 +835,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'Jules spotted that those ancient margin tables count in base eight. Most officers mock my math; he pulled chairs.',
             'Quiet, genuine respect beneath clipped lab cadence.',
+            { curatedAudioSha256: '5262b577c6687c225fce0e45cad3f97f9b0116e68d80420662e813b30a8f3777' },
           ),
           line(
             'ep00_l029',
@@ -813,6 +843,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'His pudding got cold while we charted octal harmonics on paper napkins. Easily my best Tuesday this month.',
             'Dry, surprisingly warm analytical sincerity.',
+            { curatedAudioSha256: '0dc8b8a27bc9d8c279680997fe28df8c9b6428b04bc093ed3c46764930fe12a3' },
           ),
         ],
         choices: [
@@ -839,6 +870,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'All four two-week physicals are stamped green, Major. Shut that exam door before you step out of my clinic.',
             'Warm clinical poise shifting cleanly into closed-door candor.',
+            { curatedAudioSha256: '41df72450271a906f5cb008c43603ce9a0f748ac1ff865add5f1b5df1d73a375' },
           ),
           line(
             'ep00_l031',
@@ -846,6 +878,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'General Hammond let you hand-pick an unorthodox roster. As Chief Medical Officer, I want straight answers on three files.',
             'Firm, protective medical authority.',
+            { curatedAudioSha256: '6911be34e6f40aa000f09a15344120489ba5d08ebb673656c2eaf08f2826c978' },
           ),
         ],
         choices: [
@@ -872,6 +905,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'Which SG-2 file should we pull first, Major, or are you ready to defend your selections?',
             'Direct, unhedged clinical inquiry.',
+            { curatedAudioSha256: 'c25959f7ad92ae655cea3ae11cdbf471a7459d4f34fbd8b57ffc073c51a3bcb8' },
           ),
         ],
         choices: [
@@ -913,6 +947,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             "Simon's symmetry compulsion makes him brilliant in a quiet lab, yet heavy crossfire spikes his sensory overload fast.",
             'Plainspoken medical candor.',
+            { curatedAudioSha256: 'da356da772b43ec26a35838f78871bffe27c81a47a438c096971ae221bbb68f7' },
           ),
           line(
             'ep00_l034',
@@ -920,6 +955,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'He locks onto crooked gear if nobody breaks his spiral. Keep tasks tidy and give crisp verbal orders.',
             'Practical operational guidance from the CMO.',
+            { curatedAudioSha256: '615f6e03a69abb433db34035ef3200acb394a408437300e4c402957c3bb92de4' },
           ),
         ],
         choices: [
@@ -946,7 +982,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'Mac lost his twelve-year-old daughter while unreachable on a DEVGRU mission. He carries chronic insomnia and deep survivor guilt.',
             'Quiet, compassionate medical gravity without melodrama.',
-            { pacingMode: 'reflective' },
+            { pacingMode: 'reflective', curatedAudioSha256: 'c40a184f83a36a59507556813e53e438729b2418924b8e7a683a40ccfeba5dd9' },
           ),
           line(
             'ep00_l036',
@@ -954,7 +990,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             "Watch him around captive holding pens and endangered kids. Do not let him volunteer as anyone's human shield.",
             'Firm, protective clinical boundary.',
-            { pacingMode: 'reflective' },
+            { pacingMode: 'reflective', curatedAudioSha256: 'ed94e03fe5c671862f0a1cac96abf86877b5e04c66ed1bfb4f2b9a2620f37cb1' },
           ),
         ],
         choices: [
@@ -981,6 +1017,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'Julian cleared baseline labs, barely, yet he brings zero combat conditioning and still wears tweed beneath Kevlar armor.',
             'Direct, mildly exasperated clinical assessment.',
+            { curatedAudioSha256: 'c5b31f8b2a10c13dfc3515720578a4f23f4f9364d2a245aff189823246d5a3fc' },
           ),
           line(
             'ep00_l038',
@@ -988,6 +1025,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'One panicked sprint over rough rock could drop a museum scholar before anyone even draws a sidearm.',
             'Candid medical realism.',
+            { curatedAudioSha256: 'c0a257bc2b51831f973d6e61f72618aed856073f6de9be6f850ce42b45a18509' },
           ),
         ],
         choices: [
@@ -1015,6 +1053,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             'Every file on your desk has sharp edges, Janet. You still stamped them green. Why push back now?',
             'Steady, respectful command pushback across the exam room.',
+            { curatedAudioSha256: 'e2fdb3462f69a28fdd6aa07814e4c4a9cc096585d9c8832a1309f1204342f4c4' },
           ),
         ],
         choices: [
@@ -1054,6 +1093,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'Spare me the pilot bravado, Major. Bring all three back walking upright, or I will ground you myself.',
             'Crisp, unblinking CMO authority overriding swagger.',
+            { curatedAudioSha256: 'd278f78065b43bd2061017cd85d38e606edae475613eb6a5517bff3123933406' },
           ),
         ],
         choices: [
@@ -1080,6 +1120,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'Fair enough, Cal. Just remember my clinic fixes almost everything except an empty Gate Room ramp. Watch them.',
             'Warm bedside sincerity laced with real concern.',
+            { curatedAudioSha256: 'b07cbf7c6a1e573a018e5c32a5501494ce4a1d4abebdade88762eb3deef62bf2' },
           ),
         ],
         choices: [
@@ -1106,6 +1147,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Janet Fraiser',
             'Clinical thresholds are logged in your packet. Stick to them, Major, because those three will follow your lead.',
             'Direct, practical medical sign-off.',
+            { curatedAudioSha256: 'f5feafbdc0441fa3f5e5396e4dfdd8ca0e450e9b83964ac923ba8691bf60246c' },
           ),
         ],
         choices: [
@@ -1132,6 +1174,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'Take your seats, commanders. Under the Presidential directive, nine four-person SG teams stand active on our roster today.',
             'Measured institutional authority addressing the packed Briefing Room table.',
+            { curatedAudioSha256: '4e1ff25b5330c2434693dae760198ccb253fb031840fdc62a998b2cd1588d719' },
           ),
           line(
             'ep00_l044',
@@ -1139,6 +1182,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             "SG-1 is off-world. Before I assign initial deployments, SG-2's specialists will brief our shared operational baseline.",
             'Crisp, purposeful briefing cadence.',
+            { curatedAudioSha256: 'ab1232f1832774b0147bfcb846bcf7cde8c098b139f500fc1e7cc7d41bc11b39' },
           ),
         ],
         choices: [
@@ -1165,6 +1209,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'Select any topic around the table, commanders, or signal when your units are ready for deployment orders.',
             'Firm, hospitable seminar moderation.',
+            { curatedAudioSha256: '0b2d169eb9e34e78a9fe7cdbfd1db41cb7370423d9a1b89076381fbf61fdbfe4' },
           ),
         ],
         choices: [
@@ -1211,6 +1256,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'Matter transits one way only inside a thirty-eight-minute ceiling. Radio signals still cross both directions cleanly.',
             'Rapid, exact briefing lecture.',
+            { curatedAudioSha256: '72a78bc2ab15d74dda44a5f4be14124d4ade3bbca93c7c2d3af2ac8de2681126' },
           ),
           line(
             'ep00_l047',
@@ -1218,6 +1264,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Capt. Simon Hale',
             'That ring is pure Naquadah. Wait for MALP clearance, then transmit your GDO code before approaching our Iris.',
             'Clipped, matter-of-fact technical protocol.',
+            { curatedAudioSha256: '0332b65fc69f6ebd9110c230d2f098ce9b11195279dfe6e770e14baf99a5df99' },
           ),
         ],
         choices: [
@@ -1244,6 +1291,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             "Ma'tok staffs blast craters for terror, not aim, while coiled Zat'nik'tel sidearms drop targets fast. Armor stops neither.",
             'Brisk, no-nonsense tactical doctrine briefing.',
+            { curatedAudioSha256: 'd677beea9a5f548aeebcc24538c5f11715bbdc1d2623f26b0cda848edac038fd' },
           ),
           line(
             'ep00_l049',
@@ -1251,6 +1299,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Master Chief Mac Boone',
             "Teal'c confirmed their pouches carry larval parasites granting strength. Doc, leave that tweed jacket behind during real firefights.",
             'Economical NCO warning finishing with a dry glance toward Sterling.',
+            { curatedAudioSha256: 'e79151d82dddd632c0f6d81910e352bfc95d8353eebe6b40fc9d13adcb403aef' },
           ),
         ],
         choices: [
@@ -1277,6 +1326,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             'System Lords are parasitic snakes ruling scattered human worlds as living gods. Ra fell above Abydos last year.',
             'Crisp, articulate academic overview.',
+            { curatedAudioSha256: '0c5271666eb1e9874e40fbc111d0e9df70f5c9b94daf23cc1f2da674388041f1' },
           ),
           line(
             'ep00_l051',
@@ -1284,6 +1334,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Dr. Jules Sterling',
             "Our Cartouche holds hundreds of forgotten gate coordinates across Goa'uld space. Most peoples remember only ancient fear.",
             'Earnest scholarly clarity.',
+            { curatedAudioSha256: '9b1deddcf1d691194351c50054f2b46745e4bdf81aa070b39b91ab58179eba31' },
           ),
         ],
         choices: [
@@ -1310,7 +1361,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'Weeks ago, a hidden parasite rode Major Kawalsky home inside his skull and died on our surgical table.',
             'Quiet, solemn command gravity honoring a fallen officer.',
-            { pacingMode: 'reflective' },
+            { pacingMode: 'reflective', curatedAudioSha256: 'c924c4633ed862ae1f95e20b1ec47b46877251c60bcd589dab5bdcc60b3ac263' },
           ),
           line(
             'ep00_l053',
@@ -1318,6 +1369,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             "That is why our Iris stays sealed and Dr. Fraiser's quarantine orders hold absolute force across every team.",
             'Firm, non-negotiable institutional rule.',
+            { curatedAudioSha256: '934cfb9d4dec23b85108d07e1778809808d1eb5d404830ed9dd70d4ff1af0c88' },
           ),
         ],
         choices: [
@@ -1344,6 +1396,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             "SG-1's scouting reports list Abydos under friendly local stewardship. Routine off-world orientation begins there, and SG-2 deploys first.",
             'Decisive, encouraging command dispatch.',
+            { curatedAudioSha256: '34f83b353989ac0ca7c6b66a3f0962a71c02f0cffdc7b508be89db79cf758d57' },
           ),
         ],
         choices: [
@@ -1370,6 +1423,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             'Friendly desert, routine survey walk, and four rookies stepping through a star gate. Sounds almost simple, General.',
             'Dry, understated confidence nodding toward his squad.',
+            { curatedAudioSha256: '7c8f527780aa351d335287e7a55bbd9ef5d295645c65ec0b0a637577290cda40' },
           ),
         ],
         choices: [
@@ -1409,6 +1463,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'Team leaders, dismissed. Major Mercer, hold up a minute while the rest of SG-2 clears the stairwell.',
             'Measured authority clearing the Briefing Room.',
+            { curatedAudioSha256: 'd496a307c841486e0d778b623613c5560fcc93c73ed06361752bf67b4b319217' },
           ),
           line(
             'ep00_l057',
@@ -1416,6 +1471,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'After we lost Kawalsky, I disbanded his SG-2 and pulled your red-flagged Khafji file from base security.',
             'Direct, candid private appraisal.',
+            { curatedAudioSha256: '8cd9b0a897e0a4392e11f8b0523e64a19454b0d1dfd1a743433613536724d63a' },
           ),
           line(
             'ep00_l058',
@@ -1423,7 +1479,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'You flew back into a kill box for a local interpreter, Major. Washington demands obedience; I need judgment.',
             'Quiet fatherly gravity emphasizing why Mercer was chosen.',
-            { pacingMode: 'reflective' },
+            { pacingMode: 'reflective', curatedAudioSha256: '2c5264d54e242890cab599f5904be7daaa13e803835ed387253c7b52ddba1dc0' },
           ),
           line(
             'ep00_l059',
@@ -1431,6 +1487,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             "Pentagon oversight keeps a tight lens on this room, yet Fraiser signed your squad green. Don't waste it.",
             'Exacting institutional candor.',
+            { curatedAudioSha256: '31f5d315e3f3cf9ee0c01a5bd6f3cd7e139113cf8731d23836cb92111fb08f66' },
           ),
         ],
         choices: [
@@ -1457,6 +1514,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Gen. Hammond',
             'Scheduled probe check-in on the lower ramp. Step to the window, Major. That ring is your desk now.',
             'Calm, proud command presence looking down into the Gate Room.',
+            { curatedAudioSha256: '65a917d40779e726cdd3ee939df95de3abbf37097c8853c010f6ddc666e4fcfe' },
           ),
         ],
         choices: [
@@ -1483,7 +1541,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             'Klaxons howling, chevrons locking below. Funny how a sub-level desk suddenly feels light-years away.',
             'Brisk, dry CSAR irony above the spinning Gate.',
-            { pacingMode: 'high_octane' },
+            { pacingMode: 'high_octane', curatedAudioSha256: 'a17d820585b5f77a1670cb889c36fa56c91360742106a7c1272fdda25bdaf1db' },
           ),
         ],
         choices: [
@@ -1526,7 +1584,7 @@ export const ep00PrologueManifest: EpisodeManifest = {
             'Maj. Cal Mercer',
             'Thirty-nine symbols on an ancient ring. Tomorrow morning, SG-2 finds out what waits on the far side.',
             'Quiet, resolute command reflection as the blue Event Horizon blooms below.',
-            { pacingMode: 'reflective' },
+            { pacingMode: 'reflective', curatedAudioSha256: '60db56e834c6de17ca102e472018239b3ece60cc836eb723849b2c86d8106a8f' },
           ),
         ],
         choices: [],
@@ -1797,6 +1855,378 @@ export const ep00PrologueManifest: EpisodeManifest = {
       kind: 'video_clip',
       r2Key: 'video/intro_s01_talia.mp4',
       mimeType: 'video/mp4',
+    },
+    voice_ep00_l001: {
+      sha256: '86a7e0611d27f120c685b00d43d9dd727f818dcb91d29adacd4d3867b71fd8db',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l001.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l002: {
+      sha256: 'ccc83f88c94ba1ec5896bee1b8d5709ecde764b6539f8c64382e0ab559ed3507',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l002.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l003: {
+      sha256: '343b4fe2dad1ceb1568594f54e1799983d470f689c3d7c69a0ee1d9b39a9701b',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l003.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l004: {
+      sha256: '526d3f0798a0225e975370a015072473f1aaa2743bde1af9820b0e62c3045215',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l004.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l005: {
+      sha256: 'd4c23d40dc02e2e92cae2f1f3988d789bea17ed7fda6df0e5861ac018f980b24',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l005.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l006: {
+      sha256: 'f419c061c0a714cddeddeeb422a041544d8955a1ce4db42f40cc438f41b0045d',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l006.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l007: {
+      sha256: '8f30f66fa7d48466e7321555aadb785274b6032d3b7e3e52056fcb0c55d1ebbc',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l007.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l008: {
+      sha256: 'e17ba9b7490123fbb655316b611212e837a317bfc397060e0df698da7c50384e',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l008.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l009: {
+      sha256: '77efc8883d584aa0f588a659d146a6085641b2485e51bd03f42e4d145f700cd1',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l009.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l010: {
+      sha256: 'a0292494132f2fedba08358ebc41309c6b5026988e30e5c3a9b6c31e2b1cdcd4',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l010.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l011: {
+      sha256: '541f04e4fef7a373e1c656b52058bb25e794d4c23a94fcb3959db97ddc9b1476',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l011.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l012: {
+      sha256: '2f7a0c2742310e616af9a87ffbf6d6636d009540ad9d698d10ee22e2e539e3a2',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l012.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l013: {
+      sha256: 'ed50be40eed31b218c10e2c884253caaa6e9f921c677cdc5e34c895627fd1910',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l013.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l014: {
+      sha256: '32a9cd02dca2492098507c8c92516dffd52fb2907674a5ec0ac0ea91c4bcf376',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l014.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l015: {
+      sha256: '16c2850bafe0a7ca8735b8c49472e40cef52745aff06ae9f9ad06171ee0e5204',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l015.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l016: {
+      sha256: 'f6deff001f81b6a303987dd2d25c9d6b5e5531ec83a474d4d6a5f79223d896e5',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l016.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l017: {
+      sha256: '56a58afb49ed888821e2386e694424d4b5147a15522343d1ab5ebe853e47073b',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l017.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l018: {
+      sha256: '40afbcf66e9eed496dbdfe3c27a6457239b87c96c2390f438e4a707bd5391be4',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l018.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l019: {
+      sha256: '67a6e46fba327f653c1d653384483e81200084f44fa81d0214cb1ae61ceac530',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l019.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l020: {
+      sha256: '9dd1c65c0b3b053a36403900b40b79b617be736a8fb26aa2e3019adc5b98ee8f',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l020.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l021: {
+      sha256: 'f7d8e2767bc6f72ef01e272d44af1ebb87f6f3747fde7e689622f62d8e268e7b',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l021.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l022: {
+      sha256: 'f95434b345a9ecd4b1cda9b0a11d702131f08caef8a35b14a98704d3a88cffb9',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l022.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l023: {
+      sha256: '7938f896f8eb980f31d3f6d959030ea98593aebd60a755adcc973a6f1335c269',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l023.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l024: {
+      sha256: '6a34b06c7a154ede723fa297f688cc8d65fbc2311b029749790d2a13bf0ff39d',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l024.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l025: {
+      sha256: '4a599cfd93366499e0dd8ba88c29c3e35420f5abd138fc12fdc2f647885552e8',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l025.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l026: {
+      sha256: '82f6b38894427c8352339c9c8d5716f0f7b641b62dc0df34ae8bbd826802ffd3',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l026.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l027: {
+      sha256: 'e895990be83a382ce5d1e4e9b9f2ef73adeb9b41cf4b035eb65f29d1d281d438',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l027.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l028: {
+      sha256: '5262b577c6687c225fce0e45cad3f97f9b0116e68d80420662e813b30a8f3777',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l028.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l029: {
+      sha256: '0dc8b8a27bc9d8c279680997fe28df8c9b6428b04bc093ed3c46764930fe12a3',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l029.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l030: {
+      sha256: '41df72450271a906f5cb008c43603ce9a0f748ac1ff865add5f1b5df1d73a375',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l030.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l031: {
+      sha256: '6911be34e6f40aa000f09a15344120489ba5d08ebb673656c2eaf08f2826c978',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l031.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l032: {
+      sha256: 'c25959f7ad92ae655cea3ae11cdbf471a7459d4f34fbd8b57ffc073c51a3bcb8',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l032.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l033: {
+      sha256: 'da356da772b43ec26a35838f78871bffe27c81a47a438c096971ae221bbb68f7',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l033.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l034: {
+      sha256: '615f6e03a69abb433db34035ef3200acb394a408437300e4c402957c3bb92de4',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l034.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l035: {
+      sha256: 'c40a184f83a36a59507556813e53e438729b2418924b8e7a683a40ccfeba5dd9',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l035.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l036: {
+      sha256: 'ed94e03fe5c671862f0a1cac96abf86877b5e04c66ed1bfb4f2b9a2620f37cb1',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l036.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l037: {
+      sha256: 'c5b31f8b2a10c13dfc3515720578a4f23f4f9364d2a245aff189823246d5a3fc',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l037.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l038: {
+      sha256: 'c0a257bc2b51831f973d6e61f72618aed856073f6de9be6f850ce42b45a18509',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l038.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l039: {
+      sha256: 'e2fdb3462f69a28fdd6aa07814e4c4a9cc096585d9c8832a1309f1204342f4c4',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l039.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l040: {
+      sha256: 'd278f78065b43bd2061017cd85d38e606edae475613eb6a5517bff3123933406',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l040.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l041: {
+      sha256: 'b07cbf7c6a1e573a018e5c32a5501494ce4a1d4abebdade88762eb3deef62bf2',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l041.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l042: {
+      sha256: 'f5feafbdc0441fa3f5e5396e4dfdd8ca0e450e9b83964ac923ba8691bf60246c',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l042.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l043: {
+      sha256: '4e1ff25b5330c2434693dae760198ccb253fb031840fdc62a998b2cd1588d719',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l043.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l044: {
+      sha256: 'ab1232f1832774b0147bfcb846bcf7cde8c098b139f500fc1e7cc7d41bc11b39',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l044.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l045: {
+      sha256: '0b2d169eb9e34e78a9fe7cdbfd1db41cb7370423d9a1b89076381fbf61fdbfe4',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l045.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l046: {
+      sha256: '72a78bc2ab15d74dda44a5f4be14124d4ade3bbca93c7c2d3af2ac8de2681126',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l046.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l047: {
+      sha256: '0332b65fc69f6ebd9110c230d2f098ce9b11195279dfe6e770e14baf99a5df99',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l047.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l048: {
+      sha256: 'd677beea9a5f548aeebcc24538c5f11715bbdc1d2623f26b0cda848edac038fd',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l048.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l049: {
+      sha256: 'e79151d82dddd632c0f6d81910e352bfc95d8353eebe6b40fc9d13adcb403aef',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l049.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l050: {
+      sha256: '0c5271666eb1e9874e40fbc111d0e9df70f5c9b94daf23cc1f2da674388041f1',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l050.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l051: {
+      sha256: '9b1deddcf1d691194351c50054f2b46745e4bdf81aa070b39b91ab58179eba31',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l051.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l052: {
+      sha256: 'c924c4633ed862ae1f95e20b1ec47b46877251c60bcd589dab5bdcc60b3ac263',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l052.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l053: {
+      sha256: '934cfb9d4dec23b85108d07e1778809808d1eb5d404830ed9dd70d4ff1af0c88',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l053.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l054: {
+      sha256: '34f83b353989ac0ca7c6b66a3f0962a71c02f0cffdc7b508be89db79cf758d57',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l054.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l055: {
+      sha256: '7c8f527780aa351d335287e7a55bbd9ef5d295645c65ec0b0a637577290cda40',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l055.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l056: {
+      sha256: 'd496a307c841486e0d778b623613c5560fcc93c73ed06361752bf67b4b319217',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l056.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l057: {
+      sha256: '8cd9b0a897e0a4392e11f8b0523e64a19454b0d1dfd1a743433613536724d63a',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l057.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l058: {
+      sha256: '2c5264d54e242890cab599f5904be7daaa13e803835ed387253c7b52ddba1dc0',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l058.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l059: {
+      sha256: '31f5d315e3f3cf9ee0c01a5bd6f3cd7e139113cf8731d23836cb92111fb08f66',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l059.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l060: {
+      sha256: '65a917d40779e726cdd3ee939df95de3abbf37097c8853c010f6ddc666e4fcfe',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l060.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l061: {
+      sha256: 'a17d820585b5f77a1670cb889c36fa56c91360742106a7c1272fdda25bdaf1db',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l061.wav',
+      mimeType: 'audio/wav',
+    },
+    voice_ep00_l062: {
+      sha256: '60db56e834c6de17ca102e472018239b3ece60cc836eb723849b2c86d8106a8f',
+      kind: 'voice_audio',
+      r2Key: 'voice/ep00/ep00_l062.wav',
+      mimeType: 'audio/wav',
     },
   },
 };
