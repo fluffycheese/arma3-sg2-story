@@ -84,7 +84,7 @@ export function loadConsequenceRegistry(
   }
 
   const parsed = assertObject(
-    parseYaml(fs.readFileSync(absPath, 'utf8')),
+    parseYaml(fs.readFileSync(absPath, 'utf8'), CONSEQUENCES_REL_PATH),
     CONSEQUENCES_REL_PATH,
   );
   if (parsed.id !== 'consequences') {
