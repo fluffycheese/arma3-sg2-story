@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { detectAudioFormat } from '../src/assets/render-music.ts';
+import { detectAudioFormat } from '../src/assets/music/audio-format.ts';
 import { VALID_PACING_MODES } from '../src/schema/manifest.ts';
 
 const MIN_DBFS = -120;
