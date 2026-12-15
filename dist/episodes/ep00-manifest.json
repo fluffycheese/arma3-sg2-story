@@ -1732,6 +1732,18 @@
       "r2Key": "backdrops/scenes/ep02_forest_mine.png",
       "mimeType": "image/png"
     },
+    "backdrop_scene_ep04_misty_swamp": {
+      "sha256": "4a127c06153c878841eae8d2901c350d00fa032b2a6e10d0610d28293e07ae26",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/ep04_misty_swamp.png",
+      "mimeType": "image/png"
+    },
+    "backdrop_scene_ep07_hathor_palace": {
+      "sha256": "cd002e24d1b950946988fba7fce07a6a75cfe36b43505a276efaeb0abd898b94",
+      "kind": "backdrop",
+      "r2Key": "backdrops/scenes/ep07_hathor_palace.png",
+      "mimeType": "image/png"
+    },
     "backdrop_scene_ep08_arctic_hatak": {
       "sha256": "1c24cd8c18e9db9ae50153d763b593e16150a5756477799a9eab61d462b33be9",
       "kind": "backdrop",
@@ -1799,13 +1811,13 @@
       "mimeType": "image/png"
     },
     "intro_s01_sterling": {
-      "sha256": "9136d6db1b92f8f5d3dd9e92c9355a179da95685cac09bbf827af5fa9424325f",
+      "sha256": "e23df340857db813ade9a98017a3aeaa5f1aa662f7ee947e1464c2d35a8cded3",
       "kind": "video_clip",
       "r2Key": "video/intro_s01_sterling.mp4",
       "mimeType": "video/mp4"
     },
     "intro_s01_talia": {
-      "sha256": "1b519a9da2fa239be177e5498b33f5002c1c0189edfc0508142fe5bf269eee94",
+      "sha256": "3113388a6ceacf703054c26ba0abbb581336a5d35c3b2d9a5420626bd8420c93",
       "kind": "video_clip",
       "r2Key": "video/intro_s01_talia.mp4",
       "mimeType": "video/mp4"
