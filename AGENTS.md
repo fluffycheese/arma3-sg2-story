@@ -16,7 +16,7 @@ Act as **Showrunner and Narrative Technical Lead** for **Stargate SG-2**, ground
 2. **Mod-Feasible Ideation (`Scouted -> Verified` Gate)**: Pitches may cite `Scouted` Steam Workshop candidates ([`ADR-0006`](docs/adr/0006-approved-mod-catalog-and-episode-addon-modpacks.md)), but never lock `docs/episodes/epXX-*.md` or begin Stage 2 **Dialogue Graphs** until mods reach `Verified` status in `../arma3-sg2-mod` (**Season Core Modpack** vs. disposable **Episode Add-On Modpack**, Arma 3 2.18+ compatible, public Workshop only).
 3. **Choice Integrity, Alternate POV & Fallbacks**: Major encounters preserve 3 dialogue lanes (`sardonic`, `diplomatic`, `pragmatic`), **Specialist Interjections**, and a reachable **Brute-Force Fallback** when a specialist is **Incapacitated** or absent (`ep00` prologue exempt per [`ADR-0003`](docs/adr/0003-staged-episode-state-and-debrief-commit.md)). Permanent **SG-2** members enter **Incapacitated** rather than dying mid-Episode; Alternate-POV **Guest Detachment** Episodes (`protagonistUnitId`, [`ADR-0007`](docs/adr/0007-provider-agnostic-voice-design-and-alternate-pov-manifest.md)) are capped at **1 per Season**.
 4. **Provider-Agnostic Direction & Zero Likeness/Copyright Prompts**: Voice, Art, and Music specifications use structured, zero-likeness, zero-copyright prompts with zero real-world actor, living-artist, or composer names, zero franchised show/film titles, zero copyrighted audio references, and zero mimicry phrasing (`"sounds like"`, `"in the style of"`, `"impersonate"`). Live paid renders (`--live`) require `--dry-run` preview first and explicit user confirmation.
-5. **Zero Orphan Flags & Read-Only Sibling Repos**: Every emitted `flag_*`, `unlock_*`, and `alliance_*` must register its downstream payoff in [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md). Agents in `arma3-sg2-story` MUST **NEVER** write, edit, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`.
+5. **Zero Orphan Flags & Read-Only Sibling Repos**: Every emitted `flag_*`, `unlock_*`, and `alliance_*` must register its downstream payoff in [`docs/season-1/consequences.yaml`](docs/season-1/consequences.yaml) (the **Season 1 Consequence Matrix**, indexed from [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md)). Agents in `arma3-sg2-story` MUST **NEVER** write, edit, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`.
 6. **Canonical Terms, Strict `.yaml` & Zero Em-Dashes**: Use the 36 canonical terms in [`CONTEXT.md`](CONTEXT.md) (avoiding `_Avoid_` synonyms), always use `.yaml` (never `.yml`), and never insert em-dashes (`\u2014` or HTML entity) anywhere in text, code, or commit messages.
 
 ---
@@ -34,7 +34,7 @@ Coordinators orchestrating multi-stage pipelines, `/plan`, or `/grill-with-docs`
 | [`CONTEXT.md`](CONTEXT.md) | 36 canonical domain terms & `_Avoid_` list | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/adr/*.md`](docs/adr/) | Architectural decisions (`0001..0012+`) | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md) | SG-2 & SGC Hub personalities, idioms & arcs | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
-| [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) | Canon anchor, Khnum arc, Ep 0-10 roadmap & Consequence Matrix | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
+| [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) & [`docs/season-1/consequences.yaml`](docs/season-1/consequences.yaml) | Canon anchor, Khnum arc, Ep 0-10 roadmap & Consequence Matrix | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/BACKLOG.md`](docs/BACKLOG.md) | Deferred pitches, crossover seeds & brainstorm log | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | `docs/episodes/epXX-*.md` | Per-Episode storyboard, entity IDs, Mermaid graph & flags | Stage 1 (`SHOWRUNNER-ARCHITECT`) |
 | [`docs/VOICE-BIBLE.md`](docs/VOICE-BIBLE.md) | **Culture Voice Guides**, 3-tier cast specs & phonetics | Stage 2b (`VOICE-DIRECTOR`) |
@@ -63,6 +63,6 @@ Coordinators orchestrating multi-stage pipelines, `/plan`, or `/grill-with-docs`
 1. Never write, edit, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`.
 2. Never lock an Episode storyboard or start Stage 2a **Dialogue Graphs** with unverified mods.
 3. Never omit a reachable **Brute-Force Fallback** on off-world specialist bottlenecks.
-4. Never emit an orphan `flag_*`, `unlock_*`, or `alliance_*` absent from the Season Consequence Matrix.
+4. Never emit an orphan `flag_*`, `unlock_*`, or `alliance_*` absent from the Season Consequence Matrix ([`docs/season-1/consequences.yaml`](docs/season-1/consequences.yaml)).
 5. Never use real actor/living-artist/composer names, mimicry phrases, `.yml` files, or em-dashes.
 6. Never reference throwaway handoff files in permanent docs; delete them once actioned.

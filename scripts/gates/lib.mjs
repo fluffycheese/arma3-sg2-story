@@ -41,6 +41,7 @@ export function isPermanentMarkdownDoc(relPath) {
     normalized.startsWith('docs/art/') ||
     normalized.startsWith('docs/voice/') ||
     normalized.startsWith('docs/music/') ||
+    normalized.startsWith('docs/season-1/') ||
     normalized.startsWith('docs/episodes/')
   );
 }

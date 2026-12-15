@@ -46,7 +46,7 @@ The `LORE-VALIDATOR` Sub-Agent provides subjective narrative, voice-hygiene, mod
 
 ## Gate 4: Zero Orphan Flags, Spatial Parity & Repo Boundaries
 
-- [ ] Every emitted `flag_*`, `unlock_*`, and `alliance_*` in `docs/episodes/epXX-*.md` and compiled manifests appears in Section 7 (`Season 1 Consequence Matrix`) of `docs/SEASON-1-BIBLE.md` with an explicit downstream payoff (`ep00` emits zero **World State Flags** and empty `recapSelector.questions`).
+- [ ] Every emitted `flag_*`, `unlock_*`, and `alliance_*` in `docs/episodes/epXX-*.md` and compiled manifests appears in [`docs/season-1/consequences.yaml`](../season-1/consequences.yaml) (`Season 1 Consequence Matrix`, indexed from [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) §7) with an explicit downstream payoff (`ep00` emits zero **World State Flags** and empty `recapSelector.questions`).
 - [ ] Required **Thin Spatial Map** (`mission.sqm`) IDs (`sg2_*`, `npc_*`, `zone_*`, `trig_*`) match 1:1 between `docs/episodes/epXX-*.md` and compiled manifests.
 - [ ] Neither `../arma3-sg2-mod` nor `../arma3-sg2-portal` contains any edits (`git status -s` clean).
 
@@ -60,5 +60,5 @@ Return the 4-gate sign-off table plus any failures (`<= 15` lines total):
 | Gate 1: Build, Manifests, Symlinks & Hygiene | PASS / FAIL | `npm run check`, symlinks, agent guide budgets, global hygiene |
 | Gate 2: Canon, Mod Gate, Voice, Visual & Musical Fidelity | PASS / FAIL | `CONTEXT.md`, ADRs, Bibles, zero-likeness/composer, `Verified` mods |
 | Gate 3: Choice Integrity & Fallbacks | PASS / FAIL | 3 lanes, `protagonistUnitId`, Specialist Interjections, Fallbacks |
-| Gate 4: Zero Orphan Flags & Spatial Parity | PASS / FAIL | Season Consequence Matrix, `mission.sqm` ID parity, clean siblings |
+| Gate 4: Zero Orphan Flags & Spatial Parity | PASS / FAIL | `docs/season-1/consequences.yaml`, `mission.sqm` ID parity, clean siblings |
 - **Failures (if any)**: `[Gate | Stage] file:line -> violation and fix`. Escalate if same gate fails twice.

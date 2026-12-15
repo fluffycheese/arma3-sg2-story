@@ -1,0 +1,142 @@
+id: consequences
+season: season-1
+entries:
+  - id: flag_ep1_jaffa_intel
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Optional POI #1 / Optional POI #3 Jaffa Intel)"
+    payoffEpisodes:
+      - ep01
+      - ep09
+    downstreamPayoff: "Marks Jaffa patrol routes on Abydos, reduces Gate pursuit waves in Ep 1, and identifies House Khnum insignias in Ep 9 rebel parleys."
+  - id: flag_ep1_scholars_saved
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Major POI #3, Hidden Stealth Entrance)"
+    payoffEpisodes:
+      - ep02
+      - ep03
+      - ep04
+      - ep05
+      - ep06
+      - ep07
+      - ep08
+      - ep09
+      - ep10
+    downstreamPayoff: "Saves Abydonian scholar hostages, preserving literacy allies for Ep 2+ translation checks and strengthening Abydonian backing in Ep 10."
+  - id: flag_ep1_talia_oath
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Major POI #3 & **Episode Debrief**)"
+    payoffEpisodes:
+      - ep02
+      - ep03
+      - ep04
+      - ep05
+      - ep06
+      - ep07
+      - ep08
+      - ep09
+      - ep10
+    downstreamPayoff: "Permanently binds Talia into SG-2 Slot 4 via Hammond's Teal'c-precedent authorization, unlocking her cipher **Specialist Interjections** in Ep 2 to Ep 10."
+  - id: flag_ep1_sterling_cipher
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Playable Sterling DHD vignette / Ep 2 log)"
+    payoffEpisodes:
+      - ep02
+      - ep03
+      - ep04
+      - ep05
+      - ep06
+      - ep07
+      - ep08
+      - ep10
+    downstreamPayoff: "Marks Jules's hazard/pen-nib trail on Abydos and lets Talia and Hale decode USAF survival codes across Ep 2 to Ep 8 Relays, preventing Ep 10 ambush traps."
+  - id: flag_ep1_silent_vault
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Major POI #3, Hale `Pel'kesh` Interjection)"
+    payoffEpisodes:
+      - ep01
+      - ep09
+    downstreamPayoff: "Cleanly decouples Bak'en's `Pel'kesh` without triggering a beacon surge during the 500m Gate retreat and preserves signal telemetry for Ep 9."
+  - id: flag_ep1_garrison_alert
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Major POI #3, `Pel'kesh` Brute-Force Fallback)"
+    payoffEpisodes:
+      - ep01
+      - ep02
+      - ep10
+    downstreamPayoff: "Triggers Bak'en's beacon during extraction, escalating Jaffa pursuit on Abydos and raising Khnum's dockyard readiness in Ep 2 / Ep 10."
+  - id: unlock_khnum_pelkesh
+    kind: sgc_research_unlock
+    type: SGC Research Unlock
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Major POI #3, return `Pel'kesh` to SGC)"
+    payoffEpisodes:
+      - ep05
+      - ep06
+      - ep10
+    downstreamPayoff: "Hale decodes passive House Khnum routing headers after-hours in Ep 5 / Ep 6 (laundered as *\"anomalous Naquadah energy surveys\"*), then cracks the full command seal at the Ep 10 briefing to transmit one short-range active forged Jaffa relocation order on P9X-777 for a stealthier Finale assault before the device burns out."
+  - id: alliance_abydos_elders
+    kind: off_world_alliance
+    type: Off-World Alliance
+    sourceEpisode: ep01
+    emittedIn: "Ep 1 (Major POI #3, leave `Pel'kesh` on Abydos)"
+    payoffEpisodes:
+      - ep05
+      - ep06
+      - ep10
+    downstreamPayoff: "Provides Abydonians prior warning against returning House Khnum forces without breaking canon, slips passive `Pel'kesh`-triggered Cartouche coordinates inside disguised personal dispatches to Talia plus Ra-diaspora laborer kinship tokens in Ep 5 / Ep 6, and secures Abydonian combat support in Ep 10."
+  - id: flag_ep6_baken_vendetta_mercer
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep06
+    emittedIn: "Ep 6 (Frontier Powderkeg, Mercer direct / **Brute-Force Fallback** breach of Bak'en's `Shak'l` trap)"
+    payoffEpisodes:
+      - ep08
+      - ep10
+    downstreamPayoff: "Marks Major Mercer as Bak'en's personal vendetta target after spoiling the `Shak'l` duel; drives targeted Ep 8 `radio_comms` blizzard pursuit and Ep 10 Clash #3 nemesis focus / `Yielded State` survival threshold."
+  - id: flag_ep6_baken_vendetta_boone
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep06
+    emittedIn: "Ep 6 (Frontier Powderkeg, Boone **Specialist Interjection** tripping ambush charges early)"
+    payoffEpisodes:
+      - ep08
+      - ep10
+    downstreamPayoff: "Marks Master Chief Boone as Bak'en's personal vendetta target (peer-soldier rivalry); drives targeted Ep 8 `radio_comms` blizzard assault and Ep 10 Clash #3 nemesis focus / `Yielded State` survival threshold."
+  - id: flag_ep6_baken_vendetta_hale
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep06
+    emittedIn: "Ep 6 (Frontier Powderkeg, Hale **Specialist Interjection** jamming the forged Chulak beacon)"
+    payoffEpisodes:
+      - ep08
+      - ep10
+    downstreamPayoff: "Marks Capt. Hale as Bak'en's personal vendetta target; drives targeted Ep 8 `radio_comms` blizzard pursuit and Ep 10 Clash #3 priority focus / `Yielded State` survival threshold."
+  - id: flag_ep6_baken_vendetta_talia
+    kind: world_state_flag
+    type: World State Flag
+    sourceEpisode: ep06
+    emittedIn: "Ep 6 (Frontier Powderkeg, Talia **Specialist Interjection** decoding/broadcasting Serpent cipher warning)"
+    payoffEpisodes:
+      - ep08
+      - ep10
+    downstreamPayoff: "Marks Talia as Bak'en's personal vendetta target (echoing their Ep 1 Quarry standoff); drives targeted Ep 8 `radio_comms` blizzard pursuit and Ep 10 Clash #3 nemesis focus / `Yielded State` survival threshold."
+  - id: alliance_rebel_jaffa
+    kind: off_world_alliance
+    type: Off-World Alliance
+    sourceEpisode: ep09
+    emittedIn: "Ep 9 (Highland Outpost parley)"
+    payoffEpisodes:
+      - ep10
+    downstreamPayoff: "Deploys rebel Jaffa assault skiffs to pin Khnum's outer dockyard garrison in Ep 10, buying SG-2 the critical minutes to rescue Jules alive."

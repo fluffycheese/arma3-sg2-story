@@ -21,7 +21,7 @@
    - `tests/*.test.ts` (Zero-dependency unit tests executed by `npm test`)
    - `example.env` and `.gitignore` **Media Asset Vault** entries (`.sg2-vault/`, `.env`)
 2. **Files You Must NOT Touch**:
-   - Never alter `CONTEXT.md`, `docs/adr/*.md`, `docs/CHARACTER-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/BACKLOG.md`, `docs/VOICE-BIBLE.md`, or `docs/episodes/epXX-*.md`. If a storyboard gap or flag discrepancy surfaces, stop and report it so Stage 1 updates the spec first.
+   - Never alter `CONTEXT.md`, `docs/adr/*.md`, `docs/CHARACTER-BIBLE.md`, `docs/SEASON-1-BIBLE.md`, `docs/season-1/`, `docs/BACKLOG.md`, `docs/VOICE-BIBLE.md`, or `docs/episodes/epXX-*.md`. If a storyboard gap or flag discrepancy surfaces, stop and report it so Stage 1 updates the spec first.
    - Global rules (sibling-repo ban, zero em-dashes, zero likeness/copyright prompts, `.yaml` only) apply per [`AGENTS.md`](../../AGENTS.md).
 
 ---
@@ -29,7 +29,7 @@
 ## 2. Dialogue Graph Authoring Contract
 
 1. **Read Locked Inputs First**:
-   - Load [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md), [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), and the target `docs/episodes/epXX-*.md` storyboard before writing TypeScript nodes.
+   - Load [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md), [`docs/season-1/consequences.yaml`](../season-1/consequences.yaml), [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), and the target `docs/episodes/epXX-*.md` storyboard before writing TypeScript nodes.
 2. **Three-Lane Agency, Inquiry Hubs & Alternate-POV Support**:
    - Major **Portrait Dialogue** choice points offer distinct options across `sardonic`, `diplomatic`, and `pragmatic` lanes tuned to the Episode's `protagonistUnitId` (Mercer's dry CSAR cadence by default, or Talia's formal literalist irony and tactical resolve in an Alternate-POV **Guest Detachment** Episode).
    - Conversations may also use looping `inquiry_hub` lore menus and consequence-free 3-lane story beats (without forcing artificial **World State Flags**).
