@@ -10,14 +10,29 @@ Authoritative specification for **Culture Voice Guides**, 3-tier voice casting, 
    - **Tier 1 (`regular`):** Permanent SG-2 and core SGC Hub cast. Locked permanently across all Episodes; never modify their base `actorPrompt` or acoustic descriptors in Episode files, and never assign duplicate optional `openaiVoice` hints across Tier 1 regulars.
    - **Tier 2 (`recurring_guest`):** Named antagonists, returning allies, and recurring SGC cameos. Locked in Section 4 below, inheriting from a **Culture Voice Guide**.
    - **Tier 3 (`one_off_guest`):** Episode-only NPCs (guards, elders, miners). Inherit dialect/cadence from a registered **Culture Voice Guide** plus 3 lightweight overrides (`ageRange`, `gender`, vocal texture). Promote to Tier 2 if they return in a later Episode.
-2. **Actor-Agnostic Acoustic Deconstruction:**
-   - All `actorPrompt`, `persona`, `defaultTone`, and `toneInstruction` strings MUST describe pure acoustic traits (`ageRange`, `gender`, `timbre`, `accent`, `cadence`, `deliveryTraits`).
-   - **NEVER** reference real-world actor names or use impersonation phrasing (`"sounds like"`, `"impersonate"`).
+2. **Actor-Agnostic Acoustic Deconstruction & 5-Axis Rubric:**
+   - All `actorPrompt`, `persona`, `defaultTone`, and `toneInstruction` strings MUST describe pure acoustic traits (`ageRange`, `gender`, `timbre`, `accent`, `cadence`, `deliveryTraits`) and follow the 5-Axis Structured Rubric (`Affect: ... Accent: ... Cadence: ... Diction: ... Studio: Dry close-mic recording with no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.`).
+   - **NEVER** reference real-world actor names, insert combat-strain leaks (`"even under gunfire"`), or use impersonation phrasing (`"sounds like"`, `"impersonate"`, `"in the style of"`, `"voice of"`).
 3. **Scene Audio Effects (`audioEffect`):**
    - `none`: Clear in-person **Portrait Dialogue** (default).
    - `goauld_symbiote`: Dual-tone resonant Goa'uld voice modulation.
    - `radio_comms`: Tactical field/Gate-guard radio bandpass and subtle squelch.
    - `sgc_intercom`: Cheyenne Mountain PA / Briefing intercom resonance.
+
+### 1.4 4-Part RPG Dialogue Pacing System
+
+To eliminate sluggish AI cadence and oversized text-box audio, all Voice Design prompts, **Episode** dialogue lines, and audio QA passes enforce a four-part pacing architecture:
+
+1. **Base Voice Design Tempo (`~195-210 WPM`):** Every **Voice Profile** `actorPrompt` and ElevenLabs `voice_description` must establish an alert, quick-witted everyday conversational tempo (`~195-210 WPM`) with crisp natural flow and pristine high-fidelity studio condenser mic clarity. **NEVER** bake `"tired"`, `"unhurried"`, `"sluggish"`, `"rough"`, `"smoky"`, `"raspy"`, `"mutter"`, or `"1990s"` lo-fi channel-grain triggers into a base voice.
+2. **RPG Bubble Word & Duration Budgets:** Author **Portrait Dialogue** and **Field Banter** lines within tight playable bubble budgets:
+   - `standard_banter`: `15-24 words` (`4.5-6.5s` target duration)
+   - `high_octane`: `6-14 word` bursts (`2.5-4.5s` target duration)
+   - `reflective`: `15-22 words` with at most `1` earned pause
+3. **Scene-Context Pacing Modes (`DialogueLineSpec.pacingMode`):** Optional line-level `pacingMode` drives spoken-only performance tags during ElevenLabs synthesis (`applyElevenLabsPacingTag` in `src/assets/render-voice.ts`) without mutating `DialogueLineSpec.text` or altering `computeTtsCacheKey`:
+   - `high_octane`: Prefixes spoken input with `[tense] [rushed]` (with `stability: 0` Creative mode)
+   - `standard_banter`: Default crisp baseline (no bracketed prefix tag)
+   - `reflective`: Prefixes spoken input with `[quietly]` and at most `1` `[short pause]`
+4. **Automated `voice:inspect` WPM QA:** Run `npm run voice:inspect` (`scripts/inspect-audio.mjs --mode voice`) on every audition preview and synthesized line to enforce a `>= 155 WPM` target for non-`reflective` lines (`standard_banter` and `high_octane`) and a `<= 8.5s` RPG dialogue bubble ceiling.
 
 ---
 
@@ -35,15 +50,31 @@ Authoritative specification for **Culture Voice Guides**, 3-tier voice casting, 
 
 ## 3. Tier 1 Series Regulars (Locked Cast)
 
-| `VoiceProfile` | Character | Culture ID | Acoustic Spec (`ageRange`, `gender`, `timbre`, `accent`, `cadence`) | Likeness-Safe `actorPrompt` | `openaiVoice` Hint |
+Organized across three acoustic contrast groups (**Group 1 Baritones**: `vp_mercer`, `vp_boone`, `vp_hammond`; **Group 2 Tenors**: `vp_sterling`, `vp_hale`; **Group 3 Altos**: `vp_talia`, `vp_fraiser`) with non-colliding `openaiVoice` and `elevenlabsVoiceId` adapter hints and strict 5-axis Dry Studio Master `actorPrompt` specs.
+
+| `VoiceProfile` | Character | Culture ID | Acoustic Spec (`ageRange`, `gender`, `timbre`, `accent`, `cadence`) | Likeness-Safe 5-Axis `actorPrompt` | `openaiVoice` | `elevenlabsVoiceId` |
+|---|---|---|---|---|---|---|
+| `vp_mercer` | Major Callum "Cal" Mercer | `culture_sgc_usaf` | `38-44`, `male`, `measured dry baritone`, `Mid-Atlantic / Western American`, `alert dry deadpan` | Affect: Late-30s American special-operations commander with a clear, dry mid-baritone, quick-witted understated wry humor, and zero narrator polish. Accent: Everyday Mid-Atlantic to Western American English with natural relaxed vowels. Cadence: Alert, brisk everyday conversational tempo (~195-210 WPM) with crisp natural flow, zero sluggishness, and a natural pitch drop at sentence ends. Diction: Casual contractions like don't, let's, and I'd with natural conversational phrasing and zero announcer stiffness. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer. | `cedar` | `nNStecqvSG4ppEeXtuVl` |
+| `vp_sterling` | Dr. Julian "Jules" Sterling | `culture_sgc_civilian_academic` | `35-42`, `male`, `warm boyish light tenor`, `Northeast American academic`, `fast eager conversational bounce` | Affect: Excited, coffee-fueled 36-year-old field archaeologist and ancient-languages geek talking fast to a friend in a cluttered basement lab with warm boyish light-tenor energy, genuine human enthusiasm, and zero museum-narrator stiffness or pompous stage formality. Accent: Everyday educated Northeast American English with natural relaxed vowels and zero stuffy aristocratic affectation. Cadence: Fast, lively, spontaneous conversational tempo (~200-215 WPM) that tumbles eagerly into discoveries with natural quick breaths. Diction: Casual everyday contractions like don't, I've, that's, and isn't with warm human spontaneity and zero elocution-coach over-enunciation. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer. | `fable` | `RBMgyiY9qGVegc31DuA0` |
+| `vp_talia` | Talia of Abydos | `culture_abydonian` | `21-26`, `female`, `warm clear alto`, `North African / Egyptian rhythmic English`, `brisk, lively, rhythmic` | Affect: Energetic 23-year-old Abydonian field guide and translator with a clear, warm young alto, quick-thinking focus, and earnest human warmth, zero dreamy slow-read narration or theatrical queen polish. Accent: Subtle, natural Egyptian and Eastern Mediterranean rhythmic English inflection with clean open vowels, completely free of caricature. Cadence: Brisk, lively, agile everyday conversational tempo (~195-210 WPM) with quick nimble phrasing and bright responsiveness, never slow, sleepy, or drawn-out. Diction: Articulate uncontracted English syntax spoken swiftly and naturally with clean crisp consonants. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer. | `coral` | `m60eNsrQ2ICn2EnDAkhq` |
+| `vp_hale` | Captain Simon Hale | `culture_sgc_usaf` | `27-32`, `male`, `crisp rapid tenor`, `flat analytical American`, `clipped, hyper-precise` | Affect: Late-20s applied physicist and electronics lab engineer with a bright, crisp tenor, dry literal detachment, and mild impatience toward sloppy measurements. Accent: Clean, flat everyday mid-continent American English with zero regional drawl and zero military bravado. Cadence: Fast, alert lab-bench tempo (~200-215 WPM) with quick matter-of-fact delivery and clipped transitions. Diction: Precise rapid numbers, crisp word endings, casual contractions, and blunt literal phrasing like a sleep-deprived grad-lab perfectionist. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer. | `echo` | `3v71teRjgz8cDEajHEs7` |
+| `vp_boone` | Master Chief Marcus "Mac" Boone | `culture_sgc_usaf` | `46-52`, `male`, `solid low-mid baritone with subtle lived-in texture`, `weathered American NCO`, `alert economical tactical cadence` | Affect: Late-40s career Navy special-warfare senior NCO with a solid, grounded low-mid baritone, subtle lived-in texture (never exaggerated gravel or throat rasp), watchful protective edge, and dry gallows humor. Accent: Weathered coastal working-class American English. Cadence: Alert, brisk, no-nonsense tactical tempo (~195-210 WPM) with steady composure and zero movie-trailer booming. Diction: Clipped economical NCO phrasing, blunt brevity, and clean natural articulation without shouting. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer. | `onyx` | `BHRX6SmS1WQBX9ZBq2Gp` |
+| `vp_hammond` | Maj. Gen. George S. Hammond | `culture_sgc_usaf` | `58-64`, `male`, `gentle soft-spoken older baritone`, `refined East Texas American`, `calm unpretentious desk warmth` | Affect: Kind, soft-spoken 60-year-old civilian-sounding grandfatherly administrator talking quietly across a wooden office desk with understated human warmth, calm fatherly care, and zero machismo, zero bravado, and zero theatrical booming. Accent: Gentle, polite everyday East Texas vowel warmth with natural conversational ease, never a heavy drawl or gruff military bark. Cadence: Alert, natural everyday office conversation (~195-210 WPM) with relaxed breathing and unforced sincerity. Diction: Plainspoken conversational English, natural contractions, soft clean consonants, and zero gravelly rasp or announcer projection. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer. | `ash` | `quJbpUH5igRtUztttjLt` |
+| `vp_fraiser` | Dr. Janet Fraiser | `culture_sgc_civilian_academic` | `32-38`, `female`, `clear grounded alto`, `neutral North American`, `direct, warm clinical poise` | Affect: Mid-30s chief physician and emergency trauma doctor with a warm, grounded clear alto, real bedside empathy, and brisk no-nonsense protective authority, zero broadcast narrator stiffness. Accent: Everyday educated North American English with natural relaxed vowels. Cadence: Alert, brisk clinic conversational pace (~195-210 WPM) with direct unhedged turns and crisp natural rhythm. Diction: Plainspoken medical candor, natural everyday contractions, and warm human brevity without gravelly edge or theatrical drama. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer. | `nova` | `jlqgXVX8dzOYS1eqG0KG` |
+
+### 3.1 Tier 1 Golden Audition Reference Vault Index
+
+Canonical Cloudflare R2 **Media Asset Vault** (`sg2-media-vault`) reference targets for each locked Tier 1 regular (`docs/voice/tier1-auditions.json`, `B-008`):
+
+| `VoiceProfile` | Character | Register Group | Primary Candidate (`openaiVoice`) | Target R2 Key | Status |
 |---|---|---|---|---|---|
-| `vp_mercer` | Major Callum "Cal" Mercer | `culture_sgc_usaf` | `38-44`, `male`, `measured dry baritone`, `Mid-Atlantic / Western American`, `unhurried deadpan` | Late-30s American special-operations officer with a measured, slightly dry baritone, calm unhurried delivery, and understated sardonic inflection even under gunfire. | `cedar` |
-| `vp_sterling` | Dr. Julian "Jules" Sterling | `culture_sgc_civilian_academic` | `35-42`, `male`, `cultured light tenor`, `British-inflected New England academic`, `brisk, articulate, faintly fussy` | Late-30s civilian philologist with a crisp, cultured British-New England tenor, precise scholarly diction, audible sighs at military slang, and quiet grit under stress. | `fable` |
-| `vp_talia` | Talia of Abydos | `culture_abydonian` | `21-26`, `female`, `warm clear alto`, `North African / Egyptian rhythmic English`, `measured, earnest, formal` | Early-20s Abydonian scribe with a warm, clear alto, subtle North African rhythmic cadence, textbook pronunciation on academic words, and earnest curiosity around idioms. | `coral` |
-| `vp_hale` | Captain Simon Hale | `culture_sgc_usaf` | `27-32`, `male`, `crisp rapid tenor`, `flat analytical American`, `clipped, hyper-precise` | Late-20s applied physicist and engineer with a crisp, slightly rapid tenor, flat analytical cadence, exact numerical enunciation, and audible irritation at asymmetry. | `echo` |
-| `vp_boone` | Master Chief Marcus "Mac" Boone | `culture_sgc_usaf` | `46-52`, `male`, `gravelly low baritone`, `weathered American NCO`, `deliberate tactical rasp` | Late-40s retired senior Navy NCO with a gravelly, weathered low baritone, unhurried tactical rasp, dry gallows humor, and quiet intensity that tightens around stress triggers. | `onyx` |
-| `vp_hammond` | Maj. Gen. George S. Hammond | `culture_sgc_usaf` | `55-62`, `male`, `resonant command baritone`, `refined East Texas American`, `steady, measured gravity` | Late-50s Air Force general with a warm yet commanding Texas baritone, unhurried diplomatic gravity, polite firmness, and crisp institutional authority. | `ash` |
-| `vp_fraiser` | Dr. Janet Fraiser | `culture_sgc_civilian_academic` | `32-38`, `female`, `clear grounded alto`, `neutral North American`, `direct, warm clinical poise` | Mid-30s military chief medical officer with a clear, grounded alto, calm clinical candor, gentle bedside warmth, and unwavering authority when overriding reckless orders. | `nova` |
+| `vp_mercer` | Major Callum "Cal" Mercer | Group 1 Baritones | `cedar` | `voice/auditions/vp_mercer_ref.wav` | Locked (`nNStecqvSG4ppEeXtuVl`) |
+| `vp_boone` | Master Chief Marcus "Mac" Boone | Group 1 Baritones | `onyx` | `voice/auditions/vp_boone_ref.wav` | Locked (`BHRX6SmS1WQBX9ZBq2Gp`) |
+| `vp_hammond` | Maj. Gen. George S. Hammond | Group 1 Baritones | `ash` | `voice/auditions/vp_hammond_ref.wav` | Locked (`quJbpUH5igRtUztttjLt`) |
+| `vp_sterling` | Dr. Julian "Jules" Sterling | Group 2 Tenors | `fable` | `voice/auditions/vp_sterling_ref.wav` | Locked (`RBMgyiY9qGVegc31DuA0`) |
+| `vp_hale` | Captain Simon Hale | Group 2 Tenors | `echo` | `voice/auditions/vp_hale_ref.wav` | Locked (`3v71teRjgz8cDEajHEs7`) |
+| `vp_talia` | Talia of Abydos | Group 3 Altos | `coral` | `voice/auditions/vp_talia_ref.wav` | Locked (`m60eNsrQ2ICn2EnDAkhq`) |
+| `vp_fraiser` | Dr. Janet Fraiser | Group 3 Altos | `nova` | `voice/auditions/vp_fraiser_ref.wav` | Locked (`jlqgXVX8dzOYS1eqG0KG`) |
 
 ---
 
@@ -88,18 +119,33 @@ Authoritative specification for **Culture Voice Guides**, 3-tier voice casting, 
 
 ---
 
-## 5. Phonetic Pronunciation Glossary
+## 5. Phonetic Pronunciation Glossary (Two Speaker-Aware Pronunciation Registers)
 
-| Term | Phonetic / TTS Cue | Usage Rule |
-|---|---|---|
-| `Chappa'ai` | `chah-pah-EYE` | Used by Abydonians and Jaffa; Earth personnel say `Stargate`. |
-| `Goa'uld` | `go-ah-OOLD` | Crisp two-to-three syllable glide; avoid flattening to `gold`. |
-| `Naquadah` | `nah-KWAH-dah` | Stress on second syllable; technical clarity from Hale/Carter. |
-| `Jaffa` | `JAH-fah` | Short open first vowel, crisp `f`. |
-| `Kree` | `KREE` | Sharp, commanding imperative bark from Jaffa/Goa'uld. |
-| `Shol'va` | `SHOHL-vah` | Measured contemptuous emphasis on first syllable. |
-| `Khnum` | `kuh-NOOM` | Slight initial breath into `NOOM`. |
-| `Sha're` | `shah-RAY` | Warm two-syllable pronunciation by Talia and Abydonians. |
-| `Bak'en` | `bah-KEN` | Crisp glottal stop between syllables, stress on second syllable; House Khnum First Prime. |
-| `Shak'l` | `SHAK-ul` | Stress on first syllable rhyming with *"shackle"*; Chulak First Prime under Apophis. |
-| `Pel'kesh` | `pehl-KESH` | House Khnum Command Seal; crisp clipped stops on the second syllable. |
+All TTS requests built by `src/assets/render-voice.ts` resolve Stargate vocabulary and SGC acronyms through **Two Speaker-Aware Pronunciation Registers** (`PHONETIC_GLOSSARY`) without mutating `DialogueLineSpec.text` or `ttsCacheKey`:
+
+- **`scholarly_or_native` (`Scholarly / Native Register`):** Applied to `vp_sterling`, `vp_talia`, `vp_hale`, `culture_abydonian`, `culture_jaffa`, and `culture_goauld`.
+- **`colloquial_earth_military` (`Colloquial Earth Military Register`):** Applied to `vp_mercer`, `vp_boone`, `vp_hammond`, `vp_fraiser`, `culture_sgc_usaf`, and default `culture_sgc_civilian_academic` speakers (`vp_sterling` overrides to `scholarly_or_native`).
+
+| Term | `Scholarly / Native Register` (`scholarly_or_native`) | `Colloquial Earth Military Register` (`colloquial_earth_military`) | Category |
+|---|---|---|---|
+| `Chappa'ai` | `chah-pah-EYE` | `chah-pah-EYE (Earth usually says Stargate)` | Stargate Term |
+| `Goa'uld` | `go-ah-OOLD` | `GOO-ald` | Stargate Term |
+| `Naquadah` | `nah-KWAH-dah` | `nuh-KWAH-duh` | Stargate Term |
+| `Jaffa` | `JAH-fah` | `JAH-fuh` | Stargate Term |
+| `Kree` | `KREE` | `kree` | Stargate Term |
+| `Shol'va` | `SHOHL-vah` | `SHOHL-vuh` | Stargate Term |
+| `Khnum` | `kuh-NOOM` | `NOOM` | Stargate Term |
+| `Sha're` | `shah-RAY` | `shuh-RAY` | Stargate Term |
+| `Bak'en` | `bahk-EN` | `BAH-ken` | Stargate Term |
+| `Pel'kesh` | `pel-KESH` | `PEL-kesh` | Stargate Term |
+| `Ha'tak` | `hah-TAHK` | `HAH-tak` | Stargate Term |
+| `Abydos` | `ah-BYE-dohs` | `uh-BYE-duhs` | Stargate Term |
+| `Nagada` | `nah-GAH-dah` | `nuh-GAH-duh` | Stargate Term |
+| `Skaara` | `SKAH-rah` | `SKAR-uh` | Stargate Term |
+| `DHD` | `D-H-D` | `D-H-D` | SGC Acronym |
+| `GDO` | `G-D-O` | `G-D-O` | SGC Acronym |
+| `MALP` | `malp` | `malp` | SGC Acronym |
+| `CSAR` | `see-sar` | `see-sar` | SGC Acronym |
+| `ROE` | `R-O-E` | `R-O-E` | SGC Acronym |
+
+*Supplemental Season 1 proper noun note:* `Shak'l` (`SHAK-ul`, stressing the first syllable like *"shackle"*) refers to Chulak's rival First Prime under Apophis (`docs/CHARACTER-BIBLE.md` §7, `ep06`); the 19 entries in the table above match `PHONETIC_GLOSSARY` in `src/assets/render-voice.ts` 1:1.

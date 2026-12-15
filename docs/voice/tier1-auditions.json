@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Stargate SG-2 Tier 1 Regulars OpenAI gpt-4o-mini-tts Voice Audition Pack (B-008)",
+  "description": "OpenAI gpt-4o-mini-tts audition plan contrasting all 7 Tier 1 regulars across three acoustic register groups, two-register Stargate loanword pronunciation, and high-pressure character stability.",
+  "groups": [
+    {
+      "id": "group1_baritones",
+      "label": "Group 1: Baritones (Mercer, Boone, Hammond)",
+      "description": "Contrasts alert Mid-Atlantic dry mid-baritone (Mercer) vs. solid grounded low-mid coastal NCO baritone (Boone) vs. warm refined East Texas command baritone (Hammond).",
+      "voiceProfileIds": ["vp_mercer", "vp_boone", "vp_hammond"]
+    },
+    {
+      "id": "group2_tenors",
+      "label": "Group 2: Tenors (Sterling, Hale)",
+      "description": "Contrasts cultured British-inflected New England academic light tenor with brisk melodic bounce (Sterling) vs. flat rapid American analytical tenor (Hale).",
+      "voiceProfileIds": ["vp_sterling", "vp_hale"]
+    },
+    {
+      "id": "group3_altos",
+      "label": "Group 3: Altos (Talia, Fraiser)",
+      "description": "Contrasts warm early-20s North African/Egyptian rhythmic English lyrical alto (Talia) vs. grounded mid-30s neutral North American clinical alto (Fraiser).",
+      "voiceProfileIds": ["vp_talia", "vp_fraiser"]
+    }
+  ],
+  "characters": [
+    {
+      "voiceProfileId": "vp_mercer",
+      "characterName": "Major Callum \"Cal\" Mercer",
+      "groupId": "group1_baritones",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "phoneticRegister": "colloquial_earth_military",
+      "actorPrompt": "Affect: Late-30s American special-operations commander with a clear, dry mid-baritone, quick-witted understated wry humor, and zero narrator polish. Accent: Everyday Mid-Atlantic to Western American English with natural relaxed vowels. Cadence: Alert, brisk everyday conversational tempo (~195-210 WPM) with crisp natural flow, zero sluggishness, and a natural pitch drop at sentence ends. Diction: Casual contractions like don't, let's, and I'd with natural conversational phrasing and zero announcer stiffness. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["cedar", "verse", "echo"]
+      },
+      "lines": [
+        {
+          "id": "mercer_line1",
+          "label": "Baseline Idiom & Loanword Split",
+          "text": "Look Doc, let the MALP roll up the ramp first. If Khnum's Goa'uld patrols wired that Naquadah box to blow, I'd rather owe Hammond a robot.",
+          "toneInstruction": "Alert, dry Mid-Atlantic conversational deadpan with brisk natural flow and a slight drop in pitch at the end."
+        },
+        {
+          "id": "mercer_line2",
+          "label": "High-Pressure CSAR Stand",
+          "text": "Mac, check your GDO and watch that DHD ridge - nobody's movin' out till we find Jules. Yeah, I know the clock's runnin', we don't leave our people on Abydos.",
+          "toneInstruction": "Quiet, steady resolve under pressure without shouting, holding an offhand worn tone like he has made up his mind."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_boone",
+      "characterName": "Master Chief Marcus \"Mac\" Boone",
+      "groupId": "group1_baritones",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "phoneticRegister": "colloquial_earth_military",
+      "actorPrompt": "Affect: Late-40s career Navy special-warfare senior NCO with a solid, grounded low-mid baritone, subtle lived-in texture (never exaggerated gravel or throat rasp), watchful protective edge, and dry gallows humor. Accent: Weathered coastal working-class American English. Cadence: Alert, brisk, no-nonsense tactical tempo (~195-210 WPM) with steady composure and zero movie-trailer booming. Diction: Clipped economical NCO phrasing, blunt brevity, and clean natural articulation without shouting. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["onyx", "ballad", "ash"]
+      },
+      "lines": [
+        {
+          "id": "boone_line1",
+          "label": "NCO Brief & Loanword Baseline",
+          "text": "Hold up kid, don't touch that DHD yet. When a Goa'uld relay hums that loud with nobody on the ridge, Jaffa are already waiting in the rocks.",
+          "toneInstruction": "Brisk, low-mid tactical warning with clipped economical phrasing, steady composure, and zero throat rasp."
+        },
+        {
+          "id": "boone_line2",
+          "label": "High-Pressure Tactical Overwatch",
+          "text": "Get down off them steps, kid... I got Jaffa movin' left of the ridge. Bak'en thinks he's settin' a crossfire, wait till he finds out we brought our own.",
+          "toneInstruction": "Alert, grounded low-mid tactical warning with clipped economical phrasing and zero movie-trailer booming."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_hammond",
+      "characterName": "Major General George S. Hammond",
+      "groupId": "group1_baritones",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "phoneticRegister": "colloquial_earth_military",
+      "actorPrompt": "Affect: Kind, soft-spoken 60-year-old civilian-sounding grandfatherly administrator talking quietly across a wooden office desk with understated human warmth, calm fatherly care, and zero machismo, zero bravado, and zero theatrical booming. Accent: Gentle, polite everyday East Texas vowel warmth with natural conversational ease, never a heavy drawl or gruff military bark. Cadence: Alert, natural everyday office conversation (~195-210 WPM) with relaxed breathing and unforced sincerity. Diction: Plainspoken conversational English, natural contractions, soft clean consonants, and zero gravelly rasp or announcer projection. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["ash", "sage", "cedar"]
+      },
+      "lines": [
+        {
+          "id": "hammond_line1",
+          "label": "Briefing Authority & Loanword Split",
+          "text": "Come on in, Cal, shut the door and sit down a second. Once that MALP clears the ramp, bring Dr. Sterling and your kids back from Abydos in one piece.",
+          "toneInstruction": "Engaged, purposeful East Texas briefing authority talking across a table like a real person, never stiff or oratorical."
+        },
+        {
+          "id": "hammond_line2",
+          "label": "High-Pressure Command Crisis",
+          "text": "Wait, lock down the Gate Room and verify that GDO code again. Tell the Pentagon my ROE hasn't changed - SG-2 doesn't leave an American team behind on Abydos.",
+          "toneInstruction": "Quiet, rock-steady Texas command resolve with natural breathing pauses and warm moral weight, zero broadcast stiffness."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_sterling",
+      "characterName": "Dr. Julian \"Jules\" Sterling",
+      "groupId": "group2_tenors",
+      "cultureVoiceId": "culture_sgc_civilian_academic",
+      "phoneticRegister": "scholarly_or_native",
+      "actorPrompt": "Affect: Excited, coffee-fueled 36-year-old field archaeologist and ancient-languages geek talking fast to a friend in a cluttered basement lab with warm boyish light-tenor energy, genuine human enthusiasm, and zero museum-narrator stiffness or pompous stage formality. Accent: Everyday educated Northeast American English with natural relaxed vowels and zero stuffy aristocratic affectation. Cadence: Fast, lively, spontaneous conversational tempo (~200-215 WPM) that tumbles eagerly into discoveries with natural quick breaths. Diction: Casual everyday contractions like don't, I've, that's, and isn't with warm human spontaneity and zero elocution-coach over-enunciation. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["fable", "ballad", "verse"]
+      },
+      "lines": [
+        {
+          "id": "sterling_line1",
+          "label": "Philological Correction & Loanword Split",
+          "text": "Wait, hold on Cal, don't lean on that stone! I've spent three weeks matching these symbols, and look - this ring address isn't even on our star map!",
+          "toneInstruction": "Fast, excited Northeast American light tenor tumbling eagerly into a discovery with casual contractions."
+        },
+        {
+          "id": "sterling_line2",
+          "label": "High-Pressure Courage at the DHD",
+          "text": "Get back from Bak'en's Jaffa, now! I am the only one who can read this Chappa'ai dial, so take Talia through the Gate and leave my notebook for Hale.",
+          "toneInstruction": "Breathless, urgent academic tenor holding quiet personal nerve under fire without theatrical shouting."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_hale",
+      "characterName": "Captain Simon Hale",
+      "groupId": "group2_tenors",
+      "cultureVoiceId": "culture_sgc_usaf",
+      "phoneticRegister": "scholarly_or_native",
+      "actorPrompt": "Affect: Late-20s applied physicist and electronics lab engineer with a bright, crisp tenor, dry literal detachment, and mild impatience toward sloppy measurements. Accent: Clean, flat everyday mid-continent American English with zero regional drawl and zero military bravado. Cadence: Fast, alert lab-bench tempo (~200-215 WPM) with quick matter-of-fact delivery and clipped transitions. Diction: Precise rapid numbers, crisp word endings, casual contractions, and blunt literal phrasing like a sleep-deprived grad-lab perfectionist. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["echo", "alloy", "verse"]
+      },
+      "lines": [
+        {
+          "id": "hale_line1",
+          "label": "Analytical Calibration & Loanword Split",
+          "text": "Don't say about two minutes, Major - that Naquadah cell gives us one hundred fourteen seconds flat. Whoever wired this relay mounted it seven degrees crooked.",
+          "toneInstruction": "Fast, literal mid-continent American tenor rushing the numbers out flatly like a sleep-deprived lab engineer."
+        },
+        {
+          "id": "hale_line2",
+          "label": "High-Pressure Demolition & Symmetry Irritation",
+          "text": "Whoa, don't touch that Pel'kesh crystal! Whoever wired these Ha'tak relays put them seven degrees off square, and one bad jumper fries our GDO rig.",
+          "toneInstruction": "Tight, rapid technical annoyance with quick clipped endings and real frustration over crooked wiring."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_talia",
+      "characterName": "Talia of Abydos",
+      "groupId": "group3_altos",
+      "cultureVoiceId": "culture_abydonian",
+      "phoneticRegister": "scholarly_or_native",
+      "actorPrompt": "Affect: Energetic 23-year-old Abydonian field guide and translator with a clear, warm young alto, quick-thinking focus, and earnest human warmth, zero dreamy slow-read narration or theatrical queen polish. Accent: Subtle, natural Egyptian and Eastern Mediterranean rhythmic English inflection with clean open vowels, completely free of caricature. Cadence: Brisk, lively, agile everyday conversational tempo (~195-210 WPM) with quick nimble phrasing and bright responsiveness, never slow, sleepy, or drawn-out. Diction: Articulate uncontracted English syntax spoken swiftly and naturally with clean crisp consonants. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["coral", "marin", "sage"]
+      },
+      "lines": [
+        {
+          "id": "talia_line1",
+          "label": "Literal Idiom & Native Register Split",
+          "text": "Come quickly, Major, stay low behind this wall! My father's scouts saw armed patrols moving up the east canyon, and they are heading straight toward the pyramid!",
+          "toneInstruction": "Warm, earnest North African rhythmic English alto with sincere puzzlement on the idiom and natural soft breath."
+        },
+        {
+          "id": "talia_line2",
+          "label": "High-Pressure Oath & Moral Courage",
+          "text": "No, listen to me - I walked out of Nagada beside Sha're and Skaara. I will not kneel to any Shol'va curse or Goa'uld blade at this DHD.",
+          "toneInstruction": "Quiet, steady moral resolve in warm uncontracted English, firm and human without melodrama."
+        }
+      ]
+    },
+    {
+      "voiceProfileId": "vp_fraiser",
+      "characterName": "Dr. Janet Fraiser",
+      "groupId": "group3_altos",
+      "cultureVoiceId": "culture_sgc_civilian_academic",
+      "phoneticRegister": "colloquial_earth_military",
+      "actorPrompt": "Affect: Mid-30s chief physician and emergency trauma doctor with a warm, grounded clear alto, real bedside empathy, and brisk no-nonsense protective authority, zero broadcast narrator stiffness. Accent: Everyday educated North American English with natural relaxed vowels. Cadence: Alert, brisk clinic conversational pace (~195-210 WPM) with direct unhedged turns and crisp natural rhythm. Diction: Plainspoken medical candor, natural everyday contractions, and warm human brevity without gravelly edge or theatrical drama. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "candidates": {
+        "openai": ["nova", "shimmer", "marin"]
+      },
+      "lines": [
+        {
+          "id": "fraiser_line1",
+          "label": "Clinical Briefing & Loanword Split",
+          "text": "Hold on, Major - nobody clears my infirmary until those blood panels come back clean. Every sample from your team shows trace Naquadah dust.",
+          "toneInstruction": "Warm, grounded North American alto with direct clinic candor and a protective doctor's edge."
+        },
+        {
+          "id": "fraiser_line2",
+          "label": "High-Pressure Triage Authority",
+          "text": "Look, General, cancel the CSAR green-light till Boone clears triage. I'll pull quarantine protocol on that Gate Room myself if I have to.",
+          "toneInstruction": "Calm, unbudging medical authority in everyday North American speech, brisk and humane without shouting."
+        }
+      ]
+    }
+  ]
+}

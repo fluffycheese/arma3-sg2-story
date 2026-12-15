@@ -37,15 +37,15 @@ The `LORE-VALIDATOR` Sub-Agent serves as the deterministic narrative, voice-hygi
 
 ## Gate 3: Choice Integrity, Specialist Balance & Brute-Force Fallbacks
 
-- [ ] Major **Portrait Dialogue** encounters preserve 3-lane agency (`sardonic`, `diplomatic`, `pragmatic`) tuned to `protagonistUnitId` (and Alternate-POV **Guest Detachment** Episodes remain `<= 1` per Season).
+- [ ] Major **Portrait Dialogue** encounters preserve 3-lane agency (`sardonic`, `diplomatic`, `pragmatic`) tuned to `protagonistUnitId` (supporting looping `inquiry_hub` lore menus and consequence-free story beats; Alternate-POV **Guest Detachment** Episodes remain `<= 1` per Season).
 - [ ] **Specialist Interjections** specify `requiresConsciousNearby` units declared in `spatialEntities.units`.
-- [ ] 100% of specialist bottlenecks provide a verified **Brute-Force Fallback** when a specialist is **Incapacitated** or absent, emitting a distinct **World State Flag** (zero soft-locks).
+- [ ] 100% of off-world specialist bottlenecks (`ep01`-`ep10`) provide a verified **Brute-Force Fallback** when a specialist is **Incapacitated** or absent, emitting a distinct **World State Flag** (zero soft-locks; non-combat **SGC Hub** Prologue `ep00` with `commitTrigger: 'prologue_cold_open'` carries zero artificial `specialist_bottleneck` / **Brute-Force Fallbacks**).
 
 ---
 
 ## Gate 4: Zero Orphan Flags, Spatial Parity & Repo Boundaries
 
-- [ ] Every emitted `flag_*`, `unlock_*`, and `alliance_*` in `docs/episodes/epXX-*.md` and compiled manifests appears in Section 7 (`Season 1 Consequence Matrix`) of `docs/SEASON-1-BIBLE.md` with an explicit downstream payoff.
+- [ ] Every emitted `flag_*`, `unlock_*`, and `alliance_*` in `docs/episodes/epXX-*.md` and compiled manifests appears in Section 7 (`Season 1 Consequence Matrix`) of `docs/SEASON-1-BIBLE.md` with an explicit downstream payoff (`ep00` emits zero **World State Flags** and empty `recapSelector.questions`).
 - [ ] Required **Thin Spatial Map** (`mission.sqm`) IDs (`sg2_*`, `npc_*`, `zone_*`, `trig_*`) match 1:1 between `docs/episodes/epXX-*.md` and compiled manifests.
 - [ ] Neither `../arma3-sg2-mod` nor `../arma3-sg2-portal` contains any edits (`git status -s` clean).
 

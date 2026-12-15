@@ -455,7 +455,7 @@ describe('syncEpisodeVaultAssets & pushLocalVaultAsset 3-tier behavior', () => {
 });
 
 describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
-  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 11 SGC backdrops, 6 wide hero backdrops, 7 intro plates, 2 intro videos, and locked theme_sg2_opening track', () => {
+  it('discovers and validates dist/episodes/ep00-manifest.json with all 7 portraits, 7 character refs, 13 SGC backdrops, 7 wide hero backdrops, 7 intro plates, 2 intro videos, and locked theme_sg2_opening track', () => {
     const paths = discoverCompiledManifestPaths();
     assert.ok(paths.some((p) => p.endsWith(path.join('dist', 'episodes', 'ep00-manifest.json'))));
 
@@ -499,6 +499,8 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_portrait_sgc_gateroom_left',
       'backdrop_portrait_sgc_gateroom_right',
       'backdrop_portrait_sgc_controlroom',
+      'backdrop_portrait_sgc_controlroom_idle',
+      'backdrop_portrait_sgc_malpbay',
     ];
     const expectedSceneBackdropKeys = [
       'backdrop_scene_sgc_gate_hero_sterling',
@@ -507,6 +509,7 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'backdrop_scene_ep02_forest_mine',
       'backdrop_scene_ep08_arctic_hatak',
       'backdrop_scene_ep10_volcanic_shipyard',
+      'backdrop_scene_sgc_observation_finale',
     ];
     const expectedIntroPlateKeys = [
       'intro_s01_gate_glyphs_01',
@@ -522,7 +525,7 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
       'intro_s01_talia',
     ];
 
-    assert.equal(Object.keys(assetLock).length, 41);
+    assert.equal(Object.keys(assetLock).length, 44);
 
     for (const key of expectedPortraitKeys) {
       const entry = assetLock[key];
@@ -586,12 +589,24 @@ describe('discoverCompiledManifestPaths & loadLocalEpisodeManifest', () => {
     assert.match(themeTrack.sha256, /^[a-f0-9]{64}$/);
 
     assert.equal(
-      manifest.dialogueGraph.nodes.ep00_gateroom_arrival.lines[0].backdropId,
-      'backdrop_portrait_sgc_controlroom',
+      manifest.dialogueGraph.nodes.ep00_elevator_summons.lines[0].backdropId,
+      'backdrop_portrait_sgc_controlroom_idle',
     );
     assert.equal(
-      manifest.dialogueGraph.nodes.ep00_gateroom_climax.lines[0].backdropId,
-      'backdrop_portrait_sgc_controlroom',
+      manifest.dialogueGraph.nodes.ep00_controlroom_sterling.backdropId,
+      'backdrop_portrait_sgc_controlroom_idle',
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_malpbay_hale.backdropId,
+      'backdrop_portrait_sgc_malpbay',
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_malpbay_mercer_lanes.backdropFlip,
+      true,
+    );
+    assert.equal(
+      manifest.dialogueGraph.nodes.ep00_observation_finale_commit.backdropId,
+      'backdrop_scene_sgc_observation_finale',
     );
   });
 });

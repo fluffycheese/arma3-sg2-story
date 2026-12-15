@@ -14,6 +14,7 @@
    - `src/episodes/epXX-*.ts` (Per-Episode **Dialogue Graph** source modules)
    - `src/build-manifests.ts` (Manifest compiler)
    - `src/assets/vault.ts` (Zero-dependency **Media Asset Vault** CLI for `assets:sync` and `assets:push`)
+   - `src/assets/render-voice.ts` (Zero-dependency multi-provider voice audition & synthesis CLI for `voice:render`: `elevenlabs-design`, `elevenlabs`, `openai`, `openrouter`)
    - `src/assets/render-video.ts` (Deterministic local video assembly CLI for `video:render` over locked Vault stills and score tracks)
    - `dist/episodes/epXX-manifest.json` (Validated read-only Episode Manifest outputs consumed by `../arma3-sg2-mod`)
    - `scripts/audit-gates.mjs` (Deterministic validation script for Gates 1-4)
@@ -29,8 +30,9 @@
 
 1. **Read Locked Inputs First**:
    - Load [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md), [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), and the target `docs/episodes/epXX-*.md` storyboard before writing TypeScript nodes.
-2. **Three-Lane Agency & Alternate-POV Support**:
-   - Every major **Portrait Dialogue** choice point must offer distinct options across `sardonic`, `diplomatic`, and `pragmatic` lanes tuned to the Episode's `protagonistUnitId` (Mercer's dry CSAR cadence by default, or Talia's formal literalist irony and tactical resolve in an Alternate-POV **Guest Detachment** Episode).
+2. **Three-Lane Agency, Inquiry Hubs & Alternate-POV Support**:
+   - Major **Portrait Dialogue** choice points offer distinct options across `sardonic`, `diplomatic`, and `pragmatic` lanes tuned to the Episode's `protagonistUnitId` (Mercer's dry CSAR cadence by default, or Talia's formal literalist irony and tactical resolve in an Alternate-POV **Guest Detachment** Episode).
+   - Conversations may also use looping `inquiry_hub` lore menus and consequence-free 3-lane story beats (without forcing artificial **World State Flags**).
 3. **Character Voice Fidelity**:
    - **Mercer (`vp_mercer`)**: Dry 1990s O'Neill-style deadpan wit + "No Man Left Behind" CSAR resolve.
    - **Sterling (`vp_sterling`)**: Fussy British/New England academic complaints + quiet courage under fire.
@@ -40,7 +42,10 @@
    - **Hammond / Fraiser (`vp_hammond`, `vp_fraiser`)**: Authoritative SGC command cadence / clinical warmth.
 4. **Specialist Interjections & Mandatory Brute-Force Fallbacks**:
    - Gate every **Specialist Interjection** on specialist consciousness + proximity (`requiresConsciousNearby`) using any unit declared in `spatialEntities.units` (supporting both **SG-2** and **Guest Detachment** specialists).
-   - Every bottleneck gated by a specialist MUST provide a reachable **Brute-Force Fallback** when that specialist is **Incapacitated** or absent, emitting its own distinct **World State Flag**.
-5. **Voice Hand-Off & Hygiene**:
+   - Every off-world bottleneck (`ep01`-`ep10`) gated by a specialist MUST provide a reachable **Brute-Force Fallback** when that specialist is **Incapacitated** or absent, emitting its own distinct **World State Flag** (non-combat **SGC Hub** Prologue `ep00`, culminating in `prologue_cold_open`, carries zero **World State Flags** and zero artificial `specialist_bottleneck` / **Brute-Force Fallbacks**).
+5. **RPG Dialogue Bubble & Punctuation Budget**:
+   - Keep **Portrait Dialogue** lines tight and scannable: `standard_banter` = `15-24 words` (`4.5-6.5s`), `high_octane` = `6-14 word` bursts (`2.5-4.5s`), `reflective` = `15-22 words` with at most 1 earned pause, and zero front-loaded comma clutter.
+   - **Zero Alien Noun Stacking Rule**: Cap spoken clauses at **at most 1 off-world loanword per clause** (never stack alien proper nouns back-to-back like `"Khnum's Goa'uld"` or `"Goa'uld Naquadah"`), and let military pragmatists (Mercer, Boone) substitute natural shorthand (`"his patrols"`, `"that glowing box"`, `"snakes"`, `"the gate"`) where appropriate.
+6. **Voice Hand-Off & Hygiene**:
    - Populate provisional `VoiceProfileSpec` entries from [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md) and hand off to Stage 2b (`VOICE-DIRECTOR`) for final casting, `audioEffect` tags, and delivery polish.
    - Match unit/zone/trigger IDs and `flag_*`/`unlock_*`/`alliance_*` names 1:1 with `docs/episodes/epXX-*.md`, insert zero em-dashes anywhere, and run `npm run check` (`npm run build && npm run audit:gates && npm test`) before reporting completion.
