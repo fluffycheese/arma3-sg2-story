@@ -183,7 +183,7 @@ export function loadArtRegistry(rootDir: string = process.cwd()): ArtRegistry {
 
   for (const absPath of collectYamlFiles(path.join(artDir, 'profiles'))) {
     const relFile = path.relative(rootDir, absPath).split(path.sep).join('/');
-    const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8')), relFile);
+    const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8'), relFile), relFile);
     const id = assertExpectedId(parsed, absPath, relFile);
     const profile = {
       ...(parsed as unknown as ArtVisualProfileSpec),
@@ -220,7 +220,7 @@ export function loadArtRegistry(rootDir: string = process.cwd()): ArtRegistry {
 
   for (const absPath of collectYamlFiles(path.join(artDir, 'backdrops'))) {
     const relFile = path.relative(rootDir, absPath).split(path.sep).join('/');
-    const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8')), relFile);
+    const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8'), relFile), relFile);
     const id = assertExpectedId(parsed, absPath, relFile);
     const backdrop = parsed as unknown as ArtBackdropSpec;
     if (backdropsById.has(id) || profileAssetsById.has(id)) {
@@ -245,7 +245,7 @@ export function loadArtRegistry(rootDir: string = process.cwd()): ArtRegistry {
 
   for (const absPath of collectYamlFiles(path.join(artDir, 'shotlists'))) {
     const relFile = path.relative(rootDir, absPath).split(path.sep).join('/');
-    const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8')), relFile);
+    const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8'), relFile), relFile);
     const id = assertExpectedId(parsed, absPath, relFile);
     const shotlist = parsed as unknown as ArtShotlistSpec;
     if (shotlistsById.has(id)) {

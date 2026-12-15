@@ -293,7 +293,7 @@ export function loadPhoneticsRegistry(
   if (!fs.existsSync(absPath)) {
     throw new Error(`Missing phonetic registry file "${relFile}"`);
   }
-  const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8')), relFile);
+  const parsed = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8'), relFile), relFile);
   return parsePhoneticsObject(parsed, relFile);
 }
 
@@ -406,7 +406,7 @@ export function loadVoiceRegistry(rootDir: string = DEFAULT_VOICE_REPO_ROOT): Vo
   const phonetics = fs.existsSync(phoneticsAbsPath)
     ? parsePhoneticsObject(
         assertObject(
-          parseYaml(fs.readFileSync(phoneticsAbsPath, 'utf8')),
+          parseYaml(fs.readFileSync(phoneticsAbsPath, 'utf8'), 'docs/voice/phonetics.yaml'),
           'docs/voice/phonetics.yaml',
         ),
         'docs/voice/phonetics.yaml',

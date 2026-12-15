@@ -1,7 +1,31 @@
 /**
  * Zero-Dependency YAML Subset Parser & Registry File Helpers (ADR-0012).
- * Shared by Art, Voice, and Music registry loaders.
+ * Shared by Art, Voice, Music, and Consequence registry loaders.
  * Compatible with Node.js v26 native TypeScript type-stripping.
+ *
+ * SUPPORTED SUBSET (a strict superset of what docs/**\/*.yaml uses today):
+ * - Block mappings (`key: value`) with plain or quoted scalar keys.
+ * - Block sequences (`- item`), sequences of mappings (`- key: value`), and
+ *   arbitrary nesting, using consistent space indentation.
+ * - Scalars: plain, double-quoted (escapes \" \\ \/ \b \f \n \r \t \uXXXX),
+ *   single-quoted ('' escape), strict decimal numbers (`-?int` or `-?int.frac`),
+ *   true/false, null/~, and empty values (parsed as null).
+ * - Literal and folded block scalars with clip or strip chomping: | |- > >-.
+ * - Single-line flow sequences and flow mappings of scalars: [] [a, "b"] {k: v}.
+ * - Full-line comments, inline comments (`#` after whitespace), and a single
+ *   optional leading `---` document marker.
+ *
+ * UNSUPPORTED (throws an Error naming the file, when known, and the line):
+ * anchors (&) and aliases (*), merge keys (<<), tags (! and !!), directives (%),
+ * multi-document streams (`---` after content, `...`), complex keys (?),
+ * compact nested sequences (`- - a`), keep chomping (+) and explicit indentation
+ * indicators on block scalars, folded block scalars with more-indented lines,
+ * multi-line flow collections, multi-line plain or quoted scalars, flow keys,
+ * tab indentation, duplicate keys, and inconsistent indentation.
+ *
+ * NOTE: only strict decimals become numbers. Other numeric-looking plain scalars
+ * (0x1F, 1e3, .5, 007, .inf, short hex hashes like 67145e2) stay strings, which
+ * differs from full YAML; quote them for portability with other parsers.
  */
 
 import fs from 'node:fs';
@@ -15,46 +39,72 @@ interface YamlLine {
   trimmed: string;
 }
 
+type BlockScalarHeader = { style: '|' | '>'; chomp: 'clip' | 'strip' };
+
 const STRICT_NUMBER_RE = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/;
 
-function stripInlineYamlComment(line: string): string {
+function fail(lineNum: number, message: string): never {
+  throw new Error(`YAML line ${lineNum}: ${message}`);
+}
+
+/**
+ * A quote character only opens a quoted scalar at the start of a scalar
+ * (line start, after `: `, `- `, `? `, or a flow indicator). Apostrophes
+ * inside plain scalars such as `Goa'uld` are literal text.
+ */
+function isQuoteStart(text: string, i: number): boolean {
+  let j = i - 1;
+  while (j >= 0 && text[j] === ' ') j -= 1;
+  if (j < 0) return true;
+  const prev = text[j];
+  if (prev === '[' || prev === '{' || prev === ',') return true;
+  if (j === i - 1) return false;
+  if (prev === ':') return true;
+  if (prev === '-' || prev === '?') return j === 0 || text[j - 1] === ' ';
+  return false;
+}
+
+/**
+ * Returns the first index where predicate(i) holds outside quoted scalars, or -1.
+ */
+function scanOutsideQuotes(text: string, predicate: (i: number) => boolean): number {
   let inSingle = false;
   let inDouble = false;
-  let escaped = false;
 
-  for (let i = 0; i < line.length; i += 1) {
-    const ch = line[i];
-    if (escaped) {
-      escaped = false;
-      continue;
-    }
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
     if (inDouble) {
-      if (ch === '\\') {
-        escaped = true;
-      } else if (ch === '"') {
-        inDouble = false;
-      }
+      if (ch === '\\') i += 1;
+      else if (ch === '"') inDouble = false;
       continue;
     }
     if (inSingle) {
       if (ch === "'") {
-        if (line[i + 1] === "'") {
-          i += 1;
-        } else {
-          inSingle = false;
-        }
+        if (text[i + 1] === "'") i += 1;
+        else inSingle = false;
       }
       continue;
     }
-    if (ch === '"') {
-      inDouble = true;
-    } else if (ch === "'") {
-      inSingle = true;
-    } else if (ch === '#' && (i === 0 || /\s/.test(line[i - 1]))) {
-      return line.slice(0, i).trimEnd();
+    if ((ch === '"' || ch === "'") && isQuoteStart(text, i)) {
+      if (ch === '"') inDouble = true;
+      else inSingle = true;
+      continue;
     }
+    if (predicate(i)) return i;
   }
-  return line;
+  return -1;
+}
+
+function stripInlineYamlComment(line: string): string {
+  const idx = scanOutsideQuotes(line, (i) => line[i] === '#' && (i === 0 || /\s/.test(line[i - 1])));
+  return idx === -1 ? line : line.slice(0, idx).trimEnd();
+}
+
+function findUnquotedColonIndex(text: string): number {
+  return scanOutsideQuotes(
+    text,
+    (i) => text[i] === ':' && (i + 1 >= text.length || /\s/.test(text[i + 1])),
+  );
 }
 
 function unescapeDoubleQuoted(rawInner: string, lineNum: number): string {
@@ -66,7 +116,7 @@ function unescapeDoubleQuoted(rawInner: string, lineNum: number): string {
       continue;
     }
     if (i + 1 >= rawInner.length) {
-      throw new Error(`YAML line ${lineNum}: trailing backslash inside double-quoted string`);
+      fail(lineNum, 'trailing backslash inside double-quoted string');
     }
     const next = rawInner[i + 1];
     i += 1;
@@ -85,115 +135,121 @@ function unescapeDoubleQuoted(rawInner: string, lineNum: number): string {
     } else if (next === 'u') {
       const hex = rawInner.slice(i + 1, i + 5);
       if (!/^[0-9a-fA-F]{4}$/.test(hex)) {
-        throw new Error(`YAML line ${lineNum}: invalid \\uXXXX escape`);
+        fail(lineNum, 'invalid \\uXXXX escape');
       }
       out += String.fromCharCode(Number.parseInt(hex, 16));
       i += 4;
     } else {
-      throw new Error(`YAML line ${lineNum}: unsupported escape \\${next}`);
+      fail(lineNum, `unsupported escape \\${next}`);
     }
   }
   return out;
 }
 
+function parseDoubleQuoted(text: string, lineNum: number): string {
+  for (let i = 1; i < text.length; i += 1) {
+    if (text[i] === '\\') {
+      i += 1;
+    } else if (text[i] === '"') {
+      if (i !== text.length - 1) {
+        fail(lineNum, `unexpected content after double-quoted string: ${text.slice(i + 1).trim()}`);
+      }
+      return unescapeDoubleQuoted(text.slice(1, i), lineNum);
+    }
+  }
+  return fail(lineNum, 'unterminated double-quoted string (multi-line quoted scalars are not supported)');
+}
+
+function parseSingleQuoted(text: string, lineNum: number): string {
+  for (let i = 1; i < text.length; i += 1) {
+    if (text[i] !== "'") continue;
+    if (text[i + 1] === "'") {
+      i += 1;
+      continue;
+    }
+    if (i !== text.length - 1) {
+      fail(lineNum, `unexpected content after single-quoted string: ${text.slice(i + 1).trim()}`);
+    }
+    return text.slice(1, i).replace(/''/g, "'");
+  }
+  return fail(lineNum, 'unterminated single-quoted string (multi-line quoted scalars are not supported)');
+}
+
 function splitTopLevelCsv(inner: string, lineNum: number): string[] {
   const items: string[] = [];
-  let current = '';
+  let depth = 0;
+  let start = 0;
   let inSingle = false;
   let inDouble = false;
-  let escaped = false;
-  let depth = 0;
 
   for (let i = 0; i < inner.length; i += 1) {
     const ch = inner[i];
-    if (escaped) {
-      current += ch;
-      escaped = false;
-      continue;
-    }
     if (inDouble) {
-      current += ch;
-      if (ch === '\\') escaped = true;
-      else if (ch === '"') inDouble = false;
-      continue;
-    }
-    if (inSingle) {
-      current += ch;
-      if (ch === "'") {
-        if (inner[i + 1] === "'") {
-          current += "'";
-          i += 1;
-        } else {
-          inSingle = false;
-        }
-      }
-      continue;
-    }
-    if (ch === '"') {
-      inDouble = true;
-      current += ch;
-    } else if (ch === "'") {
-      inSingle = true;
-      current += ch;
-    } else if (ch === '[' || ch === '{') {
-      depth += 1;
-      current += ch;
-    } else if (ch === ']' || ch === '}') {
-      depth -= 1;
-      if (depth < 0) {
-        throw new Error(`YAML line ${lineNum}: unbalanced closing bracket "${ch}"`);
-      }
-      current += ch;
-    } else if (ch === ',' && depth === 0) {
-      items.push(current.trim());
-      current = '';
-    } else {
-      current += ch;
-    }
-  }
-
-  if (inSingle || inDouble || depth !== 0) {
-    throw new Error(`YAML line ${lineNum}: unterminated inline collection or quote`);
-  }
-  if (current.trim().length > 0) {
-    items.push(current.trim());
-  }
-  return items;
-}
-
-function findUnquotedColonIndex(text: string): number {
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    if (escaped) {
-      escaped = false;
-      continue;
-    }
-    if (inDouble) {
-      if (ch === '\\') escaped = true;
+      if (ch === '\\') i += 1;
       else if (ch === '"') inDouble = false;
       continue;
     }
     if (inSingle) {
       if (ch === "'") {
-        if (text[i + 1] === "'") i += 1;
+        if (inner[i + 1] === "'") i += 1;
         else inSingle = false;
       }
       continue;
     }
-    if (ch === '"') inDouble = true;
-    else if (ch === "'") inSingle = true;
-    else if (ch === ':' && (i + 1 >= text.length || /\s/.test(text[i + 1]))) {
-      return i;
+    if ((ch === '"' || ch === "'") && isQuoteStart(inner, i)) {
+      if (ch === '"') inDouble = true;
+      else inSingle = true;
+    } else if (ch === '[' || ch === '{') {
+      depth += 1;
+    } else if (ch === ']' || ch === '}') {
+      depth -= 1;
+      if (depth < 0) {
+        fail(lineNum, `unbalanced closing bracket "${ch}"`);
+      }
+    } else if (ch === ',' && depth === 0) {
+      items.push(inner.slice(start, i).trim());
+      start = i + 1;
     }
   }
-  return -1;
+
+  if (inSingle || inDouble || depth !== 0) {
+    fail(lineNum, 'unterminated inline collection or quote');
+  }
+  const last = inner.slice(start).trim();
+  if (last.length > 0) {
+    items.push(last);
+  }
+  if (items.some((item) => item === '')) {
+    fail(lineNum, 'empty entry in flow collection');
+  }
+  return items;
 }
 
-function parseYamlInlineValue(raw: string, lineNum: number): unknown {
+function setUniqueKey(obj: Record<string, unknown>, key: string, value: unknown, lineNum: number): void {
+  if (Object.prototype.hasOwnProperty.call(obj, key)) {
+    fail(lineNum, `duplicate key "${key}" in the same mapping`);
+  }
+  Object.defineProperty(obj, key, { value, enumerable: true, writable: true, configurable: true });
+}
+
+function parseKey(rawKey: string, lineNum: number): string {
+  const trimmed = rawKey.trim();
+  if (trimmed === '') {
+    fail(lineNum, 'empty mapping key');
+  }
+  if (trimmed === '<<') {
+    fail(lineNum, 'merge keys (<<) are not supported');
+  }
+  if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+    fail(lineNum, 'flow collections as mapping keys are not supported');
+  }
+  if (trimmed.startsWith('? ') || trimmed === '?') {
+    fail(lineNum, 'complex mapping keys (?) are not supported');
+  }
+  return String(parseScalar(trimmed, lineNum, 'block'));
+}
+
+function parseScalar(raw: string, lineNum: number, context: 'block' | 'flow'): unknown {
   const trimmed = raw.trim();
   if (trimmed === '' || trimmed === 'null' || trimmed === 'Null' || trimmed === 'NULL' || trimmed === '~') {
     return null;
@@ -204,31 +260,62 @@ function parseYamlInlineValue(raw: string, lineNum: number): unknown {
   if (trimmed === 'false' || trimmed === 'False' || trimmed === 'FALSE') {
     return false;
   }
-  if (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) {
-    return unescapeDoubleQuoted(trimmed.slice(1, -1), lineNum);
+
+  const first = trimmed[0];
+  if (context === 'flow' && (first === '[' || first === '{')) {
+    fail(lineNum, `nested flow collections are not supported: ${trimmed}`);
   }
-  if (trimmed.startsWith("'") && trimmed.endsWith("'") && trimmed.length >= 2) {
-    return trimmed.slice(1, -1).replace(/''/g, "'");
-  }
-  if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+  if (first === '"') return parseDoubleQuoted(trimmed, lineNum);
+  if (first === "'") return parseSingleQuoted(trimmed, lineNum);
+  if (first === '[') {
+    if (!trimmed.endsWith(']')) {
+      fail(lineNum, 'unterminated flow sequence (multi-line flow collections are not supported)');
+    }
     const inner = trimmed.slice(1, -1).trim();
     if (!inner) return [];
-    return splitTopLevelCsv(inner, lineNum).map((part) => parseYamlInlineValue(part, lineNum));
+    return splitTopLevelCsv(inner, lineNum).map((part) => {
+      if (findUnquotedColonIndex(part) !== -1) {
+        fail(lineNum, `implicit mapping inside flow sequence is not supported: ${part}`);
+      }
+      return parseScalar(part, lineNum, 'flow');
+    });
   }
-  if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+  if (first === '{') {
+    if (!trimmed.endsWith('}')) {
+      fail(lineNum, 'unterminated flow mapping (multi-line flow collections are not supported)');
+    }
     const inner = trimmed.slice(1, -1).trim();
-    if (!inner) return {};
     const out: Record<string, unknown> = {};
+    if (!inner) return out;
     for (const pair of splitTopLevelCsv(inner, lineNum)) {
       const colonIdx = findUnquotedColonIndex(pair);
       if (colonIdx === -1) {
-        throw new Error(`YAML line ${lineNum}: invalid inline mapping entry "${pair}"`);
+        fail(lineNum, `invalid inline mapping entry "${pair}"`);
       }
-      const key = String(parseYamlInlineValue(pair.slice(0, colonIdx), lineNum));
-      const val = parseYamlInlineValue(pair.slice(colonIdx + 1), lineNum);
-      out[key] = val;
+      const key = parseKey(pair.slice(0, colonIdx), lineNum);
+      setUniqueKey(out, key, parseScalar(pair.slice(colonIdx + 1), lineNum, 'flow'), lineNum);
     }
     return out;
+  }
+  if (first === '&') fail(lineNum, `anchors (&) are not supported: ${trimmed}`);
+  if (first === '*') fail(lineNum, `aliases (*) are not supported: ${trimmed}`);
+  if (first === '!') fail(lineNum, `tags (! and !!) are not supported: ${trimmed}`);
+  if (first === '%') fail(lineNum, `directives (%) are not supported: ${trimmed}`);
+  if (first === '@' || first === '`') fail(lineNum, `reserved indicator "${first}" cannot start a plain scalar`);
+  if (first === '|' || first === '>') {
+    fail(lineNum, `unsupported block scalar header or misplaced indicator: ${trimmed}`);
+  }
+  if (trimmed === '-' || trimmed.startsWith('- ')) {
+    fail(lineNum, 'block sequence entries are not allowed inline here (compact nested sequences are not supported)');
+  }
+  if (trimmed === '?' || trimmed.startsWith('? ')) {
+    fail(lineNum, 'complex mapping keys (?) are not supported');
+  }
+  if (context === 'flow' && /[[\]{}]/.test(trimmed)) {
+    fail(lineNum, `nested flow collections are not supported: ${trimmed}`);
+  }
+  if (context === 'block' && findUnquotedColonIndex(trimmed) !== -1) {
+    fail(lineNum, `unquoted ": " inside a plain scalar value (quote it): ${trimmed}`);
   }
   if (STRICT_NUMBER_RE.test(trimmed)) {
     return Number(trimmed);
@@ -236,38 +323,37 @@ function parseYamlInlineValue(raw: string, lineNum: number): unknown {
   return trimmed;
 }
 
-function isBlockScalarHeader(
-  text: string,
-): { style: '|' | '>'; chomp: 'clip' | 'strip' | 'keep'; explicitIndent: number | null } | null {
-  const match = text.match(/^([|>])([+-]?[1-9]?|[1-9]?[+-]?)$/);
+function parseBlockScalarHeader(text: string, lineNum: number): BlockScalarHeader | null {
+  const match = text.match(/^([|>])([-+0-9]*)$/);
   if (!match) return null;
-  const style = match[1] as '|' | '>';
   const mod = match[2];
-  let chomp: 'clip' | 'strip' | 'keep' = 'clip';
-  let explicitIndent: number | null = null;
-  for (const ch of mod) {
-    if (ch === '-') chomp = 'strip';
-    else if (ch === '+') chomp = 'keep';
-    else if (ch >= '1' && ch <= '9') explicitIndent = Number(ch);
+  if (mod.includes('+')) {
+    fail(lineNum, `keep chomping (+) on block scalars is not supported: ${text}`);
   }
-  return { style, chomp, explicitIndent };
+  if (/[0-9]/.test(mod)) {
+    fail(lineNum, `explicit indentation indicators on block scalars are not supported: ${text}`);
+  }
+  if (mod !== '' && mod !== '-') {
+    fail(lineNum, `invalid block scalar header: ${text}`);
+  }
+  return { style: match[1] as '|' | '>', chomp: mod === '-' ? 'strip' : 'clip' };
 }
 
 function parseBlockScalar(
   lines: YamlLine[],
   startIdx: number,
   parentIndent: number,
-  header: { style: '|' | '>'; chomp: 'clip' | 'strip' | 'keep'; explicitIndent: number | null },
+  header: BlockScalarHeader,
+  headerLineNum: number,
 ): { value: string; nextIdx: number } {
-  let contentIndent =
-    header.explicitIndent !== null ? Math.max(0, parentIndent) + header.explicitIndent : null;
-  const rawCollected: string[] = [];
+  let contentIndent: number | null = null;
+  const collected: string[] = [];
   let idx = startIdx;
 
   while (idx < lines.length) {
     const line = lines[idx];
     if (line.unstripped.trim() === '') {
-      rawCollected.push('');
+      collected.push('');
       idx += 1;
       continue;
     }
@@ -280,68 +366,50 @@ function parseBlockScalar(
     if (line.indent < contentIndent) {
       break;
     }
-    rawCollected.push(line.unstripped.slice(contentIndent));
+    collected.push(line.unstripped.slice(contentIndent));
     idx += 1;
   }
 
-  let trailingEmptyCount = 0;
-  while (
-    trailingEmptyCount < rawCollected.length &&
-    rawCollected[rawCollected.length - 1 - trailingEmptyCount] === ''
-  ) {
-    trailingEmptyCount += 1;
+  while (collected.length > 0 && collected[collected.length - 1] === '') {
+    collected.pop();
   }
-
-  const bodyLines =
-    header.chomp === 'keep'
-      ? rawCollected
-      : rawCollected.slice(0, rawCollected.length - trailingEmptyCount);
-
-  if (bodyLines.length === 0) {
-    return {
-      value: header.chomp === 'keep' ? '\n'.repeat(trailingEmptyCount) : '',
-      nextIdx: idx,
-    };
+  if (collected.length === 0) {
+    return { value: '', nextIdx: idx };
   }
 
   let rendered: string;
   if (header.style === '|') {
-    rendered = bodyLines.join('\n');
+    rendered = collected.join('\n');
   } else {
-    const outParts: string[] = [];
-    for (let i = 0; i < bodyLines.length; i += 1) {
-      const curr = bodyLines[i];
+    if (collected.some((l) => l.startsWith(' ') || l.startsWith('\t'))) {
+      fail(headerLineNum, 'folded block scalars (>) with more-indented lines are not supported');
+    }
+    const parts: string[] = [];
+    for (let i = 0; i < collected.length; i += 1) {
+      const curr = collected[i];
       if (curr === '') {
-        outParts.push('\n');
-      } else if (i > 0 && bodyLines[i - 1] !== '') {
-        outParts.push(` ${curr}`);
+        parts.push('\n');
+      } else if (i > 0 && collected[i - 1] !== '') {
+        parts.push(` ${curr}`);
       } else {
-        outParts.push(curr);
+        parts.push(curr);
       }
     }
-    rendered = outParts.join('');
+    rendered = parts.join('');
   }
 
-  if (header.chomp === 'clip' && bodyLines.some((l) => l !== '')) {
-    rendered += '\n';
-  } else if (header.chomp === 'keep') {
+  if (header.chomp === 'clip') {
     rendered += '\n';
   }
-
   return { value: rendered, nextIdx: idx };
 }
 
 function nextMeaningfulLineIndex(lines: YamlLine[], idx: number): number {
   let cursor = idx;
-  while (cursor < lines.length) {
-    const trimmed = lines[cursor].trimmed;
-    if (trimmed === '' || trimmed === '---' || trimmed === '...') {
-      cursor += 1;
-      continue;
-    }
-    return cursor;
+  while (cursor < lines.length && lines[cursor].trimmed === '') {
+    cursor += 1;
   }
-  return lines.length;
+  return cursor;
 }
 
 function isSequenceLine(trimmed: string): boolean {
@@ -371,7 +439,7 @@ function parseYamlNode(
     return parseYamlMapping(lines, firstIdx, first.indent);
   }
   return {
-    value: parseYamlInlineValue(first.trimmed, first.lineNum),
+    value: parseScalar(first.trimmed, first.lineNum, 'block'),
     nextIdx: firstIdx + 1,
   };
 }
@@ -393,7 +461,7 @@ function parseYamlSequence(
       break;
     }
     if (line.indent > seqIndent) {
-      throw new Error(`YAML line ${line.lineNum}: unexpected indentation in sequence`);
+      fail(line.lineNum, 'inconsistent indentation in sequence');
     }
 
     const afterDash = line.trimmed.slice(1).trimStart();
@@ -410,9 +478,9 @@ function parseYamlSequence(
       continue;
     }
 
-    const blockHeader = isBlockScalarHeader(afterDash);
+    const blockHeader = parseBlockScalarHeader(afterDash, line.lineNum);
     if (blockHeader) {
-      const block = parseBlockScalar(lines, idx + 1, seqIndent, blockHeader);
+      const block = parseBlockScalar(lines, idx + 1, seqIndent, blockHeader, line.lineNum);
       items.push(block.value);
       idx = block.nextIdx;
       continue;
@@ -439,7 +507,7 @@ function parseYamlSequence(
       continue;
     }
 
-    items.push(parseYamlInlineValue(afterDash, line.lineNum));
+    items.push(parseScalar(afterDash, line.lineNum, 'block'));
     idx += 1;
   }
 
@@ -463,16 +531,18 @@ function parseYamlMapping(
       break;
     }
     if (line.indent > mapIndent) {
-      throw new Error(`YAML line ${line.lineNum}: unexpected indentation in mapping`);
+      fail(line.lineNum, 'inconsistent indentation in mapping');
     }
 
     const colonIdx = findUnquotedColonIndex(line.trimmed);
     if (colonIdx === -1) {
-      throw new Error(`YAML line ${line.lineNum}: expected key: value mapping entry`);
+      fail(
+        line.lineNum,
+        'expected "key: value" mapping entry (multi-line plain scalars are not supported)',
+      );
     }
 
-    const rawKey = line.trimmed.slice(0, colonIdx).trim();
-    const key = String(parseYamlInlineValue(rawKey, line.lineNum));
+    const key = parseKey(line.trimmed.slice(0, colonIdx), line.lineNum);
     const rest = line.trimmed.slice(colonIdx + 1).trim();
 
     if (rest === '') {
@@ -482,63 +552,91 @@ function parseYamlMapping(
         lines[nextIdx].indent < mapIndent ||
         (lines[nextIdx].indent === mapIndent && !isSequenceLine(lines[nextIdx].trimmed))
       ) {
-        obj[key] = null;
+        setUniqueKey(obj, key, null, line.lineNum);
         idx += 1;
       } else {
         const nested = parseYamlNode(lines, nextIdx, lines[nextIdx].indent);
-        obj[key] = nested.value;
+        setUniqueKey(obj, key, nested.value, line.lineNum);
         idx = nested.nextIdx;
       }
       continue;
     }
 
-    const blockHeader = isBlockScalarHeader(rest);
+    const blockHeader = parseBlockScalarHeader(rest, line.lineNum);
     if (blockHeader) {
-      const block = parseBlockScalar(lines, idx + 1, mapIndent, blockHeader);
-      obj[key] = block.value;
+      const block = parseBlockScalar(lines, idx + 1, mapIndent, blockHeader, line.lineNum);
+      setUniqueKey(obj, key, block.value, line.lineNum);
       idx = block.nextIdx;
       continue;
     }
 
-    obj[key] = parseYamlInlineValue(rest, line.lineNum);
+    setUniqueKey(obj, key, parseScalar(rest, line.lineNum, 'block'), line.lineNum);
     idx += 1;
   }
 
   return { value: obj, nextIdx: idx };
 }
 
-/**
- * Parses a strict zero-dependency YAML subset (mappings, sequences, quoted strings, block scalars).
- */
-export function parseYaml(source: string): unknown {
-  const normalized = source.replace(/\r\n/g, '\n');
-  const rawLines = normalized.split('\n');
-  const lines: YamlLine[] = rawLines.map((raw, idx) => {
-    const leadingMatch = raw.match(/^([ \t]*)/);
-    const leading = leadingMatch ? leadingMatch[1] : '';
-    if (leading.includes('\t')) {
-      throw new Error(`YAML line ${idx + 1}: tabs are not allowed for indentation`);
-    }
-    const stripped = stripInlineYamlComment(raw);
-    return {
-      lineNum: idx + 1,
-      raw: stripped,
-      unstripped: raw,
-      indent: leading.length,
-      trimmed: stripped.trim(),
-    };
-  });
+function tokenizeLines(source: string): YamlLine[] {
+  const rawLines = source.replace(/\r\n/g, '\n').split('\n');
+  let seenContent = false;
 
-  const firstIdx = nextMeaningfulLineIndex(lines, 0);
-  if (firstIdx >= lines.length) {
-    return {};
+  return rawLines.map((raw, idx) => {
+    const lineNum = idx + 1;
+    const leading = raw.match(/^[ \t]*/)?.[0] ?? '';
+    if (leading.includes('\t')) {
+      fail(lineNum, 'tabs are not allowed for indentation');
+    }
+    if (/^ *(?:- +)*-\t/.test(raw)) {
+      fail(lineNum, 'tabs are not allowed after a sequence dash');
+    }
+    if (/^\.\.\.(?:\s|$)/.test(raw)) {
+      fail(lineNum, 'document end markers (...) are not supported');
+    }
+    if (raw.startsWith('%')) {
+      fail(lineNum, 'directives (%) are not supported');
+    }
+
+    let stripped = stripInlineYamlComment(raw);
+    if (/^---(?:\s|$)/.test(raw)) {
+      if (seenContent) {
+        fail(lineNum, 'multi-document streams (--- after content) are not supported');
+      }
+      if (stripped.slice(3).trim() !== '') {
+        fail(lineNum, 'content on the --- document marker line is not supported');
+      }
+      stripped = '';
+    }
+    const trimmed = stripped.trim();
+    if (trimmed !== '') seenContent = true;
+
+    return { lineNum, raw: stripped, unstripped: raw, indent: leading.length, trimmed };
+  });
+}
+
+/**
+ * Parses the strict zero-dependency YAML subset documented at the top of this file.
+ * Unsupported constructs throw an Error prefixed with fileName (when given) and the line number.
+ */
+export function parseYaml(source: string, fileName?: string): unknown {
+  try {
+    const lines = tokenizeLines(source);
+    const firstIdx = nextMeaningfulLineIndex(lines, 0);
+    if (firstIdx >= lines.length) {
+      return {};
+    }
+    const parsed = parseYamlNode(lines, firstIdx, lines[firstIdx].indent);
+    const trailing = nextMeaningfulLineIndex(lines, parsed.nextIdx);
+    if (trailing < lines.length) {
+      fail(lines[trailing].lineNum, 'inconsistent indentation or unexpected trailing content');
+    }
+    return parsed.value;
+  } catch (err) {
+    if (fileName && err instanceof Error) {
+      throw new Error(`${fileName}: ${err.message}`, { cause: err });
+    }
+    throw err;
   }
-  const parsed = parseYamlNode(lines, firstIdx, lines[firstIdx].indent);
-  const trailing = nextMeaningfulLineIndex(lines, parsed.nextIdx);
-  if (trailing < lines.length) {
-    throw new Error(`YAML line ${lines[trailing].lineNum}: unexpected trailing content`);
-  }
-  return parsed.value;
 }
 
 /**
@@ -597,7 +695,7 @@ export function readStemmedYamlObject(
   absPath: string,
 ): { id: string; relFile: string; obj: Record<string, unknown> } {
   const relFile = path.relative(rootDir, absPath).split(path.sep).join('/');
-  const obj = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8')), relFile);
+  const obj = assertObject(parseYaml(fs.readFileSync(absPath, 'utf8'), relFile), relFile);
   const id = assertExpectedId(obj, absPath, relFile);
   return { id, relFile, obj };
 }
