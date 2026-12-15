@@ -505,6 +505,43 @@ if (fs.existsSync(docsMusicDir) && fs.statSync(docsMusicDir).isDirectory()) {
   }
 }
 
+const docsVideoDir = path.join(ROOT_DIR, 'docs/video');
+if (fs.existsSync(docsVideoDir) && fs.statSync(docsVideoDir).isDirectory()) {
+  const videoJsonFiles = walkFiles(docsVideoDir)
+    .filter((filePath) => filePath.endsWith('.json'))
+    .sort();
+  for (const jsonPath of videoJsonFiles) {
+    const relJsonPath = rel(jsonPath);
+    const rawJson = fs.readFileSync(jsonPath, 'utf8');
+    rawJson.split('\n').forEach((lineText, idx) => {
+      for (const pattern of FORBIDDEN_ART_LIKENESS_PATTERNS) {
+        const match = lineText.match(pattern);
+        if (match) {
+          addViolation(
+            'Gate 2',
+            'Video Plan Zero-Likeness',
+            relJsonPath,
+            `Forbidden likeness or impersonation phrase "${match[0]}" found in ${relJsonPath}`,
+            idx + 1,
+          );
+        }
+      }
+      for (const pattern of FORBIDDEN_MUSIC_HYGIENE_PATTERNS) {
+        const match = lineText.match(pattern);
+        if (match) {
+          addViolation(
+            'Gate 2',
+            'Video Plan Zero-Composer & Zero-Mimicry',
+            relJsonPath,
+            `Forbidden composer, franchise title, or mimicry phrase "${match[0]}" found in ${relJsonPath}`,
+            idx + 1,
+          );
+        }
+      }
+    });
+  }
+}
+
 // ============================================================================
 // Gate 3: Dialogue Graph, Manifest Parity, Lanes, Specialists & Fallbacks
 // ============================================================================
@@ -635,6 +672,23 @@ if (ep00Manifest) {
         'Music Bible Asset Parity',
         'docs/MUSIC-BIBLE.md',
         `Music track "${trackId}" from ${ep00DistRel} is not documented in docs/MUSIC-BIBLE.md`,
+      );
+    }
+  }
+
+  const referencedVideoClips = new Set();
+  for (const [assetKey, entry] of Object.entries(ep00Manifest.assetLock ?? {})) {
+    if (entry?.kind === 'video_clip') {
+      referencedVideoClips.add(assetKey);
+    }
+  }
+  for (const videoId of [...referencedVideoClips].sort()) {
+    if (!artBibleContent.includes(`\`${videoId}\``)) {
+      addViolation(
+        'Gate 2',
+        'Art Bible Video Clip Parity',
+        'docs/ART-BIBLE.md',
+        `Video clip "${videoId}" from ${ep00DistRel} is not documented in docs/ART-BIBLE.md`,
       );
     }
   }
