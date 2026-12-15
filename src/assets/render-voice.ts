@@ -586,6 +586,7 @@ export interface RenderVoiceAssetOptions {
   voiceTag?: string;
   tempo?: number;
   maxPauseSec?: number;
+  profilePacing?: boolean;
   live?: boolean;
   rootDir?: string;
   vaultDir?: string;
@@ -843,6 +844,7 @@ export interface RenderEpisodeManifestVoicesOptions {
   voiceTag?: string;
   tempo?: number;
   maxPauseSec?: number;
+  profilePacing?: boolean;
   live?: boolean;
   rootDir?: string;
   vaultDir?: string;
@@ -930,6 +932,7 @@ export interface ParsedVoiceRenderCliArgs {
   voiceTag?: string;
   tempo?: number;
   maxPauseSec?: number;
+  profilePacing?: boolean;
   saveVoiceId?: string;
   deleteVoiceId?: string;
   addSharedVoiceId?: string;
@@ -1670,6 +1673,92 @@ function buildVoiceAudioPostProcessFilters(options: {
   return { tempo, maxPauseSec, filtersApplied };
 }
 
+export interface ProfilePacingModePreset {
+  voiceTag?: string;
+  stability?: number;
+  maxPauseSec?: number;
+  tempo?: number;
+}
+
+export const DEFAULT_PROFILE_PACING_OVERRIDES: Record<
+  string,
+  Partial<Record<PacingMode, ProfilePacingModePreset>>
+> = {
+  vp_hammond: {
+    standard_banter: {
+      voiceTag: '[brisk, matter-of-fact]',
+      maxPauseSec: 0.22,
+      tempo: 1.22,
+    },
+    reflective: {
+      maxPauseSec: 0.3,
+      tempo: 1.12,
+    },
+  },
+  vp_kasuf: {
+    standard_banter: {
+      voiceTag: '[brisk, urgent]',
+      stability: 0,
+      maxPauseSec: 0.2,
+      tempo: 1.3,
+    },
+    reflective: {
+      maxPauseSec: 0.26,
+      tempo: 1.2,
+    },
+    high_octane: {
+      maxPauseSec: 0.18,
+      tempo: 1.22,
+    },
+  },
+};
+
+export function resolveEffectiveVoicePacing(options: {
+  profilePacing?: boolean;
+  voiceProfileId?: string;
+  pacingMode?: PacingMode;
+  voiceTag?: string;
+  stability?: number;
+  maxPauseSec?: number;
+  tempo?: number;
+}): ProfilePacingModePreset {
+  if (options.profilePacing !== true || !options.voiceProfileId) {
+    return {
+      voiceTag: options.voiceTag,
+      stability: options.stability,
+      maxPauseSec: options.maxPauseSec,
+      tempo: options.tempo,
+    };
+  }
+  const trimmedProfileId = options.voiceProfileId.trim();
+  const profilePresets = Object.prototype.hasOwnProperty.call(
+    DEFAULT_PROFILE_PACING_OVERRIDES,
+    trimmedProfileId,
+  )
+    ? DEFAULT_PROFILE_PACING_OVERRIDES[trimmedProfileId]
+    : undefined;
+  const mode: PacingMode = options.pacingMode ?? 'standard_banter';
+  const modePreset =
+    profilePresets && Object.prototype.hasOwnProperty.call(profilePresets, mode)
+      ? profilePresets[mode]
+      : undefined;
+  if (!modePreset) {
+    return {
+      voiceTag: options.voiceTag,
+      stability: options.stability,
+      maxPauseSec: options.maxPauseSec,
+      tempo: options.tempo,
+    };
+  }
+  return {
+    voiceTag: options.voiceTag !== undefined ? options.voiceTag : modePreset.voiceTag,
+    stability: options.stability !== undefined ? options.stability : modePreset.stability,
+    maxPauseSec:
+      options.maxPauseSec !== undefined ? options.maxPauseSec : modePreset.maxPauseSec,
+    tempo: options.tempo !== undefined ? options.tempo : modePreset.tempo,
+  };
+}
+
 /**
  * Injects spoken-only eleven_v3 pacing tag (or optional standard_banter voiceTag) into already
  * phoneticized spokenText without mutating source subtitle text or doubling bracketed tags.
@@ -1720,7 +1809,9 @@ function normalizeElevenLabsAudioBuffer(
 ): { buffer: Buffer; detectedFormat: 'wav' | 'mp3' } {
   let detected = detectAudioFormat(rawBuf);
   let buffer = rawBuf;
-  if (/^pcm_/i.test(outputFormat) && detected === 'unknown') {
+  const startsWithId3 =
+    rawBuf.byteLength >= 3 && rawBuf[0] === 0x49 && rawBuf[1] === 0x44 && rawBuf[2] === 0x33;
+  if (/^pcm_/i.test(outputFormat) && detected !== 'wav' && !startsWithId3) {
     const sampleRate = parsePcmSampleRate(outputFormat);
     buffer = wrapPcm16LeToWav(rawBuf, sampleRate, 1);
     detected = 'wav';
@@ -3870,9 +3961,19 @@ export async function renderVoiceAsset(
     throw new Error('voiceTag is supported only for --provider elevenlabs');
   }
 
-  const { tempo, maxPauseSec, filtersApplied } = buildVoiceAudioPostProcessFilters({
-    tempo: options.tempo,
+  const effectivePacing = resolveEffectiveVoicePacing({
+    profilePacing: options.profilePacing,
+    voiceProfileId: options.voiceProfileId,
+    pacingMode,
+    voiceTag: options.voiceTag,
+    stability: options.stability,
     maxPauseSec: options.maxPauseSec,
+    tempo: options.tempo,
+  });
+
+  const { tempo, maxPauseSec, filtersApplied } = buildVoiceAudioPostProcessFilters({
+    tempo: effectivePacing.tempo,
+    maxPauseSec: effectivePacing.maxPauseSec,
   });
   const postProcessEnv = options.env
     ? { ...process.env, ...resolveMergedEnv(rootDir, options.env) }
@@ -4038,9 +4139,9 @@ export async function renderVoiceAsset(
       actorPrompt: options.actorPrompt,
       toneInstruction: options.toneInstruction,
       pronunciationDictionaryLocators: resolvedLocators,
-      stability: options.stability,
+      stability: effectivePacing.stability,
       speed: options.speed,
-      voiceTag: options.voiceTag,
+      voiceTag: effectivePacing.voiceTag,
     });
 
     if (!live) {
@@ -4571,7 +4672,7 @@ export async function renderEpisodeManifestVoices(
       '--episode manifest batch mode supports --provider elevenlabs, openai, or openrouter only',
     );
   }
-  const { tempo, maxPauseSec, filtersApplied } = buildVoiceAudioPostProcessFilters({
+  buildVoiceAudioPostProcessFilters({
     tempo: options.tempo,
     maxPauseSec: options.maxPauseSec,
   });
@@ -4674,6 +4775,23 @@ export async function renderEpisodeManifestVoices(
     }
 
     const pacingMode: PacingMode = line.pacingMode ?? 'standard_banter';
+    const effectivePacing = resolveEffectiveVoicePacing({
+      profilePacing: options.profilePacing,
+      voiceProfileId: vp.id,
+      pacingMode,
+      voiceTag: options.voiceTag,
+      stability: options.stability,
+      maxPauseSec: options.maxPauseSec,
+      tempo: options.tempo,
+    });
+    const {
+      tempo: lineTempo,
+      maxPauseSec: lineMaxPauseSec,
+      filtersApplied: lineFiltersApplied,
+    } = buildVoiceAudioPostProcessFilters({
+      tempo: effectivePacing.tempo,
+      maxPauseSec: effectivePacing.maxPauseSec,
+    });
     // Dry Studio Master Rule: never forward audioEffect to TTS DSP; preserve only as metadata.
     const audioEffect: AudioEffect = line.audioEffect ?? 'none';
     const relOut = path.posix.join(outDir, `${line.id}.wav`);
@@ -4700,17 +4818,17 @@ export async function renderEpisodeManifestVoices(
       ...(provider === 'elevenlabs' && options.noDictionary === true
         ? { noDictionary: true }
         : {}),
-      ...(provider === 'elevenlabs' && options.stability !== undefined
-        ? { stability: options.stability }
+      ...(provider === 'elevenlabs' && effectivePacing.stability !== undefined
+        ? { stability: effectivePacing.stability }
         : {}),
       ...(provider === 'elevenlabs' && options.speed !== undefined
         ? { speed: options.speed }
         : {}),
-      ...(provider === 'elevenlabs' && options.voiceTag !== undefined
-        ? { voiceTag: options.voiceTag }
+      ...(provider === 'elevenlabs' && effectivePacing.voiceTag !== undefined
+        ? { voiceTag: effectivePacing.voiceTag }
         : {}),
-      ...(tempo !== undefined ? { tempo } : {}),
-      ...(maxPauseSec !== undefined ? { maxPauseSec } : {}),
+      ...(lineTempo !== undefined ? { tempo: lineTempo } : {}),
+      ...(lineMaxPauseSec !== undefined ? { maxPauseSec: lineMaxPauseSec } : {}),
       rootDir,
       vaultDir,
       env: options.env,
@@ -4737,7 +4855,7 @@ export async function renderEpisodeManifestVoices(
             relOut,
             provider,
             options.outputFormat,
-            filtersApplied.length > 0,
+            lineFiltersApplied.length > 0,
           )
         : undefined;
 
@@ -4874,6 +4992,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
   let voiceTag: string | undefined;
   let tempo: number | undefined;
   let maxPauseSec: number | undefined;
+  let profilePacing = false;
   let saveVoiceId: string | undefined;
   let deleteVoiceId: string | undefined;
   let addSharedVoiceId: string | undefined;
@@ -4992,6 +5111,8 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         parseFiniteCliNumber(requireArgValue(argv, i, arg), arg),
       );
       i += 1;
+    } else if (arg === '--profile-pacing') {
+      profilePacing = true;
     } else if (arg === '--save-voice') {
       saveVoiceId = requireArgValue(argv, i, arg);
       i += 1;
@@ -5104,6 +5225,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         voiceTag !== undefined ||
         tempo !== undefined ||
         maxPauseSec !== undefined ||
+        profilePacing ||
         publicOwnerId !== undefined ||
         group !== undefined ||
         voiceProfileTokens.length > 0 ||
@@ -5162,6 +5284,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         voiceTag !== undefined ||
         tempo !== undefined ||
         maxPauseSec !== undefined ||
+        profilePacing ||
         publicOwnerId !== undefined ||
         group !== undefined ||
         voiceProfileTokens.length > 0 ||
@@ -5229,6 +5352,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         voiceTag !== undefined ||
         tempo !== undefined ||
         maxPauseSec !== undefined ||
+        profilePacing ||
         publicOwnerId !== undefined ||
         group !== undefined ||
         voiceProfileTokens.length > 0 ||
@@ -5298,6 +5422,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         voiceTag !== undefined ||
         tempo !== undefined ||
         maxPauseSec !== undefined ||
+        profilePacing ||
         group !== undefined ||
         voiceProfileTokens.length > 0 ||
         lineTokens.length > 0 ||
@@ -5371,11 +5496,12 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
         voiceTag !== undefined ||
         tempo !== undefined ||
         maxPauseSec !== undefined ||
+        profilePacing ||
         publicOwnerId !== undefined ||
         voiceName !== undefined
       ) {
         throw new Error(
-          'Single-line flags (--voice, --text, --out, --actor-prompt, --voice-description, --voice-description-file, --tone, --register, --culture, --output-format, --quality, --guidance-scale, --pacing, --dict-id, --dict-version, --no-dictionary, --stability, --speed, --voice-tag, --tempo, --max-pause-sec, --public-owner-id, --voice-name) cannot be combined with --plan',
+          'Single-line flags (--voice, --text, --out, --actor-prompt, --voice-description, --voice-description-file, --tone, --register, --culture, --output-format, --quality, --guidance-scale, --pacing, --dict-id, --dict-version, --no-dictionary, --stability, --speed, --voice-tag, --tempo, --max-pause-sec, --profile-pacing, --public-owner-id, --voice-name) cannot be combined with --plan',
         );
       }
     }
@@ -5474,6 +5600,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
       ...(voiceTag !== undefined ? { voiceTag } : {}),
       ...(tempo !== undefined ? { tempo } : {}),
       ...(maxPauseSec !== undefined ? { maxPauseSec } : {}),
+      ...(profilePacing ? { profilePacing: true } : {}),
       outName: '',
       live,
       help,
@@ -5585,6 +5712,7 @@ export function parseVoiceRenderCliArgs(argv: string[]): ParsedVoiceRenderCliArg
     ...(voiceTag !== undefined ? { voiceTag } : {}),
     ...(tempo !== undefined ? { tempo } : {}),
     ...(maxPauseSec !== undefined ? { maxPauseSec } : {}),
+    ...(profilePacing ? { profilePacing: true } : {}),
     outName,
     live,
     help,
@@ -5628,6 +5756,7 @@ function printVoiceRenderHelp(): void {
       `  --speed <0.7..1.2>              ElevenLabs voice_settings.speed for non-eleven_v3 models (elevenlabs only; rejected on eleven_v3)`,
       `  --tempo <0.8..1.5>              FFmpeg atempo audio multiplier in --live mode (writes 24kHz mono PCM WAV)`,
       `  --max-pause-sec <0.15..1.5>     FFmpeg silenceremove max internal pause cap in seconds in --live mode (writes 24kHz mono PCM WAV)`,
+      '  --profile-pacing                Opt in to per-profile studio pacing presets (vp_hammond, vp_kasuf)',
       '  --out <filename>                Relative output path inside .sg2-vault/drafts/ (supports subdirs; container extension auto-matched on ElevenLabs live)',
       '',
       'Save Voice options (--save-voice):',
@@ -5674,6 +5803,7 @@ function printVoiceRenderHelp(): void {
       '  --voice-tag <tag>               Optional eleven_v3 square-bracket tag for standard_banter (elevenlabs only)',
       '  --tempo <0.8..1.5>              FFmpeg atempo audio multiplier in --live mode (writes 24kHz mono PCM WAV)',
       '  --max-pause-sec <0.15..1.5>     FFmpeg silenceremove max internal pause cap in seconds in --live mode (writes 24kHz mono PCM WAV)',
+      '  --profile-pacing                Opt in to per-profile studio pacing presets (vp_hammond, vp_kasuf)',
       '',
       'Execution mode:',
       '  --dry-run                       Preview request(s) without API call or file write (default)',
@@ -5803,6 +5933,7 @@ if (isMainEntry) {
         voiceTag: parsed.voiceTag,
         tempo: parsed.tempo,
         maxPauseSec: parsed.maxPauseSec,
+        profilePacing: parsed.profilePacing,
         live: parsed.live,
       });
 
@@ -5844,6 +5975,7 @@ if (isMainEntry) {
       voiceTag: parsed.voiceTag,
       tempo: parsed.tempo,
       maxPauseSec: parsed.maxPauseSec,
+      profilePacing: parsed.profilePacing,
       live: parsed.live,
     });
 

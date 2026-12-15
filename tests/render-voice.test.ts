@@ -22,6 +22,7 @@ import {
   DEFAULT_EPISODE_VOICE_REPORT_FILENAME,
   DEFAULT_OPENAI_TTS_MODEL,
   DEFAULT_OPENROUTER_VOICE_MODEL,
+  DEFAULT_PROFILE_PACING_OVERRIDES,
   deleteElevenLabsVoice,
   DRY_CLOSE_MIC_RULE,
   ELEVENLABS_ADD_DICTIONARY_URL,
@@ -44,6 +45,7 @@ import {
   renderVoiceAuditionPlan,
   resolveElevenLabsVoiceConfig,
   resolveElevenLabsVoiceDesignConfig,
+  resolveEffectiveVoicePacing,
   resolveOpenAiVoiceConfig,
   resolveOpenRouterVoiceConfig,
   resolvePhoneticRegister,
@@ -54,7 +56,10 @@ import {
   validateAuditionPlan,
   wrapPcm16LeToWav,
 } from '../src/assets/render-voice.ts';
-import { OPENROUTER_CHAT_COMPLETIONS_URL } from '../src/assets/render-music.ts';
+import {
+  detectAudioFormat,
+  OPENROUTER_CHAT_COMPLETIONS_URL,
+} from '../src/assets/render-music.ts';
 import { discoverFfmpegBinary } from '../src/assets/render-video.ts';
 import { computeSha256 } from '../src/assets/vault.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00-prologue.ts';
@@ -4461,6 +4466,421 @@ describe('postProcessVoiceAudioBuffer and --tempo / --max-pause-sec pacing contr
         assert.equal(realProcessed.detectedFormat, 'wav');
         assert.ok(realProcessed.buffer.byteLength < gappedWav.byteLength);
       }
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing presets', () => {
+  it('wraps pcm_24000 raw PCM starting with 0xff 0xff (-1 sample) into a valid RIFF wav instead of misclassifying as mp3', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-pcm-neg1-'));
+    try {
+      const rawPcm = buildRawPcm16LeBuffer(24000, 1.0, 4096, 1);
+      // Force initial samples to -1 (0xff, 0xff) followed by 0x00, 0x00, which mimics an MPEG frame sync header
+      rawPcm[0] = 0xff;
+      rawPcm[1] = 0xff;
+      rawPcm[2] = 0x00;
+      rawPcm[3] = 0x00;
+      assert.equal(detectAudioFormat(rawPcm), 'mp3');
+
+      const expectedWav = wrapPcm16LeToWav(rawPcm, 24000, 1);
+      const res = await renderVoiceAsset({
+        provider: 'elevenlabs',
+        voice: 'ElVoiceKasuf01',
+        text: 'You must return before sunset.',
+        outName: 'tts/kasuf_neg1.mp3',
+        outputFormat: 'pcm_24000',
+        rootDir: tmpDir,
+        env: { ELEVENLABS_API_KEY: 'el-neg1-secret-111' },
+        live: true,
+        fetchImpl: (async () =>
+          new Response(new Uint8Array(rawPcm), { status: 200 })) as typeof fetch,
+      });
+
+      if (res.mode !== 'live') throw new Error('Expected live mode');
+      assert.equal(res.detectedFormat, 'wav');
+      assert.equal(res.outputFormat, 'pcm_24000');
+      assert.equal(
+        res.outputPath,
+        path.join(tmpDir, '.sg2-vault', 'drafts', 'tts', 'kasuf_neg1.wav'),
+      );
+      const written = fs.readFileSync(res.outputPath);
+      assert.equal(detectAudioFormat(written), 'wav');
+      assert.deepEqual(written, expectedWav);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('resolves DEFAULT_PROFILE_PACING_OVERRIDES only when profilePacing is true and preserves explicit overrides', () => {
+    assert.deepEqual(DEFAULT_PROFILE_PACING_OVERRIDES.vp_hammond, {
+      standard_banter: {
+        voiceTag: '[brisk, matter-of-fact]',
+        maxPauseSec: 0.22,
+        tempo: 1.22,
+      },
+      reflective: {
+        maxPauseSec: 0.3,
+        tempo: 1.12,
+      },
+    });
+    assert.deepEqual(DEFAULT_PROFILE_PACING_OVERRIDES.vp_kasuf, {
+      standard_banter: {
+        voiceTag: '[brisk, urgent]',
+        stability: 0,
+        maxPauseSec: 0.2,
+        tempo: 1.3,
+      },
+      reflective: {
+        maxPauseSec: 0.26,
+        tempo: 1.2,
+      },
+      high_octane: {
+        maxPauseSec: 0.18,
+        tempo: 1.22,
+      },
+    });
+
+    // Disabled by default (profilePacing omitted or false)
+    assert.deepEqual(
+      resolveEffectiveVoicePacing({
+        voiceProfileId: 'vp_kasuf',
+        pacingMode: 'standard_banter',
+      }),
+      {
+        voiceTag: undefined,
+        stability: undefined,
+        maxPauseSec: undefined,
+        tempo: undefined,
+      },
+    );
+    assert.deepEqual(
+      resolveEffectiveVoicePacing({
+        profilePacing: false,
+        voiceProfileId: 'vp_hammond',
+        pacingMode: 'standard_banter',
+        tempo: 1.05,
+      }),
+      {
+        voiceTag: undefined,
+        stability: undefined,
+        maxPauseSec: undefined,
+        tempo: 1.05,
+      },
+    );
+
+    // Enabled for vp_kasuf standard_banter
+    assert.deepEqual(
+      resolveEffectiveVoicePacing({
+        profilePacing: true,
+        voiceProfileId: 'vp_kasuf',
+        pacingMode: 'standard_banter',
+      }),
+      {
+        voiceTag: '[brisk, urgent]',
+        stability: 0,
+        maxPauseSec: 0.2,
+        tempo: 1.3,
+      },
+    );
+
+    // Explicit fields win over presets (including explicit stability=0.5 or 1)
+    assert.deepEqual(
+      resolveEffectiveVoicePacing({
+        profilePacing: true,
+        voiceProfileId: 'vp_kasuf',
+        pacingMode: 'standard_banter',
+        voiceTag: '[calmly]',
+        stability: 0.5,
+        maxPauseSec: 0.35,
+        tempo: 1.1,
+      }),
+      {
+        voiceTag: '[calmly]',
+        stability: 0.5,
+        maxPauseSec: 0.35,
+        tempo: 1.1,
+      },
+    );
+
+    // Non-overridden profiles stay untouched
+    assert.deepEqual(
+      resolveEffectiveVoicePacing({
+        profilePacing: true,
+        voiceProfileId: 'vp_mercer',
+        pacingMode: 'standard_banter',
+      }),
+      {
+        voiceTag: undefined,
+        stability: undefined,
+        maxPauseSec: undefined,
+        tempo: undefined,
+      },
+    );
+  });
+
+  it('parses --profile-pacing in single and episode modes and rejects it in incompatible modes', () => {
+    const singleParsed = parseVoiceRenderCliArgs([
+      '--provider',
+      'elevenlabs',
+      '--voice',
+      'ElVoiceKasuf01',
+      '--voice-profile',
+      'vp_kasuf',
+      '--text',
+      'You must leave before dark.',
+      '--profile-pacing',
+      '--out',
+      'kasuf.wav',
+    ]);
+    assert.equal(singleParsed.mode, 'single');
+    assert.equal(singleParsed.profilePacing, true);
+
+    const epParsed = parseVoiceRenderCliArgs([
+      '--episode',
+      'ep00',
+      '--profile-pacing',
+      '--tempo',
+      '1.18',
+    ]);
+    assert.equal(epParsed.mode, 'episode');
+    assert.equal(epParsed.profilePacing, true);
+    assert.equal(epParsed.tempo, 1.18);
+
+    for (const badArgs of [
+      ['--plan', 'docs/voice-audition-plan.json', '--profile-pacing'],
+      ['--sync-dictionaries', '--profile-pacing'],
+      [
+        '--save-voice',
+        'gen_01',
+        '--voice-name',
+        'TestVoice',
+        '--voice-description',
+        'Twenty chars minimum description here.',
+        '--profile-pacing',
+      ],
+      ['--delete-voice', 'Voice01', '--profile-pacing'],
+      ['--add-shared-voice', 'Shared01', '--voice-name', 'TestVoice', '--profile-pacing'],
+    ]) {
+      assert.throws(() => parseVoiceRenderCliArgs(badArgs));
+    }
+  });
+
+  it('applies --profile-pacing in single-line and --episode dry-run + live execution while letting explicit overrides win', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-profile-pacing-'));
+    try {
+      const repoRoot = process.cwd();
+      const fakeFfmpeg = path.join(tmpDir, 'fake-ffmpeg');
+      fs.writeFileSync(fakeFfmpeg, '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+
+      // 1. Single-line dry-run: vp_kasuf standard_banter gets preset; explicit --tempo wins
+      const kasufDry = await renderVoiceAsset({
+        provider: 'elevenlabs',
+        voice: 'ElVoiceKasuf01',
+        voiceProfileId: 'vp_kasuf',
+        text: 'My people saw the sky burn.',
+        outName: 'tts/kasuf_preset.mp3',
+        profilePacing: true,
+        rootDir: tmpDir,
+        env: {},
+      });
+      if (kasufDry.mode !== 'dry-run') throw new Error('Expected dry-run');
+      assert.equal(kasufDry.voiceTag, '[brisk, urgent]');
+      assert.equal(kasufDry.stability, 0);
+      assert.equal(kasufDry.maxPauseSec, 0.2);
+      assert.equal(kasufDry.tempo, 1.3);
+      assert.equal(kasufDry.spokenText, '[brisk, urgent] My people saw the sky burn.');
+      assert.equal(
+        kasufDry.outputPath,
+        path.join(tmpDir, '.sg2-vault', 'drafts', 'tts', 'kasuf_preset.wav'),
+      );
+
+      const kasufOverrideDry = await renderVoiceAsset({
+        provider: 'elevenlabs',
+        voice: 'ElVoiceKasuf01',
+        voiceProfileId: 'vp_kasuf',
+        text: 'My people saw the sky burn.',
+        outName: 'tts/kasuf_override.wav',
+        profilePacing: true,
+        tempo: 1.15,
+        voiceTag: '[calmly]',
+        stability: 0.5,
+        maxPauseSec: 0.35,
+        rootDir: tmpDir,
+        env: {},
+      });
+      if (kasufOverrideDry.mode !== 'dry-run') throw new Error('Expected dry-run');
+      assert.equal(kasufOverrideDry.voiceTag, '[calmly]');
+      assert.equal(kasufOverrideDry.stability, 0.5);
+      assert.equal(kasufOverrideDry.maxPauseSec, 0.35);
+      assert.equal(kasufOverrideDry.tempo, 1.15);
+      assert.equal(kasufOverrideDry.spokenText, '[calmly] My people saw the sky burn.');
+
+      // 2. --episode dry-run on ep00: vp_hammond gets preset while vp_mercer stays untouched
+      const ep00Dry = await renderEpisodeManifestVoices({
+        episode: 'ep00',
+        lines: ['ep00_l001', 'ep00_l007'],
+        profilePacing: true,
+        rootDir: repoRoot,
+        vaultDir: path.join(tmpDir, 'ep00-vault'),
+        env: {},
+      });
+      const hammondDry = ep00Dry.lines.find((l) => l.lineId === 'ep00_l001');
+      const mercerDry = ep00Dry.lines.find((l) => l.lineId === 'ep00_l007');
+      assert.ok(hammondDry && mercerDry);
+      assert.equal(hammondDry.voiceTag, '[brisk, matter-of-fact]');
+      assert.equal(hammondDry.maxPauseSec, 0.22);
+      assert.equal(hammondDry.tempo, 1.22);
+      assert.equal(mercerDry.voiceTag, undefined);
+      assert.equal(mercerDry.maxPauseSec, undefined);
+      assert.equal(mercerDry.tempo, undefined);
+
+      // 3. --episode live + --skip-existing on custom manifest covering vp_kasuf, vp_hammond, vp_mercer
+      const customManifest = JSON.parse(
+        JSON.stringify(ep00PrologueManifest),
+      ) as EpisodeManifest;
+      customManifest.voiceProfiles.vp_kasuf = {
+        ...structuredClone(customManifest.voiceProfiles.vp_hammond),
+        id: 'vp_kasuf',
+        characterName: 'Kasuf',
+        unitId: 'abydos_kasuf',
+        cultureVoiceId: 'culture_abydonian',
+        actorPrompt: 'Older weathered desert elder with earnest steady cadence.',
+        elevenlabsVoiceId: 'ElVoiceKasufTest01',
+        openaiVoice: 'ballad',
+      };
+      const firstNode = Object.values(customManifest.dialogueGraph.nodes)[0];
+      const kasufStdText = 'The desert remembers what the sky sends.';
+      const kasufStdTone = 'Urgent elder warning.';
+      const kasufHoText = 'Move into the ridge cover now.';
+      const kasufHoTone = 'Rapid warning.';
+      firstNode.lines.push(
+        {
+          id: 'ep00_kasuf_std',
+          voiceProfile: 'vp_kasuf',
+          speakerName: 'Kasuf',
+          text: kasufStdText,
+          toneInstruction: kasufStdTone,
+          pacingMode: 'standard_banter',
+          audioEffect: 'none',
+          ttsCacheKey: computeTtsCacheKey('vp_kasuf', kasufStdText, kasufStdTone, 'none'),
+        },
+        {
+          id: 'ep00_kasuf_ho',
+          voiceProfile: 'vp_kasuf',
+          speakerName: 'Kasuf',
+          text: kasufHoText,
+          toneInstruction: kasufHoTone,
+          pacingMode: 'high_octane',
+          audioEffect: 'none',
+          ttsCacheKey: computeTtsCacheKey('vp_kasuf', kasufHoText, kasufHoTone, 'none'),
+        },
+      );
+      const customManifestPath = path.join(tmpDir, 'custom-ep-manifest.json');
+      fs.writeFileSync(customManifestPath, JSON.stringify(customManifest, null, 2), 'utf8');
+
+      const rawMp3 = buildTestMp3Buffer(120);
+      const fastWav = buildTestWavBuffer(24000, 1.5, 4096, 1);
+      const capturedBodies: Array<{ url: string; body: Record<string, unknown> }> = [];
+      const epVault = path.join(tmpDir, 'custom-ep-vault');
+      const targetLines = ['ep00_l001', 'ep00_kasuf_std', 'ep00_kasuf_ho', 'ep00_l007'];
+
+      const customLive = await renderEpisodeManifestVoices({
+        episode: customManifestPath,
+        lines: targetLines,
+        outputFormat: 'mp3_44100_192',
+        profilePacing: true,
+        rootDir: tmpDir,
+        vaultDir: epVault,
+        env: { ELEVENLABS_API_KEY: 'el-profile-pacing-secret', FFMPEG_BIN: fakeFfmpeg },
+        live: true,
+        fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
+          capturedBodies.push({
+            url: String(url),
+            body: JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>,
+          });
+          return new Response(new Uint8Array(rawMp3), { status: 200 });
+        }) as typeof fetch,
+        execFfmpegImpl: (_bin, args) => {
+          fs.writeFileSync(args[args.length - 1], fastWav);
+          return { status: 0 };
+        },
+      });
+
+      assert.equal(customLive.renderedCount, 4);
+      const lHammond = customLive.lines.find((l) => l.lineId === 'ep00_l001');
+      const lKasufStd = customLive.lines.find((l) => l.lineId === 'ep00_kasuf_std');
+      const lKasufHo = customLive.lines.find((l) => l.lineId === 'ep00_kasuf_ho');
+      const lMercer = customLive.lines.find((l) => l.lineId === 'ep00_l007');
+      if (
+        !lHammond ||
+        lHammond.mode !== 'live' ||
+        !lKasufStd ||
+        lKasufStd.mode !== 'live' ||
+        !lKasufHo ||
+        lKasufHo.mode !== 'live' ||
+        !lMercer ||
+        lMercer.mode !== 'live'
+      ) {
+        throw new Error('Expected live results for all 4 lines');
+      }
+
+      assert.equal(lHammond.detectedFormat, 'wav');
+      assert.equal(lHammond.tempo, 1.22);
+      assert.equal(lHammond.maxPauseSec, 0.22);
+      assert.equal(lHammond.voiceTag, '[brisk, matter-of-fact]');
+
+      assert.equal(lKasufStd.detectedFormat, 'wav');
+      assert.equal(lKasufStd.tempo, 1.3);
+      assert.equal(lKasufStd.maxPauseSec, 0.2);
+      assert.equal(lKasufStd.stability, 0);
+      assert.equal(lKasufStd.voiceTag, '[brisk, urgent]');
+
+      assert.equal(lKasufHo.detectedFormat, 'wav');
+      assert.equal(lKasufHo.tempo, 1.22);
+      assert.equal(lKasufHo.maxPauseSec, 0.18);
+      assert.equal(lKasufHo.spokenText, '[tense] [rushed] Move into the ridge cover now.');
+
+      // Mercer had no preset, so output stayed mp3 with no post-processing
+      assert.equal(lMercer.detectedFormat, 'mp3');
+      assert.equal(lMercer.tempo, undefined);
+      assert.equal(lMercer.maxPauseSec, undefined);
+
+      // Verify ElevenLabs request body for Kasuf standard_banter included stability=0 and voiceTag
+      const kasufReq = capturedBodies.find((c) =>
+        c.url.includes('/ElVoiceKasufTest01') &&
+        typeof c.body.text === 'string' &&
+        c.body.text.includes('The desert remembers'),
+      );
+      assert.ok(kasufReq);
+      assert.equal(
+        kasufReq.body.text,
+        '[brisk, urgent] The desert remembers what the sky sends.',
+      );
+      assert.deepEqual(kasufReq.body.voice_settings, { stability: 0 });
+
+      // Resume with --skip-existing must find .wav for preset lines and .mp3 for vp_mercer
+      let resumeFetchCount = 0;
+      const customResume = await renderEpisodeManifestVoices({
+        episode: customManifestPath,
+        lines: targetLines,
+        outputFormat: 'mp3_44100_192',
+        profilePacing: true,
+        skipExisting: true,
+        rootDir: tmpDir,
+        vaultDir: epVault,
+        env: {},
+        live: true,
+        fetchImpl: (async () => {
+          resumeFetchCount += 1;
+          return new Response('{}', { status: 200 });
+        }) as typeof fetch,
+      });
+      assert.equal(resumeFetchCount, 0);
+      assert.equal(customResume.skippedExistingCount, 4);
+      assert.equal(customResume.lines.find((l) => l.lineId === 'ep00_l001')?.detectedFormat, 'wav');
+      assert.equal(customResume.lines.find((l) => l.lineId === 'ep00_l007')?.detectedFormat, 'mp3');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
