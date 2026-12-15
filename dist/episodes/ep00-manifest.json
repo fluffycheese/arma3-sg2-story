@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "episodeId": "ep00",
   "title": "Prologue: The Second Chance",
-  "canonAnchor": "Immediately after Stargate SG-1 Season 1 Episode 3 (The Enemy Within); Kawalsky lost, four-person SG team directive active.",
+  "canonAnchor": "Roughly two to three weeks after Stargate SG-1 Season 1 Episode 3 (The Enemy Within); Kawalsky lost, four-person SG team directive active.",
   "destination": "Abydos",
   "protagonistUnitId": "sg2_mercer",
   "modVerificationStatus": "core_only",
@@ -368,9 +368,9 @@
             "id": "ep00_l001",
             "voiceProfile": "vp_hammond",
             "speakerName": "Maj. Gen. Hammond",
-            "text": "At ease, Major Mercer. Twenty-four hours ago, we lost Major Kawalsky inside this mountain. Every four-person SG team on my roster is stretched thin, and SG-2 goes back onto active status today.",
+            "text": "At ease, Major Mercer. Weeks ago, we lost Major Kawalsky inside this mountain. Every four-person SG team on my roster is stretched thin, and SG-2 goes back onto active status today.",
             "toneInstruction": "Solemn, steady command authority with quiet weight over Kawalsky.",
-            "ttsCacheKey": "123e1db604070f103e26eec951f2c9085bd3f2537afd4f2c4084b286d8a755ac"
+            "ttsCacheKey": "91a4f4fc4eae5ab4b8c5d4988831aaed77f77ceae7a613c7bf89f300b11dc170"
           },
           {
             "id": "ep00_l002",

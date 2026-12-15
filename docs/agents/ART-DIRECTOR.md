@@ -27,7 +27,7 @@
 2. **Culture Visual Guides & 3-Tier Visual Casting**:
    - Lock reusable **Culture Visual Guides** (uniform cuts, faction armor, textiles, weapons, insignia, lighting palettes) before casting Episode NPCs.
    - **Tier 1 (`regular`)**: Core SG-2 + SGC Hub regulars (`portrait_mercer`, `portrait_sterling`, `portrait_talia`, `portrait_hale`, `portrait_boone`, `portrait_hammond`, `portrait_fraiser`). Locked permanently; only Layer 2 kit and Layer 3 lighting vary per scene.
-   - **Tier 2 (`recurring_guest`)**: Named antagonists and returning allies inheriting a **Culture Visual Guide** (Khnum, Kasuf, Hathor, Ep 6 detachment, Rebel Jaffa Warlord).
+   - **Tier 2 (`recurring_guest`)**: Named antagonists and returning allies inheriting a **Culture Visual Guide** (Khnum, First Prime Bak'en, Kasuf, Hathor, Ep 7 detachment, Rebel Jaffa Warlord).
    - **Tier 3 (`one_off_guest`)**: Episode-only NPCs inheriting a **Culture Visual Guide** plus lightweight age, build, and expression overrides.
 3. **Portrait Eyeline-to-Backdrop Perspective Rule (180-Degree Rule - Mandatory)**:
    - Every `1:1` `backdrop_portrait_*` plate MUST use eye-level / seated-level `50mm-85mm` portrait framing (no floor, natural human scale, subtle shallow DOF) and zero layout-cloning `--ref` across distinct angles.

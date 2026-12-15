@@ -49,14 +49,42 @@ Authoritative specification for **Culture Voice Guides**, 3-tier voice casting, 
 
 ## 4. Tier 2 Recurring Guests (Registered Roster)
 
-*(To be locked by `VOICE-DIRECTOR` after Stage 0 acoustic recon prior to each Episode's Stage 2b pass.)*
+*(To be locked by `VOICE-DIRECTOR` after Stage 0 acoustic recon prior to each **Episode**'s Stage 2b pass.)*
 
 | `VoiceProfile` | Character | Culture ID | Target Debut | Status |
 |---|---|---|---|---|
 | `vp_kasuf` | Elder Kasuf | `culture_abydonian` | `ep01` | Pending Ep 1 Stage 2b lock |
+| `vp_baken` | First Prime Bak'en | `culture_jaffa` | `ep01` | Locked in §4.1 |
 | `vp_khnum` | Lord Khnum | `culture_goauld` | `ep01` / `ep08` | Pending Stage 2b lock (`goauld_symbiote`) |
-| `vp_hathor` | Hathor | `culture_goauld` | `ep06` | Pending Ep 6 Stage 0 acoustic recon |
+| `vp_hathor` | Hathor | `culture_goauld` | `ep07` | Pending Ep 7 Stage 0 acoustic recon |
 | `vp_rebel_warlord` | Rebel Jaffa Warlord | `culture_jaffa` | `ep09` | Pending Ep 9 Stage 2b lock |
+
+### 4.1 Locked Tier 2 Voice Profiles
+
+#### First Prime Bak'en (`vp_baken`)
+
+- **`castingTier`:** `recurring_guest`
+- **`cultureVoiceId`:** `culture_jaffa`
+- **`role`:** First Prime of House Khnum (Crimson `Ram-Guard`)
+- **Acoustic Spec:**
+  - **`ageRange`:** `44-50`
+  - **`gender`:** `male`
+  - **`timbre`:** `smooth cold iron bass-baritone` (deep resonant chest weight without gravelly American NCO rasp)
+  - **`accent`:** `clipped pan-Mediterranean / Near-Eastern warrior cadence`
+  - **`cadence`:** `unhurried, austere surgical economy; zero Earth contractions, zero theatrical boasting; icy literal composure that fractures into quiet lethal fury only when Shak'l, Chulak, or his stolen honor is touched`
+  - **`deliveryTraits`:**
+    - `unhurried surgical economy with zero theatrical boasting`
+    - `zero Earth contractions and crisp glottal/consonant stops`
+    - `icy literal composure toward sarcasm, paired with peer-soldier restraint toward veteran NCOs`
+    - `quiet, razor-edged lethal fury reserved strictly for Shak'l, Chulak, or stolen honor`
+- **Dry Studio Master `actorPrompt`:**
+  > `Dry, close-miked, room-neutral studio speech with zero baked cavern reverb, radio static, crowd ambience, or background music. Middle-aged male Jaffa commander (44-50) with a smooth, cold iron bass-baritone carrying deep resonant chest weight and clean vocal fold closure without gravelly American NCO rasp. Clipped pan-Mediterranean and Near-Eastern warrior cadence, crisp consonant stops, unhurried austere surgical economy, zero Earth contractions, and zero theatrical boasting. Holds icy literal composure under banter or tactical stress, hardening into quiet lethal fury only when Shak'l, Chulak, or his stolen honor is invoked.`
+- **`persona`:** `Smooth cold-iron bass-baritone Jaffa tactician; unhurried surgical economy, zero contractions or boasting, icy composure broken only over Shak'l, Chulak, or stolen honor.`
+- **`defaultTone`:** `Austere, clipped cold-iron composure delivered as dry close-miked studio speech.`
+- **`audioEffect` Usage Rule:**
+  - `'none'` in face-to-face **Portrait Dialogue** (`ep01`, `ep06`, `ep10`) so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master.
+  - `'radio_comms'` on intercepted tactical and overwatch transmissions (`ep05`, `ep08`) where downstream DSP applies field radio bandpass and squelch.
+- **Optional `openaiVoice` Adapter Hint:** `ballad` (non-colliding optional adapter hint; distinct from all Tier 1 regular hints `cedar`, `fable`, `coral`, `echo`, `onyx`, `ash`, `nova`).
 
 ---
 
@@ -72,3 +100,6 @@ Authoritative specification for **Culture Voice Guides**, 3-tier voice casting, 
 | `Shol'va` | `SHOHL-vah` | Measured contemptuous emphasis on first syllable. |
 | `Khnum` | `kuh-NOOM` | Slight initial breath into `NOOM`. |
 | `Sha're` | `shah-RAY` | Warm two-syllable pronunciation by Talia and Abydonians. |
+| `Bak'en` | `bah-KEN` | Crisp glottal stop between syllables, stress on second syllable; House Khnum First Prime. |
+| `Shak'l` | `SHAK-ul` | Stress on first syllable rhyming with *"shackle"*; Chulak First Prime under Apophis. |
+| `Pel'kesh` | `pehl-KESH` | House Khnum Command Seal; crisp clipped stops on the second syllable. |

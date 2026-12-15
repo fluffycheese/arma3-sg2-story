@@ -6,7 +6,7 @@
 
 ## 1. Canon Timeline Anchor
 
-Set immediately after *Stargate SG-1* Season 1 Episode 3 (*The Enemy Within*):
+Set roughly two to three weeks after *Stargate SG-1* Season 1 Episode 3 (*The Enemy Within*):
 - Major Kawalsky is dead, leaving SG-2 leaderless.
 - SG-1 has returned from Abydos with Daniel Jackson's Cartouche, revealing hundreds of Stargate addresses.
 - Under General Hammond's canonical *Children of the Gods* directive establishing **4-person SG teams**, Major General George S. Hammond reassigns reprimanded USAF CSAR officer **Major Callum "Cal" Mercer** to rebuild SG-2 for an immediate survey deployment to Abydos alongside **Capt. Simon Hale**, **Master Chief Marcus "Mac" Boone**, and civilian Near-Eastern philologist **Dr. Julian "Jules" Sterling**.
