@@ -76,7 +76,7 @@ All 7 Tier 1 (`regular`) profiles, 5-axis Dry Studio Master `actorPrompt`s, and 
 |---|---|---|---|---|---|---|
 | [`vp_mercer`](voice/profiles/vp_mercer.yaml) | Major Callum "Cal" Mercer | Group 1 Baritones | `culture_sgc_usaf` | `cedar` | `nNStecqvSG4ppEeXtuVl` | `voice/auditions/vp_mercer_ref.wav` |
 | [`vp_boone`](voice/profiles/vp_boone.yaml) | Master Chief Marcus "Mac" Boone | Group 1 Baritones | `culture_sgc_usaf` | `onyx` | `BHRX6SmS1WQBX9ZBq2Gp` | `voice/auditions/vp_boone_ref.wav` |
-| [`vp_hammond`](voice/profiles/vp_hammond.yaml) | Major General George S. Hammond | Group 1 Baritones | `culture_sgc_usaf` | `ash` | `quJbpUH5igRtUztttjLt` | `voice/auditions/vp_hammond_ref.wav` |
+| [`vp_hammond`](voice/profiles/vp_hammond.yaml) | Major General George S. Hammond | Group 1 Baritones | `culture_sgc_usaf` | `ash` | `ZnDRF9HcyBAEW0BJS7Ky` | `voice/auditions/vp_hammond_ref.wav` |
 | [`vp_sterling`](voice/profiles/vp_sterling.yaml) | Dr. Julian "Jules" Sterling | Group 2 Tenors | `culture_sgc_civilian_academic` | `fable` | `RBMgyiY9qGVegc31DuA0` | `voice/auditions/vp_sterling_ref.wav` |
 | [`vp_hale`](voice/profiles/vp_hale.yaml) | Captain Simon Hale | Group 2 Tenors | `culture_sgc_usaf` | `echo` | `3v71teRjgz8cDEajHEs7` | `voice/auditions/vp_hale_ref.wav` |
 | [`vp_talia`](voice/profiles/vp_talia.yaml) | Talia of Abydos | Group 3 Altos | `culture_abydonian` | `coral` | `m60eNsrQ2ICn2EnDAkhq` | `voice/auditions/vp_talia_ref.wav` |
@@ -108,7 +108,7 @@ All TTS requests resolve Stargate vocabulary and SGC acronyms through **Two Spea
 
 All custom alias entries in [`docs/voice/phonetics.yaml`](voice/phonetics.yaml) (`sg2_colloquial_military` and `sg2_scholarly_native`) follow four authoring rules:
 
-1. **Anchor Open & Unstressed Vowels Explicitly:** Write `'abby-doss'` (and `'abby-doss's'`) for TV canon `AB-ih-doss` instead of `'ah-buy-doss'` or `'-dohs/-dose'`, `'ab-ih-doh-nee-uhn(z)'` for `Abydonian(s)`, `'nahk-wuh-duh'` for `Naquadah` so syllable 1 keeps broad *ah* instead of flat `"nack-"`, and `'uh-pah-fiss'` for `Apophis`.
+1. **Anchor Open & Unstressed Vowels Explicitly:** Write `'abbidose'` (and `'abbidose's'`) for TV canon `AB-ih-dose` instead of `'ah-buy-doss'` or `'abby-doss'`, `'ab-ih-doh-nee-uhn(z)'` for `Abydonian(s)`, `'nahk-wuh-duh'` for `Naquadah` so syllable 1 keeps broad *ah* instead of flat `"nack-"`, and `'uh-pah-fiss'` for `Apophis`.
 2. **Hyphenate Connected Multi-Vowel Syllables:** Keep adjacent vowels inside a single hyphenated token so `eleven_v3` neither slurs them nor over-drawls spaces (e.g., `Goa'uld` scholarly = `'goh-uh-oold'` / `'goh-uh-oold's'`, colloquial = `'goold'` / `'goold's'`; `Jaffa` colloquial = `'jaf-uh'`, scholarly = `'jah-fah'`).
 3. **Space Out Initialisms & Military Compounds:** Break acronyms and hyphenated military callouts with spaces so each letter or token speaks cleanly (`'G D O'`, `'D H D'`, `'D H D's'`, `'R O E'`, `'S G C'`, `'S G one'`, `'S G two'`, `'all S G leaders'`, `'oh eight hundred hours'`).
 4. **Anchor Apostrophe Names to Familiar English Syllables:** Map glottal-stop alien names to unambiguous familiar-word syllables (e.g., `Tau'ri` = `'tao-ree'`, `Shak'l` = `'shack-ul'`, `Teal'c` = `'tee-ulk'`, `Naquadria` = `'nah-kwah-dree-uh'`), placing possessive and plural forms ahead of base forms. Whenever `docs/voice/phonetics.yaml` changes, run `npm run voice:render -- --sync-dictionaries --live` (after `--dry-run`) to execute in-place `set-rules` updates across both dictionaries.
