@@ -47,8 +47,8 @@ phoneticGlossary:
     scholarly_or_native: hah-TAHK
     colloquial_earth_military: HAH-tak
   - term: Abydos
-    scholarly_or_native: AB-ih-doss
-    colloquial_earth_military: AB-ih-doss
+    scholarly_or_native: AB-ih-dose
+    colloquial_earth_military: AB-ih-dose
   - term: Nagada
     scholarly_or_native: nah-GAH-dah
     colloquial_earth_military: nuh-GAH-duh
@@ -135,8 +135,8 @@ spokenInputGlossary:
     scholarly_or_native: ab-ih-doh-nee-uhn
     colloquial_earth_military: ab-ih-doh-nee-uhn
   - term: Abydos
-    scholarly_or_native: abby-doss
-    colloquial_earth_military: abby-doss
+    scholarly_or_native: abbidose
+    colloquial_earth_military: abbidose
   - term: "Chappa'ai"
     scholarly_or_native: Chah-pah-eye
     colloquial_earth_military: Chah-pah-eye
@@ -305,11 +305,11 @@ elevenlabsRegisterAliasEntries:
     colloquial_earth_military: ab-ih-doh-nee-uhn
     scholarly_or_native: ab-ih-doh-nee-uhn
   - string_to_replace: "Abydos's"
-    colloquial_earth_military: "abby-doss's"
-    scholarly_or_native: "abby-doss's"
+    colloquial_earth_military: "abbidose's"
+    scholarly_or_native: "abbidose's"
   - string_to_replace: Abydos
-    colloquial_earth_military: abby-doss
-    scholarly_or_native: abby-doss
+    colloquial_earth_military: abbidose
+    scholarly_or_native: abbidose
   - string_to_replace: "Chappa'ai's"
     colloquial_earth_military: "chah-pah-eye's"
     scholarly_or_native: "chah-pah-eye's"

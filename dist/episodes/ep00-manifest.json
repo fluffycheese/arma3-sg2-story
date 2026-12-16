@@ -45,19 +45,19 @@
       "role": "Stargate Command (SGC) Commander",
       "castingTier": "regular",
       "cultureVoiceId": "culture_sgc_usaf",
-      "ageRange": "58-64",
+      "ageRange": "48-54",
       "gender": "male",
-      "timbre": "gentle soft-spoken older baritone",
+      "timbre": "warm mid-50s Texas chest baritone",
       "accent": "refined East Texas American",
-      "cadence": "calm unpretentious desk warmth",
+      "cadence": "brisk warm executive table cadence",
       "deliveryTraits": [
         "polite institutional authority",
         "measured diplomatic poise",
         "exacting expectations"
       ],
-      "actorPrompt": "Affect: Kind, soft-spoken 60-year-old civilian-sounding grandfatherly administrator talking quietly across a wooden office desk with understated human warmth, calm fatherly care, and zero machismo, zero bravado, and zero theatrical booming. Accent: Gentle, polite everyday East Texas vowel warmth with natural conversational ease, never a heavy drawl or gruff military bark. Cadence: Alert, natural everyday office conversation (~195-210 WPM) with relaxed breathing and unforced sincerity. Diction: Plainspoken conversational English, natural contractions, soft clean consonants, and zero gravelly rasp or announcer projection. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.",
+      "actorPrompt": "Affect: Energetic, sharp-minded 50-year-old American flight-operations director leading a brisk morning conference table with clear warm chest-baritone presence, steady human decency, and crisp executive focus, zero elderly quaver, zero sleepy softness, zero machismo, and zero theatrical booming. Accent: Clean, subtle Southwest and East Texas American English with warm natural vowels and zero exaggerated drawl. Cadence: Brisk, decisive, upbeat everyday conversational pace (~200-215 WPM) with lively forward momentum, quick natural turns, and crisp sentence endings. Diction: Plainspoken everyday English with natural contractions, firm clean consonants, and zero announcer stiffness or gravelly rasp. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room.",
       "openaiVoice": "ash",
-      "elevenlabsVoiceId": "quJbpUH5igRtUztttjLt",
+      "elevenlabsVoiceId": "ZnDRF9HcyBAEW0BJS7Ky",
       "persona": "Authoritative Texas command baritone, steady diplomatic gravity, crisp operational authority.",
       "defaultTone": "Firm, fatherly yet exacting Air Force general."
     },
@@ -203,7 +203,7 @@
             "ttsCacheKey": "e56409d8b99357407ce3316b0abc3396b6ddf6190af3e46f5c5c398490c1d623",
             "audioEffect": "sgc_intercom",
             "backdropId": "backdrop_portrait_sgc_controlroom_idle",
-            "curatedAudioSha256": "12c73b4cda8c4fd3432db931c8a3b442fdfc7055cd3f9562fec05129a71dad82"
+            "curatedAudioSha256": "578d128707e9a558a9e2cbf0c570fdeb25aa91cb8ae5f455d2270d729ca856ef"
           },
           {
             "id": "ep00_l002",
@@ -214,7 +214,7 @@
             "ttsCacheKey": "a11c75707eac2089bb9fa714bc1fdd39aabca00087d43d7b9e20eee6948ceb75",
             "audioEffect": "sgc_intercom",
             "backdropId": "backdrop_portrait_sgc_controlroom_idle",
-            "curatedAudioSha256": "d94acad4046169a7b63071ef50c71961875b1c67d15ee4a0e88d58196b67ea32"
+            "curatedAudioSha256": "88cd32e69bd624ba505a3ecadc2614fb60e56198b414767f729c587b5d5f815a"
           }
         ],
         "choices": [
@@ -492,7 +492,7 @@
             "text": "Thirty-nine constellation glyphs on that dormant ring, Major, and every stroke matches Dr. Jackson's Abydos Cartouche rubbings.",
             "toneInstruction": "Animated scholarly fascination peering through the Control Room blast glass.",
             "ttsCacheKey": "bbd2cf6b7fcde11a84f68899a37a6de7fb5422af95f1d699ab683c61e661e232",
-            "curatedAudioSha256": "3d9ce9bff67ce55d85d6aade8e95b3407b7e109101273fe870fda6ca3a245dc6"
+            "curatedAudioSha256": "62fe73c503c22a8b4fe80f684a33b333daee482c452a408b0142b117b3ca61dd"
           },
           {
             "id": "ep00_l014",
@@ -1486,7 +1486,7 @@
             "text": "Take your seats, commanders. Under the Presidential directive, nine four-person SG teams stand active on our roster today.",
             "toneInstruction": "Measured institutional authority addressing the packed Briefing Room table.",
             "ttsCacheKey": "5276b8a5b947cbd261323bb928aae05fc2be6f7ce2def388495428d6cc8e4aa3",
-            "curatedAudioSha256": "e4d6c2574800e36e87db126287fdc838fa0be4144bca6605a3875d4eb839b789"
+            "curatedAudioSha256": "e768139861ef1dad3e2abe2746741014a83cebeaffbcdc8f2f88a912d93c67ab"
           },
           {
             "id": "ep00_l044",
@@ -1495,7 +1495,7 @@
             "text": "SG-1 is off-world. Before I assign initial deployments, SG-2's specialists will brief our shared operational baseline.",
             "toneInstruction": "Crisp, purposeful briefing cadence.",
             "ttsCacheKey": "a7e5f70647790f710205ba7a7534343500fb105ace9a12063fb85610d87bb312",
-            "curatedAudioSha256": "25fc363401bd019dc9d2d8a703e78783af92e331177140f5e8e8e30bcb752637"
+            "curatedAudioSha256": "4cb0200bc8beba1137bc84462cfc03b855f6a3225fdfd17755a53c63f3b11062"
           }
         ],
         "choices": [
@@ -1522,7 +1522,7 @@
             "text": "Select any topic around the table, commanders, or signal when your units are ready for deployment orders.",
             "toneInstruction": "Firm, hospitable seminar moderation.",
             "ttsCacheKey": "7d0b0370ec34a26603dfbfa595af00d14fa5ac10e6556bd32b2fbb5740b72d97",
-            "curatedAudioSha256": "562671751a9b537fc959bb5bb81447e30ed94af4e0cd4b0c673e7b66a1f27db5"
+            "curatedAudioSha256": "5b8caf9bb58ca75d383e7c9a2aff230430871f50ef327e04c552cf8066f6650f"
           }
         ],
         "choices": [
@@ -2325,7 +2325,7 @@
             "text": "How did Earth stay off their radar after burying the Gate, and what happened on Abydos?",
             "toneInstruction": "Direct historical context question.",
             "ttsCacheKey": "7e77e0f9922de06cbc11c4e29f7ba9cdf11a1919a2318d6bc8841b51d4499ccb",
-            "curatedAudioSha256": "491b981358297dadf60ded698f622b47b8667e7b68b67eeaed83c11cb520eac6"
+            "curatedAudioSha256": "f6f55930af55fc376e9857a3478d14a178a240685bc92d419d18f7934b42a62d"
           }
         ],
         "choices": [
@@ -2361,7 +2361,7 @@
             "text": "Last year's victory at Abydos killed their supreme ruler, leaving rival warlords fighting to claim the vacuum.",
             "toneInstruction": "Sharp geopolitical warning.",
             "ttsCacheKey": "01025de0619517aca0590a172705cb9ef8456c22e9e5f5e57ff09dd934a2659d",
-            "curatedAudioSha256": "8e718662bb02012036c514269e6b3571dd043666a36e3b9f04672909162bb103"
+            "curatedAudioSha256": "43a83c3eb038a96993ee66c8f6b50e89985ae52a46db1362c55ae217dc5b118a"
           }
         ],
         "choices": [
@@ -2415,7 +2415,7 @@
             "text": "Dr. Jackson copied hundreds of carved Gate addresses on Abydos, then corrected every coordinate for modern stellar drift.",
             "toneInstruction": "Eager, articulate philological briefing.",
             "ttsCacheKey": "8c688983effe5592aac4342eb47c864f9b2f47c3fe308e2f8c7ef48968563dbc",
-            "curatedAudioSha256": "b40c0035139758ec5f9ed61bcb3deac64c7a308a4f898459ca64fcbb45e007e8"
+            "curatedAudioSha256": "ce82d2c4411cb287e29a2b12e4370ed78865940fbe48e0d19f1025877c49161a"
           },
           {
             "id": "ep00_l123",
@@ -2478,7 +2478,7 @@
             "text": "Three weeks ago, I pulled the canvas tarp off our mothballed Stargate expecting nothing more than quiet dust.",
             "toneInstruction": "Warm, measured East Texas desk authority.",
             "ttsCacheKey": "be32a70cbabd2504142a330eedd9576fc8e3e9f3c07678c7eac1b9dd235a0384",
-            "curatedAudioSha256": "a1b70fec85b3fe13d21cb65b26eef1451b0bd39088de6fec5f666283d19c67d2"
+            "curatedAudioSha256": "22f0f4b86274157f3a42d26ba0cb605c5f48b5f57b86c49809ab2f1beeb42346"
           },
           {
             "id": "ep00_l126",
@@ -2487,7 +2487,7 @@
             "text": "Instead, Washington authorized nine four-person SG teams to hold the line and chart what waits beyond this mountain.",
             "toneInstruction": "Purposeful institutional command presence.",
             "ttsCacheKey": "691ddb7104eb7d23ba16dcae218bb27b869c09888f05dc29ab7d602cabb63514",
-            "curatedAudioSha256": "be55eb86d2e1de27a0af0d3feb2fcea8053d12c08682d9825dd571fde659adba"
+            "curatedAudioSha256": "ff4c675a04566e63a9f02c3cce64fe6e5bde2c99314f4297cf763c7d982c0844"
           }
         ],
         "choices": [
@@ -2514,7 +2514,7 @@
             "text": "Ask plainly about the raid, Major Kawalsky's quarantine failure, or our operational mandate moving forward.",
             "toneInstruction": "Calm, candid command openness.",
             "ttsCacheKey": "e0edba64dd48fc66f3a9ef1dc78a27994b287057c39a5610b363760afe20b85a",
-            "curatedAudioSha256": "49d81bd44161abeb582d50535afdb77a65e8a3622b03e356051b0f191c8bf23d"
+            "curatedAudioSha256": "4ab3fdd58d0ac14cb79488f7a72e70401611560ec73e284078dc19bea341448c"
           }
         ],
         "choices": [
@@ -2583,7 +2583,7 @@
             "text": "Apophis raided our Gate Room and killed four airmen. Days later he seized Sha're, then took Skaara too.",
             "toneInstruction": "Sober, unvarnished after-action briefing.",
             "ttsCacheKey": "38adcf1851d405ed183e6a2512b32d6f6845ae9ea8f59e1bf85184c17ce9d738",
-            "curatedAudioSha256": "9ad1f76cfc38b1fc6f9c97658ff033e57b3efedfa6aba434b721b2b50dba9ab1"
+            "curatedAudioSha256": "5bdb2afd4e6b042bdd87d73e33575d60631094d876771879f5f0b340ca9fa80d"
           },
           {
             "id": "ep00_l130",
@@ -2592,7 +2592,7 @@
             "text": "SG-1 fought free of Chulak, aided by a defecting First Prime. Today Teal'c advises every team in this room.",
             "toneInstruction": "Measured, fair-minded command respect.",
             "ttsCacheKey": "54eaf2fc2ab0a855e39954557a427707269b6b6c6b39b0e8ff3dd7ac2aece0ca",
-            "curatedAudioSha256": "1b4e63175d12e95ab8de68086a54087bd7ba354aabd445084abdc1e17b1f205b"
+            "curatedAudioSha256": "0b9f656e80b0fa2a194684076add1efcc3b5e415863ebaa72906e57cb70ebda7"
           }
         ],
         "choices": [
@@ -2647,7 +2647,7 @@
             "toneInstruction": "Quiet, solemn command gravity honoring a fallen officer.",
             "ttsCacheKey": "bc694016ee8f0297229aed24ea08826e976d19d4ae08bcef1f4ea9fcc1857dfd",
             "pacingMode": "reflective",
-            "curatedAudioSha256": "0680c21f15b2a10ea2da3760f43bf9925e8bbfae40934dbb813ce987a243e1c3"
+            "curatedAudioSha256": "e1cb989193dab92a04d8816ef0e1aba158cd479b561fad691312be4837505cc4"
           },
           {
             "id": "ep00_l053",
@@ -2656,7 +2656,7 @@
             "text": "I disbanded original SG-2 after losing him. Dr. Fraiser's quarantine orders now hold absolute force on every return.",
             "toneInstruction": "Firm, non-negotiable institutional rule.",
             "ttsCacheKey": "1b0acb3926c04982aa236ec98dfff6ee0932f4c10b5dc293c579ffaf935c3f0f",
-            "curatedAudioSha256": "27f886c8d41dc9dc3c269a556d93c0dd2ea85fce5e2e8426feca4cd79ad73db6"
+            "curatedAudioSha256": "bc3de278bdca7e0f8ca530592e61af161d1a612f5eafd8a32f0c934e34e4336c"
           }
         ],
         "choices": [
@@ -2710,7 +2710,7 @@
             "text": "Earth stands vastly outgunned in orbit. Every SG unit hunts viable alien artifacts capable of defending our planet.",
             "toneInstruction": "Steady, resolute strategic command.",
             "ttsCacheKey": "d964ba4421b0175b196900145785e9be7ef66627461fe5e6d9b5228922f1058a",
-            "curatedAudioSha256": "61bd4638925a39eb1f3d565e0e0e2329d32ed0d9f780ebba1ef75027693e3bf5"
+            "curatedAudioSha256": "02867363c4161fb77aa42a558030287be7d31085a9869bc1f7046c380bf6445b"
           },
           {
             "id": "ep00_l134",
@@ -2719,7 +2719,7 @@
             "text": "Just as vital, you will forge durable off-world alliances under strict ROE without starting wars we cannot finish.",
             "toneInstruction": "Measured, disciplined ROE guidance.",
             "ttsCacheKey": "329feebe397a87ee5656a6d8dfeafaa2edde4da2c3f30a18b52d53de5b72c198",
-            "curatedAudioSha256": "3353e5f1041f0d8acfea7c3fc2394c07e15d5ac9871a546d46e86a10b80a2bf5"
+            "curatedAudioSha256": "2b9a3b5d36f34415615ad061d6b8587460fe601adafb0623d8b803f0e45d3394"
           }
         ],
         "choices": [
@@ -2773,7 +2773,7 @@
             "text": "SG-1's scouting reports list Abydos under friendly local stewardship. Routine off-world orientation begins there, and SG-2 deploys first.",
             "toneInstruction": "Decisive, encouraging command dispatch.",
             "ttsCacheKey": "d138b09e6b8804c3a3a5da1a0e583517c9b5c0f0f9bdd93d24a83f2ce212b6cb",
-            "curatedAudioSha256": "6e5958d7ee6f605b45fc073055513e3a5fee57ff0a1b88b4a63e42aee8492b27"
+            "curatedAudioSha256": "6476cae0b759dfc304c677f761d4bde121d0372005914fe811225238fecba13e"
           }
         ],
         "choices": [
@@ -2827,7 +2827,7 @@
             "text": "Team leaders, dismissed. Major Mercer, hold up a minute while the rest of SG-2 clears the stairwell.",
             "toneInstruction": "Measured authority clearing the Briefing Room.",
             "ttsCacheKey": "64058bb0bdaa9e44e52341fa648fbf357e6b84de671cb335d3d853f55e140099",
-            "curatedAudioSha256": "aeeeed68f8bbca7dce1196bb884a3c7836d56563a9237b1c927f13ca8b87fe47"
+            "curatedAudioSha256": "6c99e80a18bbdb860f0b8e171c84ea38866d7ae29609509fa32f327d948dae81"
           },
           {
             "id": "ep00_l057",
@@ -2836,7 +2836,7 @@
             "text": "After we lost Kawalsky, I disbanded his SG-2 and pulled your red-flagged Khafji file from base security.",
             "toneInstruction": "Direct, candid private appraisal.",
             "ttsCacheKey": "a95c05d581544e7b2fa0c8ed2761b1665a2afa8fc20e6685449a508a93cf8792",
-            "curatedAudioSha256": "743cd44ba50103564ba2be95122bbdedda399f8cbd99790f1890a69d0346ca98"
+            "curatedAudioSha256": "2ac54d7571ebc7606495b58f49619bdf4bb5c1d3d80bec445116abe2e96c526b"
           },
           {
             "id": "ep00_l058",
@@ -2846,7 +2846,7 @@
             "toneInstruction": "Quiet fatherly gravity emphasizing why Mercer was chosen.",
             "ttsCacheKey": "8dfd402aeb76e3845423046cdc6dee99d26d5c76da22ba51b0213cdfc5942ac7",
             "pacingMode": "reflective",
-            "curatedAudioSha256": "201c941aef3dc01ab61093acf8d58adb12ce4e1eca537ff8d8a246a78e7328b5"
+            "curatedAudioSha256": "760206e5852d928902e46927bd086e3d7f0376d22b297c7a19404d376da81fd6"
           },
           {
             "id": "ep00_l059",
@@ -2855,7 +2855,7 @@
             "text": "Pentagon oversight keeps a tight lens on this room, yet Fraiser signed your squad green. Don't waste it.",
             "toneInstruction": "Exacting institutional candor.",
             "ttsCacheKey": "5a139834588a9354b04bf813dfc5199fe4e6d228bea263d68db57a4fa62c988e",
-            "curatedAudioSha256": "8d21dc8c498398dfc108fc8ab054e3817b9e0761d5379cf0b2b5e6a5754b6fc0"
+            "curatedAudioSha256": "dabc534bc021756674fa6781591f2b47268c3ea446e2130cd634560e81ede49e"
           }
         ],
         "choices": [
@@ -2882,7 +2882,7 @@
             "text": "Scheduled probe check-in on the lower ramp. Step to the window, Major. That ring is your desk now.",
             "toneInstruction": "Calm, proud command presence looking down into the Gate Room.",
             "ttsCacheKey": "c1655c0ddd452a442e9edbd7d51db84804d29a555c09724c97685db79cd56318",
-            "curatedAudioSha256": "7abc3098f69bf9ca31a24f3e3bd1e3feefac5d27e450e6da4824cfbac8816edd"
+            "curatedAudioSha256": "255b6a7ad0f0f12d0620ec291671daaea9e67db9cc02df4220d7e74c52b718e5"
           }
         ],
         "choices": [
@@ -3031,7 +3031,7 @@
             "text": "I figured you'd had enough concrete hallways for one tour, Major. Just promise me you'll keep your humor when things get strange.",
             "toneInstruction": "Gentle, soft-spoken East Texas warmth with an unforced quiet smile.",
             "ttsCacheKey": "45e1bf206db4c7afc51d9185571ce035d198dc2892cf285c4b8dc328c412e728",
-            "curatedAudioSha256": "ee6b141c51152591cbd79fb3480e23470b6b7151d32b87126459fb10b4cbf334"
+            "curatedAudioSha256": "3e01e27406b84a3ed668755564acda841bae42ca88446ae37117875cee21b55f"
           }
         ],
         "choices": [
@@ -3058,7 +3058,7 @@
             "text": "That creed is exactly why your name went on SG-2's orders, Cal. Bring every last one of your people home safe.",
             "toneInstruction": "Warm, quiet grandfatherly sincerity looking out over the Gate Room.",
             "ttsCacheKey": "8eac017603023c08f3fcfdb7fa8445f2341d1714c330835df5ecfc1f7b88512a",
-            "curatedAudioSha256": "752d190e783745558a9412dbcf69ddb5721ce0424a693eafbba6641249e7692b"
+            "curatedAudioSha256": "b3933a45c6d4c36bb6db5c1c03f4e364427969d5fc63e81b1abe86741359638d"
           }
         ],
         "choices": [
@@ -3085,7 +3085,7 @@
             "text": "Glad to hear it, Major. Grab a good night's sleep upstairs, because tomorrow morning that Gate opens for SG-2.",
             "toneInstruction": "Calm, encouraging desk warmth as the chevrons lock below.",
             "ttsCacheKey": "cde6c98316c03165b15f33cff05d340fadc2d5cb6ba358002a8e4afa26316ed5",
-            "curatedAudioSha256": "839b5277ce3968a611e4fdb596178d634fadbd08dfd8e5f35ff3f4d56705294b"
+            "curatedAudioSha256": "cacd0df22162a6171f56b9d25833bdbe04c877a254b7fc886d5b1af5b9821e3e"
           }
         ],
         "choices": [
@@ -3503,13 +3503,13 @@
       "mimeType": "video/mp4"
     },
     "voice_ep00_l001": {
-      "sha256": "12c73b4cda8c4fd3432db931c8a3b442fdfc7055cd3f9562fec05129a71dad82",
+      "sha256": "578d128707e9a558a9e2cbf0c570fdeb25aa91cb8ae5f455d2270d729ca856ef",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l001.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l002": {
-      "sha256": "d94acad4046169a7b63071ef50c71961875b1c67d15ee4a0e88d58196b67ea32",
+      "sha256": "88cd32e69bd624ba505a3ecadc2614fb60e56198b414767f729c587b5d5f815a",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l002.wav",
       "mimeType": "audio/wav"
@@ -3539,7 +3539,7 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l013": {
-      "sha256": "3d9ce9bff67ce55d85d6aade8e95b3407b7e109101273fe870fda6ca3a245dc6",
+      "sha256": "62fe73c503c22a8b4fe80f684a33b333daee482c452a408b0142b117b3ca61dd",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l013.wav",
       "mimeType": "audio/wav"
@@ -3659,19 +3659,19 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l043": {
-      "sha256": "e4d6c2574800e36e87db126287fdc838fa0be4144bca6605a3875d4eb839b789",
+      "sha256": "e768139861ef1dad3e2abe2746741014a83cebeaffbcdc8f2f88a912d93c67ab",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l043.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l044": {
-      "sha256": "25fc363401bd019dc9d2d8a703e78783af92e331177140f5e8e8e30bcb752637",
+      "sha256": "4cb0200bc8beba1137bc84462cfc03b855f6a3225fdfd17755a53c63f3b11062",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l044.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l045": {
-      "sha256": "562671751a9b537fc959bb5bb81447e30ed94af4e0cd4b0c673e7b66a1f27db5",
+      "sha256": "5b8caf9bb58ca75d383e7c9a2aff230430871f50ef327e04c552cf8066f6650f",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l045.wav",
       "mimeType": "audio/wav"
@@ -3713,19 +3713,19 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l052": {
-      "sha256": "0680c21f15b2a10ea2da3760f43bf9925e8bbfae40934dbb813ce987a243e1c3",
+      "sha256": "e1cb989193dab92a04d8816ef0e1aba158cd479b561fad691312be4837505cc4",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l052.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l053": {
-      "sha256": "27f886c8d41dc9dc3c269a556d93c0dd2ea85fce5e2e8426feca4cd79ad73db6",
+      "sha256": "bc3de278bdca7e0f8ca530592e61af161d1a612f5eafd8a32f0c934e34e4336c",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l053.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l054": {
-      "sha256": "6e5958d7ee6f605b45fc073055513e3a5fee57ff0a1b88b4a63e42aee8492b27",
+      "sha256": "6476cae0b759dfc304c677f761d4bde121d0372005914fe811225238fecba13e",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l054.wav",
       "mimeType": "audio/wav"
@@ -3737,31 +3737,31 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l056": {
-      "sha256": "aeeeed68f8bbca7dce1196bb884a3c7836d56563a9237b1c927f13ca8b87fe47",
+      "sha256": "6c99e80a18bbdb860f0b8e171c84ea38866d7ae29609509fa32f327d948dae81",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l056.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l057": {
-      "sha256": "743cd44ba50103564ba2be95122bbdedda399f8cbd99790f1890a69d0346ca98",
+      "sha256": "2ac54d7571ebc7606495b58f49619bdf4bb5c1d3d80bec445116abe2e96c526b",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l057.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l058": {
-      "sha256": "201c941aef3dc01ab61093acf8d58adb12ce4e1eca537ff8d8a246a78e7328b5",
+      "sha256": "760206e5852d928902e46927bd086e3d7f0376d22b297c7a19404d376da81fd6",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l058.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l059": {
-      "sha256": "8d21dc8c498398dfc108fc8ab054e3817b9e0761d5379cf0b2b5e6a5754b6fc0",
+      "sha256": "dabc534bc021756674fa6781591f2b47268c3ea446e2130cd634560e81ede49e",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l059.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l060": {
-      "sha256": "7abc3098f69bf9ca31a24f3e3bd1e3feefac5d27e450e6da4824cfbac8816edd",
+      "sha256": "255b6a7ad0f0f12d0620ec291671daaea9e67db9cc02df4220d7e74c52b718e5",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l060.wav",
       "mimeType": "audio/wav"
@@ -3833,19 +3833,19 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l072": {
-      "sha256": "ee6b141c51152591cbd79fb3480e23470b6b7151d32b87126459fb10b4cbf334",
+      "sha256": "3e01e27406b84a3ed668755564acda841bae42ca88446ae37117875cee21b55f",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l072.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l073": {
-      "sha256": "752d190e783745558a9412dbcf69ddb5721ce0424a693eafbba6641249e7692b",
+      "sha256": "b3933a45c6d4c36bb6db5c1c03f4e364427969d5fc63e81b1abe86741359638d",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l073.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l074": {
-      "sha256": "839b5277ce3968a611e4fdb596178d634fadbd08dfd8e5f35ff3f4d56705294b",
+      "sha256": "cacd0df22162a6171f56b9d25833bdbe04c877a254b7fc886d5b1af5b9821e3e",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l074.wav",
       "mimeType": "audio/wav"
@@ -4109,7 +4109,7 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l118": {
-      "sha256": "491b981358297dadf60ded698f622b47b8667e7b68b67eeaed83c11cb520eac6",
+      "sha256": "f6f55930af55fc376e9857a3478d14a178a240685bc92d419d18f7934b42a62d",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l118.wav",
       "mimeType": "audio/wav"
@@ -4121,7 +4121,7 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l120": {
-      "sha256": "8e718662bb02012036c514269e6b3571dd043666a36e3b9f04672909162bb103",
+      "sha256": "43a83c3eb038a96993ee66c8f6b50e89985ae52a46db1362c55ae217dc5b118a",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l120.wav",
       "mimeType": "audio/wav"
@@ -4133,7 +4133,7 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l122": {
-      "sha256": "b40c0035139758ec5f9ed61bcb3deac64c7a308a4f898459ca64fcbb45e007e8",
+      "sha256": "ce82d2c4411cb287e29a2b12e4370ed78865940fbe48e0d19f1025877c49161a",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l122.wav",
       "mimeType": "audio/wav"
@@ -4151,19 +4151,19 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l125": {
-      "sha256": "a1b70fec85b3fe13d21cb65b26eef1451b0bd39088de6fec5f666283d19c67d2",
+      "sha256": "22f0f4b86274157f3a42d26ba0cb605c5f48b5f57b86c49809ab2f1beeb42346",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l125.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l126": {
-      "sha256": "be55eb86d2e1de27a0af0d3feb2fcea8053d12c08682d9825dd571fde659adba",
+      "sha256": "ff4c675a04566e63a9f02c3cce64fe6e5bde2c99314f4297cf763c7d982c0844",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l126.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l127": {
-      "sha256": "49d81bd44161abeb582d50535afdb77a65e8a3622b03e356051b0f191c8bf23d",
+      "sha256": "4ab3fdd58d0ac14cb79488f7a72e70401611560ec73e284078dc19bea341448c",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l127.wav",
       "mimeType": "audio/wav"
@@ -4175,13 +4175,13 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l129": {
-      "sha256": "9ad1f76cfc38b1fc6f9c97658ff033e57b3efedfa6aba434b721b2b50dba9ab1",
+      "sha256": "5bdb2afd4e6b042bdd87d73e33575d60631094d876771879f5f0b340ca9fa80d",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l129.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l130": {
-      "sha256": "1b4e63175d12e95ab8de68086a54087bd7ba354aabd445084abdc1e17b1f205b",
+      "sha256": "0b9f656e80b0fa2a194684076add1efcc3b5e415863ebaa72906e57cb70ebda7",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l130.wav",
       "mimeType": "audio/wav"
@@ -4199,13 +4199,13 @@
       "mimeType": "audio/wav"
     },
     "voice_ep00_l133": {
-      "sha256": "61bd4638925a39eb1f3d565e0e0e2329d32ed0d9f780ebba1ef75027693e3bf5",
+      "sha256": "02867363c4161fb77aa42a558030287be7d31085a9869bc1f7046c380bf6445b",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l133.wav",
       "mimeType": "audio/wav"
     },
     "voice_ep00_l134": {
-      "sha256": "3353e5f1041f0d8acfea7c3fc2394c07e15d5ac9871a546d46e86a10b80a2bf5",
+      "sha256": "2b9a3b5d36f34415615ad061d6b8587460fe601adafb0623d8b803f0e45d3394",
       "kind": "voice_audio",
       "r2Key": "voice/ep00/ep00_l134.wav",
       "mimeType": "audio/wav"

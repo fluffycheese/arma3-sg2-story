@@ -521,7 +521,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       'Bak\'en = "bahk-EN"',
       'Ha\'tak = "hah-TAHK"',
       'Pel\'kesh = "pel-KESH"',
-      'Abydos = "AB-ih-doss"',
+      'Abydos = "AB-ih-dose"',
       'Skaara = "SKAH-rah"',
       'Ma\'tok = "mah-TOHK"',
       'Apophis = "uh-PAH-fiss"',
@@ -543,7 +543,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
     assert.match(colloquialAll, /Ha'tak = "HAH-tak"/);
     assert.match(colloquialAll, /Pel'kesh = "PEL-kesh"/);
     assert.match(colloquialAll, /Naquadah = "NAH-kwuh-duh"/);
-    assert.match(colloquialAll, /Abydos = "AB-ih-doss"/);
+    assert.match(colloquialAll, /Abydos = "AB-ih-dose"/);
     assert.match(colloquialAll, /Ma'tok = "MAH-tok"/);
 
     // Apostrophe-safe boundary checks & no-match empty string
@@ -656,11 +656,11 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
       "Goa'uld, Khnum, Naquadah, Bak'en, Pel'kesh, Ha'tak, Abydos, Chappa'ai, Shol'va, Sha're, Nagada, Skaara, Jaffa, Kree.";
     assert.equal(
       renderSpokenInputText(allLoanwords, 'colloquial_earth_military'),
-      'goold, Noom, nahk-wuh-duh, Bahken, Pelkesh, Hahtak, abby-doss, Chah-pah-eye, shohl-vuh, shah-ray, nuh-gah-duh, scar-uh, jaf-uh, kree.',
+      'goold, Noom, nahk-wuh-duh, Bahken, Pelkesh, Hahtak, abbidose, Chah-pah-eye, shohl-vuh, shah-ray, nuh-gah-duh, scar-uh, jaf-uh, kree.',
     );
     assert.equal(
       renderSpokenInputText(allLoanwords, 'scholarly_or_native'),
-      'goh-uh-oold, Kuh-noom, nahk-wuh-duh, Bahk-en, Pel-kesh, Hah-tahk, abby-doss, Chah-pah-eye, shohl-vah, shah-ray, Nah-gah-dah, skah-rah, jah-fah, Kree.',
+      'goh-uh-oold, Kuh-noom, nahk-wuh-duh, Bahk-en, Pel-kesh, Hah-tahk, abbidose, Chah-pah-eye, shohl-vah, shah-ray, Nah-gah-dah, skah-rah, jah-fah, Kree.',
     );
 
     assert.equal(
@@ -668,7 +668,7 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
         "Abydos's elders welcomed an Abydonian scout; all Abydonians knew Abydonian's oath before all-SG-leaders briefing.",
         'colloquial_earth_military',
       ),
-      "abby-doss's elders welcomed an ab-ih-doh-nee-uhn scout; all ab-ih-doh-nee-uhns knew ab-ih-doh-nee-uhn's oath before all S G leaders briefing.",
+      "abbidose's elders welcomed an ab-ih-doh-nee-uhn scout; all ab-ih-doh-nee-uhns knew ab-ih-doh-nee-uhn's oath before all S G leaders briefing.",
     );
 
     // Curly internal apostrophe + apostrophe-safe non-matches + numeric boundary safety
@@ -701,14 +701,14 @@ describe('checkVoicePromptHygiene, phonetic register resolver, and request build
         "Ma'tok, Ma'tok's, Ma'toks, Abydos, and Abydos's.",
         'colloquial_earth_military',
       ),
-      "Mahtok, Mahtok's, Mahtoks, abby-doss, and abby-doss's.",
+      "Mahtok, Mahtok's, Mahtoks, abbidose, and abbidose's.",
     );
     assert.equal(
       renderSpokenInputText(
         "Ma'tok, Ma'tok's, Ma'toks, Abydos, and Abydos's.",
         'scholarly_or_native',
       ),
-      "Mah-tohk, Mah-tohk's, Mah-tohks, abby-doss, and abby-doss's.",
+      "Mah-tohk, Mah-tohk's, Mah-tohks, abbidose, and abbidose's.",
     );
 
     assert.throws(
@@ -2490,8 +2490,8 @@ describe('ElevenLabs alias pronunciation dictionaries, locator wiring, and eleve
       ['Abydonians', 'ab-ih-doh-nee-uhnz', 'ab-ih-doh-nee-uhnz'],
       ["Abydonian's", "ab-ih-doh-nee-uhn's", "ab-ih-doh-nee-uhn's"],
       ['Abydonian', 'ab-ih-doh-nee-uhn', 'ab-ih-doh-nee-uhn'],
-      ["Abydos's", "abby-doss's", "abby-doss's"],
-      ['Abydos', 'abby-doss', 'abby-doss'],
+      ["Abydos's", "abbidose's", "abbidose's"],
+      ['Abydos', 'abbidose', 'abbidose'],
       ["Chappa'ai's", "chah-pah-eye's", "chah-pah-eye's"],
       ["Chappa'ai", 'chah-pah-eye', 'chah-pah-eye'],
       ["Shol'va's", "shohl-vuh's", "shohl-vah's"],
@@ -4723,12 +4723,12 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
     assert.deepEqual(DEFAULT_PROFILE_PACING_OVERRIDES.vp_hammond, {
       standard_banter: {
         voiceTag: '[brisk, matter-of-fact]',
-        maxPauseSec: 0.22,
-        tempo: 1.22,
+        maxPauseSec: 0.25,
+        tempo: 1.08,
       },
       reflective: {
-        maxPauseSec: 0.3,
-        tempo: 1.12,
+        maxPauseSec: 0.35,
+        tempo: 1.04,
       },
     });
     assert.equal(DEFAULT_PROFILE_PACING_OVERRIDES.vp_kasuf, undefined);
@@ -4771,8 +4771,8 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
       {
         voiceTag: '[brisk, matter-of-fact]',
         stability: undefined,
-        maxPauseSec: 0.22,
-        tempo: 1.22,
+        maxPauseSec: 0.25,
+        tempo: 1.08,
       },
     );
     assert.deepEqual(
@@ -4784,8 +4784,8 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
       {
         voiceTag: undefined,
         stability: undefined,
-        maxPauseSec: 0.3,
-        tempo: 1.12,
+        maxPauseSec: 0.35,
+        tempo: 1.04,
       },
     );
 
@@ -4895,8 +4895,8 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
       if (hammondStdDry.mode !== 'dry-run') throw new Error('Expected dry-run');
       assert.equal(hammondStdDry.voiceTag, '[brisk, matter-of-fact]');
       assert.equal(hammondStdDry.stability, undefined);
-      assert.equal(hammondStdDry.maxPauseSec, 0.22);
-      assert.equal(hammondStdDry.tempo, 1.22);
+      assert.equal(hammondStdDry.maxPauseSec, 0.25);
+      assert.equal(hammondStdDry.tempo, 1.08);
       assert.equal(
         hammondStdDry.spokenText,
         '[brisk, matter-of-fact] Chevron seven is locked.',
@@ -4920,8 +4920,8 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
       if (hammondReflectiveDry.mode !== 'dry-run') throw new Error('Expected dry-run');
       assert.equal(hammondReflectiveDry.voiceTag, undefined);
       assert.equal(hammondReflectiveDry.stability, undefined);
-      assert.equal(hammondReflectiveDry.maxPauseSec, 0.3);
-      assert.equal(hammondReflectiveDry.tempo, 1.12);
+      assert.equal(hammondReflectiveDry.maxPauseSec, 0.35);
+      assert.equal(hammondReflectiveDry.tempo, 1.04);
       assert.equal(hammondReflectiveDry.spokenText, '[quietly] We owe those people better.');
       assert.equal(
         hammondReflectiveDry.outputPath,
@@ -4985,8 +4985,8 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
       const mercerDry = ep00Dry.lines.find((l) => l.lineId === 'ep00_l007');
       assert.ok(hammondDry && mercerDry);
       assert.equal(hammondDry.voiceTag, '[brisk, matter-of-fact]');
-      assert.equal(hammondDry.maxPauseSec, 0.22);
-      assert.equal(hammondDry.tempo, 1.22);
+      assert.equal(hammondDry.maxPauseSec, 0.25);
+      assert.equal(hammondDry.tempo, 1.08);
       assert.equal(mercerDry.voiceTag, undefined);
       assert.equal(mercerDry.maxPauseSec, undefined);
       assert.equal(mercerDry.tempo, undefined);
@@ -5082,8 +5082,8 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
       }
 
       assert.equal(lHammond.detectedFormat, 'wav');
-      assert.equal(lHammond.tempo, 1.22);
-      assert.equal(lHammond.maxPauseSec, 0.22);
+      assert.equal(lHammond.tempo, 1.08);
+      assert.equal(lHammond.maxPauseSec, 0.25);
       assert.equal(lHammond.voiceTag, '[brisk, matter-of-fact]');
 
       // Kasuf had no preset, so both standard_banter and high_octane stayed un-accelerated mp3
