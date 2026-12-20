@@ -1,0 +1,16 @@
+id: backdrop_portrait_abydos_study
+kind: backdrop
+category: portrait_backdrop
+status: pending
+r2Key: backdrops/portrait/abydos_study.png
+zoneId: zone_abydos_nagada
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Quiet archaeologist quarters and translation study interior (`backdrop_portrait_abydos_study`, base `receding rightward`)."
+overrideNotes: |-
+  Apply `backdropFlip: true` for Left-gazing speakers. Use abstract incised hieroglyph reliefs only (zero Latin letters or digits) so horizontal mirroring remains seamless.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty interior desert archaeologist quarters and study location plate with zero people and strictly zero Latin letters or digits anywhere in frame. Standing eye-level 50mm-85mm oblique portrait view cropped cleanly above table and floor level (strictly NO flat table surface or dirt floor visible in lower frame, subtle shallow depth-of-field background softening), camera positioned looking diagonally rightward across plastered mudbrick-and-sandstone interior walls. Warm flickering brass oil lamps (#f59e0b) and dusty diagonal shafts of sunlight filtering through narrow wooden-slatted wall openings illuminate recessed sandstone wall niches lined with carved clay tablet fragments bearing abstract ancient pictorial marks, rolled parchment scrolls tied with twine, draped earth-toned woven textiles, and the upper edge of a weathered timber wall shelf positioned along the left and right edges. Cool deep slate interior shadows (#0b0f14) balance the warm golden-ochre lamp glow, keeping the lower-center calm and unobstructed for a centered character portrait. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, dusty sandstone textures and drifting sunlit motes. Negative: no people, no silhouettes, no flat foreground table or floor, no dead-center lamp or shelf behind head, no Latin text, no English writing, no numbers, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

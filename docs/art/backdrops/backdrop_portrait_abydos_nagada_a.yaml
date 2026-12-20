@@ -1,0 +1,16 @@
+id: backdrop_portrait_abydos_nagada_a
+kind: backdrop
+category: portrait_backdrop
+status: pending
+r2Key: backdrops/portrait/abydos_nagada_a.png
+zoneId: zone_abydos_nagada
+flippable: true
+basePerspective: receding rightward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Nagada walled settlement exterior pair:\nRight-gazing / courtyard corner -> `backdrop_portrait_abydos_nagada_a` (`receding rightward`)\nLeft-gazing / shaded alley -> `backdrop_portrait_abydos_nagada_b` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropFlip: true` whenever an opposite-gazing speaker uses `_a` or `_b`. Strictly pattern-only woven textiles and zero readable text so horizontal mirroring remains seamless.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty exterior off-world desert walled-settlement location plate with zero people and strictly zero readable text anywhere in frame. Standing eye-level 50mm-85mm oblique portrait view cropped cleanly above flat ground plane (strictly NO flat foreground sand or stone floor visible, subtle shallow depth-of-field background softening), camera positioned inside a sunlit weathered mudbrick courtyard looking diagonally rightward (closer plastered mudbrick corner and draped terracotta woven shade canopy along the left edge, receding diagonally rightward across layered low mudbrick rooftops and wooden beam ends toward towering ancient sandstone perimeter walls in the upper-right distance). Bright dusty desert sky overhead washed in warm amber sunlight (#f59e0b) fading into pale cyan-blue horizon haze (#38bdf8), keeping the center column open and calm for a centered character portrait. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered mudbrick plaster cracks and dusty sandstone cross-hatching. Negative: no people, no villagers, no guards, no silhouettes, no flat foreground ground floor, no dead-center doorway or pillar behind head, no modern vehicles, no readable text, no digits, no Latin letters, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

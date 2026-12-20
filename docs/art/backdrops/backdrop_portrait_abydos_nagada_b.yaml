@@ -1,0 +1,16 @@
+id: backdrop_portrait_abydos_nagada_b
+kind: backdrop
+category: portrait_backdrop
+status: pending
+r2Key: backdrops/portrait/abydos_nagada_b.png
+zoneId: zone_abydos_nagada
+flippable: true
+basePerspective: receding leftward
+size: 1024x1024
+background: opaque
+refs: []
+defaultBindings: "Nagada walled settlement exterior pair:\nRight-gazing / courtyard corner -> `backdrop_portrait_abydos_nagada_a` (`receding rightward`)\nLeft-gazing / shaded alley -> `backdrop_portrait_abydos_nagada_b` (`receding leftward`)"
+overrideNotes: |-
+  Apply `backdropFlip: true` whenever an opposite-gazing speaker uses `_a` or `_b`. Strictly pattern-only woven linen banners and zero readable text so horizontal mirroring remains seamless.
+prompt: |-
+  Gritty inked graphic-novel digital illustration, 1:1 square empty exterior off-world desert alleyway location plate with zero people and strictly zero readable text anywhere in frame. Standing eye-level 50mm-85mm oblique portrait view cropped cleanly above flat ground plane (strictly NO flat foreground sand or cobblestone floor visible, subtle shallow depth-of-field background softening), camera positioned looking diagonally leftward down a shaded sandstone-and-mudbrick settlement alley (closer weathered mudbrick wall and rough timber-lintel doorway frame on the right, receding diagonally leftward past high plastered walls, clay water amphorae resting on narrow stone wall ledges, and faded pattern-only woven linen banners toward an outer sandstone fortification wall tower rising in the upper-left distance). Warm amber sunlight (#f59e0b) slicing diagonally across upper parapets into cool slate shadows (#0b0f14) against a sliver of pale cyan desert sky (#38bdf8), keeping the lower-center clear for a centered character portrait. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, weathered plaster grain and crisp shadow cross-hatching. Negative: no people, no villagers, no guards, no silhouettes, no flat foreground ground floor, no dead-center doorway or tower behind head, no readable text, no digits, no Latin letters, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.

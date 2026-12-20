@@ -62,11 +62,11 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
     const registry = loadArtRegistry(process.cwd());
 
     assert.equal(registry.profilesById.size, 13);
-    assert.equal(registry.profileAssetsById.size, 49);
-    assert.equal(registry.backdropsById.size, 48);
+    assert.equal(registry.profileAssetsById.size, 51);
+    assert.equal(registry.backdropsById.size, 52);
     assert.equal(registry.shotlistsById.size, 2);
     assert.equal(registry.videoMastersById.size, 2);
-    assert.equal(registry.renderableAssetsById.size, 93);
+    assert.equal(registry.renderableAssetsById.size, 99);
 
     const resolvedMercer = resolveArtAssetSpec('portrait_mercer', process.cwd());
     assert.ok(resolvedMercer);
@@ -75,6 +75,24 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
     assert.equal(resolvedMercer.background, 'transparent');
     assert.match(resolvedMercer.prompt ?? '', /#0b0f14/);
 
+    const resolvedKasuf = resolveArtAssetSpec('portrait_kasuf', process.cwd());
+    assert.ok(resolvedKasuf);
+    assert.equal(resolvedKasuf.status, 'pending');
+    assert.equal(resolvedKasuf.kind, 'portrait');
+    assert.equal(resolvedKasuf.size, '1024x1024');
+    assert.equal(resolvedKasuf.background, 'transparent');
+
+    const resolvedMinecamp = resolveArtAssetSpec('backdrop_portrait_abydos_minecamp', process.cwd());
+    assert.ok(resolvedMinecamp);
+    assert.equal(resolvedMinecamp.status, 'pending');
+    assert.equal(resolvedMinecamp.size, '1024x1024');
+    assert.equal(resolvedMinecamp.background, 'opaque');
+    assert.deepEqual(resolvedMinecamp.refs, ['.sg2-vault/drafts/backdrop_portrait_abydos_dunes_left.png']);
+    assert.equal(
+      registry.backdropsById.get('backdrop_portrait_abydos_minecamp')?.backdrop.flippable,
+      true,
+    );
+
     const resolvedHero = resolveArtAssetSpec('backdrop_scene_sgc_gate_hero_sterling', process.cwd());
     assert.ok(resolvedHero);
     assert.equal(resolvedHero.size, '1536x864');
@@ -82,7 +100,7 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
     assert.equal(resolvedHero.background, 'opaque');
 
     const ids = listRenderableArtAssetIds(process.cwd());
-    assert.equal(ids.length, 93);
+    assert.equal(ids.length, 99);
     assert.ok(ids.includes('intro_s01_khnum_pharaoh_bust_05'));
 
     // Verify 100% of ep00 assetLock visual/video assets resolve in docs/art/
