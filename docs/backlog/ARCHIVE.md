@@ -62,6 +62,22 @@ Closed and completed items moved out of [`docs/BACKLOG.md`](../BACKLOG.md), grou
   - Enforces 5-axis `actorPrompt` directives (`Affect`, `Accent`, `Cadence`, `Diction`, `Studio`) for Dry Studio Master purity (zero baked cavern reverb, radio static, **Score Cue** music, or `"1990s/smoky/rough"` lo-fi grain), speaker-aware two-register Stargate loanword phonetics (`scholarly_or_native` vs. `colloquial_earth_military`) without altering `DialogueLineSpec.text`, and the 4-part RPG pacing & WPM QA guardrails (`high_octane`, `standard_banter`, `reflective` modes, alert `~195-210 WPM` base tempo, word/punctuation budgets, and `$0` `npm run voice:inspect` sample rate, loudness, clipping, WPM, and Arma `.ogg` readiness checks).
   - **Future Tier 2/3 Guests**: Any future Tier 2/3 guests (`ep07` Hathor, `ep09` Rebel Jaffa Warlord) will reuse registered **Culture Voice Guides** or open Voice Lab slots when provisioned prior to those **Episodes**.
 
+### `B-007` · Hands-Free In-Game Dialogue Portraits & Climate Kit Variants (Preserve Current Prop Portraits for Bio/Portal Showcase)
+- **Status**: Done (All 4 Rollout Waves [`44` Assets] Locked in Cloudflare R2 `sg2-media-vault` + Final `2` Hands-Free `1:1` `kit_temperate_green` Cutouts Pre-Staged in R2 & Registered in `docs/art/profiles/vis_*.yaml`)
+- **Target Slot**: Season 1 Portrait Dialogue Polish
+- **Context & Design**:
+  - Preserved prop-holding Tier 1 portraits (`portrait_talia.png`, `portrait_hale.png`, etc.) for **Character Bio / Portal Showcase** presentation while rendering dedicated **hands-free in-game `Portrait Dialogue` cutouts** and per-climate Armory Deployment Kit variants (`kit_on_base_blue`, `kit_desert_recon`, `kit_arctic`, and `kit_temperate_green`).
+  - **Non-Mirroring Uniform & Scar Constraint**: Enforced non-mirroring across Tier 1 regulars so readable uniform patches (`"SGC"`, `"SG-2"`), Boone's right-eyebrow scar and diagonal bandolier, Mercer's left-ear headset, and Hammond's nameplate/collar insignia never flip horizontally; used near-frontal (`10-15 degree`) framing or true `--ref` opposite-gaze pairs.
+  - **180-Degree Eyeline Pairing Rule**: Preserved opposing eyelines across 1-on-1 conversations between left-gazing (`portrait_mercer`, `portrait_sterling`, `portrait_talia`) and right-gazing (`portrait_hale`, `portrait_boone`, `portrait_hammond`, `portrait_fraiser`) bio sets using near-frontal (`10-15 degree`) framing or true `--ref` pairs.
+  - **4 Completed Rollout Waves (`44` Assets Locked in R2 `sg2-media-vault`)**:
+    - **Wave 1 (`8` Wide Hero Backdrops)**: `8` true `16:9` (`1536x864`) wide hero scene backdrops locked in Cloudflare R2 and pinned in `ep00` `assetLock`.
+    - **Wave 2 (`12` `kit_desert_recon` + `talia_abydos` Cutouts)**: `12` hands-free `1:1` & `2:3` transparent cutouts across `mercer_desert`, `hale_desert`, `boone_desert`, `sterling_desert`, `talia_abydos`, and `talia_desert` locked in R2.
+    - **Wave 3 (`8` `kit_arctic` Cutouts)**: `8` hands-free `1:1` & `2:3` transparent cutouts across `mercer_arctic`, `hale_arctic`, `boone_arctic`, and `talia_arctic` locked in R2.
+    - **Wave 4 (`10` Unarmed Flip-Safe `kit_on_base_blue` Cutouts + `6` 1997-TV-Modeled SGC Hub Room Backdrops)**: `10` unarmed near-frontal/flip-safe `1:1` & `2:3` cutouts (`portrait_*_onbase` + `fullbody_*_onbase` across Mercer, Boone, Sterling, Hale, and Talia) plus `6` 1997-TV-modeled Cheyenne Mountain **SGC Hub** room backdrops locked in R2.
+  - **Final `2` Hands-Free `1:1` `kit_temperate_green` Cutouts (`status: pre_staged` in R2 `sg2-media-vault`, Registered in `docs/art/profiles/vis_*.yaml` Rather Than Stale `docs/ART-BIBLE.md` §4.8)**:
+    - `portrait_hale_temperate` (`portraits/portrait_hale_temperate.png`, `sha256: 28d79690ef59ef9352f99bd769bce16d3eca83bede9db5194e12ce6bce401d27`)
+    - `portrait_talia_temperate` (`portraits/portrait_talia_temperate.png`, `sha256: ffdec97c413b0dac30ecc0f68e7c6960f1a4afcf2e164982459f0a6073bc4ba6`)
+
 ---
 
 ## 3. Narrative, Antagonist & Schema Production Queue
@@ -74,3 +90,16 @@ Closed and completed items moved out of [`docs/BACKLOG.md`](../BACKLOG.md), grou
   - Locked acoustic/tactical doctrine (cold iron bass-baritone, zero Earth contractions, zero gloating; cracks only over `Shak'l`, Chulak, or stolen honor) and **3-Clash + SG-2-POV Shadow Rhythm**: `ep01` Quarry Mines (followed by zero mid-Season playable Jules cutaways), off-field shadow (`ep02` already gone; `ep05` `radio_comms` / `Yielded State` Ram-Guard only), `ep06` ruined off-the-books `Shak'l` trap pre-*Cor-ai* locking `flag_ep6_baken_vendetta_{mercer|boone|hale|talia}`, `ep08` post-*Cor-ai* `radio_comms` pursuit, and `ep10` dockyard showdown + open Season 2 survival.
   - Locked Stage 2b **Voice Profile** (`docs/VOICE-BIBLE.md` §4.1, `vp_baken`): permanently saved and locked in ElevenLabs Voice Lab (`YVZEUdYBt7m9hsnGPzRv`, `SG2 First Prime Baken`, Slot `8/10`) with his `eleven_v3` R2 golden reference `voice/auditions/vp_baken_ref.wav` (`sha256: 627faf31f9152bf5bda0985bbdab4fa90e0ea86d18ee312d718ac167f747ad96`) uploaded to Cloudflare R2 (`sg2-media-vault`).
   - Locked Stage 2c **Visual Profile** (`docs/ART-BIBLE.md`, `vis_baken` §3.2 Ma'tok spec + §5.2 cutouts, `visual_jaffa` / crimson **Ram-Guard** IFF), with both neutral-lit transparent cutouts verified and uploaded to Cloudflare R2 (`sg2-media-vault`): `portraits/portrait_baken.png` (`sha256: 67145c72debc31f2c7d34feebab54b864837ed504702b08de0592eb1cc7b32c0`) and `character_refs/fullbody_baken.png` (`sha256: b7ee57cf9a92c76f4bf89212e9eaa7f3dc4b36cb64e7b443cf7e07c55db63439`).
+
+### `B-010` · Episode 0 Prologue Rewrite (`ep00-prologue.md` + `ep00-prologue.ts`)
+- **Status**: Done (Synchronized Stage 1 -> Stage 2c -> Stage 2a -> Stage 2b -> Stage 3 Overhaul Complete; `LORE-VALIDATOR` 4-Gate PASS)
+- **Target Slot**: Synchronized Stage 1 -> Stage 2c -> Stage 2a -> Stage 2b -> Stage 3 Overhaul
+- **Context & Design**:
+  - Locked `HHD_SGC_FULL` route (`5 Reactive Lanes + 2 Distinct Hubs`, [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md)) with full voiced `vp_mercer` (`portrait_mercer_onbase`) choice routing across spoken lanes, `inquiry_hub` topics, Seminar handoffs, and `"Proceed to Deployment Orders"`, guarded Fraiser medical review, and the 2-level 4-speaker Newcomer Seminar (`<= 5` choices/node).
+  - Enforced the zero-flag **Season Dossier** rule (`worldStateFlags: {}`, `recapSelector.questions: []`, zero artificial bottlenecks), sequential `lines[0..n-1]` playback, cross-zone 3D walk boundaries (`nextNode.zoneId !== currentNode.zoneId`), and the strict **2-to-3-week post-*The Enemy Within* timeline**.
+  - **Completed Pipeline Stages**:
+    - **Stage 1 (`STORY-ARCHITECT`)**: Locked `CONTEXT.md`, `docs/SEASON-1-BIBLE.md`, `docs/CHARACTER-BIBLE.md`, and `docs/episodes/ep00-prologue.md` storyboard.
+    - **Stage 2c (`ART-DIRECTOR`)**: Completed `B-007` Wave 4 (`10` unarmed `kit_on_base_blue` cutouts + `6` 1997-TV-modeled **SGC Hub** room backdrops).
+    - **Stage 2a (`DIALOGUE-WRITER`)**: Compiled `src/episodes/ep00/` -> `dist/episodes/ep00-manifest.json` (`92` nodes / `122` lines / `0` flags / `42` voiced `vp_mercer` nodes).
+    - **Stage 2b (`VOICE-DIRECTOR`)**: Synthesized and R2-locked `122/122` ElevenLabs `eleven_v3` lines (including Hammond Preview 3 recast and `abbidose` phonetics).
+    - **Stage 3 (`LORE-VALIDATOR`)**: Passed all 4 validation gates (`PASS`).

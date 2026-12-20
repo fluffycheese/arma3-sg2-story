@@ -5,7 +5,7 @@ voiceProfileId: vp_hale
 castingTier: regular
 cultureVisualId: visual_sgc_usaf
 vaultStatus: |-
-  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_hale.png`, `character_refs/fullbody_hale_temperate.png`, `portraits/portrait_hale_onbase.png`, `character_refs/fullbody_hale_onbase.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_hale_desert.png`, `character_refs/fullbody_hale_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_hale_arctic.png`, `character_refs/fullbody_hale_arctic.png`)
+  `Pinned Neutral-Lit Transparent Cutouts` (`r2Key: portraits/portrait_hale.png`, `character_refs/fullbody_hale_temperate.png`, `portraits/portrait_hale_onbase.png`, `character_refs/fullbody_hale_onbase.png`); Wave 2 Desert Recon pre-staged (`portraits/portrait_hale_desert.png`, `character_refs/fullbody_hale_desert.png`); Wave 3 Arctic Cold-Weather pre-staged (`portraits/portrait_hale_arctic.png`, `character_refs/fullbody_hale_arctic.png`); Wave 4 hands-free temperate cutout pre-staged (`portraits/portrait_hale_temperate.png`)
 layer1Identity: |-
   Male, late 20s (`27-32`), lean upright posture, clean-shaven angular face with crisp cleft chin, neatly trimmed **short dark chestnut-brown hair** tapered cleanly at the sides; sharp green-hazel eyes with intently knitted calculating brow and tightly focused straight mouth.
 layer2Overrides: |-
@@ -42,6 +42,23 @@ assets:
       Pass `--ref` pointing to approved `portrait_hale` via same `ART-DIRECTOR` `send_message` continuation; render with `--background transparent --size 1024x1536`.
     prompt: |-
       Gritty inked graphic-novel digital illustration, 2:3 vertical full-frame standing character cutout (Armed Low-Ready 1997 M4A1 silhouette) from head to boots on a fully transparent alpha background (zero background scenery, zero cast floor shadow). Match the exact facial geometry, clean-shaven angular jaw with cleft chin, short neatly tapered dark chestnut hair, sharp green-hazel eyes, and intensely calculating furrowed brow from the attached Pass 1 portrait reference. Standing centered with crisp upright military engineer posture wearing crisp newly issued solid unpatterned dark flat olive-green (#3D4A30) SGC temperate BDU jacket and matching solid #3D4A30 cargo trousers with neat short fold/stand collar over dark olive crewneck tee, covered front placket, twin upper-arm flap pockets, Left sleeve = subdued circular SGC winged-sword patch, Right sleeve = subdued circular SG-2 unit patch, bloused trousers tucked neatly into clean matte black lace-up tactical combat boots; black rigger belt with closed matte-black utility pouch; zip-front matte charcoal-black tactical vest (#1C2126) lined in strict bilateral symmetry with four identical olive-green rectangular C4 pouches (two left, two right, 100% unobstructed); black fingerless tactical gloves gripping a full-scale 1997 M4A1 tactical carbine with classic carry-handle upper receiver sight, cylindrical ribbed black polymer handguard, collapsible CAR-15 stock, curved 5.56mm magazine, and black tactical sling held cleanly across his lower waist at low ready below the four chest pouches; and a holstered matte-black Beretta M9 in a right tactical drop-leg holster. Bold charcoal-black ink outlines (#0b0f14), painterly cel-shading, balanced neutral studio comic key lighting with zero background cyan CRT wall wash or orange environmental casts. Negative: no handheld tablet, no diagnostic screen, no cyan glow on fingers or knuckles or vest, no miniature dangling hip SMG, no camouflage print, no mottled wash, no background room, no floor shadow, no cropped head or boots, no baked-in HUD text, no watermarks, no photorealism, no flat cartoon vector.
+  - id: portrait_hale_temperate
+    kind: portrait
+    status: pre_staged
+    wave: Wave 4
+    kit: kit_temperate_green
+    r2Key: portraits/portrait_hale_temperate.png
+    mimeType: image/png
+    sha256: 28d79690ef59ef9352f99bd769bce16d3eca83bede9db5194e12ce6bce401d27
+    size: 1024x1024
+    background: transparent
+    refs:
+    - portraits/portrait_hale.png
+    - character_refs/fullbody_hale_temperate.png
+    refNote: |-
+      Pass `--ref .sg2-vault/portraits/portrait_hale.png --ref .sg2-vault/character_refs/fullbody_hale_temperate.png` to lock face, right-gaze, cleft chin, chestnut hair, and temperate olive BDU + symmetrical 4-pouch C4 rig while eliminating the bio portrait's handheld diagnostic tablet and cyan glow.
+    prompt: |-
+      1:1 head-and-shoulders Neutral-Lit Transparent Cutout (1024x1024, alpha PNG, zero background/shadow/cyan-or-amber casts), matching vis_hale Layer 1 identity (right-gazing 3/4 turn, clean-shaven angular face with cleft chin, short tapered dark chestnut hair, sharp green-hazel eyes, calculating knitted brow), wearing solid unpatterned dark flat olive-green (#3D4A30) SGC temperate BDU jacket (short fold/stand collar over dark olive tee, Left sleeve subdued circular SGC winged-sword patch, Right sleeve subdued circular SG-2 unit patch) under zip-front matte charcoal-black (#1C2126) tactical vest with four strictly symmetrical olive-green rectangular C4 chest pouches (two left, two right, 100% unobstructed). Explicitly extend the lower torso, vest, and upper arms cleanly flush to the bottom edge of the square frame (no floating or rounded torso cutoff). Strictly hands-free bust with ZERO handheld diagnostic tablet, ZERO cyan glow anywhere, ZERO visible gloves/hands/weapons. Bold #0b0f14 charcoal ink outlines, painterly cel-shading, neutral studio comic key lighting. Negative: no handheld diagnostic tablet, no diagnostic screen, no cyan glow anywhere, no visible gloves or hands, no weapons, no floating bottom edge, no rounded torso cutoff above bottom frame, no camouflage print, no mottled wash, no background room, no bunker walls, no floor shadow, no baked cyan or amber ambient rim wash, no baked-in HUD text, no CRT scanlines, no nameplates, no reticles, no frame borders, no stamps, no watermarks, no signatures, no photorealism, no glossy 3D plastic skin, no flat cartoon vectors, no un-textured cel animation.
   - id: portrait_hale_desert
     kind: portrait
     status: pre_staged

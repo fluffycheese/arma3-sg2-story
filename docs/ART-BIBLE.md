@@ -95,14 +95,14 @@ Maintains 1:1 parity with `../arma3-sg2-mod/docs/armory-loadouts.md` (`kit_01_on
 
 ## 4. Tier 1 Series Regulars (`Visual Profiles` - Index)
 
-All 7 Tier 1 (`regular`) profiles live in `docs/art/profiles/<id>.yaml` (`14` Wave 1 locked + `12` Wave 2 Desert + `8` Wave 3 Arctic + `10` Wave 4 On-Base Blue). Never alter Layer 1 Immutable Identity traits across **Episodes**.
+All 7 Tier 1 (`regular`) profiles live in `docs/art/profiles/<id>.yaml` (`14` Wave 1 locked + `12` Wave 2 Desert + `8` Wave 3 Arctic + `10` Wave 4 On-Base Blue + `2` Temperate Hands-Free; `49` total profile assets across Tiers 1-2). Never alter Layer 1 Immutable Identity traits across **Episodes**.
 
 | Profile YAML | Character & Unit | Locked / Pre-Staged Cutout Asset IDs |
 |---|---|---|
 | [`vis_mercer`](art/profiles/vis_mercer.yaml) | Maj. Cal Mercer (`sg2_mercer`) | `portrait_mercer`, `fullbody_mercer_temperate`, `portrait_mercer_desert`, `fullbody_mercer_desert`, `portrait_mercer_arctic`, `fullbody_mercer_arctic`, `portrait_mercer_onbase`, `fullbody_mercer_onbase` |
 | [`vis_sterling`](art/profiles/vis_sterling.yaml) | Dr. Julian Sterling (`sg2_sterling`) | `portrait_sterling`, `fullbody_sterling_temperate`, `portrait_sterling_desert`, `fullbody_sterling_desert`, `portrait_sterling_onbase`, `fullbody_sterling_onbase` |
-| [`vis_talia`](art/profiles/vis_talia.yaml) | Talia of Abydos (`sg2_talia`) | `portrait_talia`, `fullbody_talia_temperate`, `portrait_talia_abydos`, `fullbody_talia_abydos`, `portrait_talia_desert`, `fullbody_talia_desert`, `portrait_talia_arctic`, `fullbody_talia_arctic`, `portrait_talia_onbase`, `fullbody_talia_onbase` |
-| [`vis_hale`](art/profiles/vis_hale.yaml) | Capt. Simon Hale (`sg2_hale`) | `portrait_hale`, `fullbody_hale_temperate`, `portrait_hale_desert`, `fullbody_hale_desert`, `portrait_hale_arctic`, `fullbody_hale_arctic`, `portrait_hale_onbase`, `fullbody_hale_onbase` |
+| [`vis_talia`](art/profiles/vis_talia.yaml) | Talia of Abydos (`sg2_talia`) | `portrait_talia`, `fullbody_talia_temperate`, `portrait_talia_temperate`, `portrait_talia_abydos`, `fullbody_talia_abydos`, `portrait_talia_desert`, `fullbody_talia_desert`, `portrait_talia_arctic`, `fullbody_talia_arctic`, `portrait_talia_onbase`, `fullbody_talia_onbase` |
+| [`vis_hale`](art/profiles/vis_hale.yaml) | Capt. Simon Hale (`sg2_hale`) | `portrait_hale`, `fullbody_hale_temperate`, `portrait_hale_temperate`, `portrait_hale_desert`, `fullbody_hale_desert`, `portrait_hale_arctic`, `fullbody_hale_arctic`, `portrait_hale_onbase`, `fullbody_hale_onbase` |
 | [`vis_boone`](art/profiles/vis_boone.yaml) | MCPO Mac Boone (`sg2_boone`) | `portrait_boone`, `fullbody_boone_temperate`, `portrait_boone_desert`, `fullbody_boone_desert`, `portrait_boone_arctic`, `fullbody_boone_arctic`, `portrait_boone_onbase`, `fullbody_boone_onbase` |
 | [`vis_hammond`](art/profiles/vis_hammond.yaml) | Maj. Gen. George Hammond (`npc_hammond`) | `portrait_hammond`, `fullbody_hammond_onbase` |
 | [`vis_fraiser`](art/profiles/vis_fraiser.yaml) | Dr. Janet Fraiser (`npc_fraiser`) | `portrait_fraiser`, `fullbody_fraiser_onbase` |
