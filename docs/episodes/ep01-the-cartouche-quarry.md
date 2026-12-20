@@ -17,32 +17,8 @@ Set **immediately following `ep00`** (roughly two to three weeks after *Stargate
 - Off-world on Abydos, **First Prime Bak'en** commands House Khnum's covert **crimson-red `Ram-Guard`** independently from Apophis's steel-grey Serpent Guards so **Lord Khnum**'s hunt for Ra's **Atmospheric-Energy Relays** never leaks to Apophis. `ep01` preserves strict early-Season suspense: Bak'en reveals zero Chulak/`Shak'l` backstory during the Quarry standoff, and after **Dr. Julian "Jules" Sterling** steps through the Abydos Stargate at the end of `ep01`, players **never see or control Sterling again until `ep10`**.
 - **Adjacent-Episode Anti-Clone Rule ([`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md)):** Contrasts cleanly against `ep00` (non-combat **SGC Hub** Prologue, `prologue_cold_open`) and `ep02` (*Iron Harvest*, `Hub-and-Spoke Powderkeg`, `Covert` opening insertion on temperate P3X-412). `ep01` opens on a calm `First Contact` Abydos arrival and ends with a hot 500m Gate retreat and **Episode Debrief** commitment.
 
-### 1.2 Verified Modpack Status (`status: "verified"`, Arma 3 2.18+)
-All required dependencies are `Verified` in `../arma3-sg2-mod` (**Approved Mod Catalog**), unlocking Stage 1 storyboard lock and Stage 2 **Dialogue Graph** authoring:
-
-| Tier | Identifier | Verified Notes & Asset Scope |
-|---|---|---|
-| **Season Core Modpack (14)** | `cba_a3` | Core framework & event hooks |
-| **Season Core Modpack (14)** | `stargate_workshop_core` | Native `Stargate ARMA Beta` (`1100647027`) core assets |
-| **Season Core Modpack (14)** | `sgc_identities_female_heads` | Female SGC/off-world head identities |
-| **Season Core Modpack (14)** | `sgc_identities_female_base` | Female base body identities |
-| **Season Core Modpack (14)** | `sgc_uniforms_base_and_tactical` | SGC uniforms & native Abydonian desert robes (`TRYK_U_taki_*`, `TRYK_ZARATAKI*`, `TRYK_Shemagh*`); `ep01_abydonian_civilians` is retired |
-| **Season Core Modpack (14)** | `sgc_uniforms_tryk_fix` | Stability fix for TRYK uniform configs |
-| **Season Core Modpack (14)** | `sgc_uniforms_us_equipment_abbott` | 1997 US tactical vests & field gear |
-| **Season Core Modpack (14)** | `sgc_uniforms_rds_civilians` | Civilian base identities & garments |
-| **Season Core Modpack (14)** | `sgc_weapons_core` | CUP Weapons (`P90`, `MP5A5`, `MP5SD6`, `M4A1`, `M16A2`, `M9`, suppressed variants) |
-| **Season Core Modpack (14)** | `sg2_gameplay_hatg` | Tactical gameplay / interaction support |
-| **Season Core Modpack (14)** | `sg2_movement_em` | Enhanced Movement core |
-| **Season Core Modpack (14)** | `sg2_movement_emr` | Enhanced Movement Rework (`EMR` vaulting across rock outcroppings & Stealth Fissure) |
-| **Season Core Modpack (14)** | `sg2_ai_lambs_suppression` | AI suppression & squad fire-and-movement realism |
-| **Season Core Modpack (14)** | `sg2_ui_dui_squad_radar` | Squad situational radar HUD |
-| **Episode Add-On Modpack (2)** | `ep01_terrain_abydos_great_dunes` | `Great Dunes` terrain (Workshop `2649072767`, disposable per-Episode) |
-| **Episode Add-On Modpack (2)** | `ep01_abydos_ruins_props` | `JBAD` ruins & compound props (Workshop `520618345`, disposable per-Episode) |
-
-**Locked Native `Stargate ARMA Beta` (`1100647027`) Asset Palette:**
-- **Factions / Units:** Bare-headed crimson-red **Ram-Guard** (`sga_jaffa_red`, caped patrol leader `sga_jaffa_red_leader`; zero custom armor retexture needed; strictly avoid red Serpent helmets to maintain unmistakable visual IFF against Apophis's steel-grey Serpent Guards).
-- **Stargate & Air Assets:** `Land_KN7_Abydos_Pyramid`, `sga_dhd_simple` (never `sga_dhd_static`), `SG_DeathGlider_heli` (overhead circling paths + 500m parked static encounter).
-- **Ruins & Compound Props:** `sga_egypt_ruin_wall_sand`, `sga_egypt_ruins_gate_sand`, `sga_temple_large_ruin_sand`, `WL_BigTent_Brown`, `wl_lowTent_Brown`, `Tent_carpet1`, `Medieval_well`, `Naquida_Crate_wl` (never `Single_block_nq_wl`).
+### 1.2 Verified Mod Gate Sign-Off (`status: "verified"`, Arma 3 2.18+)
+All required **Season Core Modpack** dependencies plus the 2-mod disposable `ep01` **Episode Add-On Modpack** (`Great Dunes` terrain + `JBAD` ruins and props; `ep01_abydonian_civilians` retired) are `Verified` in `../arma3-sg2-mod/docs/mod-catalog.json`, unlocking Stage 1 storyboard lock and Stage 2 **Dialogue Graph** authoring. Per [`ADR-0005`](../adr/0005-three-repo-architecture-story-mod-and-portal.md), `../arma3-sg2-mod` is the authoritative source for Steam Workshop IDs, kit loadouts, and Arma 3 classnames. Story-facing visual framing uses bare-headed crimson **Ram-Guard** warriors (with caped patrol leaders and zero red Serpent helmets for unmistakable visual distinction from Apophis's steel-grey Serpent Guards), the Abydos Pyramid and Abydos DHD, Death Gliders, Arabian canopies, a stone well, Naquadah crates, and a single roofed sandstone vault.
 
 **Pre-Staged Media References (Stage 2b/2c/2d Coordination):**
 - **Backdrops (Pre-Staged):** `backdrop_portrait_sgc_commissary_a`, `backdrop_portrait_sgc_commissary_b`, `backdrop_portrait_sgc_briefing_head`, `backdrop_portrait_sgc_armory_a`, `backdrop_portrait_sgc_armory_b`, `backdrop_portrait_sgc_gateroom_left`, `backdrop_portrait_sgc_gateroom_right`, `backdrop_portrait_abydos_dunes_left`, `backdrop_portrait_abydos_dunes_right`, `backdrop_portrait_abydos_dunes_pyramid`, `backdrop_portrait_abydos_minecamp`, `backdrop_portrait_abydos_nagada_a`, `backdrop_portrait_abydos_nagada_b`, `backdrop_portrait_abydos_study`, `backdrop_portrait_abydos_quarry_a`, `backdrop_portrait_abydos_quarry_b`, `backdrop_portrait_abydos_quarry_c`, `backdrop_scene_ep01_abydos_pyramid`.
@@ -65,14 +41,14 @@ All named entity identifiers below MUST exist verbatim in the Episode 1 **Thin S
 | `sg2_talia` | Talia of Abydos (Hostage -> Slot 4 Attaché) | `vp_talia` | `portrait_talia_abydos` (unarmed hostage initially; receives borrowed `M9` sidearm at Quarry rockfall with defensive stay-close posture; full SGC Armory training/weapons begin `ep02`). Also represents rescued Quarry scholars (`flag_ep1_scholars_saved`) during `Pel'kesh` handoff dialogue rather than adding a 6th Tier 3 speaker. |
 | `npc_hammond` | Maj. Gen. George S. Hammond (SGC Commander) | `vp_hammond` | `portrait_hammond` (`kit_on_base_blue` USAF Service Dress; `sgc_intercom` PA summons + Briefing + **Episode Debrief**). |
 | `npc_kasuf` | Kasuf (Nagada Elder) | `vp_kasuf` | `portrait_kasuf` (Right-gazing; native Abydonian robes). |
-| `npc_baken` | First Prime Bak'en (House Khnum **Ram-Guard**) | `vp_baken` | `portrait_baken` (Right-gazing; crimson bare-headed `sga_jaffa_red_leader` loadout with gold Ram-horn forehead scar). |
-| `npc_abydos_greeter` | Gate Arrival Abydonian Greeter (Tier 3 Guest) | `vp_ep01_greeter` *(Stage 2b)* | `portrait_ep01_greeter_right` *(Stage 2c, Right-gazing `10-15 deg`)*; `TRYK_U_taki_*` / `TRYK_Shemagh*`. |
-| `npc_abydos_watcher` | Hidden Watcher Camp Scout (Tier 3 Guest) | `vp_ep01_watcher` *(Stage 2b)* | `portrait_ep01_watcher_right` *(Stage 2c, Right-gazing `10-15 deg`)*; `TRYK_ZARATAKI*`. |
+| `npc_baken` | First Prime Bak'en (House Khnum **Ram-Guard**) | `vp_baken` | `portrait_baken` (Right-gazing; bare-headed crimson **Ram-Guard** leader armor with cape and gold Ram-horn forehead scar). |
+| `npc_abydos_greeter` | Gate Arrival Abydonian Greeter (Tier 3 Guest) | `vp_ep01_greeter` *(Stage 2b)* | `portrait_ep01_greeter_right` *(Stage 2c, Right-gazing `10-15 deg`)*; native Abydonian desert robes and headwrap. |
+| `npc_abydos_watcher` | Hidden Watcher Camp Scout (Tier 3 Guest) | `vp_ep01_watcher` *(Stage 2b)* | `portrait_ep01_watcher_right` *(Stage 2c, Right-gazing `10-15 deg`)*; native Abydonian desert robes. |
 | `npc_nagada_scribe` | Rescued Nagada Scribe (Tier 3 Guest) | `vp_ep01_scribe` *(Stage 2b)* | `portrait_ep01_scribe_right` *(Stage 2c, Right-gazing `10-15 deg`)*; native robes. |
 | `npc_abydos_hostage` | Escaped Quarry Hostage Runner (Tier 3 Guest) | `vp_ep01_hostage` *(Stage 2b)* | `portrait_ep01_hostage_right` *(Stage 2c, Right-gazing `10-15 deg`)*; dusty robes. |
-| `npc_ramguard_leader` | Caped **Ram-Guard** Patrol Leader (Tier 3 Guest) | `vp_ep01_ramguard_leader` *(Stage 2b)* | `portrait_ep01_ramguard_leader_right` *(Stage 2c, Right-gazing `10-15 deg`)*; caped `sga_jaffa_red_leader`, debuts **`Yielded State`**. |
+| `npc_ramguard_leader` | Caped **Ram-Guard** Patrol Leader (Tier 3 Guest) | `vp_ep01_ramguard_leader` *(Stage 2b)* | `portrait_ep01_ramguard_leader_right` *(Stage 2c, Right-gazing `10-15 deg`)*; caped patrol leader in bare-headed crimson **Ram-Guard** armor, debuts **`Yielded State`**. |
 
-*Note: Anonymous `sga_jaffa_red` patrols and non-speaking rescued Quarry scholar hostages are ambient units excluded from the 13 named dialogue `Units` contract.*
+*Note: Anonymous bare-headed crimson **Ram-Guard** patrols and non-speaking rescued Quarry scholar hostages are ambient units excluded from the 13 named dialogue `Units` contract.*
 
 ### 2.2 Named `Zones` (9)
 
@@ -82,7 +58,7 @@ All named entity identifiers below MUST exist verbatim in the Episode 1 **Thin S
 | `zone_sgc_briefing` | **SGC Hub** Dispatch Orders + Return **Episode Debrief** | `backdrop_portrait_sgc_briefing_head` |
 | `zone_sgc_armory` | **SGC Hub** Deployment Kit Selector (`B-004`) & Boone Caped-Leader Briefing | `backdrop_portrait_sgc_armory_a`, `backdrop_portrait_sgc_armory_b` |
 | `zone_sgc_gateroom` | **SGC Hub** Outbound / Return **Gate Transit** & `kit_01_onbase` Banter Hook | `backdrop_portrait_sgc_gateroom_left`, `backdrop_portrait_sgc_gateroom_right` |
-| `zone_abydos_dunes` | Abydos Pyramid, `sga_dhd_simple`, Greeter Arrival, Opt POI #1 Watcher Camp, DHD Vignette & 500m Escape | `backdrop_portrait_abydos_dunes_left`, `backdrop_portrait_abydos_dunes_right`, `backdrop_portrait_abydos_dunes_pyramid`, `backdrop_scene_ep01_abydos_pyramid` |
+| `zone_abydos_dunes` | Abydos Pyramid, Abydos DHD, Greeter Arrival, Opt POI #1 Watcher Camp, DHD Vignette & 500m Escape | `backdrop_portrait_abydos_dunes_left`, `backdrop_portrait_abydos_dunes_right`, `backdrop_portrait_abydos_dunes_pyramid`, `backdrop_scene_ep01_abydos_pyramid` |
 | `zone_abydos_minecamp` | Major POI #1: Abandoned Naquadah Camp & Well (1994 Film Site) | `backdrop_portrait_abydos_minecamp` |
 | `zone_abydos_nagada` | Major POI #2: Walled City of Nagada, Opt POI #2 Scribe & Talia's Study | `backdrop_portrait_abydos_nagada_a`, `backdrop_portrait_abydos_nagada_b`, `backdrop_portrait_abydos_study` |
 | `zone_abydos_forward_camp` | Opt POI #3: Jaffa Forward Camp (**`Yielded State`** Caped Ram-Guard Leader) | Reuses pre-staged `backdrop_portrait_abydos_dunes_left` / `backdrop_portrait_abydos_dunes_right` (zero extra backdrop render) |
@@ -109,17 +85,12 @@ All named entity identifiers below MUST exist verbatim in the Episode 1 **Thin S
 | `trig_ep01_vault_standoff` | `zone_abydos_quarry` | Single Roofed Inner Vault Bak'en standoff, Sterling cross-over, rockfall barrier + dust FX (seals fissure), and borrowed `M9` Slot-4 swap |
 | `trig_ep01_vault_pelkesh` | `zone_abydos_quarry` | Dropped `Pel'kesh` recovery: Hale interjection (`flag_ep1_silent_vault`) vs. Fallback (`flag_ep1_garrison_alert`) + SGC vs. Abydos choice |
 | `trig_ep01_dhd_sterling_pov` | `zone_abydos_dunes` | Retreat waypoint pausing combat for pure 2D `povUnitId: "sg2_sterling"` DHD vignette (drops Waterman nib + `flag_ep1_sterling_cipher`) |
-| `trig_ep01_glider_banter` | `zone_abydos_dunes` | 500m retreat passing Bak'en's unmanned parked `SG_DeathGlider_heli`; triggers non-blocking `Field Banter` |
-| `trig_ep01_gate_return_holdout` | `zone_abydos_dunes` | Starts 5-8s `"Dial Earth & Transmit GDO"` holdout under fire at `sga_dhd_simple`, followed by atomic return **Gate Transit** |
+| `trig_ep01_glider_banter` | `zone_abydos_dunes` | 500m retreat passing Bak'en's unmanned parked Death Glider; triggers non-blocking `Field Banter` |
+| `trig_ep01_gate_return_holdout` | `zone_abydos_dunes` | Starts 5-8s `"Dial Earth & Transmit GDO"` holdout under fire at the Abydos DHD, followed by atomic return **Gate Transit** |
 | `trig_ep01_debrief_commit` | `zone_sgc_briefing` | Final **Episode Debrief** with `npc_hammond` (Teal'c precedent `flag_ep1_talia_oath`) committing staged flags to **Season Dossier** |
 
-### 2.4 Spatial Scale & Terrain Guidance
-- **Wider Circular Expedition Loop:** Lay out rolling `Great Dunes` dunes in a broad loop (avoiding cramped straight corridors): Pyramid/Gate -> Opt POI #1 (optional side offset) -> larger **Mine Camp** (Major POI #1) -> sweeping sandstorm arc across open dunes with sporadic inter-POI sandstone rock outcroppings (hard cover + `EMR` vaulting lanes) -> larger **walled Nagada** (Major POI #2) -> canyon chase corridor & **Forward Camp** (Opt POI #3) -> **Sunken Box-Canyon Quarry** (Major POI #3) -> crisp 500m+ final retreat vector straight back to `Land_KN7_Abydos_Pyramid` and `sga_dhd_simple`.
-- **Localized Terrain Pads Only:** Flatten terrain strictly underneath compounds (Pyramid apron, Mine Camp, Nagada walled city, Forward Camp, Quarry Vault floor) so surrounding Abydos retains natural rolling dune silhouettes and sightline breaks.
-- **Larger Walled Nagada:** High `sga_egypt_ruin_wall_sand` perimeter walls with `sga_egypt_ruins_gate_sand` portals enclosing wider mudbrick alleyways so Opt POI #2's scroll-burning patrol chase plays as genuine urban CQB separate from Kasuf's courtyard and Daniel & Sha're's quarters (Talia's Study).
-- **Larger Mine Camp:** Expanded Arabian canopy layout (`WL_BigTent_Brown`, `wl_lowTent_Brown`, `Tent_carpet1`) framing `Medieval_well` and stacked `Naquida_Crate_wl` crates with flanking dune ridges for Boone's `Covert` vantage.
-- **Sunken Box-Canyon Quarry + Single Roofed Inner Vault:** Avoid fragile modular cave packs. Carve a sunken box-canyon Quarry on natural `Great Dunes` terrain framed by tall sandstone rock/quarry walls: **Main Guarded Entrance**, **`EMR`-vaulted Hidden Stealth Fissure**, and exit holdout all sit on reliable open terrain funneling into one roofed pre-built sandstone temple vault (`sga_temple_large_ruin_sand`) holding the Relay glyph wall, Bak'en standoff, and rockfall barrier prop.
-- **Air Threat Framing:** Define repeatable overhead circling splines for `SG_DeathGlider_heli` leaving the Quarry and converging above `Land_KN7_Abydos_Pyramid`, plus one unmanned static parked `SG_DeathGlider_heli` directly beside the 500m final approach corridor.
+### 2.4 Narrative Geography Overview
+Episode 1 traces a broad circular expedition loop across Abydos's rolling Great Dunes: departing the Abydos Pyramid and Abydos DHD past the hidden Watcher Camp to the Arabian-canopied Abandoned Naquadah Mine Camp and stone well, crossing a sandstorm arc studded with vaultable sandstone outcroppings into the walled city of Nagada, and pushing through a canyon hostage chase and Jaffa Forward Camp to the sunken box-canyon Quarry and its single roofed sandstone inner vault before a 500m return dash to the Pyramid under Death Glider overflights. Refer to `../arma3-sg2-mod` as authoritative for the physical `mission.sqm` layout, Terrain Pads, and Arma 3 classnames.
 
 ---
 
@@ -163,7 +134,7 @@ All scenes enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing
   - *Choices (`player_lanes`, distinct voiced Watcher reply):* `sardonic` (dry note on red capes standing out in yellow sand) / `diplomatic` (promise to share word with Kasuf) / `pragmatic` (log patrol intervals and bearing markers) -> cross-zone walk toward `zone_abydos_minecamp`.
 
 ### Beat 3: Major POI #1 - Abandoned Naquadah Camp & Well (`zone_abydos_minecamp`, `trig_ep01_poi1_minecamp`)
-- **Site Setup (1994 Film Site):** `WL_BigTent_Brown`, `wl_lowTent_Brown`, `Tent_carpet1`, `Medieval_well`, and `Naquida_Crate_wl` crates. SG-2 finds the murdered Abydonian scout beside the stone wellhead.
+- **Site Setup (1994 Film Site):** Arabian canopies, woven carpets, a stone well, and stacked Naquadah crates. SG-2 finds the murdered Abydonian scout beside the stone wellhead.
 - **Specialist Bottleneck & Fallback:**
   - *Participants:* `sg2_mercer`, `sg2_boone` (`portrait_boone_desert`), `sg2_hale` (`portrait_hale_desert`), `sg2_sterling` (`portrait_sterling_desert`).
   - **Specialist Interjection (`boone`, `requiresConsciousNearby`):** Boone inspects `Ma'tok` plasma scorch marks and fresh boot impressions in the sand, spotting a returning crimson **Ram-Guard** killer patrol cresting the dune ridge in time for SG-2 to hold a `Covert` vantage. Unlocks a tactical posture choice (`Covert` ambush vs. let them pass cleanly).
@@ -171,11 +142,11 @@ All scenes enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing
 - **Post-Contact Team Reactivity (`player_lanes`, distinct voiced Hale/Boone/Sterling reaction per choice):**
   - `sardonic`: `"Welcome committee seems short on hospitality."` -> **Sterling** sharply notes plasma burns are an archaeological atrocity (`ep01_poi1_react_sardonic`).
   - `diplomatic`: `"Bury him fast if we can. Kasuf deserves answers."` -> **Boone** quietly respects Mercer's priority while keeping watch (`ep01_poi1_react_diplomatic`).
-  - `pragmatic`: `"Check the crates for intel, move before dust swallows our tracks."` -> **Hale** flags zero Apophis serial markings on the `Naquida_Crate_wl` seals (`ep01_poi1_react_pragmatic`).
+  - `pragmatic`: `"Check the crates for intel, move before dust swallows our tracks."` -> **Hale** flags zero Apophis serial markings on the Naquadah crate seals (`ep01_poi1_react_pragmatic`).
 - *Transition:* Exiting `zone_abydos_minecamp` crosses `trig_ep01_sandstorm_start` toward `zone_abydos_nagada`.
 
 ### Beat 4: Sandstorm Overland Journey (`zone_abydos_minecamp` -> `zone_abydos_nagada`)
-- **Environmental Modifier (`trig_ep01_sandstorm_start` -> `trig_ep01_sandstorm_clear`):** Rolling low-visibility Abydos sandstorm sweeps the `Great Dunes`, forcing sudden close-range contacts with lost `sga_jaffa_red` patrols across sporadic inter-POI sandstone rock outcroppings providing hard cover and `EMR` vaulting flank routes.
+- **Environmental Modifier (`trig_ep01_sandstorm_start` -> `trig_ep01_sandstorm_clear`):** Rolling low-visibility Abydos sandstorm sweeps the Great Dunes, forcing sudden close-range contacts with lost bare-headed crimson **Ram-Guard** patrols across sporadic inter-POI sandstone rock outcroppings providing hard cover and `EMR` vaulting flank routes.
 - **Dialogue Mode:** Strictly non-blocking **Field Banter** (zero menu pauses during combat/movement; see §4 table): outcome-specific banter reacting to POI #1 (`fb_ep01_sandstorm_stealth` vs. `fb_ep01_sandstorm_ambushed`), dune contact barks (`fb_ep01_sandstorm_contact`), and clearing Nagada wall approach (`fb_ep01_nagada_arrival`).
 
 ### Beat 5: Major POI #2 - Walled City of Nagada (`zone_abydos_nagada`)
@@ -207,7 +178,7 @@ All scenes enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing
   - *Action:* Across the canyon approaches, SG-2 intercepts crimson Jaffa hunting an escaped Abydonian hostage. If the hostage survives, urgency around Talia escalates (she stayed behind in the vault so he could slip out) and he pinpoints **Optional POI #3** (`zone_abydos_forward_camp`). If the hostage falls before SG-2 intervenes, a recovered patrol scroll still leaves Forward Camp optional to discover along the flank ridge (keeping Opt POI #3 discoverable).
   - *Choices (`player_lanes`, distinct voiced hostage reply if alive):* `sardonic` / `diplomatic` / `pragmatic` -> direct unvoiced walk to `zone_abydos_forward_camp` or straight toward `zone_abydos_quarry`.
 - **6B - Optional POI #3: Jaffa Forward Camp (`trig_ep01_opt3_forward_camp`, **`Yielded State`** Debut):**
-  - *Participants:* `sg2_mercer`, `sg2_boone`, `npc_ramguard_leader` (`vp_ep01_ramguard_leader`, `portrait_ep01_ramguard_leader_right`, caped `sga_jaffa_red_leader`).
+  - *Participants:* `sg2_mercer`, `sg2_boone`, `npc_ramguard_leader` (`vp_ep01_ramguard_leader`, `portrait_ep01_ramguard_leader_right`, caped bare-headed crimson **Ram-Guard** patrol leader).
   - *Action:* Dropping his escort or breaking his health triggers **`Yielded State`** on `npc_ramguard_leader` (proving Boone's Armory briefing live: his crimson escorts lose accuracy and morale once their caped leader drops or yields).
   - **Specialist Interjection (`boone`, `requiresConsciousNearby`):** Boone uses Teal'c's Chulak doctrine to press the yielded veteran soldier-to-soldier -> cleanly extracts House Khnum's patrol rally plan and crimson insignia meaning (no Apophis affiliation). Emits **`flag_ep1_jaffa_intel`** and **reduces chasing Jaffa** during the 500m Gate retreat.
   - **Brute-Force Fallback (`mercer`, always reachable):** Mercer bluffs aggressively with a drawn carbine -> extracts partial patrol rally timings (emits **`flag_ep1_jaffa_intel`** and **reduces chasing Jaffa** at the Gate retreat, missing Boone's nuanced caste-rank recognition).
@@ -219,10 +190,10 @@ All scenes enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing
 ### Beat 7: Major POI #3 - Ancient Quarry Mines (`zone_abydos_quarry`)
 - **7A - Route Choice & Box-Canyon Entry:**
   - **Main Guarded Entrance (`trig_ep01_poi3_main_entrance`):** Pitched assault in across fortified canyon walls; firefight noise forces Jaffa executioners to kill the scholar hostages (`flag_ep1_scholars_saved` **not** emitted), leaving an **uncontested exit** afterward.
-  - **`EMR`-Vaulted Hidden Stealth Fissure (`trig_ep01_poi3_stealth_fissure`):** Flanking sandstone ledge crossed via `EMR` (`sg2_movement_emr`) bypasses the outer guards and saves the scholar hostages (emits **`flag_ep1_scholars_saved`**); later cave-in noise alerts the intact entrance garrison, forcing an **interior wave holdout** on exit.
+  - **`EMR`-Vaulted Hidden Stealth Fissure (`trig_ep01_poi3_stealth_fissure`):** Flanking vaultable sandstone fissure crossed via `EMR` bypasses the outer guards and saves the scholar hostages (emits **`flag_ep1_scholars_saved`**); later cave-in noise alerts the intact entrance garrison, forcing an **interior wave holdout** on exit.
 - **7B - Single Roofed Inner Vault: Bak'en Standoff, Rockfall & Slot-4 Swap (`trig_ep01_vault_standoff`):**
   - *Participants:* `sg2_mercer`, `sg2_boone`, `sg2_hale`, `sg2_sterling`, `sg2_talia` (`portrait_talia_abydos`), `npc_baken` (`vp_baken`, `portrait_baken`).
-  - *Action:* Inside the single roofed `sga_temple_large_ruin_sand` chamber, **First Prime Bak'en** holds his `Ma'tok` staff weapon directly against **Talia** before Ra's glowing Relay glyph wall. Talia wears Daniel's faded 1994 olive-drab field jacket (unarmed). Bak'en speaks in cold, clipped cadence with zero contractions and zero gloating: furious Talia cannot translate the dead Akkadian and hieratic half of Ra's **archaic polyglot priestly cipher**.
+  - *Action:* Inside the single roofed sandstone vault chamber, **First Prime Bak'en** holds his `Ma'tok` staff weapon directly against **Talia** before Ra's glowing Relay glyph wall. Talia wears Daniel's faded 1994 olive-drab field jacket (unarmed). Bak'en speaks in cold, clipped cadence with zero contractions and zero gloating: furious Talia cannot translate the dead Akkadian and hieratic half of Ra's **archaic polyglot priestly cipher**.
   - *Mercer's 3-Lane Standoff Opening (`player_lanes`, Bak'en reacts distinctly with icy literal indifference to sarcasm, respect to Boone/soldier grit, or leverage calculus):*
     - `sardonic`: `"Let her go and I'll throw in a complimentary tour of Colorado."` -> Bak'en dismisses the nonsense flatly, tightening grip on Talia (`ep01_baken_react_sardonic`).
     - `diplomatic`: `"The girl isn't a scholar of Akkad. Take the trade terms cleanly."` -> Bak'en pauses a beat, eyeing Mercer's discipline (`ep01_baken_react_diplomatic`).
@@ -243,16 +214,16 @@ All scenes enforce [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing
 - **8A - Pure 2D Interactive `Portrait Dialogue` POV Shift (`trig_ep01_dhd_sterling_pov`):**
   - *Participants:* `sg2_sterling` (`povUnitId: "sg2_sterling"`, `vp_sterling`, `portrait_sterling_desert`), `npc_baken` (`vp_baken`, `portrait_baken`).
   - *Technical Contract:* Node-level protagonist override `povUnitId: "sg2_sterling"` strictly inside 2D **Portrait Dialogue** (**zero 3D engine camera cuts, zero `selectPlayer`, zero passive cutscenes**). Crossing the retreat waypoint pauses combat while **Bak'en** holds an **obscured handheld communicator in his palm** to summon all remaining Jaffa patrols to the Gate.
-  - *Unconditional Breadcrumb:* **Sterling** automatically drops his crushed **Waterman fountain pen nib** beside `sga_dhd_simple` (guaranteed `ep02` address lead).
+  - *Unconditional Breadcrumb:* **Sterling** automatically drops his crushed **Waterman fountain pen nib** beside the Abydos DHD (guaranteed `ep02` address lead).
   - *3-Lane Cipher Choice (voiced `vp_sterling`, emits **`flag_ep1_sterling_cipher`**, distinct voiced Bak'en reaction):*
     - `diplomatic` (`"patrol_delay"`): Politely stalls on a glyph inflection -> delays converging `ep01` 500m Gate chase patrols + earns Bak'en's `ep10` composure callback (`ep01_dhd_react_delay`).
     - `sardonic` (`"route_intel"`): Baits Bak'en over careless staging etiquette -> provokes a brief tactical slip yielding an `ep02` covert intel edge (`ep01_dhd_react_intel`).
     - `pragmatic` (`"hazard_cipher"`): Scratches a discrete USAF/hieratic survival mark onto the DHD plinth before stepping up the ramp -> enables early `ep02`-`ep08` code recognition and `ep10` trap avoidance (`ep01_dhd_react_hazard`).
   - Bak'en marches Sterling through the open wormhole. **Sterling is neither seen nor controlled again until `ep10`.** Control snaps straight back to `sg2_mercer` inside the 500m retreat approach.
 - **8B - 500m Chase, Parked Death Glider & DHD Holdout (`trig_ep01_glider_banter` -> `trig_ep01_gate_return_holdout`):**
-  - Converging crimson Jaffa patrols close in beneath circling `SG_DeathGlider_heli` passes (density reduced by `flag_ep1_jaffa_intel` and `flag_ep1_sterling_cipher: "patrol_delay"`, escalated by `flag_ep1_garrison_alert`).
-  - Passing Bak'en's unmanned parked `SG_DeathGlider_heli` fires non-blocking **`Field Banter`** (`fb_ep01_parked_glider`): **Hale** briefly stops under fire to stare at the craft, **Boone** barks at him to move, bewildered **Talia** asks what is wrong with him, and **Mercer** orders Hale off the machine (`requiresConscious` fallback if Hale or Boone is **Incapacitated**).
-  - At `sga_dhd_simple`, SG-2 triggers a **5-8s `"Dial Earth & Transmit GDO"` holdout under fire** (`fb_ep01_dhd_holdout`) before atomic return **Gate Transit** drops them onto the SGC Gate Room ramp (`zone_sgc_gateroom`).
+  - Converging crimson Jaffa patrols close in beneath circling Death Glider passes (density reduced by `flag_ep1_jaffa_intel` and `flag_ep1_sterling_cipher: "patrol_delay"`, escalated by `flag_ep1_garrison_alert`).
+  - Passing Bak'en's unmanned parked Death Glider fires non-blocking **`Field Banter`** (`fb_ep01_parked_glider`): **Hale** briefly stops under fire to stare at the craft, **Boone** barks at him to move, bewildered **Talia** asks what is wrong with him, and **Mercer** orders Hale off the machine (`requiresConscious` fallback if Hale or Boone is **Incapacitated**).
+  - At the Abydos DHD, SG-2 triggers a **5-8s `"Dial Earth & Transmit GDO"` holdout under fire** (`fb_ep01_dhd_holdout`) before atomic return **Gate Transit** drops them onto the SGC Gate Room ramp (`zone_sgc_gateroom`).
 
 ### Beat 9: SGC Hub `Episode Debrief` (~5 min, `zone_sgc_briefing`, `trig_ep01_debrief_commit`)
 - *Participants:* `sg2_mercer` (`portrait_mercer_onbase`), `sg2_talia` (`portrait_talia_abydos`), `npc_hammond` (`portrait_hammond`).
@@ -279,8 +250,8 @@ All entries play during real-time movement or combat without halting player cont
 | `fb_ep01_nagada_arrival` | `trig_ep01_sandstorm_clear` | `zone_abydos_nagada` | `sg2_mercer`, `sg2_sterling` | `sg2_sterling` | `fb_ep01_nagada_arrival_solo` | Sandstorm cleared within 150m of Nagada walls |
 | `fb_ep01_hostage_intercept` | `trig_ep01_hostage_chase` | `zone_abydos_nagada` | `sg2_mercer`, `sg2_boone` | `sg2_boone` | `fb_ep01_hostage_solo` | Canyon chase spotted |
 | `fb_ep01_quarry_post_rockfall` | Post-rockfall dust clear | `zone_abydos_quarry` | `sg2_mercer`, `sg2_boone`, `sg2_hale`, `sg2_talia` | `sg2_boone`, `sg2_hale` | `fb_ep01_quarry_post_rockfall_min` | After `trig_ep01_vault_standoff` |
-| `fb_ep01_quarry_exit_glider` | Exiting Box-Canyon Quarry | `zone_abydos_quarry` | `sg2_mercer`, `sg2_talia`, `sg2_boone` | `sg2_boone` | `fb_ep01_quarry_exit_solo` | Circling `SG_DeathGlider_heli` overhead |
-| `fb_ep01_parked_glider` | `trig_ep01_glider_banter` (500m approach) | `zone_abydos_dunes` | `sg2_hale`, `sg2_boone`, `sg2_talia`, `sg2_mercer` | `sg2_hale`, `sg2_boone` | `fb_ep01_parked_glider_fallback` | Passing unmanned parked `SG_DeathGlider_heli` (fallback covers Mercer + Talia urging pace if Hale or Boone is **Incapacitated**) |
+| `fb_ep01_quarry_exit_glider` | Exiting Box-Canyon Quarry | `zone_abydos_quarry` | `sg2_mercer`, `sg2_talia`, `sg2_boone` | `sg2_boone` | `fb_ep01_quarry_exit_solo` | Circling Death Glider overhead |
+| `fb_ep01_parked_glider` | `trig_ep01_glider_banter` (500m approach) | `zone_abydos_dunes` | `sg2_hale`, `sg2_boone`, `sg2_talia`, `sg2_mercer` | `sg2_hale`, `sg2_boone` | `fb_ep01_parked_glider_fallback` | Passing unmanned parked Death Glider (fallback covers Mercer + Talia urging pace if Hale or Boone is **Incapacitated**) |
 | `fb_ep01_dhd_holdout` | `trig_ep01_gate_return_holdout` | `zone_abydos_dunes` | `sg2_mercer`, `sg2_boone`, `sg2_talia` | `sg2_boone` | `fb_ep01_dhd_holdout_solo` | 5-8s `"Dial Earth & Transmit GDO"` holdout active |
 
 ---
