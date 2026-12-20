@@ -1,0 +1,47 @@
+NOTICE
+Stargate SG-2 Writers' Room & Narrative Engine (arma3-sg2-story)
+Copyright (c) 2026 Fluffy Cheese
+
+==============================================================================
+1. Unofficial Stargate Fan Project Disclaimer
+==============================================================================
+Stargate SG-2 is an unofficial, non-commercial fan project created out of
+appreciation for the Stargate universe.
+
+"Stargate", "Stargate SG-1", and all related names, symbols, characters,
+species, locations, and trademarks are the property of Metro-Goldwyn-Mayer
+Studios Inc. / Amazon MGM Studios. This project is not affiliated with,
+endorsed by, sponsored by, or approved by MGM, Amazon, or any rightsholder.
+
+Nothing in LICENSE, LICENSE-CC-BY-NC-SA-4.0, or LICENSE-MIT grants any rights
+to trademarks, copyrights, or other intellectual property owned by third
+parties.
+
+==============================================================================
+2. Bohemia Interactive / Arma 3 Notice
+==============================================================================
+This narrative and manifest repository is designed to support an Arma 3 mod
+campaign under Bohemia Interactive's modding terms. "Arma", "Arma 3", and
+"Bohemia Interactive" are trademarks of Bohemia Interactive a.s. This project
+is not affiliated with, endorsed by, or supported by Bohemia Interactive a.s.
+
+==============================================================================
+3. Third-Party Arma 3 Mods Notice
+==============================================================================
+External Steam Workshop mods referenced in storyboards, ADR notes, or mod
+planning remain the property of their respective authors and are governed by
+their own licenses. No third-party Steam Workshop mod code, models, textures,
+or PBO archives are redistributed in this repository.
+
+==============================================================================
+4. Media Asset Vault & Zero-Mimicry Pipeline Notice
+==============================================================================
+Binary media assets (portraits, backdrops, character references, voice audio,
+music tracks, and video clips) are stored outside Git in the external Media
+Asset Vault (.sg2-vault/ / Cloudflare R2) per ADR-0008.
+
+Voice, visual, and musical direction specifications follow zero-likeness,
+zero-composer, and zero-copyrighted-reference prompt hygiene per ADR-0007,
+ADR-0009, and ADR-0010. Any assets drafted or rendered with third-party AI
+voice, image, or music services remain subject to the respective provider's
+terms of service, attribution requirements, and distribution policies.

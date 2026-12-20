@@ -91,3 +91,13 @@ npm run music:inspect -- .sg2-vault/drafts/theme_master.mp3
 npm run video:render -- --plan-file docs/video/intro_s01.plan.json --variant all --out-suffix _draft --dry-run
 npm run video:render -- --plan-file docs/video/intro_s01.plan.json --variant all --live
 ```
+
+---
+
+## License & Legal Notice
+
+Copyright (c) 2026 Fluffy Cheese. This repository uses a dual license (see [`LICENSE`](LICENSE) for exact directory scopes):
+
+- **Creative Content, Narrative & Media:** [`CC BY-NC-SA 4.0`](LICENSE-CC-BY-NC-SA-4.0)
+- **Software & Tooling (`src/build-manifests.ts`, `src/schema/`, `src/assets/`, `scripts/`, `tests/`, `.githooks/`):** [`MIT`](LICENSE-MIT)
+- **Unofficial Fan Project, Trademark & Third-Party Notices:** [`NOTICE`](NOTICE)

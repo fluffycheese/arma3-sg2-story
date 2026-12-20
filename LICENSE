@@ -1,0 +1,40 @@
+Stargate SG-2 Writers' Room & Narrative Engine (arma3-sg2-story) - Licensing
+
+Copyright (c) 2026 Fluffy Cheese
+
+This repository uses a dual-license structure so that original software
+tooling can be reused freely while creative Stargate fan-project content
+remains non-commercial and attributed.
+
+1. Creative Content, Narrative & Media - CC BY-NC-SA 4.0
+   All narrative bibles, character/voice/art/music/video specifications, lore
+   documents, glossaries, Architectural Decision Records (ADRs), storyboards,
+   dialogue graphs, compiled episode manifests, and associated external Media
+   Asset Vault assets in or referenced by:
+     - CONTEXT.md
+     - docs/
+     - src/cast/
+     - src/episodes/
+     - dist/episodes/
+     - Associated .sg2-vault/ and R2 media assets
+   are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike
+   4.0 International Public License (CC BY-NC-SA 4.0).
+   See: LICENSE-CC-BY-NC-SA-4.0
+
+2. Software & Tooling - MIT License
+   All original TypeScript/JavaScript build pipelines, schema definitions,
+   validation gates, Media Asset Vault sync tooling, asset-render CLIs, git
+   hooks, and unit tests in:
+     - src/build-manifests.ts
+     - src/schema/
+     - src/assets/
+     - scripts/
+     - tests/
+     - .githooks/
+   are licensed under the MIT License.
+   See: LICENSE-MIT
+
+3. Third-Party IP & Fan Project Disclaimer
+   This is an unofficial, non-commercial fan project. For trademark, franchise,
+   Bohemia Interactive, third-party mod, and media pipeline notices, see:
+   NOTICE
