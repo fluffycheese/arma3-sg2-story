@@ -6,6 +6,8 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { parseAuditGatesCliArgs, runAuditGates } from '../scripts/audit-gates.mjs';
 import { runPrecommitChecks } from '../scripts/precommit.mjs';
+import { compileEpisodeManifest } from '../src/build-manifests.ts';
+import type { EpisodeManifest } from '../src/schema/manifest.ts';
 
 const GUIDE_NAMES = [
   'ART-DIRECTOR.md',
@@ -383,6 +385,610 @@ describe('audit-gates runner, --gate filtering, and --json output', () => {
       });
       assert.equal(cleanGate4.passed, true);
       assert.deepEqual(cleanGate4.violations, []);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('validates multi-episode manifests (ep00 + ep01 without assetLock) cleanly across Gates 2, 3, and 4', () => {
+    const tmpDir = createMinimalValidFixtureRoot();
+    try {
+      fs.mkdirSync(path.join(tmpDir, 'docs/voice/cultures'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'docs/voice/profiles'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'docs/art/profiles'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'docs/art/backdrops'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'docs/music/cues'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'docs/season-1'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'dist/episodes'), { recursive: true });
+
+      fs.writeFileSync(path.join(tmpDir, 'docs/voice/README.md'), '# Voice Registry\n', 'utf8');
+      fs.writeFileSync(path.join(tmpDir, 'docs/art/README.md'), '# Art Registry\n', 'utf8');
+      fs.writeFileSync(path.join(tmpDir, 'docs/music/README.md'), '# Music Registry\n', 'utf8');
+      fs.writeFileSync(path.join(tmpDir, 'docs/season-1/README.md'), '# Consequence Registry\n', 'utf8');
+      fs.copyFileSync(
+        path.join(process.cwd(), 'docs/voice/phonetics.yaml'),
+        path.join(tmpDir, 'docs/voice/phonetics.yaml'),
+      );
+
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/voice/cultures/culture_test.yaml'),
+        [
+          'id: culture_test',
+          'originScope: Test',
+          'defaultPhoneticRegister: colloquial_earth_military',
+          'dialectRootAndAccent: Clean North American English',
+          'cadenceFormalityAndSpeechRules: Direct concise cadence',
+        ].join('\n'),
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/voice/profiles/vp_mercer.yaml'),
+        [
+          'id: vp_mercer',
+          'characterName: Major Jack Mercer',
+          'unitId: sg2_mercer',
+          'role: SG-2 Team Leader',
+          'castingTier: regular',
+          'cultureVoiceId: culture_test',
+          'phoneticRegister: colloquial_earth_military',
+          'status: locked',
+          'ageRange: 38-44',
+          'gender: male',
+          'timbre: dry baritone',
+          'accent: North American',
+          'cadence: crisp deadpan',
+          'deliveryTraits:',
+          '  - dry wit',
+          'actorPrompt: Calm tactical team leader.',
+          'openaiVoice: ash',
+          'elevenlabsVoiceId: test_el_mercer',
+          'persona: Dry tactical team leader.',
+          'defaultTone: Dry calm competence.',
+        ].join('\n'),
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/voice/profiles/vp_ep01_guest.yaml'),
+        [
+          'id: vp_ep01_guest',
+          'characterName: Abydos Guest',
+          'unitId: npc_abydos_greeter',
+          'role: Desert Guide',
+          'castingTier: one_off_guest',
+          'cultureVoiceId: culture_test',
+          'phoneticRegister: scholarly_or_native',
+          'status: locked',
+          'ageRange: 30-40',
+          'gender: male',
+          'timbre: earnest tenor',
+          'accent: North African rhythmic English',
+          'cadence: earnest uncontracted',
+          'deliveryTraits:',
+          '  - watchful hospitality',
+          'actorPrompt: Earnest desert guide.',
+          'openaiVoice: echo',
+          'elevenlabsVoiceId: test_el_guest',
+          'persona: Earnest desert guide.',
+          'defaultTone: Watchful earnest hospitality.',
+        ].join('\n'),
+        'utf8',
+      );
+
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/art/profiles/vis_mercer.yaml'),
+        [
+          'id: vis_mercer',
+          'characterName: Major Jack Mercer',
+          'unitId: sg2_mercer',
+          'castingTier: regular',
+          'cultureVisualId: visual_sgc_usaf',
+          'assets:',
+          '  - id: portrait_mercer',
+          '    kind: portrait',
+          '    status: locked',
+          '    r2Key: portraits/mercer.png',
+        ].join('\n'),
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/art/profiles/vis_ep01_guest.yaml'),
+        [
+          'id: vis_ep01_guest',
+          'characterName: Abydos Guest',
+          'unitId: npc_abydos_greeter',
+          'castingTier: one_off_guest',
+          'cultureVisualId: visual_abydonian',
+          'assets:',
+          '  - id: portrait_ep01_guest',
+          '    kind: portrait',
+          '    status: pending',
+          '    r2Key: portraits/ep01_guest.png',
+        ].join('\n'),
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/art/backdrops/backdrop_ep01_test.yaml'),
+        [
+          'id: backdrop_ep01_test',
+          'kind: backdrop',
+          'category: portrait_backdrop',
+          'status: pending',
+          'r2Key: backdrops/portrait/ep01_test.png',
+        ].join('\n'),
+        'utf8',
+      );
+
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/VOICE-BIBLE.md'),
+        '# Voice Bible\n`culture_test` `vp_mercer` `vp_ep01_guest`\n',
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/ART-BIBLE.md'),
+        '# Art Bible\n`portrait_mercer` `portrait_ep01_guest` `backdrop_ep01_test`\n',
+        'utf8',
+      );
+
+      const ep00Units = ['sg2_mercer', 'sg2_sterling', 'sg2_hale', 'sg2_boone', 'npc_hammond', 'npc_fraiser'];
+      const ep00Zones = [
+        'zone_sgc_elevator',
+        'zone_sgc_armory',
+        'zone_sgc_controlroom',
+        'zone_sgc_malpbay',
+        'zone_sgc_infirmary',
+        'zone_sgc_briefing',
+      ];
+      const ep00Triggers = ['trig_ep00_observation_finale'];
+
+      const ep01Units = [
+        'sg2_mercer',
+        'sg2_boone',
+        'sg2_hale',
+        'sg2_sterling',
+        'sg2_talia',
+        'npc_hammond',
+        'npc_kasuf',
+        'npc_baken',
+        'npc_abydos_greeter',
+        'npc_abydos_watcher',
+        'npc_nagada_scribe',
+        'npc_abydos_hostage',
+        'npc_ramguard_leader',
+      ];
+      const ep01Zones = [
+        'zone_sgc_commissary',
+        'zone_sgc_briefing',
+        'zone_sgc_armory',
+        'zone_sgc_gateroom',
+        'zone_abydos_dunes',
+        'zone_abydos_minecamp',
+        'zone_abydos_nagada',
+        'zone_abydos_forward_camp',
+        'zone_abydos_quarry',
+      ];
+      const ep01Triggers = [
+        'trig_ep01_armory_kit',
+        'trig_ep01_gate_outbound',
+        'trig_ep01_gate_greeter',
+        'trig_ep01_opt1_watcher',
+        'trig_ep01_poi1_minecamp',
+        'trig_ep01_sandstorm_start',
+        'trig_ep01_sandstorm_clear',
+        'trig_ep01_poi2_kasuf',
+        'trig_ep01_opt2_scribe',
+        'trig_ep01_talia_study',
+        'trig_ep01_hostage_chase',
+        'trig_ep01_opt3_forward_camp',
+        'trig_ep01_poi3_main_entrance',
+        'trig_ep01_poi3_stealth_fissure',
+        'trig_ep01_vault_standoff',
+        'trig_ep01_vault_pelkesh',
+        'trig_ep01_dhd_sterling_pov',
+        'trig_ep01_glider_banter',
+        'trig_ep01_gate_return_holdout',
+        'trig_ep01_debrief_commit',
+      ];
+      const ep01Flags: Array<{
+        id: string;
+        kind: 'world_state_flag' | 'sgc_research_unlock' | 'off_world_alliance';
+        type: 'World State Flag' | 'SGC Research Unlock' | 'Off-World Alliance';
+      }> = [
+        { id: 'flag_ep1_jaffa_intel', kind: 'world_state_flag', type: 'World State Flag' },
+        { id: 'flag_ep1_scholars_saved', kind: 'world_state_flag', type: 'World State Flag' },
+        { id: 'flag_ep1_talia_oath', kind: 'world_state_flag', type: 'World State Flag' },
+        { id: 'flag_ep1_sterling_cipher', kind: 'world_state_flag', type: 'World State Flag' },
+        { id: 'flag_ep1_silent_vault', kind: 'world_state_flag', type: 'World State Flag' },
+        { id: 'flag_ep1_garrison_alert', kind: 'world_state_flag', type: 'World State Flag' },
+        { id: 'unlock_khnum_pelkesh', kind: 'sgc_research_unlock', type: 'SGC Research Unlock' },
+        { id: 'alliance_abydos_elders', kind: 'off_world_alliance', type: 'Off-World Alliance' },
+      ];
+
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/season-1/consequences.yaml'),
+        [
+          'id: consequences',
+          'season: season-1',
+          'entries:',
+          ...ep01Flags.flatMap((f) => [
+            `  - id: ${f.id}`,
+            `    kind: ${f.kind}`,
+            `    type: ${f.type}`,
+            '    sourceEpisode: ep01',
+            '    emittedIn: "Ep 1"',
+            '    payoffEpisodes:',
+            '      - ep10',
+            '    downstreamPayoff: "Test payoff in Ep 10."',
+          ]),
+        ].join('\n'),
+        'utf8',
+      );
+
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/episodes/ep00-prologue.md'),
+        [
+          '# Ep00',
+          ...ep00Units.map((id) => `\`${id}\``),
+          ...ep00Zones.map((id) => `\`${id}\``),
+          ...ep00Triggers.map((id) => `\`${id}\``),
+          '```mermaid',
+          'flowchart TD',
+          '  A --> B',
+          '```',
+        ].join('\n'),
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'docs/episodes/ep01-the-cartouche-quarry.md'),
+        [
+          '# Ep01',
+          ...ep01Units.map((id) => `\`${id}\``),
+          ...ep01Zones.map((id) => `\`${id}\``),
+          ...ep01Triggers.map((id) => `\`${id}\``),
+          ...ep01Flags.map((f) => `| \`${f.id}\` | ${f.kind} | Ep 1 | Test payoff in Ep 10. |`),
+          '```mermaid',
+          'flowchart TD',
+          '  A --> B',
+          '```',
+        ].join('\n'),
+        'utf8',
+      );
+
+      const vpMercerSpec = {
+        id: 'vp_mercer',
+        characterName: 'Major Jack Mercer',
+        unitId: 'sg2_mercer',
+        role: 'SG-2 Team Leader',
+        castingTier: 'regular' as const,
+        cultureVoiceId: 'culture_test',
+        ageRange: '38-44',
+        gender: 'male',
+        timbre: 'dry baritone',
+        accent: 'North American',
+        cadence: 'crisp deadpan',
+        deliveryTraits: ['dry wit'],
+        actorPrompt: 'Calm tactical team leader.',
+        openaiVoice: 'ash',
+        elevenlabsVoiceId: 'test_el_mercer',
+        persona: 'Dry tactical team leader.',
+        defaultTone: 'Dry calm competence.',
+      };
+      const vpGuestSpec = {
+        id: 'vp_ep01_guest',
+        characterName: 'Abydos Guest',
+        unitId: 'npc_abydos_greeter',
+        role: 'Desert Guide',
+        castingTier: 'one_off_guest' as const,
+        cultureVoiceId: 'culture_test',
+        ageRange: '30-40',
+        gender: 'male',
+        timbre: 'earnest tenor',
+        accent: 'North African rhythmic English',
+        cadence: 'earnest uncontracted',
+        deliveryTraits: ['watchful hospitality'],
+        actorPrompt: 'Earnest desert guide.',
+        openaiVoice: 'echo',
+        elevenlabsVoiceId: 'test_el_guest',
+        persona: 'Earnest desert guide.',
+        defaultTone: 'Watchful earnest hospitality.',
+      };
+
+      const ep00Source: EpisodeManifest = {
+        schemaVersion: '1.0.0',
+        episodeId: 'ep00',
+        title: 'Prologue',
+        canonAnchor: 'Fixture',
+        destination: 'SGC',
+        protagonistUnitId: 'sg2_mercer',
+        commitTrigger: 'prologue_cold_open',
+        voiceProfiles: { vp_mercer: vpMercerSpec },
+        spatialEntities: { units: ep00Units, zones: ep00Zones, triggers: ep00Triggers },
+        worldStateFlags: {},
+        recapSelector: { episodeId: 'ep00', title: 'Prologue', summary: 'Fixture', questions: [] },
+        dialogueGraph: {
+          entryNodeId: 'ep00_hub',
+          nodes: {
+            ep00_hub: {
+              id: 'ep00_hub',
+              sceneId: 's1',
+              zoneId: 'zone_sgc_briefing',
+              kind: 'inquiry_hub',
+              speaker: 'vp_mercer',
+              portraitId: 'portrait_mercer',
+              lines: [
+                {
+                  id: 'ep00_l1',
+                  voiceProfile: 'vp_mercer',
+                  speakerName: 'Mercer',
+                  text: 'Briefing status.',
+                  toneInstruction: 'Calm.',
+                  ttsCacheKey: 'placeholder',
+                },
+              ],
+              choices: [
+                { id: 'c_lore', label: 'Ask', nextNodeId: 'ep00_hub' },
+                { id: 'c_next', label: 'Proceed', nextNodeId: 'ep00_lanes' },
+              ],
+            },
+            ep00_lanes: {
+              id: 'ep00_lanes',
+              sceneId: 's1',
+              zoneId: 'zone_sgc_briefing',
+              kind: 'player_lanes',
+              speaker: 'vp_mercer',
+              portraitId: 'portrait_mercer',
+              lines: [
+                {
+                  id: 'ep00_l2',
+                  voiceProfile: 'vp_mercer',
+                  speakerName: 'Mercer',
+                  text: 'Your call.',
+                  toneInstruction: 'Calm.',
+                  ttsCacheKey: 'placeholder',
+                },
+              ],
+              choices: [
+                { id: 'l_sar', label: 'Sardonic', lane: 'sardonic', nextNodeId: 'ep00_end_a' },
+                { id: 'l_dip', label: 'Diplomatic', lane: 'diplomatic', nextNodeId: 'ep00_end_b' },
+                { id: 'l_pra', label: 'Pragmatic', lane: 'pragmatic', nextNodeId: 'ep00_end_b' },
+              ],
+            },
+            ep00_end_a: {
+              id: 'ep00_end_a',
+              sceneId: 's1',
+              zoneId: 'zone_sgc_briefing',
+              triggerId: 'trig_ep00_observation_finale',
+              kind: 'terminal',
+              isTerminal: true,
+              speaker: 'vp_mercer',
+              portraitId: 'portrait_mercer',
+              lines: [
+                {
+                  id: 'ep00_l3',
+                  voiceProfile: 'vp_mercer',
+                  speakerName: 'Mercer',
+                  text: 'Moving out.',
+                  toneInstruction: 'Dry.',
+                  ttsCacheKey: 'placeholder',
+                },
+              ],
+              choices: [],
+            },
+            ep00_end_b: {
+              id: 'ep00_end_b',
+              sceneId: 's1',
+              zoneId: 'zone_sgc_briefing',
+              kind: 'terminal',
+              isTerminal: true,
+              speaker: 'vp_mercer',
+              portraitId: 'portrait_mercer',
+              lines: [
+                {
+                  id: 'ep00_l4',
+                  voiceProfile: 'vp_mercer',
+                  speakerName: 'Mercer',
+                  text: 'Copy that.',
+                  toneInstruction: 'Calm.',
+                  ttsCacheKey: 'placeholder',
+                },
+              ],
+              choices: [],
+            },
+          },
+        },
+      };
+
+      const ep01Source: EpisodeManifest = {
+        schemaVersion: '1.0.0',
+        episodeId: 'ep01',
+        title: 'The Cartouche Quarry',
+        canonAnchor: 'Fixture',
+        destination: 'Abydos',
+        protagonistUnitId: 'sg2_mercer',
+        commitTrigger: 'episode_debrief',
+        voiceProfiles: { vp_mercer: vpMercerSpec, vp_ep01_guest: vpGuestSpec },
+        spatialEntities: { units: ep01Units, zones: ep01Zones, triggers: ep01Triggers },
+        worldStateFlags: Object.fromEntries(
+          ep01Flags.map((f) => [
+            f.id,
+            {
+              id: f.id,
+              kind: f.kind,
+              valueType: 'boolean' as const,
+              defaultValue: false,
+              stagingNamespace: 'missionNamespace' as const,
+              commitTarget: 'profileNamespace' as const,
+              description: 'Fixture flag.',
+              downstreamPayoff: 'Test payoff in Ep 10.',
+            },
+          ]),
+        ),
+        recapSelector: { episodeId: 'ep01', title: 'Ep01', summary: 'Fixture', questions: [] },
+        dialogueGraph: {
+          entryNodeId: 'ep01_lanes',
+          nodes: {
+            ep01_lanes: {
+              id: 'ep01_lanes',
+              sceneId: 's1',
+              zoneId: 'zone_abydos_dunes',
+              triggerId: 'trig_ep01_gate_greeter',
+              kind: 'player_lanes',
+              speaker: 'vp_ep01_guest',
+              portraitId: 'portrait_ep01_guest',
+              backdropId: 'backdrop_ep01_test',
+              lines: [
+                {
+                  id: 'ep01_l1',
+                  voiceProfile: 'vp_ep01_guest',
+                  speakerName: 'Greeter',
+                  text: 'Patrols crossed the ridge.',
+                  toneInstruction: 'Urgent.',
+                  ttsCacheKey: 'placeholder',
+                },
+              ],
+              choices: [
+                {
+                  id: 'ep01_sar',
+                  label: 'Sardonic',
+                  lane: 'sardonic',
+                  setFlags: { flag_ep1_jaffa_intel: true },
+                  nextNodeId: 'ep01_vault',
+                },
+                {
+                  id: 'ep01_dip',
+                  label: 'Diplomatic',
+                  lane: 'diplomatic',
+                  nextNodeId: 'ep01_vault',
+                },
+                {
+                  id: 'ep01_pra',
+                  label: 'Pragmatic',
+                  lane: 'pragmatic',
+                  nextNodeId: 'ep01_vault',
+                },
+              ],
+            },
+            ep01_vault: {
+              id: 'ep01_vault',
+              sceneId: 's6',
+              zoneId: 'zone_abydos_quarry',
+              kind: 'specialist_bottleneck',
+              speaker: 'vp_mercer',
+              portraitId: 'portrait_mercer',
+              lines: [
+                {
+                  id: 'ep01_l2',
+                  voiceProfile: 'vp_mercer',
+                  speakerName: 'Mercer',
+                  text: 'How do we crack this?',
+                  toneInstruction: 'Focused.',
+                  ttsCacheKey: 'placeholder',
+                },
+              ],
+              choices: [
+                {
+                  id: 'c_sterling',
+                  label: 'Sterling reads glyphs',
+                  specialist: 'sterling',
+                  requiresConsciousNearby: ['sg2_sterling'],
+                  nextNodeId: 'ep01_end',
+                },
+                {
+                  id: 'c_hale',
+                  label: 'Hale bypasses',
+                  specialist: 'hale',
+                  requiresConsciousNearby: ['sg2_hale'],
+                  nextNodeId: 'ep01_end',
+                },
+                {
+                  id: 'c_boone',
+                  label: 'Boone breaches',
+                  specialist: 'boone',
+                  requiresConsciousNearby: ['sg2_boone'],
+                  nextNodeId: 'ep01_end',
+                },
+                {
+                  id: 'c_fallback',
+                  label: 'Force it',
+                  fallback: true,
+                  nextNodeId: 'ep01_end',
+                },
+              ],
+            },
+            ep01_end: {
+              id: 'ep01_end',
+              sceneId: 's7',
+              zoneId: 'zone_sgc_briefing',
+              triggerId: 'trig_ep01_debrief_commit',
+              kind: 'terminal',
+              isTerminal: true,
+              commitsSeasonDossier: true,
+              speaker: 'vp_mercer',
+              portraitId: 'portrait_mercer',
+              lines: [
+                {
+                  id: 'ep01_l3',
+                  voiceProfile: 'vp_mercer',
+                  speakerName: 'Mercer',
+                  text: 'Debrief logged.',
+                  toneInstruction: 'Calm.',
+                  ttsCacheKey: 'placeholder',
+                },
+              ],
+              choices: [],
+            },
+          },
+        },
+      };
+
+      fs.writeFileSync(
+        path.join(tmpDir, 'dist/episodes/ep00-manifest.json'),
+        `${JSON.stringify(compileEpisodeManifest(ep00Source), null, 2)}\n`,
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'dist/episodes/ep01-manifest.json'),
+        `${JSON.stringify(compileEpisodeManifest(ep01Source), null, 2)}\n`,
+        'utf8',
+      );
+
+      const cleanMulti = runAuditGates({
+        rootDir: tmpDir,
+        gates: [2, 3, 4],
+        skipSiblingCheck: true,
+        ep00SourceManifest: ep00Source,
+        ep01SourceManifest: ep01Source,
+      });
+      assert.equal(cleanMulti.passed, true, JSON.stringify(cleanMulti.violations));
+      assert.deepEqual(cleanMulti.violations, []);
+
+      // Verify Gate 2 catches an unindexed portraitId in ep01-manifest.json
+      const brokenEp01: EpisodeManifest = {
+        ...ep01Source,
+        dialogueGraph: {
+          ...ep01Source.dialogueGraph,
+          nodes: {
+            ...ep01Source.dialogueGraph.nodes,
+            ep01_lanes: {
+              ...ep01Source.dialogueGraph.nodes.ep01_lanes,
+              portraitId: 'portrait_missing_ep01',
+            },
+          },
+        },
+      };
+      fs.writeFileSync(
+        path.join(tmpDir, 'dist/episodes/ep01-manifest.json'),
+        `${JSON.stringify(compileEpisodeManifest(brokenEp01), null, 2)}\n`,
+        'utf8',
+      );
+      const failingGate2 = runAuditGates({
+        rootDir: tmpDir,
+        gates: [2],
+        skipSiblingCheck: true,
+      });
+      assert.equal(failingGate2.passed, false);
+      const rules = new Set(failingGate2.violations.map((v) => v.rule));
+      assert.ok(rules.has('Art Bible Portrait Parity'));
+      assert.ok(rules.has('Art Registry Portrait Parity'));
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

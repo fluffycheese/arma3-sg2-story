@@ -1,0 +1,40 @@
+id: vis_ep01_ramguard_leader
+characterName: Ram-Guard Patrol Leader
+unitId: npc_ramguard_leader
+voiceProfileId: vp_ep01_ramguard_leader
+castingTier: one_off_guest
+cultureVisualId: visual_jaffa
+targetDebut: ep01
+status: pending
+statusNotes: |-
+  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_ramguard_leader_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4. Bare-headed crimson Ram-Guard patrol leader (`Yielded State` debut); strictly zero Serpent helmet and distinct standard officer forehead mark (not Bak'en's molten-over-scar First Prime emblem).
+layer1Identity:
+  - |-
+      Bare-headed veteran Jaffa patrol officer (`36-44`), broad disciplined soldier build with weathered Near-Eastern / Mediterranean bone structure.
+  - |-
+      Shaved or close-cropped dark scalp, clean austere jawline, hard steady dark eyes carrying stoic unyielding pride after yielding.
+  - |-
+      Clean stamped antique-gold House Khnum Ram-horn officer forehead emblem centered on his brow (no Chulak Serpent crest, no burn-scar tissue).
+gazeRule: |-
+  **180-Degree Gaze Orientation:** Framed with a subtle **Right-gazing / near-frontal (`10-15 degree`)** bust orientation (turned slightly toward viewer-right) so he faces naturally against Left-gazing `portrait_mercer_desert` (and pairs clearly opposite `portrait_boone_desert`).
+layer2Overrides:
+  - |-
+      Battle-scuffed **crimson-red enameled Jaffa scale and layered dark leather armor** with tarnished bronze edging on the segmented gorget and shoulder pauldrons (strictly bare-headed; zero Serpent helmet or headwear).
+  - |-
+      **Heavy dark crimson command cloak** draped cleanly over both shoulders, lightly dusted with desert sand across the creases.
+  - |-
+      Clean hands-free chest-up mid-torso framing (zero weapons or staffs blocking the chest).
+composableFormula: |-
+  [visual_jaffa Base: Ram-Guard Variant] + [36-44 bare-headed officer, gold Ram-horn emblem, crimson scale/leather + dark crimson cloak] + [Neutral-Lit Cutout / House Style Lock]
+assets:
+  - id: portrait_ep01_ramguard_leader_right
+    kind: portrait
+    status: pending
+    r2Key: portraits/portrait_ep01_ramguard_leader_right.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    refNote: |-
+      Render directly with `npm run art:render -- --asset portrait_ep01_ramguard_leader_right --quality low --dry-run` first, then `--quality high --live` after explicit user confirmation.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square chest-up mid-torso bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero canyon rock, zero dune sky, zero cast shadow). Generous empty transparent headroom (~8-10 percent clear margin above the top of his skull) and full armored shoulders and cloak framed inside the left and right edges without cropping, matching classic chest-up dialogue cutout scale. Bare-headed veteran alien warrior patrol officer aged 36-44, broad disciplined soldier build, weathered Near-Eastern and Mediterranean bone structure, close-cropped shaved dark scalp, austere firm jawline with faint stubble, steady cold dark eyes holding stoic unyielding dignity in defeat, subtle near-frontal three-quarter bust angled 10-15 degrees toward viewer-right (Right-gazing orientation). Centered cleanly on his forehead sits a compact raised antique-gold curled Ram-horn officer emblem (clean embossed insignia on intact skin, strictly no serpent crest and no molten burn scar). Clean hands-free chest-up mid-torso framing wearing battle-scuffed crimson-red enameled metal scale mail over stitched dark oxblood leather harness panels, tarnished bronze trim along the high segmented collar and shoulder pauldrons, and a heavy dark crimson woven command cloak draped cleanly over both shoulders with faint pale desert dust in the folds. Bold charcoal-black ink outlines (#0b0f14), fine ink cross-hatching across scuffed crimson scales, weathered leather, and cloak folds, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT wash, zero torchlight amber glow, and zero orange desert rim casts. Negative: no helmet, no serpent helmet, no animal headdress, no hood, no headwear, no serpent emblem, no cropped head, no skull touching top edge, no cropped shoulders, no tight extreme close-up, no weapons or staff blocking chest, no background scenery, no canyon wall, no cast shadow, no baked cyan or orange environmental glow, no readable text or letters, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.

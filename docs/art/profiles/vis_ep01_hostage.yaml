@@ -1,0 +1,38 @@
+id: vis_ep01_hostage
+characterName: Escaped Abydonian Hostage
+unitId: npc_abydos_hostage
+voiceProfileId: vp_ep01_hostage
+castingTier: one_off_guest
+cultureVisualId: visual_abydonian
+targetDebut: ep01
+status: pending
+statusNotes: |-
+  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_hostage_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4.
+layer1Identity:
+  - |-
+      Young wiry desert quarry laborer (`22-30`), lean sun-tanned build with warm Near-Eastern / North African facial structure.
+  - |-
+      Short sweat-darkened tousled dark hair uncovered, fine chalky sandstone dust streaking face and collarbone, wide urgent dark eyes, and slightly parted lips catching breath after sprinting free.
+gazeRule: |-
+  **180-Degree Gaze Orientation:** Framed with a subtle **Right-gazing / near-frontal (`10-15 degree`)** bust orientation (turned slightly toward viewer-right) so he faces naturally against Left-gazing `portrait_mercer_desert`.
+layer2Overrides:
+  - |-
+      Dust-streaked coarse undyed desert linen tunic with frayed tie-collar and pale sandstone quarry grit worked into the weave across shoulders and chest.
+  - |-
+      Slipped loose sun-bleached cloth wrap trailing down over the shoulders (head and face 100% uncovered).
+  - |-
+      Clean hands-free chest-up mid-torso framing (zero weapons, ropes blocking face, or handheld props).
+composableFormula: |-
+  [visual_abydonian Base] + [22-30 wiry laborer, breathless urgent expression, dust-streaked coarse desert linen] + [Neutral-Lit Cutout / House Style Lock]
+assets:
+  - id: portrait_ep01_hostage_right
+    kind: portrait
+    status: pending
+    r2Key: portraits/portrait_ep01_hostage_right.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    refNote: |-
+      Render directly with `npm run art:render -- --asset portrait_ep01_hostage_right --quality low --dry-run` first, then `--quality high --live` after explicit user confirmation.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square chest-up mid-torso bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero canyon rock, zero dust cloud backdrop, zero cast shadow). Generous empty transparent headroom (~8-10 percent clear margin above the top of his hair) and full shoulders framed inside the left and right edges without cropping, matching classic chest-up dialogue cutout scale. Young wiry desert quarry laborer aged 22-30, lean sun-hardened build, warm sun-bronzed Near-Eastern and North African facial structure, short sweat-darkened tousled dark hair fully uncovered, light dark stubble, chalky pale sandstone dust streaking one cheek and collarbone, wide alert dark eyes and slightly parted lips showing breathless urgent intensity without hysterical distortion, subtle near-frontal three-quarter bust angled 10-15 degrees toward viewer-right (Right-gazing orientation). Clean hands-free chest-up mid-torso framing wearing a rough dust-streaked coarse undyed desert linen work tunic with a loosened frayed tie-collar, pale quarry grit pressed heavily across both shoulders, and a slipped sun-bleached cloth wrap bunched loosely around the back of his neck and shoulders. Bold charcoal-black ink outlines (#0b0f14), fine ink cross-hatching across gritty coarse linen weave and tired skin shadows, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT wash, zero torchlight amber glow, and zero orange desert rim casts. Negative: no cropped head, no hair touching top edge, no cropped shoulders, no tight extreme close-up, no covered face, no veil, no comic screaming expression, no blood gore, no weapons, no props blocking chest, no background scenery, no canyon wall, no cast shadow, no baked cyan or orange environmental glow, no readable text or letters, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.

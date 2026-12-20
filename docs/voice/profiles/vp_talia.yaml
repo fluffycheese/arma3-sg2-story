@@ -1,6 +1,7 @@
 id: vp_talia
 characterName: Talia of Abydos
 unitId: sg2_talia
+role: "Cultural Liaison, Translator & Field Scholar (Abydos / SG-2 Slot 4)"
 castingTier: regular
 cultureVoiceId: culture_abydonian
 phoneticRegister: scholarly_or_native
@@ -11,10 +12,17 @@ gender: female
 timbre: warm clear alto
 accent: North African / Egyptian rhythmic English
 cadence: brisk, lively, rhythmic
+deliveryTraits:
+  - formal textbook English syntax
+  - literal reading of Earth idioms
+  - earnest off-world empathy
 actorPrompt: |-
   Affect: Energetic 23-year-old Abydonian field guide and translator with a clear, warm young alto, quick-thinking focus, and earnest human warmth, zero dreamy slow-read narration or theatrical queen polish. Accent: Subtle, natural Egyptian and Eastern Mediterranean rhythmic English inflection with clean open vowels, completely free of caricature. Cadence: Brisk, lively, agile everyday conversational tempo (~195-210 WPM) with quick nimble phrasing and bright responsiveness, never slow, sleepy, or drawn-out. Diction: Articulate uncontracted English syntax spoken swiftly and naturally with clean crisp consonants. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
 openaiVoice: coral
 elevenlabsVoiceId: m60eNsrQ2ICn2EnDAkhq
+persona: |-
+  Warm clear alto with natural Egyptian and Eastern Mediterranean rhythmic English inflection, brisk agile cadence, formal uncontracted syntax, and earnest humanity.
+defaultTone: Earnest, brisk Abydonian field scholar warmth with clear uncontracted syntax.
 vaultRef:
   r2Key: voice/auditions/vp_talia_ref.wav
   sha256: 3dafdad5e44509aeb29e1980715a567cfa6290a8d59eea96c19059c2c104d629

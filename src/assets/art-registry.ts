@@ -37,7 +37,7 @@ export interface ArtVisualProfileSpec {
   characterName: string;
   unitId?: string;
   voiceProfileId?: string;
-  castingTier: 'regular' | 'recurring_guest';
+  castingTier: 'regular' | 'recurring_guest' | 'one_off_guest';
   cultureVisualId: string;
   targetDebut?: string;
   status?: string;

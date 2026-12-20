@@ -1,0 +1,38 @@
+id: vis_ep01_watcher
+characterName: Abydonian Watcher Scout
+unitId: npc_abydos_watcher
+voiceProfileId: vp_ep01_watcher
+castingTier: one_off_guest
+cultureVisualId: visual_abydonian
+targetDebut: ep01
+status: pending
+statusNotes: |-
+  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_watcher_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4.
+layer1Identity:
+  - |-
+      Lean wiry desert scout (`24-32`), agile ridge-runner build with sharp sun-bronzed Near-Eastern / North African bone structure.
+  - |-
+      Close dark stubble, sharp wind-squinted dark eyes, and a calm alert expression hardened by long daylight watches.
+gazeRule: |-
+  **180-Degree Gaze Orientation:** Framed with a subtle **Right-gazing / near-frontal (`10-15 degree`)** bust orientation (turned slightly toward viewer-right) so he faces naturally against Left-gazing `portrait_mercer_desert`.
+layer2Overrides:
+  - |-
+      Dusty layered desert wraps in sun-bleached sand, muted ochre, and faded charcoal-grey hand-loomed cotton; loose neck scarf and wrapped headcloth leaving face 100% uncovered.
+  - |-
+      Simple weathered leather shoulder strap crossing the tunic chest (subtle scout gear cue; zero modern tactical vests, weapons, or handheld scopes blocking the torso).
+  - |-
+      Clean hands-free chest-up mid-torso framing.
+composableFormula: |-
+  [visual_abydonian Base] + [24-32 wiry scout, wind-squinted alertness, dusty wrapped desert layers] + [Neutral-Lit Cutout / House Style Lock]
+assets:
+  - id: portrait_ep01_watcher_right
+    kind: portrait
+    status: pending
+    r2Key: portraits/portrait_ep01_watcher_right.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    refNote: |-
+      Render directly with `npm run art:render -- --asset portrait_ep01_watcher_right --quality low --dry-run` first, then `--quality high --live` after explicit user confirmation.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square chest-up mid-torso bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero sandstone outcrop, zero dune horizon, zero cast shadow). Generous empty transparent headroom (~8-10 percent clear margin above the top of his wrapped headcloth) and full wrapped shoulders framed inside the left and right edges without cropping, matching classic chest-up dialogue cutout scale. Lean wiry desert scout aged 24-32, agile sun-hardened build, sharp sun-bronzed Near-Eastern and North African bone structure, light wind-dusted jawline stubble, fine squint lines around sharp dark eyes, alert disciplined expression holding low-voiced urgency, subtle near-frontal three-quarter bust angled 10-15 degrees toward viewer-right (Right-gazing orientation). Clean hands-free chest-up mid-torso framing wearing dusty layered hand-loomed desert clothing: sun-bleached sand and faded charcoal-grey wrapped headcloth pulled neatly back behind his brow (face completely uncovered), cross-wrapped muted-ochre neck scarf resting loosely over his collarbone, coarse sand-toned cotton tunic dusted heavily across both shoulders, and one narrow weathered raw-leather satchel strap crossing diagonally over his chest. Bold charcoal-black ink outlines (#0b0f14), fine ink cross-hatching across grit-dusted cloth folds and wind-lined skin, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT wash, zero torchlight amber glow, and zero orange desert rim casts. Negative: no cropped head, no headcloth touching top edge, no cropped shoulders, no tight extreme close-up, no covered face, no veil, no face mask, no goggles, no modern military armor, no firearms, no binoculars or scopes blocking chest, no background scenery, no cast shadow, no baked cyan or orange environmental glow, no readable text or letters, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.

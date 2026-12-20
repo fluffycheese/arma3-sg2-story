@@ -1,5 +1,6 @@
 id: vp_baken
 characterName: "First Prime Bak'en"
+unitId: npc_baken
 role: First Prime of House Khnum (Crimson Ram-Guard)
 castingTier: recurring_guest
 cultureVoiceId: culture_jaffa

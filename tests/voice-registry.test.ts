@@ -32,13 +32,14 @@ import {
   TIER1_VOICE_PROFILES,
 } from '../src/cast/voice-profiles.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
+import { ep01CartoucheQuarryManifest } from '../src/episodes/ep01/index.ts';
 
 describe('loadVoiceRegistry, phonetics single source of truth, and ep00 parity', () => {
   it('loads all docs/voice/{cultures,profiles}/*.yaml and docs/voice/phonetics.yaml cleanly', () => {
     const registry = loadVoiceRegistry(process.cwd());
 
     assert.equal(registry.culturesById.size, 5);
-    assert.equal(registry.profilesById.size, 12);
+    assert.equal(registry.profilesById.size, 17);
     assert.ok(registry.phonetics);
     assert.equal(registry.phonetics.phoneticGlossary.length, 22);
     assert.equal(registry.phonetics.spokenInputGlossary.length, 36);
@@ -63,7 +64,7 @@ describe('loadVoiceRegistry, phonetics single source of truth, and ep00 parity',
     assert.equal(ELEVENLABS_DICTIONARY_NAMES.scholarly_or_native, 'sg2_scholarly_native');
 
     // Single source of truth parity with src/cast/voice-profiles.ts and pacing.ts
-    assert.equal(SCHOLARLY_OR_NATIVE_PROFILES.size, 8);
+    assert.equal(SCHOLARLY_OR_NATIVE_PROFILES.size, 13);
     assert.equal(COLLOQUIAL_EARTH_PROFILES.size, 4);
     assert.equal(SCHOLARLY_OR_NATIVE_CULTURES.size, 3);
     assert.equal(COLLOQUIAL_EARTH_CULTURES.size, 2);
@@ -74,7 +75,7 @@ describe('loadVoiceRegistry, phonetics single source of truth, and ep00 parity',
 
     const profileIds = listVoiceProfileIds(process.cwd());
     const cultureIds = listVoiceCultureIds(process.cwd());
-    assert.equal(profileIds.length, 12);
+    assert.equal(profileIds.length, 17);
     assert.equal(cultureIds.length, 5);
     assert.ok(profileIds.includes('vp_talia'));
     assert.ok(profileIds.includes('vp_baken'));
@@ -91,6 +92,17 @@ describe('loadVoiceRegistry, phonetics single source of truth, and ep00 parity',
       assert.ok(found, `Missing Voice Profile "${vpId}" in docs/voice/profiles/`);
       assert.deepEqual(toEpisodeVoiceProfileSpec(found.profile), manifestVp);
       assert.deepEqual(TIER1_VOICE_PROFILES[vpId], manifestVp);
+      assert.ok(
+        registry.culturesById.has(manifestVp.cultureVoiceId),
+        `Missing Culture Voice Guide "${manifestVp.cultureVoiceId}" in docs/voice/cultures/`,
+      );
+    }
+
+    // 100% parity with ep01CartoucheQuarryManifest.voiceProfiles
+    for (const [vpId, manifestVp] of Object.entries(ep01CartoucheQuarryManifest.voiceProfiles)) {
+      const found = registry.profilesById.get(vpId);
+      assert.ok(found, `Missing Voice Profile "${vpId}" in docs/voice/profiles/`);
+      assert.deepEqual(toEpisodeVoiceProfileSpec(found.profile), manifestVp);
       assert.ok(
         registry.culturesById.has(manifestVp.cultureVoiceId),
         `Missing Culture Voice Guide "${manifestVp.cultureVoiceId}" in docs/voice/cultures/`,
@@ -117,7 +129,7 @@ describe('loadVoiceRegistry, phonetics single source of truth, and ep00 parity',
         cultureCount: number;
         profiles: Array<{ id: string }>;
       };
-      assert.equal(listed.profileCount, 12);
+      assert.equal(listed.profileCount, 17);
       assert.equal(listed.cultureCount, 5);
       assert.ok(listed.profiles.some((p) => p.id === 'vp_mercer'));
       assert.ok(listed.profiles.some((p) => p.id === 'vp_khnum'));

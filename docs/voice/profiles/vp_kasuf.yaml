@@ -1,5 +1,6 @@
 id: vp_kasuf
 characterName: Elder Kasuf
+unitId: npc_kasuf
 role: Elder Leader of Nagada (Abydos) - Nagada's elder patriarch, father of Sha're and Skaara, and adoptive family guardian to orphaned Talia (not Talia's biological father)
 castingTier: recurring_guest
 cultureVoiceId: culture_abydonian

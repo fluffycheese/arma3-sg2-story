@@ -134,6 +134,16 @@ Episode-only NPCs (Abydonian quarry lookouts, coerced P3X-412 miners, patrol Jaf
 
 If a Tier 3 NPC returns in a subsequent **Episode**, promote them to §5.1 (Tier 2 `recurring_guest`) and generate a dedicated `character_ref` sheet.
 
+#### Registered Episode 1 Tier 3 Profiles (`one_off_guest`)
+
+| Profile YAML | Character & Unit | Culture | Gaze & Asset ID |
+|---|---|---|---|
+| [`vis_ep01_greeter`](art/profiles/vis_ep01_greeter.yaml) | Abydonian Gate Greeter (`npc_abydos_greeter`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_greeter_right` (pending) |
+| [`vis_ep01_watcher`](art/profiles/vis_ep01_watcher.yaml) | Abydonian Watcher Scout (`npc_abydos_watcher`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_watcher_right` (pending) |
+| [`vis_ep01_scribe`](art/profiles/vis_ep01_scribe.yaml) | Nagada Scribe (`npc_nagada_scribe`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_scribe_right` (pending) |
+| [`vis_ep01_hostage`](art/profiles/vis_ep01_hostage.yaml) | Escaped Abydonian Hostage (`npc_abydos_hostage`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_hostage_right` (pending) |
+| [`vis_ep01_ramguard_leader`](art/profiles/vis_ep01_ramguard_leader.yaml) | Ram-Guard Patrol Leader (`npc_ramguard_leader`) | `visual_jaffa` | Right-gazing `10-15 deg`; `portrait_ep01_ramguard_leader_right` (pending) |
+
 ---
 
 ## 6. Episode Backdrops, Swappable Zone Backdrops & Motion Shot-Lists

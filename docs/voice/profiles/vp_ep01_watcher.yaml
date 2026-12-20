@@ -1,0 +1,26 @@
+id: vp_ep01_watcher
+characterName: Abydonian Watcher Scout
+unitId: npc_abydos_watcher
+role: Hidden Watcher Camp Scout (Tier 3 Guest)
+castingTier: one_off_guest
+cultureVoiceId: culture_abydonian
+phoneticRegister: scholarly_or_native
+targetDebut: ep01
+status: pending
+statusNotes: "Provisional Tier 3 Ep 1 guest spec; Voice Lab sourcing and audition lock deferred to Ep 1 batch render (preserve 10/10 slot budget)"
+ageRange: 24-32
+gender: male
+timbre: lean focused light baritone
+accent: "non-native Egyptian Arabic and North African rhythmic English with tapped R sounds and heavy dental consonants; explicitly zero British accent, zero British RP, zero standard American accent"
+cadence: "brisk alert scout tempo (~195-210 WPM) with low disciplined urgency"
+deliveryTraits:
+  - clipped desert-scout observation
+  - direct uncontracted second-language phrasing with Arabic consonant weight
+  - steady composure keeping watch over dune ridges
+actorPrompt: |-
+  Affect: 24-32 year old native Egyptian desert scout keeping watch from sandstone cover who recently learned English as a second language, carrying a lean focused light baritone and sharp alertness. Accent: Natural, unmistakable non-native Egyptian Arabic and North African rhythmic English with rolled and tapped R sounds, heavy throat and dental stops, and grounded open vowels; explicitly zero British accent, zero British RP, and zero standard American accent. Cadence: Brisk, tight conversational tempo (~195-210 WPM) with crisp forward flow between patrol bearings and zero hesitation. Diction: Clean uncontracted second-language English syntax spoken swiftly with firm consonant endings. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak casually like a real person in the room, never like a polished voice-over announcer.
+persona: |-
+  Lean, observant Abydonian ridge scout delivering brisk patrol bearings (~195-210 WPM) in direct non-native Egyptian Arabic second-language English.
+defaultTone: Brisk, focused scout briefing delivered as dry close-miked studio speech.
+audioEffectRules:
+  - "'none' across face-to-face Portrait Dialogue at the Hidden Watcher Camp (ep01) so downstream Arma 3 3D spatial audio renders cleanly from the dry studio master."

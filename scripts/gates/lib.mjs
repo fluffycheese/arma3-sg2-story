@@ -82,7 +82,7 @@ export function createGateContext(options = {}) {
   const rootDir = options.rootDir ?? process.cwd();
   const violations = [];
   let cachedRepoFiles = null;
-  let cachedManifest = undefined;
+  const manifestCache = new Map();
   const textCache = new Map();
 
   function addViolation(gate, rule, file, message, line = null) {
@@ -113,25 +113,26 @@ export function createGateContext(options = {}) {
   }
 
   function loadCompiledManifest(manifestRel = 'dist/episodes/ep00-manifest.json') {
-    if (cachedManifest !== undefined) {
-      return cachedManifest;
+    if (manifestCache.has(manifestRel)) {
+      return manifestCache.get(manifestRel);
     }
     const absPath = path.join(rootDir, manifestRel);
-    if (!fs.existsSync(absPath)) {
-      cachedManifest = null;
-      return cachedManifest;
+    let parsed = null;
+    if (fs.existsSync(absPath)) {
+      try {
+        parsed = JSON.parse(fs.readFileSync(absPath, 'utf8'));
+      } catch {
+        parsed = null;
+      }
     }
-    try {
-      cachedManifest = JSON.parse(fs.readFileSync(absPath, 'utf8'));
-    } catch {
-      cachedManifest = null;
-    }
-    return cachedManifest;
+    manifestCache.set(manifestRel, parsed);
+    return parsed;
   }
 
   return {
     rootDir,
     ep00SourceManifest: options.ep00SourceManifest,
+    ep01SourceManifest: options.ep01SourceManifest,
     skipSiblingCheck: Boolean(options.skipSiblingCheck),
     violations,
     addViolation,

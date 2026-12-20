@@ -38,6 +38,9 @@ export const VP_STERLING: VoiceProfileSpec = requireEpisodeVoiceProfile('vp_ster
 export const VP_HALE: VoiceProfileSpec = requireEpisodeVoiceProfile('vp_hale');
 export const VP_BOONE: VoiceProfileSpec = requireEpisodeVoiceProfile('vp_boone');
 export const VP_FRAISER: VoiceProfileSpec = requireEpisodeVoiceProfile('vp_fraiser');
+export const VP_TALIA: VoiceProfileSpec = requireEpisodeVoiceProfile('vp_talia');
+export const VP_KASUF: VoiceProfileSpec = requireEpisodeVoiceProfile('vp_kasuf');
+export const VP_BAKEN: VoiceProfileSpec = requireEpisodeVoiceProfile('vp_baken');
 
 export const TIER1_VOICE_PROFILES: Record<string, VoiceProfileSpec> = {
   vp_mercer: VP_MERCER,

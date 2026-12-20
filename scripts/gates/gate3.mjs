@@ -6,28 +6,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { compileEpisodeManifest } from '../../src/build-manifests.ts';
 import { ep00PrologueManifest } from '../../src/episodes/ep00/index.ts';
+import { ep01CartoucheQuarryManifest } from '../../src/episodes/ep01/index.ts';
 import { computeTtsCacheKey, validateEpisodeManifest } from '../../src/schema/manifest.ts';
 
 export const GATE_NUMBER = 3;
 export const GATE_NAME = 'Gate 3';
 
-export function runGate3(ctx) {
+function validateEpisodeGate3(ctx, { distRel, sourceRel, sourceManifest }) {
   const { rootDir, addViolation } = ctx;
-  const ep00DistRel = 'dist/episodes/ep00-manifest.json';
-  const ep00DistPath = path.join(rootDir, ep00DistRel);
-  const sourceManifest = ctx.ep00SourceManifest ?? ep00PrologueManifest;
+  const distPath = path.join(rootDir, distRel);
 
-  if (!fs.existsSync(ep00DistPath)) {
+  if (!fs.existsSync(distPath)) {
     addViolation(
       GATE_NAME,
       'Compiled Episode Manifest Existence',
-      ep00DistRel,
-      'Missing dist/episodes/ep00-manifest.json; run "npm run build"',
+      distRel,
+      `Missing ${distRel}; run "npm run build"`,
     );
     return;
   }
 
-  const diskRaw = fs.readFileSync(ep00DistPath, 'utf8');
+  const diskRaw = fs.readFileSync(distPath, 'utf8');
   const freshCompiled = compileEpisodeManifest(sourceManifest);
   const expectedRaw = `${JSON.stringify(freshCompiled, null, 2)}\n`;
 
@@ -35,36 +34,36 @@ export function runGate3(ctx) {
     addViolation(
       GATE_NAME,
       'Manifest Freshness Parity',
-      ep00DistRel,
-      'dist/episodes/ep00-manifest.json does not match a fresh compile of src/episodes/ep00/index.ts; run "npm run build"',
+      distRel,
+      `${distRel} does not match a fresh compile of ${sourceRel}; run "npm run build"`,
     );
   }
 
-  let ep00Manifest = null;
+  let manifest = null;
   try {
-    ep00Manifest = JSON.parse(diskRaw);
+    manifest = JSON.parse(diskRaw);
   } catch (err) {
     addViolation(
       GATE_NAME,
       'Manifest JSON Parsing',
-      ep00DistRel,
+      distRel,
       `Invalid JSON: ${err instanceof Error ? err.message : String(err)}`,
     );
     return;
   }
 
-  const schemaErrors = validateEpisodeManifest(ep00Manifest);
+  const schemaErrors = validateEpisodeManifest(manifest);
   for (const err of schemaErrors) {
-    addViolation(GATE_NAME, 'Manifest Schema Validation', ep00DistRel, err);
+    addViolation(GATE_NAME, 'Manifest Schema Validation', distRel, err);
   }
 
-  const nodes = Object.values(ep00Manifest.dialogueGraph?.nodes ?? {});
+  const nodes = Object.values(manifest.dialogueGraph?.nodes ?? {});
   const playerLaneNodes = nodes.filter((n) => n.kind === 'player_lanes');
   if (playerLaneNodes.length === 0) {
     addViolation(
       GATE_NAME,
       'Three-Lane Player Agency',
-      ep00DistRel,
+      distRel,
       'Expected at least one node with kind "player_lanes"',
     );
   }
@@ -83,7 +82,7 @@ export function runGate3(ctx) {
         addViolation(
           GATE_NAME,
           'Player Lanes Voiced Reactivity',
-          ep00DistRel,
+          distRel,
           `Node "${laneNode.id}" (player_lanes) choices silently converge onto identical nextNodeId "${laneChoices[0].nextNodeId}" with identical/empty setFlags (require at least 2 distinct nextNodeId targets or 2 distinct setFlags mutations per ADR-0011)`,
         );
       }
@@ -108,20 +107,39 @@ export function runGate3(ctx) {
         addViolation(
           GATE_NAME,
           'SHA-256 TTS Cache Key Integrity',
-          ep00DistRel,
+          distRel,
           `Line "${line.id}" has stale ttsCacheKey "${line.ttsCacheKey}"`,
         );
       }
     }
   }
 
-  if (ep00Manifest.commitTrigger === 'prologue_cold_open') {
+  for (const banter of manifest.fieldBanter ?? []) {
+    for (const line of banter.lines ?? []) {
+      const expectedKey = computeTtsCacheKey(
+        line.voiceProfile,
+        line.text,
+        line.toneInstruction,
+        line.audioEffect,
+      );
+      if (line.ttsCacheKey !== expectedKey) {
+        addViolation(
+          GATE_NAME,
+          'SHA-256 TTS Cache Key Integrity',
+          distRel,
+          `Field banter line "${line.id}" has stale ttsCacheKey "${line.ttsCacheKey}"`,
+        );
+      }
+    }
+  }
+
+  if (manifest.commitTrigger === 'prologue_cold_open') {
     const inquiryHubNodes = nodes.filter((n) => n.kind === 'inquiry_hub');
     if (inquiryHubNodes.length === 0) {
       addViolation(
         GATE_NAME,
         'Optional RPG Lore Exploration',
-        ep00DistRel,
+        distRel,
         'Expected at least one node with kind "inquiry_hub" for prologue_cold_open',
       );
     }
@@ -131,7 +149,7 @@ export function runGate3(ctx) {
       addViolation(
         GATE_NAME,
         'Specialist Bottlenecks & Fallbacks',
-        ep00DistRel,
+        distRel,
         'Expected at least one node with kind "specialist_bottleneck"',
       );
     }
@@ -141,10 +159,39 @@ export function runGate3(ctx) {
         addViolation(
           GATE_NAME,
           'Specialist Interjection Balance',
-          ep00DistRel,
+          distRel,
           `Missing Specialist Interjection choice for "${requiredSpecialist}"`,
         );
       }
     }
+  }
+}
+
+export function runGate3(ctx) {
+  const { rootDir } = ctx;
+  const targets = [
+    {
+      distRel: 'dist/episodes/ep00-manifest.json',
+      sourceRel: 'src/episodes/ep00/index.ts',
+      sourceManifest: ctx.ep00SourceManifest ?? ep00PrologueManifest,
+    },
+  ];
+
+  const ep01DistRel = 'dist/episodes/ep01-manifest.json';
+  const ep01SourceRel = 'src/episodes/ep01/index.ts';
+  if (
+    ctx.ep01SourceManifest !== undefined ||
+    fs.existsSync(path.join(rootDir, ep01SourceRel)) ||
+    fs.existsSync(path.join(rootDir, ep01DistRel))
+  ) {
+    targets.push({
+      distRel: ep01DistRel,
+      sourceRel: ep01SourceRel,
+      sourceManifest: ctx.ep01SourceManifest ?? ep01CartoucheQuarryManifest,
+    });
+  }
+
+  for (const target of targets) {
+    validateEpisodeGate3(ctx, target);
   }
 }

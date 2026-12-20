@@ -1,0 +1,38 @@
+id: vis_ep01_greeter
+characterName: Abydonian Gate Greeter
+unitId: npc_abydos_greeter
+voiceProfileId: vp_ep01_greeter
+castingTier: one_off_guest
+cultureVisualId: visual_abydonian
+targetDebut: ep01
+status: pending
+statusNotes: |-
+  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_greeter_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4.
+layer1Identity:
+  - |-
+      Lean weathered desert villager (`32-40`), compact sun-hardened build with warm sun-bronzed Near-Eastern / North African facial structure.
+  - |-
+      Short trimmed dark beard with faint dust at the temples, tense watchful dark eyes, and creased brow conveying nervous earnest hospitality.
+gazeRule: |-
+  **180-Degree Gaze Orientation:** Framed with a subtle **Right-gazing / near-frontal (`10-15 degree`)** bust orientation (turned slightly toward viewer-right) so he faces naturally against Left-gazing `portrait_mercer_desert` and `portrait_sterling_desert`.
+layer2Overrides:
+  - |-
+      Weathered sandstone-toned and bleached-linen hand-loomed headwrap draped loosely over head and shoulders (leaving face 100% uncovered).
+  - |-
+      Sun-faded layered earth-sand and raw-ochre cotton villager robes with subtle woven trim along the collar edge and faint desert dust across the shoulders.
+  - |-
+      Clean hands-free chest-up mid-torso framing (zero weapons, pouches, or handheld props).
+composableFormula: |-
+  [visual_abydonian Base] + [32-40 lean villager, tense watchful hospitality, weathered sandstone headwrap & robes] + [Neutral-Lit Cutout / House Style Lock]
+assets:
+  - id: portrait_ep01_greeter_right
+    kind: portrait
+    status: pending
+    r2Key: portraits/portrait_ep01_greeter_right.png
+    mimeType: image/png
+    size: 1024x1024
+    background: transparent
+    refNote: |-
+      Render directly with `npm run art:render -- --asset portrait_ep01_greeter_right --quality low --dry-run` first, then `--quality high --live` after explicit user confirmation.
+    prompt: |-
+      Gritty inked graphic-novel digital illustration portrait, 1:1 square chest-up mid-torso bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero sandstone wall, zero dune sky, zero cast shadow). Generous empty transparent headroom (~8-10 percent clear margin above the top of his wrapped headscarf) and full draped shoulders framed inside the left and right edges without cropping, matching classic chest-up dialogue cutout scale. Lean weathered desert villager aged 32-40, compact sun-hardened build, warm sun-bronzed Near-Eastern and North African facial structure, short trimmed dark beard lightly dusted with fine sand, faint crease lines between the brows, tense watchful dark eyes expressing nervous earnest hospitality, subtle near-frontal three-quarter bust angled 10-15 degrees toward viewer-right (Right-gazing orientation). Clean hands-free chest-up mid-torso framing wearing a weathered sandstone-toned and bleached-linen hand-loomed headwrap draped around his head and shoulders with his face completely uncovered, layered over sun-faded sand, taupe, and raw-ochre cotton desert robes with subtle geometric woven collar trim and light shoulder dust. Bold charcoal-black ink outlines (#0b0f14), fine ink cross-hatching across weathered skin creases and woven cloth folds, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT wash, zero torchlight amber glow, and zero orange desert rim casts. Negative: no cropped head, no headwrap touching top edge, no cropped shoulders, no tight extreme close-up, no covered face, no veil, no weapons, no props blocking chest, no background scenery, no mudbrick wall, no cast shadow, no baked cyan or orange environmental glow, no readable text or letters, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.

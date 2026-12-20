@@ -10,6 +10,7 @@ import {
   resolveArtAssetSpec,
 } from '../src/assets/art-registry.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
+import { ep01CartoucheQuarryManifest } from '../src/episodes/ep01/index.ts';
 
 describe('parseYaml zero-dependency subset parser', () => {
   it('parses nested mappings, sequences, inline collections, quotes, and block scalars preserving #hex codes', () => {
@@ -61,12 +62,12 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
   it('loads all structured docs/art/{profiles,backdrops,shotlists}/*.yaml registries cleanly', () => {
     const registry = loadArtRegistry(process.cwd());
 
-    assert.equal(registry.profilesById.size, 13);
-    assert.equal(registry.profileAssetsById.size, 51);
+    assert.equal(registry.profilesById.size, 18);
+    assert.equal(registry.profileAssetsById.size, 56);
     assert.equal(registry.backdropsById.size, 52);
     assert.equal(registry.shotlistsById.size, 2);
     assert.equal(registry.videoMastersById.size, 2);
-    assert.equal(registry.renderableAssetsById.size, 99);
+    assert.equal(registry.renderableAssetsById.size, 104);
 
     const resolvedMercer = resolveArtAssetSpec('portrait_mercer', process.cwd());
     assert.ok(resolvedMercer);
@@ -100,7 +101,7 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
     assert.equal(resolvedHero.background, 'opaque');
 
     const ids = listRenderableArtAssetIds(process.cwd());
-    assert.equal(ids.length, 99);
+    assert.equal(ids.length, 104);
     assert.ok(ids.includes('intro_s01_khnum_pharaoh_bust_05'));
 
     // Verify 100% of ep00 assetLock visual/video assets resolve in docs/art/
@@ -120,6 +121,33 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
         assert.equal(found.master.r2Key, entry.r2Key);
         assert.equal(found.master.sha256, entry.sha256);
       }
+    }
+
+    // Verify 100% of ep01 referenced portraitIds and backdropIds resolve in docs/art/
+    const ep01Portraits = new Set<string>();
+    const ep01Backdrops = new Set<string>();
+    for (const node of Object.values(ep01CartoucheQuarryManifest.dialogueGraph.nodes)) {
+      if (node.portraitId) ep01Portraits.add(node.portraitId);
+      if (node.backdropId) ep01Backdrops.add(node.backdropId);
+      for (const line of node.lines) {
+        if (line.backdropId) ep01Backdrops.add(line.backdropId);
+      }
+    }
+    for (const banter of ep01CartoucheQuarryManifest.fieldBanter ?? []) {
+      for (const line of banter.lines) {
+        if (line.backdropId) ep01Backdrops.add(line.backdropId);
+      }
+    }
+    assert.ok(ep01Portraits.size > 0);
+    assert.ok(ep01Backdrops.size > 0);
+    for (const portraitId of ep01Portraits) {
+      const found = registry.profileAssetsById.get(portraitId);
+      assert.ok(found, `Missing ep01 portrait "${portraitId}" in docs/art/profiles/`);
+      assert.equal(found.asset.kind, 'portrait');
+    }
+    for (const backdropId of ep01Backdrops) {
+      const found = registry.backdropsById.get(backdropId);
+      assert.ok(found, `Missing ep01 backdrop "${backdropId}" in docs/art/backdrops/`);
     }
   });
 

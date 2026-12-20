@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ep00PrologueManifest } from './episodes/ep00/index.ts';
+import { ep01CartoucheQuarryManifest } from './episodes/ep01/index.ts';
 import {
   computeTtsCacheKey,
   validateEpisodeManifest,
@@ -77,6 +78,10 @@ export function buildAllManifests(rootDir: string = process.cwd()): void {
     {
       manifest: ep00PrologueManifest,
       outRelPath: 'dist/episodes/ep00-manifest.json',
+    },
+    {
+      manifest: ep01CartoucheQuarryManifest,
+      outRelPath: 'dist/episodes/ep01-manifest.json',
     },
   ];
 

@@ -98,13 +98,27 @@ Locked by `VOICE-DIRECTOR` after Stage 0 acoustic recon and 2-pass Voice Lab ver
 
 ---
 
-## 5. Phonetic Pronunciation Glossary & ElevenLabs Dictionary Rules
+## 5. Tier 3 One-Off Guests (`vp_*` - Index)
+
+**Episode**-only guest specs inheriting from a registered **Culture Voice Guide** plus lightweight acoustic overrides (`ageRange`, `gender`, vocal texture) in `docs/voice/profiles/<id>.yaml`. Promote to Tier 2 if a character recurs in a later **Episode**.
+
+| Profile YAML | Character | Episode / Unit ID | Culture ID | Status |
+|---|---|---|---|---|
+| [`vp_ep01_greeter`](voice/profiles/vp_ep01_greeter.yaml) | Abydonian Gate Greeter | `ep01` / `npc_abydos_greeter` | `culture_abydonian` | Pending Ep 1 batch render |
+| [`vp_ep01_watcher`](voice/profiles/vp_ep01_watcher.yaml) | Abydonian Watcher Scout | `ep01` / `npc_abydos_watcher` | `culture_abydonian` | Pending Ep 1 batch render |
+| [`vp_ep01_scribe`](voice/profiles/vp_ep01_scribe.yaml) | Nagada Scribe | `ep01` / `npc_nagada_scribe` | `culture_abydonian` | Pending Ep 1 batch render |
+| [`vp_ep01_hostage`](voice/profiles/vp_ep01_hostage.yaml) | Escaped Abydonian Hostage | `ep01` / `npc_abydos_hostage` | `culture_abydonian` | Pending Ep 1 batch render |
+| [`vp_ep01_ramguard_leader`](voice/profiles/vp_ep01_ramguard_leader.yaml) | Ram-Guard Patrol Leader | `ep01` / `npc_ramguard_leader` | `culture_jaffa` | Pending Ep 1 batch render |
+
+---
+
+## 6. Phonetic Pronunciation Glossary & ElevenLabs Dictionary Rules
 
 All TTS requests resolve Stargate vocabulary and SGC acronyms through **Two Speaker-Aware Pronunciation Registers** (`scholarly_or_native` vs. `colloquial_earth_military`) without mutating `DialogueLineSpec.text` or `ttsCacheKey`:
 
 - **Single Source of Truth:** [`docs/voice/phonetics.yaml`](voice/phonetics.yaml) holds the 22 core `phoneticGlossary` entries, 36 `spokenInputGlossary` entries, 18 `elevenlabsSharedDictionaryRules`, and 49 `elevenlabsRegisterAliasEntries`, loaded directly by [`src/cast/phonetics.ts`](../src/cast/phonetics.ts) and [`src/assets/voice/dictionaries.ts`](../src/assets/voice/dictionaries.ts). Speaker-level and culture-level register assignments live in `docs/voice/profiles/*.yaml` and `docs/voice/cultures/*.yaml` and are exposed via [`src/cast/voice-profiles.ts`](../src/cast/voice-profiles.ts).
 
-### 5.1 ElevenLabs Alias Authoring Rules (`--sync-dictionaries`)
+### 6.1 ElevenLabs Alias Authoring Rules (`--sync-dictionaries`)
 
 All custom alias entries in [`docs/voice/phonetics.yaml`](voice/phonetics.yaml) (`sg2_colloquial_military` and `sg2_scholarly_native`) follow four authoring rules:
 
