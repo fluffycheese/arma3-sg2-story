@@ -80,11 +80,11 @@ Closed and completed items are archived in [`docs/backlog/ARCHIVE.md`](backlog/A
 ## 3. Narrative, Antagonist & Schema Production Queue
 
 ### `B-011` · `Field Banter` & Playable Vignette Manifest Schema Extension + Stage 0 `ep01` Mod Verification
-- **Status**: Queued (Required Before Locking `docs/episodes/ep01-*.md`)
+- **Status**: Partial (Schema, Compiler & Voice Batch Implemented; Stage 0 `ep01` Mod Verification Queued in `../arma3-sg2-mod`)
 - **Target Slot**: Pre-`ep01` Schema & Stage 0 Mod Gate
 - **Context & Design**:
-  - Extend `src/schema/manifest.ts` and `src/build-manifests.ts` per [`ADR-0011`](adr/0011-field-banter-and-episodic-poi-pacing.md) to support typed `fieldBanter` triggers/exchanges (carrying TTS cache keys and `audioEffect` tags) plus node-level speaker POV overrides (enabling local on-site waypoint-triggered playable vignettes such as captive Jules at the Abydos DHD without passive cutscenes, with zero off-planet mid-Season cutaways afterward).
-  - Run Stage 0 (`LORE-MOD-RESEARCHER`) against `../arma3-sg2-mod` to verify the `Stargate ARMA Beta` Death Glider static/`UnitPlay` asset and remaining `Scouted` `ep01` desert civilian, ruins, and weapons Workshop mods before Stage 1 locks `docs/episodes/ep01-*.md`.
+  - **Implemented:** Extended `src/schema/manifest.ts`, `src/build-manifests.ts`, and `src/assets/voice/episode-batch.ts` per [`ADR-0011`](adr/0011-field-banter-and-episodic-poi-pacing.md) with typed `fieldBanter[]` (trigger-gated, flag-gated, `requiresConscious`-guarded with optional `fallbackBanterId`, reusing `DialogueLineSpec`, TTS cache keys, and `audioEffect` tags) plus node-level `povUnitId` overrides (enabling camera-anchored interactive **Portrait Dialogue** POV shifts such as captive Jules at the Abydos DHD without `selectPlayer` swaps or passive cutscenes).
+  - **Queued (`../arma3-sg2-mod`):** Run Stage 0 (`LORE-MOD-RESEARCHER`) against `../arma3-sg2-mod` to verify the `Stargate ARMA Beta` (`1100647027`) Death Glider static/`UnitPlay` asset, Pyramid/DHD props, native crimson **Ram-Guard** availability (fallback: `< 2 MB` `@SG2_Core` retexture), the 6 `scouted` Season Core combat mods, and `ep01` Add-On mods (sandstone/ruin props for the locked box-canyon quarry + single roofed inner vault chamber, with zero fragile modular cave pack required) before Stage 1 locks `docs/episodes/ep01-*.md`.
 
 ### `B-013` · Monthly *SG-1* Watch-Along Companion Metadata (`EpisodeManifest`, `Recap Selector` & `arma3-sg2-portal`)
 - **Status**: Parked

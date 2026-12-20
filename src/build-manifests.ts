@@ -12,6 +12,7 @@ import {
   validateEpisodeManifest,
   type DialogueNodeSpec,
   type EpisodeManifest,
+  type FieldBanterSpec,
 } from './schema/manifest.ts';
 
 /**
@@ -36,12 +37,38 @@ export function compileEpisodeManifest(source: EpisodeManifest): EpisodeManifest
     };
   }
 
+  const compiledFieldBanter: FieldBanterSpec[] | undefined =
+    source.fieldBanter !== undefined
+      ? source.fieldBanter.map((banter) => ({
+          ...banter,
+          ...(banter.requiresConscious !== undefined
+            ? { requiresConscious: [...banter.requiresConscious] }
+            : {}),
+          ...(banter.requiresFlags !== undefined
+            ? { requiresFlags: { ...banter.requiresFlags } }
+            : {}),
+          ...(banter.forbiddenFlags !== undefined
+            ? { forbiddenFlags: { ...banter.forbiddenFlags } }
+            : {}),
+          lines: banter.lines.map((line) => ({
+            ...line,
+            ttsCacheKey: computeTtsCacheKey(
+              line.voiceProfile,
+              line.text,
+              line.toneInstruction,
+              line.audioEffect,
+            ),
+          })),
+        }))
+      : undefined;
+
   return {
     ...source,
     dialogueGraph: {
       entryNodeId: source.dialogueGraph.entryNodeId,
       nodes: compiledNodes,
     },
+    ...(compiledFieldBanter !== undefined ? { fieldBanter: compiledFieldBanter } : {}),
   };
 }
 
@@ -75,8 +102,11 @@ export function buildAllManifests(rootDir: string = process.cwd()): void {
     );
     const flagCount = Object.keys(compiled.worldStateFlags).length;
 
+    const banterCount = compiled.fieldBanter?.length ?? 0;
+    const banterSummary = banterCount > 0 ? `, ${banterCount} banter` : '';
+
     console.log(
-      `[build-manifests] Compiled and validated ${target.outRelPath} (${nodeCount} nodes, ${lineCount} lines, ${flagCount} flags)`,
+      `[build-manifests] Compiled and validated ${target.outRelPath} (${nodeCount} nodes, ${lineCount} lines, ${flagCount} flags${banterSummary})`,
     );
   }
 }

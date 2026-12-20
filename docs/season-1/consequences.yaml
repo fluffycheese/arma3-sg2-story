@@ -46,8 +46,9 @@ entries:
     kind: world_state_flag
     type: World State Flag
     sourceEpisode: ep01
-    emittedIn: "Ep 1 (Playable Sterling DHD vignette / Ep 2 log)"
+    emittedIn: "Ep 1 (Playable Sterling DHD POV Portrait Dialogue vignette)"
     payoffEpisodes:
+      - ep01
       - ep02
       - ep03
       - ep04
@@ -56,7 +57,7 @@ entries:
       - ep07
       - ep08
       - ep10
-    downstreamPayoff: "Marks Jules's hazard/pen-nib trail on Abydos and lets Talia and Hale decode USAF survival codes across Ep 2 to Ep 8 Relays, preventing Ep 10 ambush traps."
+    downstreamPayoff: "3-value enum (`patrol_delay` | `route_intel` | `hazard_cipher`; dropped Waterman pen nib always unlocks Ep 2 unconditionally): `patrol_delay` delays converging Ep 1 Gate pursuit waves and earns Bak'en's Ep 10 composure callback; `route_intel` unlocks Bak'en's staging slip intel in Ep 2; `hazard_cipher` grants early USAF/hieratic survival-code recognition across Ep 2 to Ep 8, preventing Ep 10 ambush traps."
   - id: flag_ep1_silent_vault
     kind: world_state_flag
     type: World State Flag

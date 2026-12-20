@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { describe, it } from 'node:test';
+import { compileEpisodeManifest } from '../src/build-manifests.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
 import {
   computeTtsCacheKey,
@@ -231,5 +232,176 @@ describe('computeTtsCacheKey 4-part audioEffect support', () => {
     assert.equal(terminal.commitsSeasonDossier, true);
     assert.equal(terminal.triggerId, 'trig_ep00_observation_finale');
     assert.equal(terminal.backdropId, 'backdrop_scene_sgc_observation_finale');
+  });
+});
+
+describe('B-011 povUnitId and fieldBanter schema validation', () => {
+  it('validates DialogueNodeSpec.povUnitId against spatialEntities.units', () => {
+    const valid = cloneEp00Manifest();
+    valid.dialogueGraph.nodes.ep00_armory_mercer_lanes.povUnitId = 'sg2_sterling';
+    assert.deepEqual(validateEpisodeManifest(valid), []);
+
+    const emptyPov = cloneEp00Manifest();
+    emptyPov.dialogueGraph.nodes.ep00_armory_mercer_lanes.povUnitId = '';
+    const emptyErrors = validateEpisodeManifest(emptyPov);
+    assert.ok(
+      emptyErrors.some((e) => e.includes('povUnitId must be a non-empty string')),
+      `Expected empty povUnitId error, got: ${emptyErrors.join('; ')}`,
+    );
+
+    const unknownPov = cloneEp00Manifest();
+    unknownPov.dialogueGraph.nodes.ep00_armory_mercer_lanes.povUnitId = 'sg2_unknown';
+    const unknownErrors = validateEpisodeManifest(unknownPov);
+    assert.ok(
+      unknownErrors.some((e) => e.includes('povUnitId "sg2_unknown" does not exist in spatialEntities.units')),
+      `Expected unknown povUnitId error, got: ${unknownErrors.join('; ')}`,
+    );
+  });
+
+  it('compiles and validates fieldBanter entries with 4-part audioEffect keys, flags, and conscious guards', () => {
+    const source = cloneEp00Manifest();
+    source.worldStateFlags = {
+      flag_ep1_jaffa_intel: {
+        id: 'flag_ep1_jaffa_intel',
+        kind: 'world_state_flag',
+        valueType: 'boolean',
+        defaultValue: false,
+        stagingNamespace: 'missionNamespace',
+        commitTarget: 'profileNamespace',
+        description: 'Marks Jaffa patrol intel.',
+        downstreamPayoff: 'Reduces pursuit waves in Ep 1 and aids Ep 9 parleys.',
+      },
+      flag_ep1_sterling_cipher: {
+        id: 'flag_ep1_sterling_cipher',
+        kind: 'world_state_flag',
+        valueType: 'enum',
+        allowedValues: ['patrol_delay', 'route_intel', 'hazard_cipher'],
+        defaultValue: 'patrol_delay',
+        stagingNamespace: 'missionNamespace',
+        commitTarget: 'profileNamespace',
+        description: 'Sterling DHD vignette choice.',
+        downstreamPayoff: 'Shapes Ep 1, Ep 2, and Ep 10 outcomes.',
+      },
+    };
+    source.fieldBanter = [
+      {
+        id: 'banter_glider_inspect',
+        triggerId: 'trig_ep00_observation_finale',
+        playOnce: true,
+        cooldownSeconds: 15,
+        requiresConscious: ['sg2_hale', 'sg2_boone'],
+        fallbackBanterId: 'banter_glider_fallback',
+        requiresFlags: { flag_ep1_jaffa_intel: true },
+        forbiddenFlags: { flag_ep1_sterling_cipher: 'route_intel' },
+        lines: [
+          {
+            id: 'ep00_b_l001',
+            voiceProfile: 'vp_hale',
+            speakerName: 'Capt. Simon Hale',
+            text: 'Look at that intake manifold on the wing.',
+            toneInstruction: 'Awed and brisk over heavy wind.',
+            audioEffect: 'radio_comms',
+            pacingMode: 'high_octane',
+            ttsCacheKey: '',
+          },
+        ],
+      },
+      {
+        id: 'banter_glider_fallback',
+        triggerId: 'trig_ep00_observation_finale',
+        playOnce: true,
+        cooldownSeconds: 0,
+        lines: [
+          {
+            id: 'ep00_b_l002',
+            voiceProfile: 'vp_mercer',
+            speakerName: 'Maj. Cal Mercer',
+            text: 'Eyes on the Gate. Move.',
+            toneInstruction: 'Urgent command bark.',
+            ttsCacheKey: '',
+          },
+        ],
+      },
+    ];
+
+    const compiled = compileEpisodeManifest(source);
+    assert.deepEqual(validateEpisodeManifest(compiled), []);
+    assert.equal(
+      compiled.fieldBanter?.[0].lines[0].ttsCacheKey,
+      computeTtsCacheKey(
+        'vp_hale',
+        'Look at that intake manifold on the wing.',
+        'Awed and brisk over heavy wind.',
+        'radio_comms',
+      ),
+    );
+    assert.equal(compiled.fieldBanter?.[1].lines[0].ttsCacheKey.length, 64);
+
+    // Omitting fieldBanter leaves it undefined on compiled manifests (ep00 unchanged).
+    const compiledEp00 = compileEpisodeManifest(cloneEp00Manifest());
+    assert.equal('fieldBanter' in compiledEp00, false);
+  });
+
+  it('rejects invalid fieldBanter references, duplicates, flag types, cooldowns, keys, and empty lines', () => {
+    const base = compileEpisodeManifest(cloneEp00Manifest());
+    base.worldStateFlags = {
+      flag_test_bool: {
+        id: 'flag_test_bool',
+        kind: 'world_state_flag',
+        valueType: 'boolean',
+        defaultValue: false,
+        stagingNamespace: 'missionNamespace',
+        commitTarget: 'profileNamespace',
+        description: 'Test bool',
+        downstreamPayoff: 'Test payoff',
+      },
+    };
+    const existingLineId = base.dialogueGraph.nodes.ep00_elevator_summons.lines[0].id;
+    base.fieldBanter = [
+      {
+        id: 'banter_bad',
+        triggerId: 'trig_missing',
+        cooldownSeconds: -1,
+        requiresConscious: ['sg2_missing'],
+        fallbackBanterId: 'banter_bad',
+        requiresFlags: { flag_undeclared: true },
+        forbiddenFlags: { flag_test_bool: 'wrong_type' },
+        lines: [
+          {
+            id: existingLineId,
+            voiceProfile: 'vp_mercer',
+            speakerName: 'Maj. Cal Mercer',
+            text: 'Duplicate line id with stale key.',
+            toneInstruction: 'Dry.',
+            ttsCacheKey: '0'.repeat(64),
+          },
+        ],
+      },
+      {
+        id: 'banter_bad',
+        triggerId: 'trig_ep00_observation_finale',
+        fallbackBanterId: 'banter_missing',
+        lines: [],
+      },
+    ];
+
+    const errors = validateEpisodeManifest(base);
+    const expectError = (substr: string) => {
+      assert.ok(
+        errors.some((e) => e.includes(substr)),
+        `Expected error containing "${substr}", got:\n${errors.join('\n')}`,
+      );
+    };
+    expectError('triggerId "trig_missing" does not exist in spatialEntities.triggers');
+    expectError('cooldownSeconds must be a non-negative finite number');
+    expectError('requiresConscious unit "sg2_missing" not in spatialEntities.units');
+    expectError('fallbackBanterId "banter_bad" cannot reference itself');
+    expectError('references undeclared World State Flag "flag_undeclared"');
+    expectError('flag "flag_test_bool" expects boolean value, got string');
+    expectError(`duplicate dialogue line id "${existingLineId}"`);
+    expectError('invalid ttsCacheKey');
+    expectError('duplicate fieldBanter id "banter_bad"');
+    expectError('fallbackBanterId "banter_missing" does not exist in fieldBanter');
+    expectError('must contain at least one dialogue line');
   });
 });

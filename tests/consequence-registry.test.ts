@@ -110,6 +110,13 @@ describe('loadConsequenceRegistry Season 1 Consequence Matrix', () => {
         "Deploys rebel Jaffa assault skiffs to pin Khnum's outer dockyard garrison in Ep 10, buying SG-2 the critical minutes to rescue Jules alive.",
     });
 
+    const sterlingCipher = resolveConsequenceSpec('flag_ep1_sterling_cipher', process.cwd());
+    assert.ok(sterlingCipher);
+    assert.ok(sterlingCipher.payoffEpisodes.includes('ep01'));
+    assert.match(sterlingCipher.downstreamPayoff, /patrol_delay/);
+    assert.match(sterlingCipher.downstreamPayoff, /route_intel/);
+    assert.match(sterlingCipher.downstreamPayoff, /hazard_cipher/);
+
     assert.equal(resolveConsequenceSpec('flag_nonexistent', process.cwd()), null);
   });
 

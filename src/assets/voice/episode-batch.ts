@@ -270,9 +270,13 @@ export async function renderEpisodeManifestVoices(
   const lineSet = lineFilter ? new Set(lineFilter) : undefined;
 
   const allNodes = Object.entries(manifest.dialogueGraph.nodes);
-  const orderedLines = allNodes.flatMap(([nodeId, node]) =>
+  const nodeLines = allNodes.flatMap(([nodeId, node]) =>
     node.lines.map((line) => ({ nodeId, line })),
   );
+  const banterLines = (manifest.fieldBanter ?? []).flatMap((banter) =>
+    banter.lines.map((line) => ({ nodeId: banter.id, line })),
+  );
+  const orderedLines = [...nodeLines, ...banterLines];
 
   const profileFilteredLines = profileSet
     ? orderedLines.filter((item) => profileSet.has(item.line.voiceProfile))
