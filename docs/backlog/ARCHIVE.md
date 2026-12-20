@@ -111,3 +111,11 @@ Closed and completed items moved out of [`docs/BACKLOG.md`](../BACKLOG.md), grou
     - **Stage 2a (`DIALOGUE-WRITER`)**: Compiled `src/episodes/ep00/` -> `dist/episodes/ep00-manifest.json` (`92` nodes / `122` lines / `0` flags / `42` voiced `vp_mercer` nodes).
     - **Stage 2b (`VOICE-DIRECTOR`)**: Synthesized and R2-locked `122/122` ElevenLabs `eleven_v3` lines (including Hammond Preview 3 recast and `abbidose` phonetics).
     - **Stage 3 (`LORE-VALIDATOR`)**: Passed all 4 validation gates (`PASS`).
+
+### `B-011` · `Field Banter` & Playable Vignette Manifest Schema Extension + Stage 0 `ep01` Mod Verification
+- **Status**: Done (Schema, Compiler, Voice Batch, Mod Runtime Capabilities & All `ep01` Workshop Mods Verified in `../arma3-sg2-mod/docs/mod-catalog.json`)
+- **Target Slot**: Pre-`ep01` Schema & Stage 0 Mod Gate
+- **Context & Design**:
+  - Extended `src/schema/manifest.ts`, `src/build-manifests.ts`, and `src/assets/voice/episode-batch.ts` per [`ADR-0011`](../adr/0011-field-banter-and-episodic-poi-pacing.md) with typed `fieldBanter[]` (trigger-gated, flag-gated, `requiresConscious`-guarded with optional `fallbackBanterId`, reusing `DialogueLineSpec`, TTS cache keys, and `audioEffect` tags) plus node-level `povUnitId` overrides.
+  - `../arma3-sg2-mod` synced the schema/codegen, implemented all 7 `ep01` runtime capabilities (same-terrain **Gate Transit** + `B-004` Armory Selector, sandstorm modifier, quarry rockfall barrier, **`Yielded State`** + caped patrol leader command disruption, non-blocking **Field Banter** strip, pure 2D `povUnitId` **Portrait Dialogue**, and dynamic Slot-4 swap `sg2_sterling` -> `sg2_talia` with borrowed M9), confirmed native bare-headed crimson-red **Ram-Guard** (`sga_jaffa_red` and caped `sga_jaffa_red_leader`, zero `< 2 MB` `@SG2_Core` armor retexture needed), and retired `ep01_abydonian_civilians` (`931560748`) in favor of verified `TRYK` desert robes.
+  - Live Eden walkthrough on `abydos_sandbox.jsp_dunes` passed on Arma 3 2.18+ with zero blocking RPT errors; all 6 **Season Core Modpack** combat mods (`CUP Weapons`, `HATG`, `EM`, `EMR`, `LAMBS_Suppression`, `DUI`), **Great Dunes** (`2649072767`), and **JBAD** (`520618345`) reached `status: "verified"` in `../arma3-sg2-mod/docs/mod-catalog.json`, unblocking `ep01` Stage 1 (`docs/episodes/ep01-the-cartouche-quarry.md`).

@@ -61,23 +61,16 @@ Closed and completed items are archived in [`docs/backlog/ARCHIVE.md`](backlog/A
 ## 2. Tooling & Visual Bible Enhancements
 
 ### `B-014` · Gameplay-Spliced Season 1 Launch Trailer for `ep00` Finale (Owned Eden / `Splendid Camera` 1-Second Action Cuts)
-- **Status**: Parked (Using Locked `B-006` `intro_s01_sterling.mp4` as Immediate Shippable Stand-In; Pending `B-011` Verified Mods)
+- **Status**: Parked (Using Locked `B-006` `intro_s01_sterling.mp4` as Immediate Shippable Stand-In; Unblocked for Live Eden Capture in `../arma3-sg2-mod`)
 - **Target Slot**: Post-Episode 1/2 Launch Trailer Upgrade (Hot-Swapped via R2 `assetLock`)
 - **Context & Design**:
   - Capture 100% owned, HUD-free `1080p60` 1-second tactical vignettes in `../arma3-sg2-mod` via `Splendid Camera` (strictly zero third-party YouTube clips).
   - Obey the Version A `Mercer, Hale, Boone, Sterling` spoiler guardrail (zero Talia reveals or post-`ep01` spoilers), dark `#0b0f14` chiaroscuro vignette grading, and progressive medium handoff over `theme_sg2_opening.mp3`: `0:00-0:36.75` / `0:40.00` 2D Gate and Pharaoh Bust build -> `0:40.00-0:55.85` 128 BPM war-drum gameplay blitz -> `0:55.85-1:00.02` Slam 3 `sgc_gate_hero_sterling`.
-  - Hot-swapped via R2 `assetLock` (`video_clip`) once `B-011` `Verified` mods allow live Eden capture.
+  - Hot-swapped via R2 `assetLock` (`video_clip`) once live Eden capture completes against verified `ep01` mods.
 
 ---
 
 ## 3. Narrative, Antagonist & Schema Production Queue
-
-### `B-011` · `Field Banter` & Playable Vignette Manifest Schema Extension + Stage 0 `ep01` Mod Verification
-- **Status**: Partial (Schema, Compiler, Voice Batch, Mod Audit & Runtime Capabilities Complete; Final Eden Verification Gate Pending in `../arma3-sg2-mod`)
-- **Target Slot**: Pre-`ep01` Schema & Stage 0 Mod Gate
-- **Context & Design**:
-  - **Implemented (`arma3-sg2-story` & `arma3-sg2-mod`):** Extended `src/schema/manifest.ts`, `src/build-manifests.ts`, and `src/assets/voice/episode-batch.ts` per [`ADR-0011`](adr/0011-field-banter-and-episodic-poi-pacing.md) with typed `fieldBanter[]` (trigger-gated, flag-gated, `requiresConscious`-guarded with optional `fallbackBanterId`, reusing `DialogueLineSpec`, TTS cache keys, and `audioEffect` tags) plus node-level `povUnitId` overrides. `../arma3-sg2-mod` synced the schema/codegen, implemented all 7 `ep01` runtime capabilities (same-terrain **Gate Transit** + `B-004` Armory Selector, sandstorm modifier, quarry rockfall barrier, **`Yielded State`** + caped patrol leader command disruption, non-blocking **Field Banter** strip, camera-anchored `povUnitId` **Portrait Dialogue**, and dynamic Slot-4 swap `sg2_sterling` -> `sg2_talia` with borrowed M9), and audited `Stargate ARMA Beta` (`1100647027`): native bare-headed crimson-red **Ram-Guard** (`sga_jaffa_red` and caped `sga_jaffa_red_leader`) are confirmed (zero `< 2 MB` `@SG2_Core` armor retexture required), and `ep01_abydonian_civilians` (`931560748`) is retired because already-verified `TRYK` (`684872545` in **Season Core Modpack**) supplies native desert robes, reducing the disposable `ep01` **Episode Add-On Modpack** to 2 mods (`Great Dunes` + `JBAD`).
-  - **Remaining Stage 0 Blocker (`../arma3-sg2-mod`):** Live Eden walkthrough sign-off on `abydos_sandbox.jsp_dunes` with zero RPT errors to flip the 6 **Season Core Modpack** combat mods (`CUP Weapons`, `HATG`, `EM`, `EMR`, `LAMBS_Suppression`, `DUI`) and `JBAD` (`520618345`) to `status: "verified"` in `../arma3-sg2-mod/docs/mod-catalog.json` before Stage 1 locks `docs/episodes/ep01-the-cartouche-quarry.md`.
 
 ### `B-013` · Monthly *SG-1* Watch-Along Companion Metadata (`EpisodeManifest`, `Recap Selector` & `arma3-sg2-portal`)
 - **Status**: Parked
