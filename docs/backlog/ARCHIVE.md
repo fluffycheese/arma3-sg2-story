@@ -78,6 +78,14 @@ Closed and completed items moved out of [`docs/BACKLOG.md`](../BACKLOG.md), grou
     - `portrait_hale_temperate` (`portraits/portrait_hale_temperate.png`, `sha256: 28d79690ef59ef9352f99bd769bce16d3eca83bede9db5194e12ce6bce401d27`)
     - `portrait_talia_temperate` (`portraits/portrait_talia_temperate.png`, `sha256: ffdec97c413b0dac30ecc0f68e7c6960f1a4afcf2e164982459f0a6073bc4ba6`)
 
+### `B-012` · Dynamic Per-Episode Opening Credits Overlay (`Season Core Modpack` & "Guest Starring" `Episode Add-On Modpack` Billing)
+- **Status**: Done (Implemented Downstream in `arma3-sg2-portal` & `arma3-sg2-mod`, Upstream Governance & Schema Locked via [`ADR-0013`](../adr/0013-in-mission-opening-credits-and-build-time-paa-cards.md))
+- **Target Slot**: Downstream Portal & Arma 3 Title Sequence Integration
+- **Context & Design**:
+  - Kept upstream `intro_s01_{sterling|talia}.mp4` masters (`B-006`) 100% clean and textless so both `arma3-sg2-portal` (`OpeningCreditsPlayer.astro`) and `arma3-sg2-mod` (`IDD 5400` in-mission post-load playback, build-time `Cinzel` SVG-to-DXT5 `.paa` credit cards, and shared `@SG2_Core` `.ogv`/card hosting) render dynamic 1997 TV credits directly from **Episode Manifest** + `docs/mod-catalog.json`.
+  - Locked `60.024s` cue timing across portal and mod: `01.40-15.20s` Starring (Slot 4 swaps Sterling vs. Talia), `15.40-29.40s` **Season Core Modpack**, `29.65-36.10s` Guest Starring, `37.45-42.95s` **Episode Add-On Modpack** (bust margin), and `55.85-59.50s` Gate Room Title Slam.
+  - Locked upstream **Opening Credits** term in `CONTEXT.md`, architectural trade-offs in [`ADR-0013`](../adr/0013-in-mission-opening-credits-and-build-time-paa-cards.md), and optional `EpisodeManifest.openingCredits` override schema (`OpeningCreditsOverrideSpec`) in `src/schema/manifest.ts`, keeping build-tool `Cinzel` `.ttf` fonts outside `EpisodeManifest.assetLock`.
+
 ---
 
 ## 3. Narrative, Antagonist & Schema Production Queue

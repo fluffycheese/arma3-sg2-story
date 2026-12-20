@@ -17,7 +17,7 @@ Act as **Showrunner and Narrative Technical Lead** for **Stargate SG-2**, ground
 3. **Choice Integrity, Alternate POV & Fallbacks**: Major encounters preserve 3 dialogue lanes (`sardonic`, `diplomatic`, `pragmatic`), **Specialist Interjections**, and a reachable **Brute-Force Fallback** when a specialist is **Incapacitated** or absent (`ep00` prologue exempt per [`ADR-0003`](docs/adr/0003-staged-episode-state-and-debrief-commit.md)). Permanent **SG-2** members enter **Incapacitated** rather than dying mid-Episode; Alternate-POV **Guest Detachment** Episodes (`protagonistUnitId`, [`ADR-0007`](docs/adr/0007-provider-agnostic-voice-design-and-alternate-pov-manifest.md)) are capped at **1 per Season**.
 4. **Provider-Agnostic Direction & Zero Likeness/Copyright Prompts**: Voice, Art, and Music specifications use structured, zero-likeness, zero-copyright prompts with zero real-world actor, living-artist, or composer names, zero franchised show/film titles, zero copyrighted audio references, and zero mimicry phrasing (`"sounds like"`, `"in the style of"`, `"impersonate"`). Live paid renders (`--live`) require `--dry-run` preview first and explicit user confirmation.
 5. **Zero Orphan Flags & Read-Only Sibling Repos**: Every emitted `flag_*`, `unlock_*`, and `alliance_*` must register its downstream payoff in [`docs/season-1/consequences.yaml`](docs/season-1/consequences.yaml) (the **Season 1 Consequence Matrix**, indexed from [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md)). Agents in `arma3-sg2-story` MUST **NEVER** write, edit, or commit inside `../arma3-sg2-mod` or `../arma3-sg2-portal`.
-6. **Canonical Terms, Strict `.yaml` & Zero Em-Dashes**: Use the 36 canonical terms in [`CONTEXT.md`](CONTEXT.md) (avoiding `_Avoid_` synonyms), always use `.yaml` (never `.yml`), and never insert em-dashes (`\u2014` or HTML entity) anywhere in text, code, or commit messages.
+6. **Canonical Terms, Strict `.yaml` & Zero Em-Dashes**: Use the 37 canonical terms in [`CONTEXT.md`](CONTEXT.md) (avoiding `_Avoid_` synonyms), always use `.yaml` (never `.yml`), and never insert em-dashes (`\u2014` or HTML entity) anywhere in text, code, or commit messages.
 
 ---
 
@@ -31,8 +31,8 @@ Coordinators orchestrating multi-stage pipelines, `/plan`, or `/grill-with-docs`
 
 | Artifact | Purpose | Owner Stage |
 |---|---|---|
-| [`CONTEXT.md`](CONTEXT.md) | 36 canonical domain terms & `_Avoid_` list | Stage 1 (`STORY-ARCHITECT`) |
-| [`docs/adr/*.md`](docs/adr/) | Architectural decisions (`0001..0012+`) | Stage 1 (`STORY-ARCHITECT`) |
+| [`CONTEXT.md`](CONTEXT.md) | 37 canonical domain terms & `_Avoid_` list | Stage 1 (`STORY-ARCHITECT`) |
+| [`docs/adr/*.md`](docs/adr/) | Architectural decisions (`0001..0013+`) | Stage 1 (`STORY-ARCHITECT`) |
 | [`docs/CHARACTER-BIBLE.md`](docs/CHARACTER-BIBLE.md) | SG-2 & SGC Hub personalities, idioms & arcs | Stage 1 (`STORY-ARCHITECT`) |
 | [`docs/SEASON-1-BIBLE.md`](docs/SEASON-1-BIBLE.md) & [`docs/season-1/consequences.yaml`](docs/season-1/consequences.yaml) | Canon anchor, Khnum arc, Ep 0-10 roadmap & Consequence Matrix | Stage 1 (`STORY-ARCHITECT`) |
 | [`docs/BACKLOG.md`](docs/BACKLOG.md) | Deferred pitches, crossover seeds & brainstorm log | Stage 1 (`STORY-ARCHITECT`) |

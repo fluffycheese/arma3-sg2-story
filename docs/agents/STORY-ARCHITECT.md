@@ -10,8 +10,8 @@ When acting as the `STORY-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you serve a
 ## File Ownership Boundary
 
 1. **Files You Own (Stage 1 Scope)**:
-   - [`CONTEXT.md`](../../CONTEXT.md) (36 canonical domain terms and `_Avoid_` synonyms)
-   - [`docs/adr/*.md`](../adr/) (`0001..0012+` Architectural Decision Records)
+   - [`CONTEXT.md`](../../CONTEXT.md) (37 canonical domain terms and `_Avoid_` synonyms)
+   - [`docs/adr/*.md`](../adr/) (`0001..0013+` Architectural Decision Records)
    - [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md), [`docs/season-1/consequences.yaml`](../season-1/consequences.yaml) ([`docs/season-1/`](../season-1/README.md)), and [`docs/BACKLOG.md`](../BACKLOG.md)
    - `docs/episodes/epXX-*.md` (Per-Episode Storyboard, **Thin Spatial Map** entity IDs, Mermaid graph, and flag payoff table)
    - [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md), and `docs/agents/*.md`
@@ -42,7 +42,7 @@ When acting as the `STORY-ARCHITECT` Sub-Agent in `arma3-sg2-story`, you serve a
 5. **Storyboard Locking Checklist**:
    - Every `docs/episodes/epXX-*.md` MUST lock: Canon Timeline Anchor, `Verified` modlist status (**Season Core Modpack** + **Episode Add-On Modpack**), `protagonistUnitId` + **Thin Spatial Map** IDs (`Units`, `Zones`, `Triggers`), 3-lane beats + **Specialist Interjections** + **Brute-Force Fallbacks** (or consequence-free `inquiry_hub` loops with zero flags/bottlenecks for non-combat `ep00`), Mermaid `flowchart TD` diagram (quoted labels, zero HTML tags), and **World State Flag** Payoff Table (empty for `ep00`) matching [`docs/season-1/consequences.yaml`](../season-1/consequences.yaml) (indexed in [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) §7).
 6. **Glossary, ADR & Hygiene**:
-   - Keep all 36 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` within budget (`<= 10,240` bytes per [`ADR-0012`](../adr/0012-structured-registries-and-owner-split-episode-files.md)).
+   - Keep all 37 terms in `CONTEXT.md` implementation-neutral; list every ADR in `README.md`; keep `docs/agents/*.md` within budget (`<= 10,240` bytes per [`ADR-0012`](../adr/0012-structured-registries-and-owner-split-episode-files.md)).
 
 ---
 

@@ -27,7 +27,7 @@ The `LORE-VALIDATOR` Sub-Agent provides subjective narrative, voice-hygiene, mod
 
 ## Gate 2: Canon, Glossary, Mod Gate, Voice, Visual & Musical Fidelity
 
-- [ ] All 36 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0012+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
+- [ ] All 37 canonical terms in `CONTEXT.md` remain intact; `README.md` lists every ADR (`0001..0013+`) in `docs/adr/` by exact filename; `docs/BACKLOG.md` exists.
 - [ ] Storyboards and manifests conform to [`docs/SEASON-1-BIBLE.md`](../SEASON-1-BIBLE.md) without contradicting *Stargate SG-1* Season 1 canon, and any locked Episode (`ep01+`) confirms `Verified` mod status in `../arma3-sg2-mod`.
 - [ ] All `vp_*` profiles and `cultureVoiceId` references align with [`docs/CHARACTER-BIBLE.md`](../CHARACTER-BIBLE.md), [`docs/VOICE-BIBLE.md`](../VOICE-BIBLE.md), and [`docs/voice/`](../voice/README.md) (`{cultures,profiles}/*.yaml`, `phonetics.yaml`), Episode `voiceProfiles` preserve locked `elevenlabsVoiceId` / `openaiVoice` parity with `docs/voice/profiles/*.yaml` (with unique Tier 1 `openaiVoice` hints), and zero real-world actor names or impersonation cues appear in prompts.
 - [ ] [`docs/ART-BIBLE.md`](../ART-BIBLE.md) and [`docs/art/`](../art/README.md) (`{profiles,backdrops,shotlists}/*.yaml`) preserve Zero-Likeness, Zero-Living-Artist, and Zero-Baked-HUD-Text hygiene, and all `portrait_*`, `character_ref`, `backdrop_*` (`kind: 'backdrop'`), and `video_clip` (`kind: 'video_clip'`) IDs match 1:1 across `docs/art/`, `docs/ART-BIBLE.md`, compiled manifests, and `assetLock` entries.

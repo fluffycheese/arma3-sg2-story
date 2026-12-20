@@ -404,4 +404,47 @@ describe('B-011 povUnitId and fieldBanter schema validation', () => {
     expectError('fallbackBanterId "banter_missing" does not exist in fieldBanter');
     expectError('must contain at least one dialogue line');
   });
+
+  it('accepts a valid openingCredits override (e.g. Guest Detachment ep07)', () => {
+    const base = structuredClone(compileEpisodeManifest(ep00PrologueManifest));
+    base.openingCredits = {
+      videoVariant: 'talia',
+      starring: [
+        { role: 'Starring', name: 'Talia of Abydos' },
+        { role: 'And', name: 'Maj. Gen. George S. Hammond' },
+      ],
+      guestStarring: ['Hathor', 'Dr. Janet Fraiser'],
+      subtitleOverride: 'Episode 7: Rite of Passage',
+    };
+    const errors = validateEpisodeManifest(base);
+    assert.deepEqual(errors, []);
+  });
+
+  it('rejects invalid openingCredits overrides and likeness-hygiene violations', () => {
+    const base = structuredClone(compileEpisodeManifest(ep00PrologueManifest));
+    base.openingCredits = {
+      videoVariant: 'invalid_variant' as 'sterling',
+      starring: [
+        { role: '', name: 'Richard Dean Anderson' },
+        null as unknown as { role: string; name: string },
+      ],
+      guestStarring: ['   ', 'Sounds like Amanda Tapping'],
+      subtitleOverride: '   ',
+    };
+
+    const errors = validateEpisodeManifest(base);
+    const expectError = (substr: string) => {
+      assert.ok(
+        errors.some((e) => e.includes(substr)),
+        `Expected error containing "${substr}", got:\n${errors.join('\n')}`,
+      );
+    };
+    expectError('openingCredits.videoVariant: invalid variant "invalid_variant"');
+    expectError('openingCredits.starring[0].role: must be a non-empty string');
+    expectError('openingCredits.starring[0].name: contains forbidden actor name');
+    expectError('openingCredits.starring[1]: must be an OpeningCreditsStarringEntry object');
+    expectError('openingCredits.guestStarring[0]: must be a non-empty string');
+    expectError('openingCredits.guestStarring[1]: contains forbidden actor name');
+    expectError('openingCredits.subtitleOverride: must be a non-empty string');
+  });
 });

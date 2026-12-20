@@ -23,6 +23,20 @@ export interface WorkshopDependenciesSpec {
   episodeAddon: string[];
 }
 
+export type OpeningCreditsVideoVariant = 'sterling' | 'talia';
+
+export interface OpeningCreditsStarringEntry {
+  role: string;
+  name: string;
+}
+
+export interface OpeningCreditsOverrideSpec {
+  videoVariant?: OpeningCreditsVideoVariant;
+  starring?: OpeningCreditsStarringEntry[];
+  guestStarring?: string[];
+  subtitleOverride?: string;
+}
+
 export interface AssetLockEntry {
   sha256: string;
   kind: MediaAssetKind;
@@ -161,6 +175,7 @@ export interface EpisodeManifest {
   protagonistUnitId: string;
   modVerificationStatus?: ModVerificationStatus;
   workshopDependencies?: WorkshopDependenciesSpec;
+  openingCredits?: OpeningCreditsOverrideSpec;
   commitTrigger: CommitTrigger;
   voiceProfiles: Record<string, VoiceProfileSpec>;
   spatialEntities: SpatialEntitiesSpec;
@@ -191,6 +206,10 @@ export const VALID_MEDIA_ASSET_KINDS: readonly MediaAssetKind[] = [
   'voice_audio',
   'music_track',
   'video_clip',
+];
+export const VALID_OPENING_CREDITS_VIDEO_VARIANTS: readonly OpeningCreditsVideoVariant[] = [
+  'sterling',
+  'talia',
 ];
 const CATALOG_MOD_ID_RE = /^[a-z0-9][a-z0-9_]*$/;
 const FORBIDDEN_LIKENESS_PATTERNS: readonly RegExp[] = [
@@ -478,6 +497,70 @@ export function validateEpisodeManifest(manifest: EpisodeManifest): string[] {
     } else {
       validateCatalogModIds(manifest.workshopDependencies.seasonCore, 'seasonCore', errors);
       validateCatalogModIds(manifest.workshopDependencies.episodeAddon, 'episodeAddon', errors);
+    }
+  }
+
+  if (manifest.openingCredits !== undefined) {
+    const oc = manifest.openingCredits;
+    if (typeof oc !== 'object' || oc === null || Array.isArray(oc)) {
+      errors.push('openingCredits: must be an OpeningCreditsOverrideSpec object');
+    } else {
+      if (
+        oc.videoVariant !== undefined &&
+        !VALID_OPENING_CREDITS_VIDEO_VARIANTS.includes(oc.videoVariant)
+      ) {
+        errors.push(
+          `openingCredits.videoVariant: invalid variant "${String(oc.videoVariant)}" (expected "sterling" or "talia")`,
+        );
+      }
+      if (oc.starring !== undefined) {
+        if (!Array.isArray(oc.starring) || oc.starring.length === 0) {
+          errors.push(
+            'openingCredits.starring: must be a non-empty array of { role, name } entries',
+          );
+        } else {
+          for (const [idx, entry] of oc.starring.entries()) {
+            const entryCtx = `openingCredits.starring[${idx}]`;
+            if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
+              errors.push(`${entryCtx}: must be an OpeningCreditsStarringEntry object`);
+              continue;
+            }
+            if (typeof entry.role !== 'string' || entry.role.trim().length === 0) {
+              errors.push(`${entryCtx}.role: must be a non-empty string`);
+            } else {
+              checkLikenessHygiene(entry.role, `${entryCtx}.role`, errors);
+            }
+            if (typeof entry.name !== 'string' || entry.name.trim().length === 0) {
+              errors.push(`${entryCtx}.name: must be a non-empty string`);
+            } else {
+              checkLikenessHygiene(entry.name, `${entryCtx}.name`, errors);
+            }
+          }
+        }
+      }
+      if (oc.guestStarring !== undefined) {
+        if (!Array.isArray(oc.guestStarring)) {
+          errors.push(
+            'openingCredits.guestStarring: must be an array of non-empty credit name strings',
+          );
+        } else {
+          for (const [idx, name] of oc.guestStarring.entries()) {
+            const nameCtx = `openingCredits.guestStarring[${idx}]`;
+            if (typeof name !== 'string' || name.trim().length === 0) {
+              errors.push(`${nameCtx}: must be a non-empty string`);
+            } else {
+              checkLikenessHygiene(name, nameCtx, errors);
+            }
+          }
+        }
+      }
+      if (oc.subtitleOverride !== undefined) {
+        if (typeof oc.subtitleOverride !== 'string' || oc.subtitleOverride.trim().length === 0) {
+          errors.push('openingCredits.subtitleOverride: must be a non-empty string');
+        } else {
+          checkLikenessHygiene(oc.subtitleOverride, 'openingCredits.subtitleOverride', errors);
+        }
+      }
     }
   }
 

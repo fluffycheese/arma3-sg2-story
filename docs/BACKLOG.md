@@ -60,13 +60,6 @@ Closed and completed items are archived in [`docs/backlog/ARCHIVE.md`](backlog/A
 
 ## 2. Tooling & Visual Bible Enhancements
 
-### `B-012` · Dynamic Per-Episode Opening Credits Overlay (`Season Core Modpack` & "Guest Starring" `Episode Add-On Modpack` Billing)
-- **Status**: Ready (B-006 12-Shot Clean 1080p Video Masters Locked in R2; Overlay Timing Synced to 14-Shot `S01_INTRO_07` Bust Hold & `53.05s` Blitz Cut)
-- **Target Slot**: Downstream Portal & Arma 3 Title Sequence Integration
-- **Context & Design**:
-  - Keep upstream `intro_s01_{sterling|talia}.mp4` masters 100% clean and textless so downstream `arma3-sg2-portal` (HTML/CSS timed cues) and `arma3-sg2-mod` (Arma 3 `RscTitles` / per-Episode overlay) dynamically render 1997 TV credits directly from `manifest.workshopDependencies` + `mod-catalog.json`.
-  - Bill **Season Core Modpack** (`seasonCore`) as `"Starring"` regulars across `0:02.00 - 0:35.50` over the 6 Gate pans, **Episode Add-On Modpack** (`episodeAddon`) as `"Guest Starring"` per Episode across `0:37.50 - 0:51.00` over the `S01_INTRO_07` Bust pan/zoom-out (`51.00s` `"Guest Starring"` fade-out clearing before the `51.25s` forehead ignition and `53.05s` blitz cut), and lower-ramp `STARGATE SG-2` + `manifest.title` (`y = 78%..90%`) on Slam 3 (`0:55.85 - 0:59.60`).
-
 ### `B-014` · Gameplay-Spliced Season 1 Launch Trailer for `ep00` Finale (Owned Eden / `Splendid Camera` 1-Second Action Cuts)
 - **Status**: Parked (Using Locked `B-006` `intro_s01_sterling.mp4` as Immediate Shippable Stand-In; Pending `B-011` Verified Mods)
 - **Target Slot**: Post-Episode 1/2 Launch Trailer Upgrade (Hot-Swapped via R2 `assetLock`)
