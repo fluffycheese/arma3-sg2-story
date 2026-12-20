@@ -5,9 +5,9 @@ voiceProfileId: vp_ep01_watcher
 castingTier: one_off_guest
 cultureVisualId: visual_abydonian
 targetDebut: ep01
-status: pending
+status: pre_staged
 statusNotes: |-
-  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_watcher_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4.
+  Pre-staged in R2 Media Asset Vault for `ep01` `assetLock` (`portraits/portrait_ep01_watcher_right.png`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4.
 layer1Identity:
   - |-
       Lean wiry desert scout (`24-32`), agile ridge-runner build with sharp sun-bronzed Near-Eastern / North African bone structure.
@@ -27,9 +27,10 @@ composableFormula: |-
 assets:
   - id: portrait_ep01_watcher_right
     kind: portrait
-    status: pending
+    status: pre_staged
     r2Key: portraits/portrait_ep01_watcher_right.png
     mimeType: image/png
+    sha256: 1b7d7956af1fefebe878590c9a39e75a582b173c8bb2e4c9c99f9c147219743b
     size: 1024x1024
     background: transparent
     refNote: |-

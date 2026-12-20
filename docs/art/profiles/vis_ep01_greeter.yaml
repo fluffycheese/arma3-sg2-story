@@ -5,9 +5,9 @@ voiceProfileId: vp_ep01_greeter
 castingTier: one_off_guest
 cultureVisualId: visual_abydonian
 targetDebut: ep01
-status: pending
+status: pre_staged
 statusNotes: |-
-  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_greeter_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4.
+  Pre-staged in R2 Media Asset Vault for `ep01` `assetLock` (`portraits/portrait_ep01_greeter_right.png`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4.
 layer1Identity:
   - |-
       Lean weathered desert villager (`32-40`), compact sun-hardened build with warm sun-bronzed Near-Eastern / North African facial structure.
@@ -27,9 +27,10 @@ composableFormula: |-
 assets:
   - id: portrait_ep01_greeter_right
     kind: portrait
-    status: pending
+    status: pre_staged
     r2Key: portraits/portrait_ep01_greeter_right.png
     mimeType: image/png
+    sha256: 46f038f090887bc0b0f02bf1a923a4d7333cadc92c240587b46750a9dff67f13
     size: 1024x1024
     background: transparent
     refNote: |-

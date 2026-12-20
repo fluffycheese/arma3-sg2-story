@@ -4,9 +4,9 @@ voiceProfileId: vp_kasuf
 castingTier: recurring_guest
 cultureVisualId: visual_abydonian
 targetDebut: ep01
-status: pending
+status: pre_staged
 statusNotes: |-
-  Prompts render-ready for `ep01` Stage 2c (`portrait_kasuf` + `fullbody_kasuf`); held pending `mod-catalog.json` verification before live rendering.
+  Pre-staged in R2 Media Asset Vault for `ep01` `assetLock` (`portraits/portrait_kasuf.png` and `character_refs/fullbody_kasuf.png`).
 layer1Identity:
   - |-
       Weathered desert village elder patriarch (`58-64`), dignified compact build with sun-bronzed Near-Eastern / Egyptian facial structure.
@@ -26,9 +26,10 @@ composableFormula: |-
 assets:
   - id: portrait_kasuf
     kind: portrait
-    status: pending
+    status: pre_staged
     r2Key: portraits/portrait_kasuf.png
     mimeType: image/png
+    sha256: ada1d899505065efea2925597bbdda2f7a67737b6cdf338114a306563e75a7fc
     size: 1024x1024
     background: transparent
     refNote: |-
@@ -37,13 +38,14 @@ assets:
       Gritty inked graphic-novel digital illustration portrait, 1:1 square chest-up mid-torso bust isolated as a clean character cutout on a fully transparent alpha background (zero background room, zero sandstone wall, zero torch backdrop, zero cast shadow). Generous empty transparent headroom (~8-10 percent clear margin above the top of his wrapped headscarf) and full draped shoulders framed inside the left and right edges without cropping, matching classic chest-up dialogue cutout scale. Weathered desert village elder patriarch aged 58-64, dignified compact build, warm sun-bronzed Near-Eastern / Egyptian bone structure, deep laugh-and-worry eye creases, neatly trimmed silver-streaked salt-and-pepper beard, warm dark eyes holding anxious protective gravity and quiet steel, subtle near-frontal three-quarter bust angled 10-15 degrees toward viewer-right (Right-gazing orientation). Clean hands-free chest-up mid-torso framing wearing a sun-baked ochre and dusty sand-colored hand-loomed cotton and linen headscarf wrapped traditionally around his head and shoulders with his face completely uncovered, layered over loose natural undyed linen and warm terracotta-ochre elder robes with subtle woven geometric border trim along the collar and placket. Bold charcoal-black ink outlines (#0b0f14), fine ink cross-hatching across weathered skin creases and woven cloth folds, painterly cel-shading, balanced neutral studio comic key lighting from slightly above-front with zero cyan CRT wash, zero torchlight amber glow, and zero orange desert rim casts. Negative: no cropped head, no headscarf touching top edge, no cropped shoulders, no tight extreme close-up, no covered face, no veil, no handheld weapons or props blocking chest, no background scenery, no mudbrick wall, no cast shadow, no baked cyan or orange environmental glow, no baked-in HUD text, no CRT scanlines, no nameplates, no watermarks, no photorealism, no flat cartoon vector.
   - id: fullbody_kasuf
     kind: character_ref
-    status: pending
+    status: pre_staged
     r2Key: character_refs/fullbody_kasuf.png
     mimeType: image/png
+    sha256: f6a11b253dda08f4b2972b7107b7a9cdfee859c4d4a3b759637f2fc2cd7518cd
     size: 1024x1536
     background: transparent
     refs:
-      - .sg2-vault/drafts/portrait_kasuf.png
+      - .sg2-vault/portraits/portrait_kasuf.png
     refNote: |-
       Pass `--ref .sg2-vault/drafts/portrait_kasuf.png` after approved Pass 1 `portrait_kasuf.png`; render with `--size 1024x1536 --background transparent --out fullbody_kasuf.png`.
     prompt: |-

@@ -5,9 +5,9 @@ voiceProfileId: vp_ep01_ramguard_leader
 castingTier: one_off_guest
 cultureVisualId: visual_jaffa
 targetDebut: ep01
-status: pending
+status: pre_staged
 statusNotes: |-
-  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_ramguard_leader_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4. Bare-headed crimson Ram-Guard patrol leader (`Yielded State` debut); strictly zero Serpent helmet and distinct standard officer forehead mark (not Bak'en's molten-over-scar First Prime emblem).
+  Pre-staged in R2 Media Asset Vault for `ep01` `assetLock` (`portraits/portrait_ep01_ramguard_leader_right.png`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4. Bare-headed crimson Ram-Guard patrol leader (`Yielded State` debut); strictly zero Serpent helmet and distinct standard officer forehead mark (not Bak'en's molten-over-scar First Prime emblem).
 layer1Identity:
   - |-
       Bare-headed veteran Jaffa patrol officer (`36-44`), broad disciplined soldier build with weathered Near-Eastern / Mediterranean bone structure.
@@ -29,9 +29,10 @@ composableFormula: |-
 assets:
   - id: portrait_ep01_ramguard_leader_right
     kind: portrait
-    status: pending
+    status: pre_staged
     r2Key: portraits/portrait_ep01_ramguard_leader_right.png
     mimeType: image/png
+    sha256: 468685af4424b4a1ec3aeaeb0ba31a3dd9b70b1c31c182247b70fdad119fe550
     size: 1024x1024
     background: transparent
     refNote: |-

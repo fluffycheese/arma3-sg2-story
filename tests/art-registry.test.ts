@@ -78,17 +78,22 @@ describe('loadArtRegistry and ep00 assetLock parity', () => {
 
     const resolvedKasuf = resolveArtAssetSpec('portrait_kasuf', process.cwd());
     assert.ok(resolvedKasuf);
-    assert.equal(resolvedKasuf.status, 'pending');
+    assert.equal(resolvedKasuf.status, 'pre_staged');
+    assert.match(registry.profileAssetsById.get('portrait_kasuf')?.asset.sha256 ?? '', /^[a-f0-9]{64}$/);
     assert.equal(resolvedKasuf.kind, 'portrait');
     assert.equal(resolvedKasuf.size, '1024x1024');
     assert.equal(resolvedKasuf.background, 'transparent');
 
     const resolvedMinecamp = resolveArtAssetSpec('backdrop_portrait_abydos_minecamp', process.cwd());
     assert.ok(resolvedMinecamp);
-    assert.equal(resolvedMinecamp.status, 'pending');
+    assert.equal(resolvedMinecamp.status, 'pre_staged');
+    assert.match(
+      registry.backdropsById.get('backdrop_portrait_abydos_minecamp')?.backdrop.sha256 ?? '',
+      /^[a-f0-9]{64}$/,
+    );
     assert.equal(resolvedMinecamp.size, '1024x1024');
     assert.equal(resolvedMinecamp.background, 'opaque');
-    assert.deepEqual(resolvedMinecamp.refs, ['.sg2-vault/drafts/backdrop_portrait_abydos_dunes_left.png']);
+    assert.deepEqual(resolvedMinecamp.refs, ['.sg2-vault/backdrops/portrait/abydos_dunes_left.png']);
     assert.equal(
       registry.backdropsById.get('backdrop_portrait_abydos_minecamp')?.backdrop.flippable,
       true,

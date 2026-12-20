@@ -5,9 +5,9 @@ voiceProfileId: vp_ep01_scribe
 castingTier: one_off_guest
 cultureVisualId: visual_abydonian
 targetDebut: ep01
-status: pending
+status: pre_staged
 statusNotes: |-
-  Tier 3 one-off guest prompt render-ready for `ep01` Stage 2c (`portrait_ep01_scribe_right`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4. Gender matches `vp_ep01_scribe` (`female`, `40-50`).
+  Pre-staged in R2 Media Asset Vault for `ep01` `assetLock` (`portraits/portrait_ep01_scribe_right.png`); no `character_ref` turnaround sheet per `ART-BIBLE.md` §5.4. Gender matches `vp_ep01_scribe` (`female`, `40-50`).
 layer1Identity:
   - |-
       Weathered female desert city archivist and elder scribe (`40-50`), poised slender build with dignified Near-Eastern / Eastern Mediterranean bone structure.
@@ -25,9 +25,10 @@ composableFormula: |-
 assets:
   - id: portrait_ep01_scribe_right
     kind: portrait
-    status: pending
+    status: pre_staged
     r2Key: portraits/portrait_ep01_scribe_right.png
     mimeType: image/png
+    sha256: f037767fd3af6f54a3e2d3867d731cd5e90b52c0c26943b28b6c2948676fee93
     size: 1024x1024
     background: transparent
     refNote: |-

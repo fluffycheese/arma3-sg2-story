@@ -1,8 +1,10 @@
 id: backdrop_portrait_abydos_nagada_a
 kind: backdrop
 category: portrait_backdrop
-status: pending
+status: pre_staged
 r2Key: backdrops/portrait/abydos_nagada_a.png
+mimeType: image/png
+sha256: 88adf8136599ee912f4bed26c17d0cc1ade8c99ddaf61bcb9549d121db7131a4
 zoneId: zone_abydos_nagada
 flippable: true
 basePerspective: receding rightward

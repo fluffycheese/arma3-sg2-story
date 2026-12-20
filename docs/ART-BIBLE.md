@@ -117,7 +117,7 @@ All 7 Tier 1 (`regular`) profiles live in `docs/art/profiles/<id>.yaml` (`14` Wa
 |---|---|---|---|---|
 | [`vis_khnum`](art/profiles/vis_khnum.yaml) | Lord Khnum | `visual_goauld` | `ep01`/`ep08`/`ep10` | Style-locked (`khnum_shipyard.png`); `portrait_khnum` pending |
 | [`vis_baken`](art/profiles/vis_baken.yaml) | First Prime Bak'en | `visual_jaffa` | `ep01` | Locked in R2 (`portrait_baken`, `fullbody_baken`) |
-| [`vis_kasuf`](art/profiles/vis_kasuf.yaml) | Elder Kasuf | `visual_abydonian` | `ep01` | Pending `ep01` Stage 2c render (`portrait_kasuf`, `fullbody_kasuf` specs ready) |
+| [`vis_kasuf`](art/profiles/vis_kasuf.yaml) | Elder Kasuf | `visual_abydonian` | `ep01` | Pre-staged in R2 (`portrait_kasuf`, `fullbody_kasuf`) |
 | [`vis_hathor`](art/profiles/vis_hathor.yaml) | Hathor | `visual_goauld` | `ep07` | Pending `ep07` Stage 2c |
 | [`vis_ep07_detachment`](art/profiles/vis_ep07_detachment.yaml) | Ep 7 Female **Guest Detachment** | `visual_sgc_*` | `ep07` | Pending `ep07` Stage 1 |
 | [`vis_rebel_warlord`](art/profiles/vis_rebel_warlord.yaml) | Rebel Jaffa Warlord | `visual_jaffa` | `ep09` | Pending `ep09` Stage 2c |
@@ -138,11 +138,11 @@ If a Tier 3 NPC returns in a subsequent **Episode**, promote them to §5.1 (Tier
 
 | Profile YAML | Character & Unit | Culture | Gaze & Asset ID |
 |---|---|---|---|
-| [`vis_ep01_greeter`](art/profiles/vis_ep01_greeter.yaml) | Abydonian Gate Greeter (`npc_abydos_greeter`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_greeter_right` (pending) |
-| [`vis_ep01_watcher`](art/profiles/vis_ep01_watcher.yaml) | Abydonian Watcher Scout (`npc_abydos_watcher`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_watcher_right` (pending) |
-| [`vis_ep01_scribe`](art/profiles/vis_ep01_scribe.yaml) | Nagada Scribe (`npc_nagada_scribe`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_scribe_right` (pending) |
-| [`vis_ep01_hostage`](art/profiles/vis_ep01_hostage.yaml) | Escaped Abydonian Hostage (`npc_abydos_hostage`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_hostage_right` (pending) |
-| [`vis_ep01_ramguard_leader`](art/profiles/vis_ep01_ramguard_leader.yaml) | Ram-Guard Patrol Leader (`npc_ramguard_leader`) | `visual_jaffa` | Right-gazing `10-15 deg`; `portrait_ep01_ramguard_leader_right` (pending) |
+| [`vis_ep01_greeter`](art/profiles/vis_ep01_greeter.yaml) | Abydonian Gate Greeter (`npc_abydos_greeter`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_greeter_right` (pre-staged in R2) |
+| [`vis_ep01_watcher`](art/profiles/vis_ep01_watcher.yaml) | Abydonian Watcher Scout (`npc_abydos_watcher`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_watcher_right` (pre-staged in R2) |
+| [`vis_ep01_scribe`](art/profiles/vis_ep01_scribe.yaml) | Nagada Scribe (`npc_nagada_scribe`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_scribe_right` (pre-staged in R2) |
+| [`vis_ep01_hostage`](art/profiles/vis_ep01_hostage.yaml) | Escaped Abydonian Hostage (`npc_abydos_hostage`) | `visual_abydonian` | Right-gazing `10-15 deg`; `portrait_ep01_hostage_right` (pre-staged in R2) |
+| [`vis_ep01_ramguard_leader`](art/profiles/vis_ep01_ramguard_leader.yaml) | Ram-Guard Patrol Leader (`npc_ramguard_leader`) | `visual_jaffa` | Right-gazing `10-15 deg`; `portrait_ep01_ramguard_leader_right` (pre-staged in R2) |
 
 ---
 
@@ -193,8 +193,8 @@ If a Tier 3 NPC returns in a subsequent **Episode**, promote them to §5.1 (Tier
 | `zone_sgc_gateroom` (`false`) | Right-gazing->`left`; Left-gazing->`right`; `sgc_intercom`->`controlroom*`. | [`gateroom_left`](art/backdrops/backdrop_portrait_sgc_gateroom_left.yaml), [`gateroom_right`](art/backdrops/backdrop_portrait_sgc_gateroom_right.yaml) (`backdrop_portrait_sgc_gateroom_left`, `backdrop_portrait_sgc_gateroom_right`) |
 | `zone_abydos_quarry` (`true`) | `a`/`c` (`rightward`), `b` (`leftward`); flip opposite-gazing speakers. | [`quarry_a`](art/backdrops/backdrop_portrait_abydos_quarry_a.yaml), [`quarry_b`](art/backdrops/backdrop_portrait_abydos_quarry_b.yaml), [`quarry_c`](art/backdrops/backdrop_portrait_abydos_quarry_c.yaml) (`backdrop_portrait_abydos_quarry_a`, `backdrop_portrait_abydos_quarry_b`, `backdrop_portrait_abydos_quarry_c`) |
 | `zone_abydos_dunes` (`true`) | `left` (`rightward`), `right` (`leftward`), `pyramid` (`--ref`, `rightward`); flip opposite gaze. | [`dunes_left`](art/backdrops/backdrop_portrait_abydos_dunes_left.yaml), [`dunes_right`](art/backdrops/backdrop_portrait_abydos_dunes_right.yaml), [`dunes_pyramid`](art/backdrops/backdrop_portrait_abydos_dunes_pyramid.yaml) (`backdrop_portrait_abydos_dunes_left`, `backdrop_portrait_abydos_dunes_right`, `backdrop_portrait_abydos_dunes_pyramid`) |
-| `zone_abydos_nagada` (`true`) | `a`/`study` (`rightward`), `b` (`leftward`); flip opposite gaze (all pending `ep01` Stage 2c). | [`nagada_a`](art/backdrops/backdrop_portrait_abydos_nagada_a.yaml), [`nagada_b`](art/backdrops/backdrop_portrait_abydos_nagada_b.yaml), [`study`](art/backdrops/backdrop_portrait_abydos_study.yaml) (`backdrop_portrait_abydos_nagada_a`, `backdrop_portrait_abydos_nagada_b`, `backdrop_portrait_abydos_study`) |
-| `zone_abydos_minecamp` (`true`) | `minecamp` (`--ref` to `dunes_left`, `rightward`); flip opposite gaze (pending `ep01` Stage 2c). | [`minecamp`](art/backdrops/backdrop_portrait_abydos_minecamp.yaml) (`backdrop_portrait_abydos_minecamp`) |
+| `zone_abydos_nagada` (`true`) | `a`/`study` (`rightward`), `b` (`leftward`); flip opposite gaze (pre-staged in R2). | [`nagada_a`](art/backdrops/backdrop_portrait_abydos_nagada_a.yaml), [`nagada_b`](art/backdrops/backdrop_portrait_abydos_nagada_b.yaml), [`study`](art/backdrops/backdrop_portrait_abydos_study.yaml) (`backdrop_portrait_abydos_nagada_a`, `backdrop_portrait_abydos_nagada_b`, `backdrop_portrait_abydos_study`) |
+| `zone_abydos_minecamp` (`true`) | `minecamp` (`--ref` to `dunes_left`, `rightward`); flip opposite gaze (pre-staged in R2). | [`minecamp`](art/backdrops/backdrop_portrait_abydos_minecamp.yaml) (`backdrop_portrait_abydos_minecamp`) |
 | `zone_temperate_forest` (`true`) | `left` (`rightward`), `right` (`leftward`), `mine` (pending `ep02` `--ref`); flip opposite gaze. | [`forest_left`](art/backdrops/backdrop_portrait_temperate_forest_left.yaml), [`forest_right`](art/backdrops/backdrop_portrait_temperate_forest_right.yaml), [`forest_mine`](art/backdrops/backdrop_portrait_temperate_forest_mine.yaml) (`backdrop_portrait_temperate_forest_left`, `backdrop_portrait_temperate_forest_right`, `backdrop_portrait_temperate_forest_mine`) |
 
 ### 6.3 Reusable Motion / Title-Sequence Shot-List Template (`B-006` / `B-012`)

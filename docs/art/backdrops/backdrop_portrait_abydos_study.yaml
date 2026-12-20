@@ -1,8 +1,10 @@
 id: backdrop_portrait_abydos_study
 kind: backdrop
 category: portrait_backdrop
-status: pending
+status: pre_staged
 r2Key: backdrops/portrait/abydos_study.png
+mimeType: image/png
+sha256: 76ea78d9ebea5e2b3b00d18d1955a2e194b7389711c4292415fca96d2e70c6a8
 zoneId: zone_abydos_nagada
 flippable: true
 basePerspective: receding rightward

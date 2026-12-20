@@ -1,17 +1,19 @@
 id: backdrop_portrait_abydos_minecamp
 kind: backdrop
 category: portrait_backdrop
-status: pending
+status: pre_staged
 r2Key: backdrops/portrait/abydos_minecamp.png
+mimeType: image/png
+sha256: 0a55679936bc9916990ff2b1a7e2180d5dfe137e58186c530a662632bf9ad5d7
 zoneId: zone_abydos_minecamp
 flippable: true
 basePerspective: receding rightward
 size: 1024x1024
 background: opaque
 refs:
-  - .sg2-vault/drafts/backdrop_portrait_abydos_dunes_left.png
+  - .sg2-vault/backdrops/portrait/abydos_dunes_left.png
 defaultBindings: "Abandoned desert mine camp and well POI plate (`backdrop_portrait_abydos_minecamp`, `--ref` anchored to `backdrop_portrait_abydos_dunes_left`, base `receding rightward`)."
 overrideNotes: |-
-  When `ep01` Stage 2c runs, pass `.sg2-vault/drafts/backdrop_portrait_abydos_dunes_left.png` via `--ref` to `npm run art:render` (`1024x1024`, `--background opaque`). Apply `backdropFlip: true` for Left-gazing speakers.
+  When `ep01` Stage 2c runs, pass `.sg2-vault/backdrops/portrait/abydos_dunes_left.png` via `--ref` to `npm run art:render` (`1024x1024`, `--background opaque`). Apply `backdropFlip: true` for Left-gazing speakers.
 prompt: |-
-  Gritty inked graphic-novel digital illustration, 1:1 square empty exterior desert mine camp and well POI location plate anchored to the attached reference image, with zero people and strictly zero readable text anywhere in frame. Preserve the exact golden-ochre dune horizon, sand pigment, bright dusty desert sky gradient with pale cyan horizon haze (#38bdf8), standing eye-level 50mm-85mm rightward-receding perspective (strictly NO flat foreground sand floor), and charcoal ink weight (#0b0f14) from the attached reference image, while organically placing weathered brown canvas shade canopies stretched on timber poles, the upper rim of a rough-hewn circular stone desert well, and stacked dark weathered metallic ore crates along the mid-right and far-left ridge silhouettes. Keep the central open horizon calm and unobstructed so a centered character portrait never obscures the camp landmarks. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, wind-blown dust haze blending seamlessly around canvas and stone edges. Negative: no people, no scouts, no guards, no silhouettes, no pyramids, no modern vehicles, no flat foreground sand floor, no center tent pole behind head, no readable text, no digits, no stencil numbers, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.
+  Gritty inked graphic-novel digital illustration, 1:1 square empty exterior desert mine camp and well POI location plate anchored to the attached reference image, with zero people and strictly zero readable text anywhere in frame. Preserve the exact golden-ochre dune horizon, sand pigment, bright dusty desert sky gradient with pale cyan horizon haze (#38bdf8), standing eye-level 50mm-85mm rightward-receding perspective, and charcoal ink weight (#0b0f14) from the attached reference image, with the camera framed tighter above the dune crest so zero flat foreground sand floor fills the lower quarter. Organically place weathered brown canvas shade canopies stretched on timber poles, the upper rim of a rough-hewn circular stone desert well, and stacked dark weathered metallic ore crates strictly within the outer left and outer right thirds, leaving the central 40 percent of the frame completely free of tent poles, canopy posts, or vertical clutter so a centered character portrait never obscures the camp landmarks. Bold charcoal-black ink linework (#0b0f14), painterly cel-shading, wind-blown dust haze blending seamlessly around canvas and stone edges. Negative: no people, no scouts, no guards, no silhouettes, no pyramids, no modern vehicles, no flat foreground sand floor, no center tent pole behind head, no tent pole or canopy post in center half, no readable text, no digits, no stencil numbers, no baked-in HUD text, no CRT scanlines, no frame borders, no watermarks, no photorealism, no flat cartoon vector.
