@@ -4719,6 +4719,61 @@ describe('ElevenLabs pcm_24000 negative sample wrapping and --profile-pacing pre
     }
   });
 
+  it('wraps OpenRouter SSE pcm16 starting with 0xff 0xff (-1 sample) into a valid RIFF wav instead of misclassifying as mp3', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sg2-or-pcm-neg1-'));
+    try {
+      const rawPcm = buildRawPcm16LeBuffer(24000, 1.0, 4096, 1);
+      // Force initial samples to -1, +1 (0xff, 0xff, 0x01, 0x00), which mimics an MPEG frame sync header
+      rawPcm[0] = 0xff;
+      rawPcm[1] = 0xff;
+      rawPcm[2] = 0x01;
+      rawPcm[3] = 0x00;
+      assert.equal(detectAudioFormat(rawPcm), 'mp3');
+
+      const expectedWav = wrapPcm16LeToWav(rawPcm, 24000, 1);
+      const sseBody = [
+        `data: ${JSON.stringify({
+          choices: [
+            {
+              delta: {
+                audio: {
+                  data: rawPcm.toString('base64'),
+                  transcript: 'Hold your fire, men of Earth.',
+                },
+              },
+            },
+          ],
+        })}`,
+        'data: [DONE]',
+        '',
+      ].join('\n');
+
+      const res = await renderVoiceAsset({
+        provider: 'openrouter',
+        voice: 'echo',
+        text: 'Hold your fire, men of Earth.',
+        outName: 'auditions/greeter_neg1.wav',
+        rootDir: tmpDir,
+        env: { OPENROUTER_API_KEY: 'sk-or-neg1-secret-111' },
+        live: true,
+        fetchImpl: (async () =>
+          new Response(sseBody, {
+            status: 200,
+            headers: { 'Content-Type': 'text/event-stream' },
+          })) as typeof fetch,
+      });
+
+      if (res.mode !== 'live') throw new Error('Expected live mode');
+      assert.equal(res.qa.sampleRate, 24000);
+      assert.equal(res.qa.durationSec, 1);
+      const written = fs.readFileSync(res.outputPath);
+      assert.equal(detectAudioFormat(written), 'wav');
+      assert.deepEqual(written, expectedWav);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
   it('resolves DEFAULT_PROFILE_PACING_OVERRIDES only when profilePacing is true and preserves explicit overrides', () => {
     assert.deepEqual(DEFAULT_PROFILE_PACING_OVERRIDES.vp_hammond, {
       standard_banter: {

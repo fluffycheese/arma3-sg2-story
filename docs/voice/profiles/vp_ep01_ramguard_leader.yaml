@@ -6,19 +6,20 @@ castingTier: one_off_guest
 cultureVoiceId: culture_jaffa
 phoneticRegister: scholarly_or_native
 targetDebut: ep01
-status: pending
-statusNotes: "Provisional Tier 3 Ep 1 guest spec; Voice Lab sourcing and audition lock deferred to Ep 1 batch render (preserve 10/10 slot budget)"
+status: locked
+openaiVoice: echo
+statusNotes: "Locked Tier 3 Ep 1 OpenRouter openai/gpt-audio voice (echo); all ep01 lines rendered and promoted to R2."
 ageRange: 36-44
 gender: male
-timbre: firm resonant mid-low baritone with clean fold closure
-accent: clipped pan-Mediterranean and Near-Eastern warrior cadence
-cadence: "crisp austere tempo (~195-205 WPM) with tight martial economy"
+timbre: gritty weathered mid-low chest baritone
+accent: "unpolished Near-Eastern and Egyptian Arabic desert warrior cadence with heavy rolled R sounds and thick throat stops; explicitly zero British accent, zero British RP, zero posh or well-spoken aristocratic diction, zero standard American accent"
+cadence: "blunt direct tempo (~185-200 WPM) with flat working-soldier economy"
 deliveryTraits:
   - unyielding soldier discipline even after yielding
-  - zero Earth contractions and crisp consonant stops
+  - zero Earth contractions and blunt consonant stops
   - cold surprise at restrained off-world adversaries
 actorPrompt: |-
-  Affect: 36-44 year old veteran warrior officer captured on desert patrol, carrying a firm resonant mid-low baritone with clean vocal-fold closure and disciplined stoicism under defeat. Accent: Clipped pan-Mediterranean and Near-Eastern warrior cadence with grounded open vowels and crisp consonant stops; zero American NCO rasp, zero British RP, and zero standard American accent. Cadence: Crisp, austere conversational tempo (~195-205 WPM) with tight martial economy, zero sluggishness, and zero theatrical booming. Diction: Formal uncontracted English syntax, zero Earth contractions, and clean final consonants. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real disciplined soldier in the room, never like a polished voice-over announcer.
+  Affect: 36-44 year old gritty, weathered desert warrior officer captured on patrol, carrying a rough mid-low chest baritone with dry vocal grit and flat stoic restraint under guard. Accent: Raw, unpolished Near-Eastern and Egyptian Arabic warrior cadence with heavy rolled R sounds, thick throat and dental stops, and grounded desert vowel coloring; explicitly zero British accent, zero British RP, zero posh or well-spoken aristocratic diction, zero American NCO rasp, and zero standard American accent. Cadence: Blunt, direct conversational tempo (~185-200 WPM) with tight working-soldier economy, zero sluggishness, and zero theatrical booming. Diction: Short uncontracted sentences spoken plainly and gruffly with zero Earth contractions and hard final consonants. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real hardened field soldier in the room, never like a polished voice-over announcer.
 persona: |-
   Disciplined crimson-armored veteran patrol leader speaking crisp uncontracted English (~195-205 WPM) with martial economy and zero gloating.
 defaultTone: Cold, stoic warrior restraint delivered as dry close-miked studio speech.

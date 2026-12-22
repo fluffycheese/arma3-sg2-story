@@ -1,10 +1,10 @@
 /**
  * Episode 1 Dialogue Graph: "The Cartouche Quarry" (ep01)
  * Authoritative owner-split assembly compiled into dist/episodes/ep01-manifest.json.
- * Omit assetLock until Stage 2c renders and locks pending backdrops and Tier 3 portraits.
  */
 
 import type { EpisodeManifest } from '../../schema/manifest.ts';
+import { ep01AssetLock } from './assets.ts';
 import { ep01FieldBanter } from './field-banter.ts';
 import { scene1SgcDispatchNodes } from './scenes/scene1-sgc-dispatch.ts';
 import { scene2GateAndOpt1Nodes } from './scenes/scene2-gate-and-opt1.ts';
@@ -13,7 +13,7 @@ import { scene4NagadaNodes } from './scenes/scene4-nagada.ts';
 import { scene5CanyonAndOpt3Nodes } from './scenes/scene5-canyon-and-opt3.ts';
 import { scene6QuarryVaultNodes } from './scenes/scene6-quarry-vault.ts';
 import { scene7RetreatAndDebriefNodes } from './scenes/scene7-retreat-and-debrief.ts';
-import { ep01VoiceProfiles } from './voice.ts';
+import { ep01VoiceAssetLock, ep01VoiceProfiles } from './voice.ts';
 
 export const ep01CartoucheQuarryManifest: EpisodeManifest = {
   schemaVersion: '1.0.0',
@@ -215,4 +215,8 @@ export const ep01CartoucheQuarryManifest: EpisodeManifest = {
     },
   },
   fieldBanter: ep01FieldBanter,
+  assetLock: {
+    ...ep01AssetLock,
+    ...ep01VoiceAssetLock,
+  },
 };

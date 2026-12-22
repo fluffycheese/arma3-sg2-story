@@ -132,7 +132,7 @@ export function buildOpenRouterVoiceRequest(
   const systemPrompt = [
     'Perform ONLY the exact words inside <LINE>...</LINE> verbatim in spoken audio.',
     'Output zero greetings, zero commentary, zero explanations, and zero extra words.',
-    'Sound like a real imperfect human talking offhand in a 1997 military sci-fi drama: natural breath, casual slurred contractions, uneven conversational speed, and zero announcer or audiobook polish.',
+    'Sound like a real imperfect human talking in a 1997 military sci-fi drama: natural breath, authentic lived-in cadence, uneven conversational speed, and zero robotic, over-enunciated, announcer, or audiobook polish. Follow the exact accent, dialect, and contraction rules in Character & Delivery Direction.',
     '',
     'Character & Delivery Direction:',
     prepared.instructions,
@@ -227,10 +227,21 @@ export async function executeOpenRouterVoiceLive(
   }
 
   const detectedRaw = detectAudioFormat(rawAudio);
-  const wavBuffer = detectedRaw === 'unknown' ? wrapPcm16LeToWav(rawAudio, 24000, 1) : rawAudio;
+  const startsWithId3 =
+    rawAudio.byteLength >= 3 &&
+    rawAudio[0] === 0x49 &&
+    rawAudio[1] === 0x44 &&
+    rawAudio[2] === 0x33;
+  const hasExplicitContainer =
+    detectedRaw === 'wav' ||
+    detectedRaw === 'ogg' ||
+    detectedRaw === 'flac' ||
+    startsWithId3;
+  const wavBuffer = hasExplicitContainer ? rawAudio : wrapPcm16LeToWav(rawAudio, 24000, 1);
+  const effectiveFormat = hasExplicitContainer ? detectedRaw : 'wav';
   const processed = postProcessVoiceAudioBuffer({
     audioBuffer: wavBuffer,
-    detectedFormat: detectedRaw === 'unknown' ? 'wav' : detectedRaw,
+    detectedFormat: effectiveFormat,
     tempo: postProcess?.tempo,
     maxPauseSec: postProcess?.maxPauseSec,
     env: postProcess?.env,

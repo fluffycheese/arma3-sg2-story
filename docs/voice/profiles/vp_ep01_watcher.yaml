@@ -6,8 +6,9 @@ castingTier: one_off_guest
 cultureVoiceId: culture_abydonian
 phoneticRegister: scholarly_or_native
 targetDebut: ep01
-status: pending
-statusNotes: "Provisional Tier 3 Ep 1 guest spec; Voice Lab sourcing and audition lock deferred to Ep 1 batch render (preserve 10/10 slot budget)"
+status: locked
+openaiVoice: verse
+statusNotes: "Locked Tier 3 Ep 1 OpenRouter openai/gpt-audio voice (verse); all ep01 lines rendered and promoted to R2."
 ageRange: 24-32
 gender: male
 timbre: lean focused light baritone

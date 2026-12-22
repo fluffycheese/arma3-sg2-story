@@ -84,9 +84,9 @@ export async function renderVoiceAsset(
       );
     }
     effectiveVoice = candidateVoice;
-    if (effectiveActorPrompt === undefined && resolvedProfile.actorPrompt) {
-      effectiveActorPrompt = resolvedProfile.actorPrompt;
-    }
+  }
+  if (effectiveActorPrompt === undefined && resolvedProfile?.actorPrompt) {
+    effectiveActorPrompt = resolvedProfile.actorPrompt;
   }
   if (
     provider === 'elevenlabs-design' &&

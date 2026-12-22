@@ -104,11 +104,11 @@ Locked by `VOICE-DIRECTOR` after Stage 0 acoustic recon and 2-pass Voice Lab ver
 
 | Profile YAML | Character | Episode / Unit ID | Culture ID | Status |
 |---|---|---|---|---|
-| [`vp_ep01_greeter`](voice/profiles/vp_ep01_greeter.yaml) | Abydonian Gate Greeter | `ep01` / `npc_abydos_greeter` | `culture_abydonian` | Pending Ep 1 batch render |
-| [`vp_ep01_watcher`](voice/profiles/vp_ep01_watcher.yaml) | Abydonian Watcher Scout | `ep01` / `npc_abydos_watcher` | `culture_abydonian` | Pending Ep 1 batch render |
-| [`vp_ep01_scribe`](voice/profiles/vp_ep01_scribe.yaml) | Nagada Scribe | `ep01` / `npc_nagada_scribe` | `culture_abydonian` | Pending Ep 1 batch render |
-| [`vp_ep01_hostage`](voice/profiles/vp_ep01_hostage.yaml) | Escaped Abydonian Hostage | `ep01` / `npc_abydos_hostage` | `culture_abydonian` | Pending Ep 1 batch render |
-| [`vp_ep01_ramguard_leader`](voice/profiles/vp_ep01_ramguard_leader.yaml) | Ram-Guard Patrol Leader | `ep01` / `npc_ramguard_leader` | `culture_jaffa` | Pending Ep 1 batch render |
+| [`vp_ep01_greeter`](voice/profiles/vp_ep01_greeter.yaml) | Abydonian Gate Greeter | `ep01` / `npc_abydos_greeter` | `culture_abydonian` | Locked (OpenRouter gpt-audio: `echo`) |
+| [`vp_ep01_watcher`](voice/profiles/vp_ep01_watcher.yaml) | Abydonian Watcher Scout | `ep01` / `npc_abydos_watcher` | `culture_abydonian` | Locked (OpenRouter gpt-audio: `verse`) |
+| [`vp_ep01_scribe`](voice/profiles/vp_ep01_scribe.yaml) | Nagada Scribe | `ep01` / `npc_nagada_scribe` | `culture_abydonian` | Locked (OpenRouter gpt-audio: `marin`) |
+| [`vp_ep01_hostage`](voice/profiles/vp_ep01_hostage.yaml) | Escaped Abydonian Hostage | `ep01` / `npc_abydos_hostage` | `culture_abydonian` | Locked (OpenRouter gpt-audio: `cedar`) |
+| [`vp_ep01_ramguard_leader`](voice/profiles/vp_ep01_ramguard_leader.yaml) | Ram-Guard Patrol Leader | `ep01` / `npc_ramguard_leader` | `culture_jaffa` | Locked (OpenRouter gpt-audio: `echo`) |
 
 ---
 

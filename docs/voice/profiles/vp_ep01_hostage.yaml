@@ -6,19 +6,20 @@ castingTier: one_off_guest
 cultureVoiceId: culture_abydonian
 phoneticRegister: scholarly_or_native
 targetDebut: ep01
-status: pending
-statusNotes: "Provisional Tier 3 Ep 1 guest spec; Voice Lab sourcing and audition lock deferred to Ep 1 batch render (preserve 10/10 slot budget)"
+status: locked
+openaiVoice: cedar
+statusNotes: "Locked Tier 3 Ep 1 OpenRouter openai/gpt-audio voice (cedar); all ep01 lines rendered and promoted to R2."
 ageRange: 22-30
 gender: male
 timbre: bright resilient tenor
-accent: "non-native Egyptian Arabic and North African rhythmic English with rolled/tapped R sounds and heavy dental consonants; explicitly zero British accent, zero British RP, zero standard American accent"
+accent: "rough working-class non-native Egyptian Arabic and North African rhythmic English with heavy rolled/tapped R sounds and thick throat/dental stops; explicitly zero British accent, zero British RP, zero posh or well-spoken diction, zero standard American accent"
 cadence: "urgent rapid burst tempo (~195-210 WPM) pressing straight to the warning"
 deliveryTraits:
   - high-urgency canyon runner pacing without hysterical yelling
   - direct uncontracted second-language syntax with Arabic consonant weight
   - fierce loyalty to Talia who barred the door behind him
 actorPrompt: |-
-  Affect: 22-30 year old native Egyptian quarry worker who just outran pursuers through a canyon and recently learned English as a second language, carrying a bright resilient tenor with sharp urgency and zero hysterical yelling. Accent: Thick, unmistakable non-native Egyptian Arabic and North African rhythmic English with rolled and tapped R sounds, heavy throat and dental stops, and non-native vowel coloring; explicitly zero British accent, zero British RP, and zero standard American accent. Cadence: Alert, urgent rapid conversational burst tempo (~195-210 WPM) pushing forward cleanly with controlled delivery. Diction: Direct short uncontracted second-language sentences spoken urgently word by word with Arabic consonant weight. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real person in the room, never like a polished voice-over announcer.
+  Affect: 22-30 year old working-class native Egyptian quarry laborer who just outran pursuers through a canyon and speaks raw, unpolished English as a second language, carrying a strained resilient tenor with sharp breathless urgency and zero hysterical yelling. Accent: Thick, unmistakable non-native Egyptian Arabic and North African rhythmic English with heavy rolled and tapped R sounds, thick throat and dental stops, and rough non-native vowel coloring; explicitly zero British accent, zero British RP, zero posh or well-spoken diction, and zero standard American accent. Cadence: Alert, urgent rapid conversational burst tempo (~195-210 WPM) pushing forward cleanly with uneven real-human breath. Diction: Direct short uncontracted second-language sentences spoken bluntly with heavy Arabic consonant weight, never refined or theatrical. Studio: Dry close-mic recording on a pristine high-fidelity studio condenser microphone with crystal-clear full-range clarity, zero hiss, no room echo, radio static, or background music; speak naturally like a real exhausted worker in the room, never like a polished voice-over announcer.
 persona: |-
   Urgent young Abydonian runner speaking fast direct second-language English (~195-210 WPM) with thick non-native Egyptian Arabic cadence after fleeing the quarry.
 defaultTone: Urgent, fast-paced canyon warning delivered as dry close-miked studio speech.
