@@ -1,8 +1,13 @@
 id: cue_jaffa_combat
 kind: music_track
 mode: loopable
-status: planned
-statusNotes: Planned (Post-Opening Theme)
+status: locked
+r2Key: music/cue_jaffa_combat.mp3
+mimeType: audio/mpeg
+sha256: 1581f195aebb01886c4d24ea5025ca8bb9ef0679ea6bf752115a38d54e8a1e94
+provider: elevenlabs
+model: music_v2_5
+planFile: docs/music/cue_jaffa_combat.plan.json
 targetScopeAndPosture: Garrison Alert & Hostile open-fire engagements
 cultureMusicIds:
   - music_jaffa_martial
@@ -12,3 +17,58 @@ leitmotifIds:
   - motif_khnum_dockyard
 cultureAndLeitmotifsSummary: music_jaffa_martial + music_sgc_military brass punch; motif_sg2_heroic vs. motif_khnum_dockyard
 tempoKeyAndLoopEngineering: 124 BPM, D minor, relentless driving percussion ostinatos and punchy horn/trombone stabs with seamless bar-4/bar-16 loop seams
+masterSpecs:
+  durationSec: 61.992
+  sampleRateHz: 48000
+  channels: stereo
+  bitrateKbps: 192
+  bytes: 1487852
+  format: mp3
+  version: el_v1
+  draftFilename: cue_jaffa_combat_el_v1.mp3
+targetDurationMs: 61935
+targetDurationNotes: |-
+  61.935s (61935ms plan across 3 chunks: 23226ms + 23226ms + 15483ms = 32 bars at 124 BPM, 4/4 meter, loopable)
+structuralSplitAndPacingCurve: |-
+  3-Chunk Seamless Loopable Combat Underscore (Chunk 0 [Combat Drive]: 0:00-0:23.2, 23226ms, 12 bars at 124 BPM, context_adherence: "high" hitting full urgency from beat 1 with deep acoustic war drums, field bass drums, military snare, concert timpani, jagged spiccato low strings, and stark open-interval brass stabs -> Chunk 1 [Brass Clash]: 0:23.2-0:46.5, 23226ms, 12 bars at 124 BPM, context_adherence: "medium" clashing motif_sg2_heroic unison French horns/trumpets and climbing violins against motif_khnum_dockyard heavy low brass chromatic wedges and acoustic iron anvil strikes -> Chunk 2 [Loop Sustain]: 0:46.5-1:01.9, 15483ms, 8 bars at 124 BPM, context_adherence: "medium" sustaining relentless driving percussion and jagged spiccato string momentum cycling straight back into beat 1 of Chunk 0 with zero closing slam)
+tempoArc: |-
+  Relentless 124 BPM from beat 1 throughout (4/4 meter across 32 bars for seamless bar-aligned combat looping)
+keyAndHarmonicArc: |-
+  Dark urgent D minor with stark open-interval martial brass stabs and chromatic low-brass antagonism, zero terminal cadence or major resolution
+instrumentationAndCulturalMix: |-
+  100% live acoustic symphony orchestra and martial percussion (deep acoustic war drums, field bass drums, crisp military snare, concert timpani, jagged spiccato cellos and contrabasses, urgent climbing violins, French horns, trumpets, heavy low trombones, bass tuba, acoustic iron anvil strikes), strictly instrumental (zero slow intro, zero final slam, zero vocals, zero synthesizers, zero EDM)
+activeLeitmotifsNotes: |-
+  motif_sg2_heroic (urgent dark D minor unison French horn and trumpet counters) directly contesting motif_khnum_dockyard (heavy low trombone/tuba chromatic wedges and iron anvil strikes) inside Chunk 1
+chunks:
+  - index: 0
+    name: Chunk 0 [Combat Drive] - Immediate Contact
+    timeWindow: 0:00-0:23.2
+    durationMs: 23226
+    bpm: 124
+    contextAdherence: high
+    visualBeat: |-
+      Garrison Alert eruption, Quarry main-entrance firefight, and 500m retreat under Death Glider overflights.
+    musicalScoring: |-
+      Immediate 124 BPM high-urgency combat pulse from beat one with relentless driving deep acoustic war drums, field bass drums, crisp military snare accents, concert timpani, jagged spiccato cello/bass ostinatos in D minor, and stark open-interval horn and trombone stabs with midrange space for gunfire and radio clarity.
+  - index: 1
+    name: Chunk 1 [Brass Clash] - SG-2 vs. Ram-Guard
+    timeWindow: 0:23.2-0:46.5
+    durationMs: 23226
+    bpm: 124
+    contextAdherence: medium
+    visualBeat: |-
+      Heavy flanking firefight trading cover against Bak'en's crimson Ram-Guard squads.
+    musicalScoring: |-
+      Urgent dark D minor unison French horn and trumpet heroic counters with climbing violins clash against heavy low trombone and tuba chromatic downward wedges and acoustic iron anvil strikes over relentless pounding 124 BPM orchestral war drums.
+  - index: 2
+    name: Chunk 2 [Loop Sustain] - Seamless Firefight Seam
+    timeWindow: 0:46.5-1:01.9
+    durationMs: 15483
+    bpm: 124
+    contextAdherence: medium
+    visualBeat: |-
+      Unbroken combat intensity cycling smoothly during prolonged engagements and the DHD holdout.
+    musicalScoring: |-
+      Full driving 124 BPM percussion and jagged spiccato string momentum continues unbroken with crisp punchy horn and trombone punctuation in D minor, cycling directly back to beat one with zero closing slam, cadence, or taper.
+promptFallback: |-
+  Dark military sci-fi combat underscore, 1997 acoustic symphony orchestra in D minor, seamless loopable high-urgency action track at a relentless 124 BPM in 4/4 meter starting at full momentum from beat one with zero slow intro and keeping midrange air for gunfire and radio clarity. 0:00-0:23 driving deep acoustic war drums, field bass drums, crisp military snare accents, concert timpani, jagged spiccato cello and contrabass ostinatos, and stark open-interval French horn and trombone stabs launch immediately. 0:23-0:46 urgent dark D minor unison French horn and trumpet heroic counters with climbing violins clash against heavy low trombone and tuba chromatic downward wedges and acoustic iron anvil strikes over relentless pounding war drums. 0:46-1:02 full driving 124 BPM percussion and jagged spiccato string momentum continues unbroken with crisp punchy brass stabs cycling directly back into beat one with zero final slam, zero hard stop, and zero fade-out. Strictly instrumental, no slow ambient intro, no cheery major resolution, no whimsical warmth, no vocals, no choir, no synthesizers, no EDM, no dubstep, no electronic drums.

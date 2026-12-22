@@ -1,8 +1,13 @@
 id: cue_sgc_hub_ambient
 kind: music_track
 mode: loopable
-status: planned
-statusNotes: Planned (Post-Opening Theme)
+status: locked
+r2Key: music/cue_sgc_hub_ambient.mp3
+mimeType: audio/mpeg
+sha256: 725a048a616c1da522e82c64cbc157bfc6f30aec013844d4818ca357f84e4066
+provider: elevenlabs
+model: music_v2_5
+planFile: docs/music/cue_sgc_hub_ambient.plan.json
 targetScopeAndPosture: SGC Hub (Briefing Room, Infirmary, Armory & Gate Room standby)
 cultureMusicIds:
   - music_sgc_military
@@ -11,3 +16,58 @@ leitmotifIds:
   - motif_jules_cipher
 cultureAndLeitmotifsSummary: music_sgc_military + subtle motif_sg2_heroic and motif_jules_cipher undertones
 tempoKeyAndLoopEngineering: 78 BPM, D minor / Dorian, seamless 16-bar loop boundary with subdued low strings, sparse solo horn, and zero abrupt cadences
+masterSpecs:
+  durationSec: 61.56
+  sampleRateHz: 48000
+  channels: stereo
+  bitrateKbps: 192
+  bytes: 1477484
+  format: mp3
+  version: el_v1
+  draftFilename: cue_sgc_hub_ambient_el_v1.mp3
+targetDurationMs: 61538
+targetDurationNotes: |-
+  61.538s (61538ms plan across 3 chunks: 24615ms + 24615ms + 12308ms = 20 bars at 78 BPM, 4/4 meter, loopable)
+structuralSplitAndPacingCurve: |-
+  3-Chunk Seamless Loopable SGC Hub Standby Bed (Chunk 0 [Ambient Bed]: 0:00-0:24.6, 24615ms, 8 bars at 78 BPM, context_adherence: "high" with quiet low sustained cellos/contrabasses, distant muted solo French horn hinting at the motif_sg2_heroic rising fifth, and spacious concert-hall air -> Chunk 1 [Cipher Texture]: 0:24.6-0:49.2, 24615ms, 8 bars at 78 BPM, context_adherence: "medium" adding sparse quiet pizzicato violas and soft warm clarinet intervals tracing motif_jules_cipher without raising loudness -> Chunk 2 [Loop Return]: 0:49.2-1:01.5, 12308ms, 4 bars at 78 BPM, context_adherence: "medium" receding cleanly back into the exact opening D minor / Dorian low-string bed for a seamless loop seam back into Chunk 0)
+tempoArc: |-
+  Steady 78 BPM throughout (4/4 meter across 20 bars for clean loop boundary alignment)
+keyAndHarmonicArc: |-
+  D minor / Dorian modal bed with open fifths and calm unresolved harmony supporting continuous looping without a terminal cadence
+instrumentationAndCulturalMix: |-
+  100% late-1990s acoustic symphony orchestra (subdued low cellos and contrabasses, distant warm muted solo French horn, sparse pizzicato violas, soft warm clarinet intervals), strictly instrumental (zero heavy drums, zero vocals, zero synthesizers, zero EDM)
+activeLeitmotifsNotes: |-
+  Subtle motif_sg2_heroic rising fifth (D4 -> A4) in distant muted solo French horn during Chunk 0, paired with delicate motif_jules_cipher alternating minor-third ripple in pizzicato violas and warm clarinet during Chunk 1
+chunks:
+  - index: 0
+    name: Chunk 0 [Ambient Bed] - SGC Subterranean Standby
+    timeWindow: 0:00-0:24.6
+    durationMs: 24615
+    bpm: 78
+    contextAdherence: high
+    visualBeat: |-
+      Quiet SGC Hub standby across the Briefing Room, Commissary, Infirmary, Armory, and dormant Gate Room.
+    musicalScoring: |-
+      Subdued low sustained cellos and contrabasses in D minor / Dorian at 78 BPM, distant warm muted solo French horn hinting at a quiet rising fifth, and spacious concert-hall room air leaving piano dynamic headroom for Portrait Dialogue.
+  - index: 1
+    name: Chunk 1 [Cipher Texture] - Analytical Underscore
+    timeWindow: 0:24.6-0:49.2
+    durationMs: 24615
+    bpm: 78
+    contextAdherence: medium
+    visualBeat: |-
+      Mid-scene mission briefing, glyph notes, and tactical prep across Cheyenne Mountain stations.
+    musicalScoring: |-
+      Steady subterranean low-string pulse continuing at 78 BPM with sparse quiet pizzicato violas and soft warm clarinet intervals tracing a subtle puzzle motif, maintaining calm analytical atmosphere without raising overall loudness.
+  - index: 2
+    name: Chunk 2 [Loop Return] - Seamless Standby Seam
+    timeWindow: 0:49.2-1:01.5
+    durationMs: 12308
+    bpm: 78
+    contextAdherence: medium
+    visualBeat: |-
+      Continuous looping bed returning cleanly under hub conversation and idle exploration.
+    musicalScoring: |-
+      Clarifying winds gently recede back into the exact opening subdued low cellos and contrabasses holding a steady 78 BPM D minor / Dorian pulse with zero final cadence or fade-out.
+promptFallback: |-
+  1997 acoustic symphony orchestra military sci-fi command hub standby underscore, seamless loopable ambient bed in D minor Dorian at a steady 78 BPM in 4/4 meter, calm subterranean Cheyenne Mountain atmosphere with piano dynamic headroom for dialogue and natural concert-hall room air. 0:00-0:25 subdued low sustained cellos and contrabasses establish a steady quiet harmonic bed while a distant warm muted solo French horn hints sparingly at a noble rising fifth motif. 0:25-0:49 the subterranean low-string pulse continues unchanged while sparse quiet pizzicato violas and soft warm clarinet intervals weave a subtle alternating minor-third analytical puzzle motif without raising overall loudness. 0:49-1:02 the clarinet and pizzicato recede smoothly back into the exact opening subdued low cellos and contrabasses holding the same D minor Dorian chord and steady 78 BPM pulse for a seamless open-ended loop boundary with zero final cadence or fade-out. Strictly instrumental, no loud brass fanfare, no heavy drums, no action percussion, no cheery upbeat tone, no vocals, no choir, no synthesizers, no EDM, no lo-fi beats.

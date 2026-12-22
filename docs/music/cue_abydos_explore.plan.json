@@ -1,0 +1,113 @@
+{
+  "chunks": [
+    {
+      "text": "[Desert Horizon]\n{warm low bowed cellos, spacious muted violas, airy glassy high string harmonics}\n{sparse noble French horn horizon notes in D Phrygian Hijaz at 84 BPM}\n{steady bar-aligned plucked oud pulse, breathable wooden ney flute, light frame drum brush}",
+      "duration_ms": 22857,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "85 percent Western symphony 15 percent desert acoustic color",
+        "D Phrygian Hijaz",
+        "84 BPM",
+        "4/4 seamless loopable exploration bed",
+        "warm low bowed cellos and muted violas",
+        "airy glassy high string harmonics",
+        "sparse noble French horn horizon notes",
+        "steady bar-aligned plucked acoustic oud pulse",
+        "breathable wooden North African ney flute",
+        "subtle hand-played frame drum brush",
+        "clear midrange headroom for dialogue",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "cheery",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "family animation",
+        "busy flute runs",
+        "heavy combat drums",
+        "bwaaah drop",
+        "abrupt cadence",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "pop drums"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Ancient Mystery]\n{ancient ruin discovery feel over steady plucked oud and warm low strings at 84 BPM}\n{delicate pizzicato violin curiosity and breathy alto flute answering the ney flute}\n{spacious dynamic delicacy preserving clear dialogue headroom}",
+      "duration_ms": 22857,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "85 percent Western symphony 15 percent desert acoustic color",
+        "D Phrygian Hijaz",
+        "84 BPM",
+        "ancient ruin mystery exploration underscore",
+        "delicate pizzicato violin curiosity motif",
+        "breathy alto flute answering wooden ney flute",
+        "steady bar-aligned plucked acoustic oud pulse",
+        "warm sustained low strings and high harmonics",
+        "clear midrange headroom for dialogue",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "cheery",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "family animation",
+        "busy flute runs",
+        "heavy combat drums",
+        "bwaaah drop",
+        "abrupt cadence",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "pop drums"
+      ],
+      "context_adherence": "medium"
+    },
+    {
+      "text": "[Loop Return]\n{alto flute and pizzicato lines settle smoothly back into warm sustained low strings}\n{opening D Phrygian bar-aligned plucked oud pulse and light frame drum brush at 84 BPM}\n{seamless open-ended bar boundary cycling cleanly to the start}",
+      "duration_ms": 11429,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "85 percent Western symphony 15 percent desert acoustic color",
+        "D Phrygian Hijaz",
+        "84 BPM",
+        "seamless 4-bar loop return",
+        "steady bar-aligned plucked acoustic oud pulse",
+        "warm sustained low strings",
+        "subtle frame drum brush matching opening",
+        "no final cadence",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "cheery",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "family animation",
+        "busy flute runs",
+        "heavy combat drums",
+        "bwaaah drop",
+        "abrupt cadence",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "pop drums"
+      ],
+      "context_adherence": "medium"
+    }
+  ]
+}

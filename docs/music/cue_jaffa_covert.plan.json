@@ -1,0 +1,110 @@
+{
+  "chunks": [
+    {
+      "text": "[Stealth Pulse]\n{crisp muted low-string spiccato ticking ostinato in cellos and contrabasses at 90 BPM}\n{quiet taut low acoustic skin-drum heartbeat pulse in D Aeolian Phrygian}\n{ominous low trombone and tuba pedal undertone leaving wide midrange air for radio cues}",
+      "duration_ms": 16000,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "dark military sci-fi covert infiltration underscore",
+        "D Aeolian Phrygian",
+        "90 BPM",
+        "4/4 seamless loopable stealth bed",
+        "crisp muted cello and contrabass spiccato ticking ostinato",
+        "quiet taut acoustic low skin-drum heartbeat",
+        "ominous low trombone and tuba pedal undertone",
+        "wide midrange air for radio cues",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "loud combat drums",
+        "fortissimo brass blasts",
+        "cheery",
+        "upbeat",
+        "bright major key",
+        "whimsical",
+        "hard ending",
+        "final slam",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "industrial distortion",
+        "EDM",
+        "trap hi-hats"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Covert Threat]\n{relentless 90 BPM ticking low-string spiccato pulse and quiet skin-drum heartbeat}\n{fragmented dark chromatic downward three-note wedge in muted low trombones and bass tuba}\n{sparing quiet acoustic struck bronze bowl and distant iron anvil resonance}",
+      "duration_ms": 32000,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "dark military sci-fi covert infiltration underscore",
+        "D Aeolian Phrygian",
+        "90 BPM",
+        "fragmented chromatic downward three-note low brass wedge",
+        "muted low trombones and bass tuba",
+        "quiet acoustic struck bronze bowl resonance",
+        "distant acoustic iron anvil accent",
+        "relentless muted spiccato low-string ticking pulse",
+        "tense covert reconnaissance atmosphere",
+        "wide midrange air for radio cues",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "loud combat drums",
+        "fortissimo brass blasts",
+        "cheery",
+        "upbeat",
+        "bright major key",
+        "whimsical",
+        "hard ending",
+        "final slam",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "industrial distortion",
+        "EDM",
+        "trap hi-hats"
+      ],
+      "context_adherence": "medium"
+    },
+    {
+      "text": "[Loop Return]\n{metallic bronze and anvil accents pull cleanly back into shadow}\n{bare muted ticking spiccato cello and contrabass pulse with quiet skin-drum heartbeat}\n{seamless 90 BPM open-ended bar boundary locking directly back to the start}",
+      "duration_ms": 16000,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "dark military sci-fi covert infiltration underscore",
+        "D Aeolian Phrygian",
+        "90 BPM",
+        "seamless 6-bar loop return",
+        "bare muted spiccato cello and contrabass ticking ostinato",
+        "quiet taut acoustic low skin-drum heartbeat",
+        "no climax or final slam",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "loud combat drums",
+        "fortissimo brass blasts",
+        "cheery",
+        "upbeat",
+        "bright major key",
+        "whimsical",
+        "hard ending",
+        "final slam",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "industrial distortion",
+        "EDM",
+        "trap hi-hats"
+      ],
+      "context_adherence": "medium"
+    }
+  ]
+}

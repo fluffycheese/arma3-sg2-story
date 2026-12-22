@@ -4979,6 +4979,36 @@
       "r2Key": "backdrops/scenes/ep01_abydos_pyramid.png",
       "mimeType": "image/png"
     },
+    "cue_abydos_explore": {
+      "sha256": "ee8acd7d4562fc9a6f5e2bdfe83e4de618bfd17568651c3b95842408a1552dc7",
+      "kind": "music_track",
+      "r2Key": "music/cue_abydos_explore.mp3",
+      "mimeType": "audio/mpeg"
+    },
+    "cue_debrief_resolve": {
+      "sha256": "d34f245d5f1e7ccdc96f799681cd5f0183aef49ddf7eb8e320da181df301a45d",
+      "kind": "music_track",
+      "r2Key": "music/cue_debrief_resolve.mp3",
+      "mimeType": "audio/mpeg"
+    },
+    "cue_jaffa_combat": {
+      "sha256": "1581f195aebb01886c4d24ea5025ca8bb9ef0679ea6bf752115a38d54e8a1e94",
+      "kind": "music_track",
+      "r2Key": "music/cue_jaffa_combat.mp3",
+      "mimeType": "audio/mpeg"
+    },
+    "cue_jaffa_covert": {
+      "sha256": "07f7e99db5b014e9eef7f2b1baf285e7a3495f0007c55c76f8f210fa63ef40d0",
+      "kind": "music_track",
+      "r2Key": "music/cue_jaffa_covert.mp3",
+      "mimeType": "audio/mpeg"
+    },
+    "cue_sgc_hub_ambient": {
+      "sha256": "725a048a616c1da522e82c64cbc157bfc6f30aec013844d4818ca357f84e4066",
+      "kind": "music_track",
+      "r2Key": "music/cue_sgc_hub_ambient.mp3",
+      "mimeType": "audio/mpeg"
+    },
     "fullbody_kasuf": {
       "sha256": "f6a11b253dda08f4b2972b7107b7a9cdfee859c4d4a3b759637f2fc2cd7518cd",
       "kind": "character_ref",

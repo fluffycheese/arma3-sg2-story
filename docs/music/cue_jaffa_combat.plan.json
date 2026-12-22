@@ -1,0 +1,119 @@
+{
+  "chunks": [
+    {
+      "text": "[Combat Drive]\n{immediate 124 BPM combat pulse from beat one with driving war drums, bass drums, snare, timpani}\n{jagged spiccato cello and contrabass ostinatos in D minor}\n{stark open-interval horn and trombone stabs with midrange air for tactical clarity}",
+      "duration_ms": 23226,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "dark military sci-fi combat underscore",
+        "D minor",
+        "124 BPM",
+        "immediate high-urgency combat pulse from beat one",
+        "relentless driving deep acoustic war drums and field bass drums",
+        "crisp acoustic military snare accents and concert timpani",
+        "jagged spiccato cello and contrabass ostinatos",
+        "stark open-interval French horn and trombone stabs",
+        "midrange space for gunfire and radio clarity",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "slow intro",
+        "ambient opening",
+        "sluggish tempo",
+        "cheery",
+        "upbeat",
+        "bright major resolution",
+        "whimsical",
+        "marching band",
+        "final slam",
+        "hard stop",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "dubstep",
+        "trailer bwaaah",
+        "electronic drums"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Brass Clash]\n{urgent dark D minor unison French horn and trumpet heroic counters with climbing violins}\n{heavy low trombone and tuba chromatic wedges with acoustic iron anvil strikes}\n{relentless pounding 124 BPM orchestral war drums and driving low strings}",
+      "duration_ms": 23226,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "dark military sci-fi combat underscore",
+        "D minor",
+        "124 BPM",
+        "urgent unison French horn and trumpet heroic brass counters",
+        "urgent climbing violins",
+        "heavy low trombone and tuba chromatic downward wedges",
+        "acoustic iron anvil strikes",
+        "relentless pounding deep orchestral war drums and timpani",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "slow intro",
+        "ambient opening",
+        "sluggish tempo",
+        "cheery",
+        "upbeat",
+        "bright major resolution",
+        "whimsical",
+        "marching band",
+        "final slam",
+        "hard stop",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "dubstep",
+        "trailer bwaaah",
+        "electronic drums"
+      ],
+      "context_adherence": "medium"
+    },
+    {
+      "text": "[Loop Sustain]\n{full driving 124 BPM percussion and jagged spiccato string momentum continuing unbroken}\n{crisp punchy horn and trombone punctuation in D minor with zero closing cadence}\n{seamless 8-bar boundary cycling straight into beat one of the start}",
+      "duration_ms": 15483,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "dark military sci-fi combat underscore",
+        "D minor",
+        "124 BPM",
+        "seamless 8-bar combat loop return",
+        "relentless driving war drums, timpani, and military snare",
+        "jagged spiccato low-string ostinato",
+        "crisp horn and trombone stabs",
+        "no final slam or cadence",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "slow intro",
+        "ambient opening",
+        "sluggish tempo",
+        "cheery",
+        "upbeat",
+        "bright major resolution",
+        "whimsical",
+        "marching band",
+        "final slam",
+        "hard stop",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "dubstep",
+        "trailer bwaaah",
+        "electronic drums"
+      ],
+      "context_adherence": "medium"
+    }
+  ]
+}

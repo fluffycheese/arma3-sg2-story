@@ -2,8 +2,13 @@ id: cue_debrief_resolve
 kind: music_track
 mode: loopable
 modeNotes: with clean one_shot cadence option
-status: planned
-statusNotes: Planned (Post-Opening Theme)
+status: locked
+r2Key: music/cue_debrief_resolve.mp3
+mimeType: audio/mpeg
+sha256: d34f245d5f1e7ccdc96f799681cd5f0183aef49ddf7eb8e320da181df301a45d
+provider: elevenlabs
+model: music_v2_5
+planFile: docs/music/cue_debrief_resolve.plan.json
 targetScopeAndPosture: Post-Gate Transit Episode Debrief & Season Dossier commit
 cultureMusicIds:
   - music_sgc_military
@@ -12,3 +17,58 @@ leitmotifIds:
   - motif_abydos_talia
 cultureAndLeitmotifsSummary: music_sgc_military + faint motif_sg2_heroic and motif_abydos_talia warmth
 tempoKeyAndLoopEngineering: 82 BPM, D minor -> D major, warm resolved strings and muted noble French horn chords built for reflective debrief dialogue
+masterSpecs:
+  durationSec: 58.56
+  sampleRateHz: 48000
+  channels: stereo
+  bitrateKbps: 192
+  bytes: 1405484
+  format: mp3
+  version: el_v1
+  draftFilename: cue_debrief_resolve_el_v1.mp3
+targetDurationMs: 58537
+targetDurationNotes: |-
+  58.537s (58537ms plan across 3 chunks: 23415ms + 23415ms + 11707ms = 20 bars at 82 BPM, 4/4 meter, loopable with natural fade-out stability)
+structuralSplitAndPacingCurve: |-
+  3-Chunk Reflective Loopable Debrief Bed (Chunk 0 [Solemn Debrief]: 0:00-0:23.4, 23415ms, 8 bars at 82 BPM, context_adherence: "high" with warm solemn legato violins/violas, grounded low cellos, and muted noble French horn chords tracing subdued motif_sg2_heroic rising fifth in earnest D minor gravitas -> Chunk 1 [Quiet Resolve]: 0:23.4-0:46.8, 23415ms, 8 bars at 82 BPM, context_adherence: "medium" shifting gradually from D minor toward quiet dignified D major modal warmth with noble sustained French horns, gentle distant timpani warmth, and a subtle breathable woodwind + sparse plucked echo of motif_abydos_talia (< 10% color) -> Chunk 2 [Warm Return]: 0:46.8-0:58.5, 11707ms, 4 bars at 82 BPM, context_adherence: "medium" holding calm resolved open-fifth warmth and pivoting gently back toward grounded D minor low cellos for clean looping or in-engine fade-out)
+tempoArc: |-
+  Steady 82 BPM throughout (4/4 meter across 20 bars for clean loop boundary alignment)
+keyAndHarmonicArc: |-
+  D minor shifting gradually to quiet dignified D major modal warmth and pivoting gently back to D minor open fifths for reflective looping or clean debrief fade-out
+instrumentationAndCulturalMix: |-
+  90%+ late-1990s acoustic symphony orchestra (warm solemn legato violins and violas, grounded low cellos, muted noble French horn chords, gentle distant concert timpani warmth) with subtle breathable woodwind and sparse plucked acoustic color (< 10% echoing motif_abydos_talia), strictly instrumental (zero loud percussion, zero vocals, zero synthesizers, zero sentimental pop piano)
+activeLeitmotifsNotes: |-
+  Subdued motif_sg2_heroic rising fifth in muted noble French horns honoring mission cost and resolve, joined in Chunk 1 by a faint delicate echo of motif_abydos_talia reflecting Talia's oath
+chunks:
+  - index: 0
+    name: Chunk 0 [Solemn Debrief] - Return & Cost
+    timeWindow: 0:00-0:23.4
+    durationMs: 23415
+    bpm: 82
+    contextAdherence: high
+    visualBeat: |-
+      Quiet SGC Briefing Room Episode Debrief with Hammond immediately after Gate Transit return.
+    musicalScoring: |-
+      Warm solemn legato violins and violas with grounded low cellos at 82 BPM in D minor, muted noble French horn chords tracing a subdued rising fifth motif, holding earnest quiet gravitas with piano to mezzo-piano headroom for debrief dialogue.
+  - index: 1
+    name: Chunk 1 [Quiet Resolve] - Oath & Continuation
+    timeWindow: 0:23.4-0:46.8
+    durationMs: 23415
+    bpm: 82
+    contextAdherence: medium
+    visualBeat: |-
+      Talia's oath, Sterling recovery commitment, and Season Dossier flag confirmation.
+    musicalScoring: |-
+      Gradual harmonic shift from D minor toward quiet dignified D major modal warmth at 82 BPM with noble sustained French horns, warm sweeping legato strings, gentle distant concert timpani warmth, and a subtle delicate breathable woodwind and sparse plucked acoustic echo under ten percent color.
+  - index: 2
+    name: Chunk 2 [Warm Return] - Calm Horizon Seam
+    timeWindow: 0:46.8-0:58.5
+    durationMs: 11707
+    bpm: 82
+    contextAdherence: medium
+    visualBeat: |-
+      Transition from debrief closure to post-mission stillness or clean in-engine fade-out.
+    musicalScoring: |-
+      Calm resolved open-fifth warmth in legato strings and muted French horns at 82 BPM pivoting gently back toward grounded D minor low cellos for a seamless loop boundary with natural harmonic stability.
+promptFallback: |-
+  Solemn military sci-fi post-mission debrief underscore, 1997 acoustic symphony orchestra at a steady 82 BPM in 4/4 meter, reflective loopable resolve bed with piano to mezzo-piano headroom for debrief dialogue. 0:00-0:23 warm solemn legato violins and violas with grounded low cellos establish earnest D minor gravitas while muted noble French horn chords trace a subdued rising fifth motif honoring mission cost and resolve. 0:23-0:47 harmony opens gradually from D minor toward quiet dignified D major modal warmth carried by noble sustained French horns, warm sweeping legato strings, gentle distant concert timpani warmth, and a subtle delicate breathable woodwind and sparse plucked acoustic echo below ten percent cultural color. 0:47-0:59 calm resolved open-fifth warmth in legato strings and muted French horns pivots gently back toward grounded D minor low cellos for a seamless loop boundary and clean in-engine fade-out stability. Strictly instrumental, no cheery fanfare, no triumphal pop, no whimsical warmth, no sentimental pop piano, no loud percussion, no abrupt cutoff, no vocals, no choir, no synthesizers, no EDM.

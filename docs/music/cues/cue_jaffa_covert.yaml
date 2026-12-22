@@ -1,8 +1,13 @@
 id: cue_jaffa_covert
 kind: music_track
 mode: loopable
-status: planned
-statusNotes: Planned (Post-Opening Theme)
+status: locked
+r2Key: music/cue_jaffa_covert.mp3
+mimeType: audio/mpeg
+sha256: 07f7e99db5b014e9eef7f2b1baf285e7a3495f0007c55c76f8f210fa63ef40d0
+provider: elevenlabs
+model: music_v2_5
+planFile: docs/music/cue_jaffa_covert.plan.json
 targetScopeAndPosture: Off-world Covert infiltration near Jaffa patrols
 cultureMusicIds:
   - music_jaffa_martial
@@ -11,3 +16,58 @@ leitmotifIds:
   - motif_khnum_dockyard
 cultureAndLeitmotifsSummary: music_jaffa_martial (muted) + music_goauld_imperial low drone; fragmented motif_khnum_dockyard
 tempoKeyAndLoopEngineering: 90 BPM, D Aeolian / Phrygian, seamless ticking low-string spiccato and quiet skin-drum pulse engineered for tension without masking radio cues
+masterSpecs:
+  durationSec: 64.032
+  sampleRateHz: 48000
+  channels: stereo
+  bitrateKbps: 192
+  bytes: 1536812
+  format: mp3
+  version: el_v1
+  draftFilename: cue_jaffa_covert_el_v1.mp3
+targetDurationMs: 64000
+targetDurationNotes: |-
+  64.000s (64000ms plan across 3 chunks: 16000ms + 32000ms + 16000ms = 24 bars at 90 BPM, 4/4 meter, loopable)
+structuralSplitAndPacingCurve: |-
+  3-Chunk Seamless Loopable Covert Tension Bed (Chunk 0 [Stealth Pulse]: 0:00-0:16, 16000ms, 6 bars at 90 BPM, context_adherence: "high" establishing muted cello/contrabass spiccato ticking ostinato, quiet taut low skin-drum heartbeat, and ominous low trombone/tuba pedal undertone -> Chunk 1 [Covert Threat]: 0:16-0:48, 32000ms, 12 bars at 90 BPM, context_adherence: "medium" layering fragmented motif_khnum_dockyard chromatic downward three-note wedges in muted low brass plus sparing acoustic struck bronze bowl and distant iron anvil resonance -> Chunk 2 [Loop Return]: 0:48-1:04, 16000ms, 6 bars at 90 BPM, context_adherence: "medium" pulling metallic accents back into the bare ticking spiccato pulse and quiet skin-drum heartbeat for a seamless loop seam)
+tempoArc: |-
+  Steady 90 BPM throughout (4/4 meter across 24 bars for tight covert loop alignment)
+keyAndHarmonicArc: |-
+  D Aeolian / Phrygian accented by dark chromatic downward wedges and diminished fifth tension with zero terminal cadence
+instrumentationAndCulturalMix: |-
+  100% acoustic orchestra and metallic percussion (muted spiccato cellos and contrabasses, quiet taut low acoustic skin-drum heartbeat, muted low trombones and bass tuba, sparing struck bronze bowl and distant iron anvil resonance), strictly instrumental with wide midrange air for radio cues (zero industrial synth distortion, zero loud combat blasts, zero vocals)
+activeLeitmotifsNotes: |-
+  Fragmented motif_khnum_dockyard (dark chromatic downward three-note wedge D2 -> C#2 -> C2 -> G#1) carried sparsely by muted low trombones and bass tuba inside Chunk 1
+chunks:
+  - index: 0
+    name: Chunk 0 [Stealth Pulse] - Patrol Approach
+    timeWindow: 0:00-0:16
+    durationMs: 16000
+    bpm: 90
+    contextAdherence: high
+    visualBeat: |-
+      Crouched reconnaissance around the Jaffa Forward Camp and Quarry perimeter fissures.
+    musicalScoring: |-
+      Crisp muted cello and contrabass spiccato ticking ostinato at 90 BPM paired with a quiet taut low acoustic skin-drum heartbeat pulse in D Aeolian / Phrygian and ominous low trombone/tuba pedal undertone leaving wide midrange air for radio cues.
+  - index: 1
+    name: Chunk 1 [Covert Threat] - House Khnum Shadow
+    timeWindow: 0:16-0:48
+    durationMs: 32000
+    bpm: 90
+    contextAdherence: medium
+    visualBeat: |-
+      Slipping past caped crimson Ram-Guard patrols and observing covert Naquadah movement.
+    musicalScoring: |-
+      Relentless 90 BPM ticking low-string spiccato pulse and quiet skin-drum heartbeat supporting fragmented dark chromatic downward three-note wedges in muted low trombones and bass tuba, punctuated sparingly by quiet acoustic struck bronze bowl and distant iron anvil resonance.
+  - index: 2
+    name: Chunk 2 [Loop Return] - Seamless Shadow Seam
+    timeWindow: 0:48-1:04
+    durationMs: 16000
+    bpm: 90
+    contextAdherence: medium
+    visualBeat: |-
+      Continuous looping covert tension cycling beneath quiet flanking maneuvers.
+    musicalScoring: |-
+      Metallic bronze and anvil accents pull cleanly back into the bare muted ticking spiccato cello/contrabass pulse and quiet skin-drum heartbeat at 90 BPM with zero climax, final slam, or fade-out.
+promptFallback: |-
+  Dark military sci-fi covert infiltration underscore, 1997 acoustic symphony orchestra, seamless loopable stealth tension bed in D Aeolian Phrygian at a steady 90 BPM in 4/4 meter with wide midrange air for radio cues. 0:00-0:16 crisp muted cello and contrabass spiccato ticking ostinato locks onto a quiet taut low acoustic skin-drum heartbeat pulse over an ominous low trombone and tuba pedal undertone. 0:16-0:48 tension deepens over the relentless 90 BPM ticking low-string pulse as muted low trombones and bass tuba introduce fragmented dark chromatic downward three-note wedges, punctuated sparingly by quiet acoustic struck bronze bowl and distant iron anvil resonance. 0:48-1:04 metallic bronze and anvil accents recede cleanly back into shadow, leaving only the bare muted spiccato ticking pulse and quiet skin-drum heartbeat at 90 BPM to loop seamlessly back to the start with zero loud climax, zero final slam, and zero fade-out. Strictly instrumental, no loud combat drums, no fortissimo brass blasts, no cheery major chords, no vocals, no choir, no synthesizers, no industrial distortion, no EDM, no trap hi-hats.

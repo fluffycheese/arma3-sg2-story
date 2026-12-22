@@ -1,0 +1,113 @@
+{
+  "chunks": [
+    {
+      "text": "[Ambient Bed]\n{subdued low sustained cellos and contrabasses in D minor Dorian, steady 78 BPM pulse}\n{distant warm muted solo French horn hinting at a quiet rising fifth motif}\n{subtle concert-hall room air leaving wide headroom for dialogue}",
+      "duration_ms": 24615,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "military sci-fi command hub standby underscore",
+        "D minor Dorian",
+        "78 BPM",
+        "4/4 seamless loopable ambient bed",
+        "subdued low sustained cellos and contrabasses",
+        "distant warm muted solo French horn",
+        "quiet rising fifth motif",
+        "piano dynamic headroom for dialogue",
+        "spacious natural concert-hall room air",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "loud brass fanfare",
+        "heavy drums",
+        "action percussion",
+        "cheery",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "abrupt cadence",
+        "hard ending",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "lo-fi beats",
+        "pop drums"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Cipher Texture]\n{steady subterranean low-string D minor Dorian pulse continuing at 78 BPM}\n{sparse quiet pizzicato violas and soft warm clarinet tracing a subtle puzzle motif}\n{calm analytical atmosphere without raising overall loudness}",
+      "duration_ms": 24615,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "military sci-fi command hub standby underscore",
+        "D minor Dorian",
+        "78 BPM",
+        "steady subterranean low-string pulse",
+        "sparse quiet pizzicato violas",
+        "soft warm clarinet intervals",
+        "subtle alternating minor-third analytical motif",
+        "piano dynamic headroom for dialogue",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "loud brass fanfare",
+        "heavy drums",
+        "action percussion",
+        "cheery",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "abrupt cadence",
+        "hard ending",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "lo-fi beats",
+        "pop drums"
+      ],
+      "context_adherence": "medium"
+    },
+    {
+      "text": "[Loop Return]\n{clarifying winds gently recede back into subdued low cellos and contrabasses}\n{exact opening D minor Dorian harmonic bed holding a steady 78 BPM pulse}\n{seamless open-ended bar boundary returning cleanly to the start}",
+      "duration_ms": 12308,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "military sci-fi command hub standby underscore",
+        "D minor Dorian",
+        "78 BPM",
+        "seamless 4-bar loop return",
+        "subdued low sustained cellos and contrabasses",
+        "steady quiet pulse matching opening",
+        "no final cadence",
+        "piano dynamic headroom for dialogue",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "loud brass fanfare",
+        "heavy drums",
+        "action percussion",
+        "cheery",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "abrupt cadence",
+        "hard ending",
+        "fade-out",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "lo-fi beats",
+        "pop drums"
+      ],
+      "context_adherence": "medium"
+    }
+  ]
+}

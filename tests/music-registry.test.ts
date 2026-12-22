@@ -11,6 +11,7 @@ import {
 } from '../src/assets/music-registry.ts';
 import { parseMusicRenderCliArgs, runMusicRenderCli } from '../src/assets/render-music.ts';
 import { ep00PrologueManifest } from '../src/episodes/ep00/index.ts';
+import { ep01CartoucheQuarryManifest } from '../src/episodes/ep01/index.ts';
 
 describe('loadMusicRegistry and ep00 assetLock parity', () => {
   it('loads all structured docs/music/{cultures,leitmotifs,cues}/*.yaml registries cleanly', () => {
@@ -19,7 +20,7 @@ describe('loadMusicRegistry and ep00 assetLock parity', () => {
     assert.equal(registry.culturesById.size, 5);
     assert.equal(registry.leitmotifsById.size, 4);
     assert.equal(registry.cuesById.size, 6);
-    assert.equal(registry.renderableCuesById.size, 1);
+    assert.equal(registry.renderableCuesById.size, 6);
 
     const allIds = listAllMusicCueIds(process.cwd());
     assert.equal(allIds.length, 6);
@@ -27,7 +28,14 @@ describe('loadMusicRegistry and ep00 assetLock parity', () => {
     assert.ok(allIds.includes('cue_sgc_hub_ambient'));
 
     const renderableIds = listRenderableMusicCueIds(process.cwd());
-    assert.deepEqual(renderableIds, ['theme_sg2_opening']);
+    assert.deepEqual(renderableIds, [
+      'cue_abydos_explore',
+      'cue_debrief_resolve',
+      'cue_jaffa_combat',
+      'cue_jaffa_covert',
+      'cue_sgc_hub_ambient',
+      'theme_sg2_opening',
+    ]);
 
     const theme = resolveMusicCueSpec('theme_sg2_opening', process.cwd());
     assert.ok(theme);
@@ -42,6 +50,20 @@ describe('loadMusicRegistry and ep00 assetLock parity', () => {
       if (entry.kind !== 'music_track') continue;
       const found = registry.cuesById.get(assetId);
       assert.ok(found, `Missing Score Cue "${assetId}" in docs/music/cues/`);
+      assert.equal(found.cue.r2Key, entry.r2Key);
+      assert.equal(found.cue.sha256, entry.sha256);
+      assert.equal(found.cue.mimeType, entry.mimeType);
+    }
+
+    // Verify 100% of ep01 assetLock music_track entries resolve as locked in docs/music/cues/
+    const ep01MusicEntries = Object.entries(ep01CartoucheQuarryManifest.assetLock ?? {}).filter(
+      ([, entry]) => entry.kind === 'music_track',
+    );
+    assert.equal(ep01MusicEntries.length, 5);
+    for (const [assetId, entry] of ep01MusicEntries) {
+      const found = registry.cuesById.get(assetId);
+      assert.ok(found, `Missing Score Cue "${assetId}" in docs/music/cues/`);
+      assert.equal(found.cue.status, 'locked');
       assert.equal(found.cue.r2Key, entry.r2Key);
       assert.equal(found.cue.sha256, entry.sha256);
       assert.equal(found.cue.mimeType, entry.mimeType);
@@ -105,6 +127,55 @@ describe('loadMusicRegistry and ep00 assetLock parity', () => {
       assert.equal(orDry.provider, 'openrouter');
       assert.ok(orDry.promptChars > 1000);
       assert.match(orDry.outputPath, /theme_sg2_opening\.mp3$/);
+
+      const ep01Cues = [
+        { id: 'cue_sgc_hub_ambient', durationMs: 61538 },
+        { id: 'cue_abydos_explore', durationMs: 57143 },
+        { id: 'cue_jaffa_covert', durationMs: 64000 },
+        { id: 'cue_jaffa_combat', durationMs: 61935 },
+        { id: 'cue_debrief_resolve', durationMs: 58537 },
+      ];
+      for (const cue of ep01Cues) {
+        logs.length = 0;
+        await runMusicRenderCli(
+          ['--provider', 'elevenlabs', '--cue', cue.id, '--out', `music-ep01/${cue.id}_el_v1.mp3`, '--dry-run'],
+          {},
+          process.cwd(),
+        );
+        const cueElIdx = logs.findIndex((l) => l.trim().startsWith('{'));
+        assert.ok(cueElIdx >= 0, `Expected JSON output for ${cue.id} elevenlabs dry-run`);
+        const cueElDry = JSON.parse(logs[cueElIdx]) as {
+          mode: string;
+          provider: string;
+          sectionCount: number;
+          totalDurationMs: number;
+          outputPath: string;
+        };
+        assert.equal(cueElDry.mode, 'dry-run');
+        assert.equal(cueElDry.provider, 'elevenlabs');
+        assert.equal(cueElDry.sectionCount, 3);
+        assert.equal(cueElDry.totalDurationMs, cue.durationMs);
+        assert.match(cueElDry.outputPath, new RegExp(`music-ep01/${cue.id}_el_v1\\.mp3$`));
+
+        logs.length = 0;
+        await runMusicRenderCli(
+          ['--provider', 'openrouter', '--tier', 'pilot', '--cue', cue.id, '--out', `music-ep01/${cue.id}_or_p1.wav`, '--dry-run'],
+          {},
+          process.cwd(),
+        );
+        const cueOrIdx = logs.findIndex((l) => l.trim().startsWith('{'));
+        assert.ok(cueOrIdx >= 0, `Expected JSON output for ${cue.id} openrouter dry-run`);
+        const cueOrDry = JSON.parse(logs[cueOrIdx]) as {
+          mode: string;
+          provider: string;
+          promptChars: number;
+          outputPath: string;
+        };
+        assert.equal(cueOrDry.mode, 'dry-run');
+        assert.equal(cueOrDry.provider, 'openrouter');
+        assert.ok(cueOrDry.promptChars >= 850 && cueOrDry.promptChars <= 1300, `${cue.id} promptChars=${cueOrDry.promptChars}`);
+        assert.match(cueOrDry.outputPath, new RegExp(`music-ep01/${cue.id}_or_p1\\.wav$`));
+      }
     } finally {
       console.log = origLog;
     }

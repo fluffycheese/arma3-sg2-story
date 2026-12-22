@@ -1,0 +1,104 @@
+{
+  "chunks": [
+    {
+      "text": "[Solemn Debrief]\n{warm solemn legato violins and violas with grounded low cellos at 82 BPM in D minor}\n{muted noble French horn chords tracing a subdued rising fifth motif}\n{earnest quiet gravitas with piano to mezzo-piano headroom for debrief dialogue}",
+      "duration_ms": 23415,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "solemn military sci-fi post-mission debrief underscore",
+        "D minor",
+        "82 BPM",
+        "4/4 reflective loopable resolve bed",
+        "warm solemn legato violins and violas",
+        "grounded low cellos",
+        "muted noble French horn chords",
+        "subdued rising fifth motif",
+        "piano to mezzo-piano headroom for debrief dialogue",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "cheery fanfare",
+        "triumphal pop",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "sentimental pop piano",
+        "loud percussion",
+        "abrupt cutoff",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "pop drums"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Quiet Resolve]\n{gradual shift from D minor toward quiet dignified D major modal warmth at 82 BPM}\n{noble sustained French horns over warm sweeping legato strings and gentle distant timpani}\n{subtle delicate breathable woodwind and sparse plucked acoustic echo under ten percent color}",
+      "duration_ms": 23415,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "solemn military sci-fi post-mission debrief underscore",
+        "D minor shifting to quiet dignified D major modal warmth",
+        "82 BPM",
+        "noble sustained French horns",
+        "warm sweeping legato strings",
+        "gentle distant concert timpani warmth",
+        "subtle breathable woodwind and sparse plucked acoustic echo",
+        "less than ten percent cultural color",
+        "piano to mezzo-piano headroom for debrief dialogue",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "cheery fanfare",
+        "triumphal pop",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "sentimental pop piano",
+        "loud percussion",
+        "abrupt cutoff",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "pop drums"
+      ],
+      "context_adherence": "medium"
+    },
+    {
+      "text": "[Warm Return]\n{calm resolved open-fifth warmth in legato strings and muted French horns at 82 BPM}\n{gentle pivot back toward grounded D minor low cellos for a seamless loop boundary}\n{natural harmonic stability suitable for clean in-engine fade-out}",
+      "duration_ms": 11707,
+      "positive_styles": [
+        "1997 acoustic symphony orchestra",
+        "solemn military sci-fi post-mission debrief underscore",
+        "D major pivoting gently toward D minor",
+        "82 BPM",
+        "seamless 4-bar loop return",
+        "calm resolved open-fifth strings and muted horns",
+        "gentle low cello pivot matching opening",
+        "natural harmonic stability",
+        "strictly instrumental"
+      ],
+      "negative_styles": [
+        "cheery fanfare",
+        "triumphal pop",
+        "upbeat",
+        "whimsical",
+        "cartoon",
+        "sentimental pop piano",
+        "loud percussion",
+        "abrupt cutoff",
+        "vocals",
+        "choir",
+        "lyrics",
+        "synthesizers",
+        "EDM",
+        "pop drums"
+      ],
+      "context_adherence": "medium"
+    }
+  ]
+}

@@ -1,8 +1,13 @@
 id: cue_abydos_explore
 kind: music_track
 mode: loopable
-status: planned
-statusNotes: Planned (Post-Opening Theme)
+status: locked
+r2Key: music/cue_abydos_explore.mp3
+mimeType: audio/mpeg
+sha256: ee8acd7d4562fc9a6f5e2bdfe83e4de618bfd17568651c3b95842408a1552dc7
+provider: elevenlabs
+model: music_v2_5
+planFile: docs/music/cue_abydos_explore.plan.json
 targetScopeAndPosture: Off-world First Contact exploration across Abydos quarry & dunes
 cultureMusicIds:
   - music_sgc_military
@@ -13,3 +18,58 @@ leitmotifIds:
   - motif_jules_cipher
 cultureAndLeitmotifsSummary: music_sgc_military (85%) + music_abydos_desert (15%) + music_alien_mystery; motif_abydos_talia + motif_jules_cipher
 tempoKeyAndLoopEngineering: 84 BPM, D Phrygian / Hijaz, seamless bar-aligned oud pulse and alto/ney woodwind breath leaving space for Portrait Dialogue
+masterSpecs:
+  durationSec: 57.144
+  sampleRateHz: 48000
+  channels: stereo
+  bitrateKbps: 192
+  bytes: 1371500
+  format: mp3
+  version: el_v1
+  draftFilename: cue_abydos_explore_el_v1.mp3
+targetDurationMs: 57143
+targetDurationNotes: |-
+  57.143s (57143ms plan across 3 chunks: 22857ms + 22857ms + 11429ms = 20 bars at 84 BPM, 4/4 meter, loopable)
+structuralSplitAndPacingCurve: |-
+  3-Chunk Seamless Loopable Abydos Exploration Bed (Chunk 0 [Desert Horizon]: 0:00-0:22.9, 22857ms, 8 bars at 84 BPM, context_adherence: "high" balancing 85% Western acoustic symphony strings/horn with 15% bar-aligned plucked oud pulse, breathable ney flute tracing motif_abydos_talia, and light frame drum brush -> Chunk 1 [Ancient Mystery]: 0:22.9-0:45.7, 22857ms, 8 bars at 84 BPM, context_adherence: "medium" adding delicate pizzicato violin curiosity (motif_jules_cipher) and breathy alto flute answering the ney flute over the steady oud pulse -> Chunk 2 [Loop Return]: 0:45.7-0:57.1, 11429ms, 4 bars at 84 BPM, context_adherence: "medium" settling cleanly back onto the opening D Phrygian bar-aligned oud pulse and warm sustained low strings for a seamless loop seam)
+tempoArc: |-
+  Steady 84 BPM throughout (4/4 meter across 20 bars for clean loop boundary alignment)
+keyAndHarmonicArc: |-
+  D Phrygian / Hijaz blending open Western orchestral intervals with restrained ancient desert modal color and zero terminal cadence
+instrumentationAndCulturalMix: |-
+  85% late-1990s acoustic symphony orchestra (warm low bowed cellos, muted violas, glassy high string harmonics, sparse noble French horn horizon notes, delicate pizzicato violins, breathy alto flute) / 15% music_abydos_desert color (steady plucked acoustic oud pulse, breathable wooden North African ney flute, subtle hand-played frame drum brush), strictly instrumental (zero vocals, zero synthesizers, zero heavy combat drums)
+activeLeitmotifsNotes: |-
+  motif_abydos_talia carried softly by breathable wooden ney flute in Chunk 0, answered by delicate motif_jules_cipher pizzicato violin curiosity and breathy alto flute in Chunk 1
+chunks:
+  - index: 0
+    name: Chunk 0 [Desert Horizon] - First Contact Dunes
+    timeWindow: 0:00-0:22.9
+    durationMs: 22857
+    bpm: 84
+    contextAdherence: high
+    visualBeat: |-
+      Wide sunlit dunes around the Abydos Pyramid, Abandoned Naquadah Mine Camp, and walled approaches of Nagada.
+    musicalScoring: |-
+      85% warm low bowed cellos, spacious muted violas, airy glassy high string harmonics, and sparse noble French horn horizon notes in D Phrygian / Hijaz at 84 BPM, blended with 15% steady bar-aligned plucked acoustic oud pulse, breathable wooden ney flute, and subtle frame drum brush leaving clear dialogue headroom.
+  - index: 1
+    name: Chunk 1 [Ancient Mystery] - Cartouche Curiosity
+    timeWindow: 0:22.9-0:45.7
+    durationMs: 22857
+    bpm: 84
+    contextAdherence: medium
+    visualBeat: |-
+      Investigating old mine glyphs, Nagada scrolls, and Talia's study during calm First Contact exploration.
+    musicalScoring: |-
+      Ancient ruin mystery feel over the steady plucked oud pulse and warm low strings at 84 BPM, introducing delicate pizzicato violin curiosity and breathy alto flute answering the ney flute with spacious dynamic delicacy.
+  - index: 2
+    name: Chunk 2 [Loop Return] - Seamless Dune Seam
+    timeWindow: 0:45.7-0:57.1
+    durationMs: 11429
+    bpm: 84
+    contextAdherence: medium
+    visualBeat: |-
+      Continuous looping desert bed returning smoothly beneath overland exploration and dialogue.
+    musicalScoring: |-
+      Alto flute and pizzicato lines settle smoothly back into the opening D Phrygian bar-aligned plucked oud pulse, warm sustained low strings, and subtle frame drum brush at 84 BPM with zero cadence or fade-out.
+promptFallback: |-
+  1997 acoustic symphony orchestra off-world desert exploration underscore, seamless loopable bed in D Phrygian Hijaz at a steady 84 BPM in 4/4 meter, 85 percent Western symphony orchestra blended with 15 percent acoustic desert soloists, wide sunlit wonder and ancient mystery with clear midrange headroom for dialogue. 0:00-0:23 warm low bowed cellos, spacious muted violas, airy glassy high string harmonics, and sparse noble French horn horizon notes anchor a steady bar-aligned plucked acoustic oud pulse, breathable wooden North African ney flute tracing an expressive desert turn, and subtle hand-played frame drum brush. 0:23-0:46 ancient ruin mystery blooms gently as delicate pizzicato violin curiosity and a breathy alto flute answer the wooden ney flute over the continuing steady plucked oud and warm sustained low strings. 0:46-0:57 the alto flute and pizzicato settle smoothly back onto the opening D Phrygian plucked oud pulse, warm low strings, and light frame drum brush for a seamless loop boundary with zero cadence or fade-out. Strictly instrumental, no cheery upbeat tone, no whimsical animation warmth, no busy flute runs, no heavy combat drums, no vocals, no choir, no synthesizers, no EDM.
